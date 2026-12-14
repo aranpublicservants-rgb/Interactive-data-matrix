@@ -75,7 +75,7 @@ export function FilterToolbar({
             {t(
               lang,
               'Compare representation, employee experiences, hiring fairness, accommodations and branch disparities across 20 published federal public service datasets.',
-              'Comparez la représentation, les expériences du personnel, l’équité en dotation, les mesures d’adaptation et les écarts par direction à travers 20 jeux de données fédéraux publiés.'
+              'Comparez la représentation, les expériences du personnel, l’équité en dotation, les mesures d’adaptation et les écarts par direction à travers jeux de données fédéraux publiés.'
             )}
           </p>
           <p className="text-xs text-[#486174]">

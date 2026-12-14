@@ -44,13 +44,13 @@ test('computeZScores identifies statistical outliers accurately', () => {
   assert.ok(res.zScores[5] > 1.9, `expected outlier z > 1.9, got ${res.zScores[5]}`);
 });
 
-test('live snapshot loads all 75 departments, 20 dataset domains, and builds valid cross-dataset correlation matrix', () => {
+test('live snapshot loads all public departments and eligible dataset domains, and builds valid cross-dataset correlation matrix', () => {
   assert.ok(snapshot.departments.length >= 70);
   assert.ok((snapshot.datasetCatalogue?.length ?? 0) >= 18, 'expected >= 18 catalogued datasets');
   assert.ok((snapshot.disabilityTypes?.length ?? 0) >= 12);
   assert.ok((snapshot.reasonsNotFiling?.length ?? 0) >= 10);
-  assert.ok((snapshot.recourseSummary?.totalCases ?? 0) >= 150);
-  assert.ok((snapshot.hazardOccurrences?.timeline.length ?? 0) >= 4);
+  assert.equal(snapshot.recourseSummary, undefined);
+  assert.equal(snapshot.hazardOccurrences, undefined);
 
   const metrics = getMetricCatalog('all', 2025);
   assert.ok(metrics.length >= 14, 'expected expanded metric catalog with CTA, DTA, Plans, and FOL');

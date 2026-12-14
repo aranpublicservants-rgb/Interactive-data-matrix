@@ -2,11 +2,13 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type UserConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig((): UserConfig => {
   return {
     base: './',
+    // Do not copy unused AI Studio drafts and attachments to the public site.
+    publicDir: false,
     plugins: [
       react(),
       tailwindcss(),

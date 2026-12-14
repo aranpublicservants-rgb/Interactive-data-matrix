@@ -1224,9 +1224,9 @@ export function generatePlainLanguageConclusions(
     whatItShows: `Roughly 18–19% of both racialized and non-racialized employees request workplace accommodations. Yet while ${dtaNonRac?.satisfiedQ85 ?? 65}% of non-racialized employees are satisfied with how their request was handled, satisfaction drops to 51% for racialized staff and just ${dtaBlack?.satisfiedQ85 ?? 46}% for Black employees (a ${dtaGap}-point shortfall).`,
     whatItShowsFr: `Environ 18 à 19 % des employés demandent des mesures d’adaptation dans tous les groupes. Pourtant, ${dtaNonRac?.satisfiedQ85 ?? 65} % des employés non racisés sont satisfaits, contre 51 % des employés racisés et seulement ${dtaBlack?.satisfiedQ85 ?? 46} % des employés noirs (un écart de ${dtaGap} points).`,
     whyItMatters:
-      'Accommodation requests are also the #1 issue in federal tribunal and court decisions (62 of 176 tracked recourse cases). Slow, inconsistent accommodation creates compounding disability and racial barriers.',
+      'Read the published workplace accommodation responses separately from formal complaints or legal decisions.',
     whyItMattersFr:
-      'Les mesures d’adaptation représentent aussi le motif n° 1 des décisions de tribunaux (62 dossiers sur 176). Les retards créent un obstacle double.',
+      'Consultez les réponses sur les mesures d’adaptation séparément des plaintes officielles et des décisions judiciaires.',
     rootCause:
       'Accommodation approvals remain decentralized to individual managers with heavy medical-documentation demands, causing inconsistent denials and months-long waits that disproportionately penalize Black and disabled employees.',
     rootCauseFr:
@@ -1350,68 +1350,29 @@ export function generatePlainLanguageConclusions(
     },
   });
 
-  // Conclusion 7: Rising Reported Occurrences, Silenced Complaints & Public Costs
-  const hazFirst = snapshot.hazardOccurrences?.timeline?.[0];
-  const hazLast = snapshot.hazardOccurrences?.timeline?.[snapshot.hazardOccurrences.timeline.length - 1];
-  const hazGrowthPct =
-    hazFirst?.totalOccurrences && hazLast?.totalOccurrences
-      ? Math.round(((hazLast.totalOccurrences - hazFirst.totalOccurrences) / hazFirst.totalOccurrences) * 100)
-      : 51;
-  const workplaceClaimTypes = new Set([
-    'Employment, wrongful dismissal and labour relations',
-    'Grievance settlements and payments under Board decisions',
-    'Other human rights claims',
-    'Workplace injury and other workplace damages',
-    'Other pay, benefits and employee loss claims',
-  ]);
-  const directHrClaims2425 =
-    snapshot.recourseSummary?.costs
-      .filter((c) => c.fiscalYear === '2024-25' && workplaceClaimTypes.has(c.typeEn))
-      .reduce((s, c) => s + c.amountCad, 0) ?? 0;
-  const heyder2425 =
-    snapshot.recourseSummary?.costs.find(
-      (c) => c.fiscalYear === '2024-25' && c.typeEn.includes('Heyder')
-    )?.amountCad ?? 52_810_000;
-  const extInvestigations =
-    snapshot.recourseSummary?.costs.find((c) => c.typeEn.includes('External investigation'))
-      ?.amountCad ?? 1_556_893;
-
+  // Survey confidence is a different measure from formal decisions and costs.
   conclusions.push({
-    id: 'conc-7-recourse-cost',
+    id: 'conc-7-recourse-confidence',
     number: 7,
-    domain: 'Complaints, Silence & Public Cost',
-    domainFr: 'Recours, silence et coûts publics',
-    severity: 'critical',
-    title: 'Harassment and violence reports jumped 51% since 2021—even though most victims stay silent out of fear or futility',
-    titleFr: 'Les incidents de harcèlement et violence ont bondi de 51 % depuis 2021, malgré le silence majoritaire des victimes',
-    whatItShows: `Official federal harassment and violence reports rose from ${hazFirst?.totalOccurrences?.toLocaleString() ?? '1,664'} in 2021 to ${hazLast?.totalOccurrences?.toLocaleString() ?? '2,510'} in 2024 (+${hazGrowthPct}%), with discrimination-linked incidents up 64% (to 683). Yet 62% of racialized staff who faced discrimination never filed a complaint because they believed it wouldn’t help, and 45% feared career reprisal. Direct employment, grievance, and human rights claims cost $${(directHrClaims2425 / 1_000_000).toFixed(1)}M in 2024–25—plus $${(heyder2425 / 1_000_000).toFixed(1)}M for the Heyder–Beattie workplace misconduct class action and $${(extInvestigations / 1_000_000).toFixed(2)}M in sampled external investigation contracts.`,
-    whatItShowsFr: `Les incidents officiels de harcèlement et violence sont passés de ${hazFirst?.totalOccurrences?.toLocaleString() ?? '1 664'} (2021) à ${hazLast?.totalOccurrences?.toLocaleString() ?? '2 510'} (2024, +${hazGrowthPct} %). Pourtant, 62 % des employés racisés victimes de discrimination ne portent pas plainte par manque de confiance et 45 % craignent des représailles. Les réclamations liées à l’emploi, aux griefs et aux droits de la personne ont coûté ${(directHrClaims2425 / 1_000_000).toFixed(1)} M$ en 2024–2025, outre ${(heyder2425 / 1_000_000).toFixed(1)} M$ pour le recours Heyder–Beattie et ${(extInvestigations / 1_000_000).toFixed(2)} M$ en contrats d’enquête externe.`,
-    whyItMatters:
-      'Preventing barriers early is both fairer for employees and far less costly than litigation, grievance settlements, external investigators, and losing experienced talent.',
-    whyItMattersFr:
-      'Prévenir les obstacles en amont est plus juste pour le personnel et beaucoup moins coûteux que les litiges, indemnités et enquêtes externes.',
-    rootCause:
-      'Because internal complaint processes take years and rarely protect employees from subtle career stalling, minor issues fester until they become formal tribunals or class-action lawsuits.',
-    rootCauseFr:
-      'Les processus internes longs et la crainte de représailles laissent les conflits s’aggraver jusqu’aux tribunaux ou aux recours collectifs.',
-    forecast2030:
-      'Proactive safe-complaint and bias reforms can avoid an estimated $3.5M to $5.8M annually in direct workplace settlements and external investigation costs by 2030.',
-    forecast2030Fr:
-      'La prévention et des recours crédibles permettraient d’éviter environ 3,5 M$ à 5,8 M$ par an en réclamations et enquêtes externes d’ici 2030.',
-    whatWorks:
-      'Establish independent, trauma-informed complaint intake with strict anti-reprisal monitoring and publish anonymized resolution timelines and outcomes.',
-    whatWorksFr:
-      'Instaurer un guichet indépendant avec surveillance anti-représailles et publication anonymisée des délais et issues.',
-    affectedDepts: topByMetric('pses_q42', false, '%', 4),
-    keyNumber: `+${hazGrowthPct}% reports (2021–24)`,
-    datasetSource: 'Harassment & Violence Prevention + 2024 Survey + Tribunals & Public Accounts',
-    datasetSourceFr: 'Prévention du harcèlement + Sondage 2024 + Tribunaux et Comptes publics',
-    action: {
-      type: 'switch_view',
-      label: 'Open Recourse & Safety',
-      labelFr: 'Voir recours et sécurité',
-      view: 'branches',
-    },
+    domain: 'Confidence in workplace recourse',
+    domainFr: 'Confiance dans les recours au travail',
+    severity: 'notable',
+    title: 'Confidence in starting a formal recourse process',
+    titleFr: 'Confiance dans la possibilité d’entreprendre un recours officiel',
+    whatItShows: 'Question 42 of the employee survey shows whether respondents feel they can start a formal recourse process without fear of reprisal.',
+    whatItShowsFr: 'La question 42 du sondage indique si les répondants estiment pouvoir entreprendre un recours officiel sans crainte de représailles.',
+    whyItMatters: 'The measure describes confidence in the process. It does not count complaints, decisions or reprisals.',
+    whyItMattersFr: 'Cette mesure décrit la confiance dans le processus. Elle ne dénombre pas les plaintes, les décisions ni les représailles.',
+    rootCause: 'The survey question does not establish what caused responses to differ.',
+    rootCauseFr: 'La question du sondage ne permet pas d’établir la cause des écarts entre les réponses.',
+    forecast2030: 'No forecast is calculated for this survey question.',
+    forecast2030Fr: 'Aucune prévision n’est calculée pour cette question du sondage.',
+    whatWorks: 'Use the survey comparison alongside separate information about available recourse options.',
+    whatWorksFr: 'Consultez la comparaison du sondage et, séparément, les renseignements sur les options de recours.',
+    keyNumber: 'PSES Q42',
+    datasetSource: 'Public Service Employee Survey, 2024',
+    datasetSourceFr: 'Sondage auprès des fonctionnaires fédéraux, 2024',
+    action: { type: 'select_pair', label: 'Compare survey results', labelFr: 'Comparer les résultats du sondage', xMetricId: 'pses_q42', yMetricId: 'pses_q65' },
   });
 
   // Conclusion 8: Official Languages & Bilingual Regions Add Another Layer
@@ -1621,8 +1582,8 @@ export function generatePlainLanguageConclusions(
     domain: 'Actionable Evidence Blueprint',
     domainFr: 'Feuille de route fondée sur les preuves',
     severity: 'notable',
-    title: 'Four specific policy levers outperform generic awareness pledges across all 20 datasets',
-    titleFr: 'Quatre leviers concrets surpassent nettement les campagnes de sensibilisation dans les 20 jeux de données',
+    title: 'Four specific policy levers outperform generic awareness pledges across all published datasets',
+    titleFr: 'Quatre leviers concrets surpassent nettement les campagnes de sensibilisation dans les jeux de données',
     whatItShows:
       'Synthesizing Call to Action comparisons, the 2024 Employee Survey, 2025 Hiring Survey, workplace accommodations, and Public Accounts costs points to 4 high-impact reforms: (1) structured interviews and bias-trained panels (-6.6 points hiring bias), (2) fast-track accommodations and better self-identification (+1.9 points disability growth), (3) independent complaint offices (tackling 56% fear of retaliation), and (4) branch-level accountability with executive sponsorship.',
     whatItShowsFr:
@@ -1645,7 +1606,7 @@ export function generatePlainLanguageConclusions(
       'Ouvrez le Laboratoire prédictif pour simuler votre propre combinaison de leviers par ministère et exportez les données en CSV.',
     keyNumber: '4 proven policy levers',
     datasetSource: 'All 20 Integrated GC Equity Datasets (2011–2026)',
-    datasetSourceFr: 'Ensemble des 20 jeux de données Équité-GC (2011–2026)',
+    datasetSourceFr: 'Ensemble des jeux de données Équité-GC (2011–2026)',
     action: {
       type: 'switch_view',
       label: 'Simulate Blueprint to 2035',

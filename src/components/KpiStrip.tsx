@@ -82,7 +82,7 @@ export function KpiStrip({
           </span>
         </div>
         <div className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-[#486174] truncate">
-          {t(lang, '20 datasets · ', '20 jeux · ')}{filters.year} · {grpShort}
+          {t(lang, 'published datasets · ', 'Données publiées · ')}{filters.year} · {grpShort}
         </div>
       </div>
 
