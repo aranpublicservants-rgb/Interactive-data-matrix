@@ -3,13 +3,18 @@ import {
   CorrelationCell,
   DashboardFilters,
   DatasetFamily,
+  DepartmentRecord,
   Language,
   MetricDefinition,
   ScatterPoint,
 } from '../types/equity';
+import { describeStrength, isTautologicalPair } from '../utils/analytics';
 import { getGroupLabel, t } from '../utils/i18n';
+import { ParallelLayersChart } from './ParallelLayersChart';
+import { DepartmentComparator } from './DepartmentComparator';
 
 interface CorrelationMatrixViewProps {
+  departments: DepartmentRecord[];
   metrics: MetricDefinition[];
   matrix: Record<string, CorrelationCell>;
   selectedPair: { xId: string; yId: string };
@@ -20,68 +25,76 @@ interface CorrelationMatrixViewProps {
 }
 
 const FAMILY_LABELS: Record<DatasetFamily, { en: string; fr: string; dot: string }> = {
-  tbs: { en: 'TBS Workforce', fr: 'Effectif SCT', dot: '#1D4ED8' },
-  pses: { en: 'PSES 2024', fr: 'SAFF 2024', dot: '#0F766E' },
-  snps: { en: 'SNPS 2025', fr: 'SDIP 2025', dot: '#B45309' },
-  branch: { en: 'Branch Q65', fr: 'Directions Q65', dot: '#9F1239' },
+  tbs: { en: 'Workforce Share', fr: 'Effectif fédéral', dot: '#083c6b' },
+  pses: { en: '2024 Employee Survey', fr: 'Sondage employés 2024', dot: '#2D6099' },
+  snps: { en: '2025 Hiring Survey', fr: 'Sondage dotation 2025', dot: '#5584b5' },
+  branch: { en: 'Branch Hotspots', fr: 'Directions', dot: '#B23844' },
+  dta: { en: 'Accommodations', fr: 'Adaptation', dot: '#9c3442' },
+  cta: { en: 'Equity Pledges', fr: 'Appel à l’action', dot: '#0a5795' },
+  plans: { en: '2026–27 Plans', fr: 'Plans 2026–27', dot: '#7a91a3' },
+  fol: { en: 'Official Languages', fr: 'Langues officielles', dot: '#486174' },
 };
 
 const SECTOR_COLORS: Record<string, string> = {
-  'Economic, Social & Infrastructure': '#0F4C81',
-  'Central Agencies & Operations': '#0F766E',
-  'Justice, Security & Border': '#B91C1C',
-  'Regulators & Specialized Agencies': '#6D28D9',
-  'Indigenous, Culture & Heritage': '#B45309',
-  'Environment & Natural Resources': '#15803D',
-  'Health & Public Safety': '#0369A1',
-  'Defence & Foreign Affairs': '#475569',
+  'Economic, Social & Infrastructure': '#2D6099',
+  'Central Agencies & Operations': '#083c6b',
+  'Justice, Security & Border': '#B23844',
+  'Regulators & Specialized Agencies': '#5584b5',
+  'Indigenous, Culture & Heritage': '#9c3442',
+  'Environment & Natural Resources': '#7a91a3',
+  'Health & Public Safety': '#0a5795',
+  'Defence & Foreign Affairs': '#486174',
 };
 
 const PRESET_PAIRS: Array<{ xId: string; yId: string; en: string; fr: string }> = [
   {
     xId: 'snps_sta14a',
     yId: 'pses_q65',
-    en: 'Staffing Bias × Discrimination',
-    fr: 'Préjugés dotation × Discrimination',
+    en: 'Hiring Bias × Discrimination',
+    fr: 'Préjugés embauche × Discrimination',
   },
   {
     xId: 'pses_q42',
     yId: 'pses_q58',
-    en: 'Recourse Safety × Harassment',
+    en: 'Safe to Complain × Harassment',
     fr: 'Recours × Harcèlement',
   },
   {
-    xId: 'snps_sta13',
+    xId: 'dta_sat_gap',
+    yId: 'pses_q65',
+    en: 'Accommodation Gap × Discrimination',
+    fr: 'Écart adaptation × Discrimination',
+  },
+  {
+    xId: 'cta_actions',
+    yId: 'cta_rep_chg',
+    en: 'Equity Pledges × Workforce Growth',
+    fr: 'Engagements × Croissance',
+  },
+  {
+    xId: 'fol_q65_gap',
     yId: 'pses_q45',
-    en: 'Bias Reduction × Promotion',
-    fr: 'Réduction préjugés × Promotion',
-  },
-  {
-    xId: 'rep',
-    yId: 'pses_q24',
-    en: 'Representation × Racism Safety',
-    fr: 'Représentation × Parler racisme',
-  },
-  {
-    xId: 'wfa_gap',
-    yId: 'branch_max_gap',
-    en: 'WFA Gap × Branch Q65 Peak',
-    fr: 'Écart DMT × Pic Q65 directions',
+    en: 'Language Gap × Promotion',
+    fr: 'Écart langue × Promotion',
   },
 ];
 
 const COMPACT_COL_LABELS: Record<string, { en: string; fr: string }> = {
-  rep: { en: 'Rep %', fr: 'Rép. %' },
-  wfa_gap: { en: 'WFA Gap', fr: 'Écart DMT' },
-  pses_q65: { en: 'Q65 Discr.', fr: 'Q65 Discr.' },
-  pses_q58: { en: 'Q58 Harass.', fr: 'Q58 Harc.' },
-  pses_q42: { en: 'Q42 Recourse', fr: 'Q42 Recours' },
-  pses_q24: { en: 'Q24 Racism', fr: 'Q24 Racisme' },
-  pses_q45: { en: 'Q45 Promo.', fr: 'Q45 Promo.' },
-  pses_q49: { en: 'Q49 Anti-Rac.', fr: 'Q49 Antirac.' },
-  snps_sta14a: { en: 'STA_14A Bias', fr: 'STA_14A Préj.' },
-  snps_sta13: { en: 'STA_13 Fair', fr: 'STA_13 Équit.' },
-  branch_max_gap: { en: 'Branch Q65', fr: 'Dir. Q65' },
+  rep: { en: 'Share %', fr: 'Part %' },
+  wfa_gap: { en: 'Mkt Gap', fr: 'Écart mkt' },
+  pses_q65: { en: 'Discr.', fr: 'Discr.' },
+  pses_q58: { en: 'Harass.', fr: 'Harc.' },
+  pses_q42: { en: 'Safe', fr: 'Recours' },
+  pses_q24: { en: 'Racism', fr: 'Racisme' },
+  pses_q45: { en: 'Promo.', fr: 'Promo.' },
+  snps_sta14a: { en: 'Hiring', fr: 'Dotation' },
+  snps_sta13: { en: 'Fair Hire', fr: 'Équité' },
+  branch_max_gap: { en: 'Branches', fr: 'Directions' },
+  dta_sat_gap: { en: 'Accomm.', fr: 'Adapt.' },
+  cta_actions: { en: 'Pledges', fr: 'Actions' },
+  cta_rep_chg: { en: 'Growth', fr: 'Croiss.' },
+  plan_targets: { en: 'Targets', fr: 'Cibles' },
+  fol_q65_gap: { en: 'Lang Gap', fr: 'Langues' },
 };
 
 const DEPT_SHORT_NAMES: Record<string, string> = {
@@ -124,28 +137,27 @@ function shortDeptLabel(name: string, acronym: string): string {
 }
 
 function getCellStyle(r: number | null, isDiagonal: boolean): { bg: string; fg: string } {
-  if (isDiagonal) return { bg: '#E2E8F0', fg: '#475569' };
-  if (r === null) return { bg: '#F8FAFC', fg: '#94A3B8' };
+  if (isDiagonal) return { bg: '#d3e1ed', fg: '#2d4d65' };
+  if (r === null) return { bg: '#f1f6f9', fg: '#7a91a3' };
 
   const mag = Math.min(1, Math.abs(r));
   if (r >= 0) {
-    // Diverging teal-blue scale for positive correlation
-    if (mag >= 0.7) return { bg: '#0F5C6E', fg: '#FFFFFF' };
-    if (mag >= 0.5) return { bg: '#187B8C', fg: '#FFFFFF' };
-    if (mag >= 0.3) return { bg: '#7FC2CC', fg: '#0F1D2E' };
-    if (mag >= 0.15) return { bg: '#CBE7EB', fg: '#0F1D2E' };
-    return { bg: '#F1F5F9', fg: '#475569' };
+    if (mag >= 0.7) return { bg: '#083c6b', fg: '#FFFFFF' };
+    if (mag >= 0.5) return { bg: '#2D6099', fg: '#FFFFFF' };
+    if (mag >= 0.3) return { bg: '#8db1d6', fg: '#173044' };
+    if (mag >= 0.15) return { bg: '#d3e3f2', fg: '#173044' };
+    return { bg: '#f1f6f9', fg: '#486174' };
   } else {
-    // Diverging crimson-rust scale for inverse correlation
-    if (mag >= 0.7) return { bg: '#991B1B', fg: '#FFFFFF' };
-    if (mag >= 0.5) return { bg: '#C23B2B', fg: '#FFFFFF' };
-    if (mag >= 0.3) return { bg: '#E89B90', fg: '#0F1D2E' };
-    if (mag >= 0.15) return { bg: '#F6D5D0', fg: '#0F1D2E' };
-    return { bg: '#F1F5F9', fg: '#475569' };
+    if (mag >= 0.7) return { bg: '#7f232e', fg: '#FFFFFF' };
+    if (mag >= 0.5) return { bg: '#B23844', fg: '#FFFFFF' };
+    if (mag >= 0.3) return { bg: '#d89aa1', fg: '#173044' };
+    if (mag >= 0.15) return { bg: '#f2d9dc', fg: '#173044' };
+    return { bg: '#f1f6f9', fg: '#486174' };
   }
 }
 
 export function CorrelationMatrixView({
+  departments,
   metrics,
   matrix,
   selectedPair,
@@ -154,7 +166,9 @@ export function CorrelationMatrixView({
   onSelectPair,
   onOpenDepartment,
 }: CorrelationMatrixViewProps) {
+  const [displayMode, setDisplayMode] = useState<'matrix' | 'network' | 'parallel' | 'compare'>('matrix');
   const [hoveredCell, setHoveredCell] = useState<{ xId: string; yId: string } | null>(null);
+  const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [hoveredPoint, setHoveredPoint] = useState<ScatterPoint | null>(null);
 
   const metricById = new Map(metrics.map((m) => [m.id, m]));
@@ -163,6 +177,38 @@ export function CorrelationMatrixView({
     matrix[`${metrics[0].id}__${metrics[2].id}`];
   const xMetric = metricById.get(activeCell.xId) || metrics[0];
   const yMetric = metricById.get(activeCell.yId) || metrics[2];
+
+  // Build network edges (|r| >= 0.30, n >= 8, excluding tautological rep <-> wfa_gap)
+  const networkEdges: Array<{
+    fromIdx: number;
+    toIdx: number;
+    xId: string;
+    yId: string;
+    r: number;
+    n: number;
+    crossFamily: boolean;
+  }> = [];
+  for (let i = 0; i < metrics.length; i++) {
+    for (let j = i + 1; j < metrics.length; j++) {
+      const mx = metrics[i];
+      const my = metrics[j];
+      if (isTautologicalPair(mx.id, my.id)) {
+        continue;
+      }
+      const cell = matrix[`${mx.id}__${my.id}`];
+      if (cell?.r != null && cell.n >= 8 && Math.abs(cell.r) >= 0.3) {
+        networkEdges.push({
+          fromIdx: i,
+          toIdx: j,
+          xId: mx.id,
+          yId: my.id,
+          r: cell.r,
+          n: cell.n,
+          crossFamily: mx.family !== my.family,
+        });
+      }
+    }
+  }
 
   // Scatter plot layout math
   const svgW = 680;
@@ -192,7 +238,6 @@ export function CorrelationMatrixView({
   const xTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => minX + f * (maxX - minX));
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => minY + f * (maxY - minY));
 
-  // Regression line endpoints clamped inside plot bounds
   let regLine: { x1: number; y1: number; x2: number; y2: number } | null = null;
   if (
     activeCell.slope !== null &&
@@ -214,256 +259,470 @@ export function CorrelationMatrixView({
 
   const meanX = xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
   const meanY = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : null;
-
   const activeSectors = [...new Set(pts.map((p) => p.sector))];
+
+  // Plain-language explanation of selected pair
+  const plainSummary = (() => {
+    if (activeCell.r === null || pts.length < 4) {
+      return t(
+        lang,
+        'Not enough organizations have published numbers in both datasets under the active filters.',
+        'Trop peu d’organisations disposent de données dans les deux jeux pour les filtres actuels.'
+      );
+    }
+    const absR = Math.abs(activeCell.r);
+    if (absR < 0.2) {
+      return t(
+        lang,
+        `Plain-language conclusion: Across ${activeCell.n} departments, "${xMetric.shortLabel}" and "${yMetric.shortLabel}" show little to no direct link (link strength: ${activeCell.r.toFixed(2)}). One does not reliably predict the other.`,
+        `Conclusion simple : Dans ${activeCell.n} ministères, « ${xMetric.shortLabelFr} » et « ${yMetric.shortLabelFr} » ne montrent presque aucun lien direct (force du lien : ${activeCell.r.toFixed(2)}).`
+      );
+    }
+    const str = describeStrength(activeCell.r, lang);
+    const sameDir = activeCell.r > 0;
+    return lang === 'fr'
+      ? `Conclusion simple : Dans ${activeCell.n} ministères, « ${xMetric.shortLabelFr} » et « ${yMetric.shortLabelFr} » évoluent ${str} ${sameDir ? 'dans le même sens' : 'en sens opposé'} (force du lien : ${sameDir ? '+' : ''}${activeCell.r.toFixed(2)}).`
+      : `Plain-language conclusion: Across ${activeCell.n} departments, "${xMetric.shortLabel}" and "${yMetric.shortLabel}" move ${str} ${sameDir ? 'together in the same direction' : 'in opposite directions'} (link strength: ${sameDir ? '+' : ''}${activeCell.r.toFixed(2)}).`;
+  })();
+
+  const reliabilityLabel =
+    activeCell.pBand === 'p < 0.001' || activeCell.pBand === 'p < 0.01'
+      ? t(lang, 'Highly reliable pattern', 'Tendance très fiable')
+      : activeCell.pBand === 'p < 0.05'
+      ? t(lang, 'Reliable pattern', 'Tendance fiable')
+      : activeCell.pBand === 'insufficient'
+      ? t(lang, 'Too few organizations', 'Trop peu d’organismes')
+      : t(lang, 'Could be chance', 'Lien non concluant');
+
+  const unitSuffix = (u: MetricDefinition['unit']) => (u === '%' ? '%' : u === 'pp' ? ' pts' : '');
 
   return (
     <div className="space-y-6">
-      {/* Interactive Matrix Container */}
-      <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="p-4 sm:p-5 border-b border-slate-200 space-y-3">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
+      {/* Interactive Matrix / Barrier Network Container */}
+      <section className="gc-card-accent overflow-hidden">
+        <div className="p-4 sm:p-5 border-b border-[#d8e6f1] space-y-3 bg-[#f7fafd]/70">
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
+            <div className="min-w-0">
               <h2 className="font-display text-base sm:text-lg font-bold text-[#0F1D2E]">
-                {t(
-                  lang,
-                  'Cross-Dataset Correlation Matrix (Pearson r)',
-                  'Matrice de corrélation inter-jeux de données (Pearson r)'
-                )}
+                {displayMode === 'matrix'
+                  ? t(
+                      lang,
+                      'Cross-Dataset Correlation Matrix (8 Dataset Families)',
+                      'Matrice de corrélation inter-jeux (8 familles de données)'
+                    )
+                  : displayMode === 'network'
+                  ? t(
+                      lang,
+                      'Interactive Barrier Network Web (Connected Datasets)',
+                      'Réseau interactif des obstacles liés'
+                    )
+                  : displayMode === 'parallel'
+                  ? t(
+                      lang,
+                      'Multi-Layer Parallel Explorer (6 Simultaneous Equity Layers)',
+                      'Explorateur parallèle multi-couches (6 couches simultanées)'
+                    )
+                  : t(
+                      lang,
+                      'Head-to-Head Multi-Layer Organization Comparator',
+                      'Comparateur multi-couches d’organisations'
+                    )}
               </h2>
               <p className="mt-0.5 text-xs text-slate-600">
-                {t(
-                  lang,
-                  `Click any cell to plot departments across both datasets for ${getGroupLabel(filters.identityGroup, 'en')} (${filters.year}).`,
-                  `Cliquez sur une cellule pour tracer les ministères entre deux jeux de données pour ${getGroupLabel(filters.identityGroup, 'fr')} (${filters.year}).`
-                )}
+                {displayMode === 'matrix'
+                  ? t(
+                      lang,
+                      `Click any colored cell to inspect departments across both datasets for ${getGroupLabel(filters.identityGroup, 'en')} (${filters.year}).`,
+                      `Cliquez sur une cellule colorée pour tracer les ministères entre deux jeux de données pour ${getGroupLabel(filters.identityGroup, 'fr')} (${filters.year}).`
+                    )
+                  : displayMode === 'network'
+                  ? t(
+                      lang,
+                      `Curved arcs connect metrics that move together (blue) or in opposite directions (crimson) with |r| ≥ 0.30. Hover any node to trace its connections or click a link to plot it below.`,
+                      `Les arcs relient les indicateurs qui évoluent ensemble (bleu) ou en sens inverse (rouge) dès |r| ≥ 0,30. Survolez un nœud ou cliquez sur un lien.`
+                    )
+                  : displayMode === 'parallel'
+                  ? t(
+                      lang,
+                      'Follow every department simultaneously across workforce share, hiring bias, discrimination, safe recourse, accommodations, and worst branch spikes.',
+                      'Suivez chaque ministère sur 6 couches d’équité à la fois pour repérer les obstacles cumulatifs.'
+                    )
+                  : t(
+                      lang,
+                      'Compare up to 3 federal organizations side-by-side across 6 independent barrier dimensions and view plain-language contrasts.',
+                      'Comparez jusqu’à 3 organisations côte à côte sur 6 dimensions d’obstacles.'
+                    )}
               </p>
             </div>
 
-            {/* Color legend */}
-            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-600 shrink-0">
-              <span>-1.0</span>
-              <div
-                aria-hidden="true"
-                className="w-28 h-2.5 rounded-xs"
-                style={{
-                  background:
-                    'linear-gradient(90deg, #991B1B 0%, #E89B90 25%, #F1F5F9 50%, #7FC2CC 75%, #0F5C6E 100%)',
-                }}
-              />
-              <span>+1.0</span>
-            </div>
-          </div>
-
-          {/* Preset correlation lenses */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-slate-500 mr-1">
-              {t(lang, 'Quick pairs:', 'Paires rapides :')}
-            </span>
-            {PRESET_PAIRS.map((preset) => {
-              const isSelected =
-                (selectedPair.xId === preset.xId && selectedPair.yId === preset.yId) ||
-                (selectedPair.xId === preset.yId && selectedPair.yId === preset.xId);
-              return (
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#eaf3fb] border border-[#b9cad8] rounded-md w-full lg:w-auto lg:shrink-0">
+              {(
+                [
+                  { id: 'matrix', en: 'Matrix Grid', fr: 'Matrice' },
+                  { id: 'network', en: 'Barrier Web', fr: 'Réseau' },
+                  { id: 'parallel', en: 'Parallel Layers', fr: 'Couches parallèles' },
+                  { id: 'compare', en: 'Comparator', fr: 'Comparateur' },
+                ] as const
+              ).map((tab) => (
                 <button
-                  key={`${preset.xId}-${preset.yId}`}
+                  key={tab.id}
                   type="button"
-                  onClick={() => onSelectPair(preset.xId, preset.yId)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded border transition-colors whitespace-nowrap cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#0F2942] text-white border-[#0F2942]'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400'
+                  onClick={() => setDisplayMode(tab.id)}
+                  className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer transition-colors whitespace-nowrap ${
+                    displayMode === tab.id
+                      ? 'bg-[#2D6099] text-white font-semibold'
+                      : 'text-[#2d4d65] hover:text-[#173044]'
                   }`}
                 >
-                  {lang === 'fr' ? preset.fr : preset.en}
+                  {lang === 'fr' ? tab.fr : tab.en}
                 </button>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Scrollable Matrix Grid */}
-        <div className="overflow-x-auto p-4">
-          <table
-            className="w-full border-separate border-spacing-1 text-xs"
-            aria-label={t(lang, 'Correlation matrix table', 'Tableau de la matrice de corrélation')}
-          >
-            <thead>
-              <tr>
-                <th className="text-left align-bottom pb-2 pr-3 font-medium text-slate-500 min-w-[175px]">
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px]">
-                    {(Object.keys(FAMILY_LABELS) as DatasetFamily[]).map((fam) => (
-                      <span key={fam} className="inline-flex items-center gap-1 whitespace-nowrap">
-                        <span
-                          className="w-2 h-2 rounded-xs inline-block"
-                          style={{ backgroundColor: FAMILY_LABELS[fam].dot }}
-                          aria-hidden="true"
-                        />
-                        {lang === 'fr' ? FAMILY_LABELS[fam].fr : FAMILY_LABELS[fam].en}
-                      </span>
-                    ))}
-                  </div>
-                </th>
-                {metrics.map((colM) => {
-                  const isColHover = hoveredCell?.xId === colM.id;
-                  const isColSel = selectedPair.xId === colM.id;
-                  return (
-                    <th
-                      key={colM.id}
-                      scope="col"
-                      className={`pb-2 px-0.5 text-center align-bottom font-medium transition-colors min-w-[54px] ${
-                        isColSel || isColHover ? 'text-[#0F2942] font-semibold' : 'text-slate-600'
-                      }`}
-                    >
-                      <div className="flex flex-col items-center gap-1">
-                        <span
-                          className="text-[10px] leading-tight whitespace-nowrap"
-                          title={lang === 'fr' ? colM.labelFr : colM.label}
-                        >
-                          {COMPACT_COL_LABELS[colM.id]?.[lang] ||
-                            (lang === 'fr' ? colM.shortLabelFr : colM.shortLabel)}
-                        </span>
-                        <span
-                          className="w-4 h-1 rounded-xs"
-                          style={{ backgroundColor: FAMILY_LABELS[colM.family].dot }}
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </th>
-                  );
-                })}
-              </tr>
-            </thead>
-            <tbody>
-              {metrics.map((rowM) => {
-                const isRowHover = hoveredCell?.yId === rowM.id;
-                const isRowSel = selectedPair.yId === rowM.id;
+          {/* Preset correlation lenses (shown for Matrix & Network) */}
+          {(displayMode === 'matrix' || displayMode === 'network') && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-xs text-[#486174] mr-1">
+                {t(lang, 'Explore key links:', 'Liens clés :')}
+              </span>
+              {PRESET_PAIRS.map((preset) => {
+                const isSelected =
+                  (selectedPair.xId === preset.xId && selectedPair.yId === preset.yId) ||
+                  (selectedPair.xId === preset.yId && selectedPair.yId === preset.xId);
                 return (
-                  <tr key={rowM.id}>
-                    <th
-                      scope="row"
-                      className={`text-left pr-3 py-1 font-medium whitespace-nowrap transition-colors ${
-                        isRowSel || isRowHover ? 'text-[#0F2942] font-semibold' : 'text-slate-700'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="w-1.5 h-4 rounded-xs shrink-0"
-                          style={{ backgroundColor: FAMILY_LABELS[rowM.family].dot }}
-                          aria-hidden="true"
-                        />
-                        <span title={lang === 'fr' ? rowM.labelFr : rowM.label}>
-                          {lang === 'fr' ? rowM.shortLabelFr : rowM.shortLabel}
-                        </span>
-                      </div>
-                    </th>
-
-                    {metrics.map((colM) => {
-                      const cell = matrix[`${colM.id}__${rowM.id}`];
-                      const isDiag = colM.id === rowM.id;
-                      const isSelected =
-                        selectedPair.xId === colM.id && selectedPair.yId === rowM.id;
-                      const { bg, fg } = getCellStyle(cell?.r ?? null, isDiag);
-
-                      return (
-                        <td key={colM.id} className="p-0">
-                          <button
-                            type="button"
-                            disabled={isDiag || cell?.r === null}
-                            onClick={() => onSelectPair(colM.id, rowM.id)}
-                            onMouseEnter={() => setHoveredCell({ xId: colM.id, yId: rowM.id })}
-                            onMouseLeave={() => setHoveredCell(null)}
-                            aria-label={`${colM.shortLabel} vs ${rowM.shortLabel}: ${
-                              cell?.r !== null ? `r = ${cell.r.toFixed(2)}, n = ${cell.n}` : 'insufficient data'
-                            }`}
-                            className={`w-full h-10 rounded-xs font-mono text-[11px] tabular-nums flex flex-col items-center justify-center transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-[#0F2942] ${
-                              isDiag || cell?.r === null
-                                ? 'cursor-default opacity-80'
-                                : 'cursor-pointer hover:scale-[1.04]'
-                            } ${isSelected ? 'ring-2 ring-[#0F1D2E] ring-offset-1 font-bold' : ''}`}
-                            style={{ backgroundColor: bg, color: fg }}
-                          >
-                            <span>
-                              {isDiag
-                                ? '1.00'
-                                : cell?.r !== null
-                                ? `${cell.r > 0 ? '+' : ''}${cell.r.toFixed(2)}`
-                                : '—'}
-                            </span>
-                            {!isDiag && cell?.pBand !== 'n.s.' && cell?.pBand !== 'insufficient' && (
-                              <span className="text-[9px] opacity-85 leading-none">
-                                {cell.pBand === 'p < 0.001'
-                                  ? '***'
-                                  : cell.pBand === 'p < 0.01'
-                                  ? '**'
-                                  : '*'}
-                              </span>
-                            )}
-                          </button>
-                        </td>
-                      );
-                    })}
-                  </tr>
+                  <button
+                    key={`${preset.xId}-${preset.yId}`}
+                    type="button"
+                    onClick={() => onSelectPair(preset.xId, preset.yId)}
+                    className={`px-2.5 py-1 text-xs font-medium rounded border transition-colors whitespace-nowrap cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#2D6099] text-white border-[#2D6099]'
+                        : 'bg-white text-[#2d4d65] border-[#b9cad8] hover:border-[#2D6099]'
+                    }`}
+                  >
+                    {lang === 'fr' ? preset.fr : preset.en}
+                  </button>
                 );
               })}
-            </tbody>
-          </table>
-
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-            <span>
-              {t(
-                lang,
-                'Significance: * p < 0.05 · ** p < 0.01 · *** p < 0.001 · — fewer than 4 paired organizations.',
-                'Significativité : * p < 0,05 · ** p < 0,01 · *** p < 0,001 · — moins de 4 organisations appariées.'
-              )}
-            </span>
-            <span>
-              {t(
-                lang,
-                'Correlation identifies co-occurring systemic patterns; not standalone proof of causation.',
-                'La corrélation révèle des schémas systémiques concomitants, sans prouver à elle seule la causalité.'
-              )}
-            </span>
-          </div>
+            </div>
+          )}
         </div>
+
+        {displayMode === 'parallel' ? (
+          <ParallelLayersChart
+            departments={departments}
+            filters={filters}
+            lang={lang}
+            onOpenDepartment={onOpenDepartment}
+          />
+        ) : displayMode === 'compare' ? (
+          <DepartmentComparator
+            departments={departments}
+            filters={filters}
+            lang={lang}
+            onOpenDepartment={onOpenDepartment}
+          />
+        ) : displayMode === 'matrix' ? (
+          <div className="overflow-x-auto p-4">
+            <table
+              className="w-full border-separate border-spacing-1 text-xs"
+              aria-label={t(lang, 'Correlation matrix table', 'Tableau de la matrice de corrélation')}
+            >
+              <thead>
+                <tr>
+                  <th className="text-left align-bottom pb-2 pr-2 font-medium text-slate-500 min-w-[146px]">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]">
+                      {(Object.keys(FAMILY_LABELS) as DatasetFamily[]).map((fam) => (
+                        <span key={fam} className="inline-flex items-center gap-1 whitespace-nowrap">
+                          <span
+                            className="w-2 h-2 rounded-xs inline-block"
+                            style={{ backgroundColor: FAMILY_LABELS[fam].dot }}
+                            aria-hidden="true"
+                          />
+                          {lang === 'fr' ? FAMILY_LABELS[fam].fr : FAMILY_LABELS[fam].en}
+                        </span>
+                      ))}
+                    </div>
+                  </th>
+                  {metrics.map((colM) => {
+                    const isColHover = hoveredCell?.xId === colM.id;
+                    const isColSel = selectedPair.xId === colM.id;
+                    return (
+                      <th
+                        key={colM.id}
+                        scope="col"
+                        className={`pb-2 px-0.5 text-center align-bottom font-medium transition-colors min-w-[40px] ${
+                          isColSel || isColHover ? 'text-[#0F2942] font-semibold' : 'text-slate-600'
+                        }`}
+                      >
+                        <div className="flex flex-col items-center gap-1">
+                          <span
+                            className="text-[9.5px] leading-tight whitespace-nowrap"
+                            title={lang === 'fr' ? colM.labelFr : colM.label}
+                          >
+                            {COMPACT_COL_LABELS[colM.id]?.[lang] ||
+                              (lang === 'fr' ? colM.shortLabelFr : colM.shortLabel)}
+                          </span>
+                          <span
+                            className="w-4 h-1 rounded-xs"
+                            style={{ backgroundColor: FAMILY_LABELS[colM.family].dot }}
+                            aria-hidden="true"
+                          />
+                        </div>
+                      </th>
+                    );
+                  })}
+                </tr>
+              </thead>
+              <tbody>
+                {metrics.map((rowM) => {
+                  const isRowHover = hoveredCell?.yId === rowM.id;
+                  const isRowSel = selectedPair.yId === rowM.id;
+                  return (
+                    <tr key={rowM.id}>
+                      <th
+                        scope="row"
+                        className={`text-left pr-3 py-0.5 font-medium whitespace-nowrap transition-colors ${
+                          isRowSel || isRowHover ? 'text-[#0F2942] font-semibold' : 'text-slate-700'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="w-1.5 h-3.5 rounded-xs shrink-0"
+                            style={{ backgroundColor: FAMILY_LABELS[rowM.family].dot }}
+                            aria-hidden="true"
+                          />
+                          <span title={lang === 'fr' ? rowM.labelFr : rowM.label}>
+                            {lang === 'fr' ? rowM.shortLabelFr : rowM.shortLabel}
+                          </span>
+                        </div>
+                      </th>
+
+                      {metrics.map((colM) => {
+                        const cell = matrix[`${colM.id}__${rowM.id}`];
+                        const isDiag = colM.id === rowM.id;
+                        const isSelected =
+                          selectedPair.xId === colM.id && selectedPair.yId === rowM.id;
+                        const { bg, fg } = getCellStyle(cell?.r ?? null, isDiag);
+
+                        return (
+                          <td key={colM.id} className="p-0">
+                            <button
+                              type="button"
+                              disabled={isDiag || cell?.r === null}
+                              onClick={() => onSelectPair(colM.id, rowM.id)}
+                              onMouseEnter={() => setHoveredCell({ xId: colM.id, yId: rowM.id })}
+                              onMouseLeave={() => setHoveredCell(null)}
+                              aria-label={`${colM.shortLabel} vs ${rowM.shortLabel}: ${
+                                cell?.r !== null ? `r = ${cell.r.toFixed(2)}, n = ${cell.n}` : 'insufficient data'
+                              }`}
+                              className={`w-full h-8 rounded-xs font-mono text-[10px] tabular-nums flex flex-col items-center justify-center transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-[#0F2942] ${
+                                isDiag || cell?.r === null
+                                  ? 'cursor-default opacity-80'
+                                  : 'cursor-pointer hover:scale-[1.05]'
+                              } ${isSelected ? 'ring-2 ring-[#0F1D2E] ring-offset-1 font-bold' : ''}`}
+                              style={{ backgroundColor: bg, color: fg }}
+                            >
+                              <span>
+                                {isDiag
+                                  ? '1.00'
+                                  : cell?.r !== null
+                                  ? `${cell.r > 0 ? '+' : ''}${cell.r.toFixed(2)}`
+                                  : '—'}
+                              </span>
+                            </button>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#486174]">
+              <span>
+                {t(
+                  lang,
+                  'Blue = metrics rise together · Crimson = one rises as the other drops · — fewer than 4 paired organizations.',
+                  'Bleu = évoluent ensemble · Rouge = évoluent en sens inverse · — moins de 4 organismes appariés.'
+                )}
+              </span>
+              <div className="flex items-center gap-2 font-mono text-[#2d4d65]">
+                <span>-1.0</span>
+                <div
+                  aria-hidden="true"
+                  className="w-24 h-2 rounded-xs"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, #7f232e 0%, #d89aa1 25%, #f1f6f9 50%, #8db1d6 75%, #083c6b 100%)',
+                  }}
+                />
+                <span>+1.0</span>
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* Interactive Barrier Network Chord/Web SVG */
+          <div className="p-4 sm:p-5">
+            <svg
+              viewBox="0 0 700 410"
+              className="w-full h-auto max-h-[420px] select-none"
+              role="img"
+              aria-label={t(lang, 'Interactive correlation network web', 'Réseau interactif des corrélations')}
+            >
+              {(() => {
+                const cx = 350;
+                const cy = 205;
+                const R = 142;
+                const nodes = metrics.map((m, idx) => {
+                  const angle = (idx / metrics.length) * Math.PI * 2 - Math.PI / 2;
+                  return {
+                    metric: m,
+                    x: cx + Math.cos(angle) * R,
+                    y: cy + Math.sin(angle) * R,
+                    lx: cx + Math.cos(angle) * (R + 18),
+                    ly: cy + Math.sin(angle) * (R + 18),
+                    angle,
+                  };
+                });
+
+                return (
+                  <>
+                    <circle cx={cx} cy={cy} r={R} fill="none" stroke="#E2E8F0" strokeWidth="1" strokeDasharray="3 3" />
+
+                    {/* Edges */}
+                    {networkEdges.map((edge) => {
+                      const a = nodes[edge.fromIdx];
+                      const b = nodes[edge.toIdx];
+                      const isSel =
+                        (selectedPair.xId === edge.xId && selectedPair.yId === edge.yId) ||
+                        (selectedPair.xId === edge.yId && selectedPair.yId === edge.xId);
+                      const isHighlighted =
+                        hoveredNodeId === null ||
+                        hoveredNodeId === edge.xId ||
+                        hoveredNodeId === edge.yId;
+                      const strokeW = Math.max(1.2, Math.abs(edge.r) * 5.2);
+                      const color = edge.r > 0 ? '#2D6099' : '#B23844';
+                      const dPath = `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`;
+                      return (
+                        <path
+                          key={`${edge.xId}-${edge.yId}`}
+                          d={dPath}
+                          fill="none"
+                          stroke={color}
+                          strokeWidth={isSel ? strokeW + 1.5 : strokeW}
+                          strokeOpacity={isSel ? 0.95 : isHighlighted ? 0.48 : 0.08}
+                          className="cursor-pointer transition-opacity duration-150"
+                          onClick={() => onSelectPair(edge.xId, edge.yId)}
+                        >
+                          <title>
+                            {`${a.metric.shortLabel} × ${b.metric.shortLabel}: ${t(lang, 'link strength', 'force du lien')} ${Math.round(Math.abs(edge.r) * 100)}% (${edge.n} ${t(lang, 'organizations', 'organisations')})`}
+                          </title>
+                        </path>
+                      );
+                    })}
+
+                    {/* Nodes & Labels */}
+                    {nodes.map((node) => {
+                      const isHover = hoveredNodeId === node.metric.id;
+                      const isSel =
+                        selectedPair.xId === node.metric.id || selectedPair.yId === node.metric.id;
+                      const anchor =
+                        Math.cos(node.angle) > 0.2
+                          ? 'start'
+                          : Math.cos(node.angle) < -0.2
+                          ? 'end'
+                          : 'middle';
+                      return (
+                        <g
+                          key={node.metric.id}
+                          className="cursor-pointer"
+                          onMouseEnter={() => setHoveredNodeId(node.metric.id)}
+                          onMouseLeave={() => setHoveredNodeId(null)}
+                        >
+                          <circle
+                            cx={node.x}
+                            cy={node.y}
+                            r={isHover || isSel ? 7.5 : 5.5}
+                            fill={FAMILY_LABELS[node.metric.family].dot}
+                            stroke="#FFFFFF"
+                            strokeWidth="1.5"
+                          />
+                          <text
+                            x={node.lx}
+                            y={node.ly + 3.5}
+                            textAnchor={anchor}
+                            className={`text-[10px] ${
+                              isHover || isSel
+                                ? 'fill-[#0F1D2E] font-bold'
+                                : 'fill-slate-600 font-medium'
+                            }`}
+                          >
+                            {COMPACT_COL_LABELS[node.metric.id]?.[lang] || node.metric.shortLabel}
+                          </text>
+                        </g>
+                      );
+                    })}
+                  </>
+                );
+              })()}
+            </svg>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#486174] pt-2 border-t border-[#e3edf6]">
+              <span>
+                {t(
+                  lang,
+                  `Showing ${networkEdges.length} moderate-to-strong links. Thicker curves mean stronger relationships across organizations.`,
+                  `${networkEdges.length} liens modérés à forts affichés. Les courbes plus épaisses indiquent un lien plus fort entre organisations.`
+                )}
+              </span>
+              <span className="font-mono text-[#486174]">
+                <span className="text-[#0a5795] font-semibold">— {t(lang, 'Rise together', 'Même sens')}</span>
+                {' · '}
+                <span className="text-[#9c3442] font-semibold">— {t(lang, 'Move oppositely', 'Sens opposé')}</span>
+              </span>
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* Synchronized Scatter & Regression Drill-Down */}
-      <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0 flex-1">
-            <div className="text-xs font-medium text-slate-500">
-              {t(lang, 'Selected Pair Drill-Down', 'Analyse détaillée de la paire sélectionnée')} ·{' '}
-              {FAMILY_LABELS[xMetric.family][lang]} × {FAMILY_LABELS[yMetric.family][lang]}
+      {/* Synchronized Scatter & Plain-Language Drill-Down */}
+      <section className="gc-card overflow-hidden">
+        <div className="p-4 sm:p-5 border-b border-[#d8e6f1] space-y-2.5 bg-[#f7fafd]/70">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-medium text-[#486174]">
+                {t(lang, 'Selected Pair Drill-Down', 'Analyse détaillée de la paire sélectionnée')} ·{' '}
+                {FAMILY_LABELS[xMetric.family][lang]} × {FAMILY_LABELS[yMetric.family][lang]}
+              </div>
+              <h3 className="mt-0.5 font-display text-base font-bold text-[#153b59]">
+                {lang === 'fr'
+                  ? `${xMetric.labelFr} c. ${yMetric.labelFr}`
+                  : `${xMetric.label} vs. ${yMetric.label}`}
+              </h3>
             </div>
-            <h3 className="mt-0.5 font-display text-base font-bold text-[#0F1D2E]">
-              {lang === 'fr'
-                ? `${xMetric.labelFr} vs. ${yMetric.labelFr}`
-                : `${xMetric.label} vs. ${yMetric.label}`}
-            </h3>
+
+            <div className="flex flex-wrap items-center gap-4 text-xs font-mono tabular-nums text-[#35536b]">
+              <div>
+                <span className="font-sans text-[#486174]">{t(lang, 'Link strength:', 'Lien :')} </span>
+                <span className="font-semibold text-[#153b59]">
+                  {activeCell.r !== null
+                    ? `${activeCell.r > 0 ? '+' : ''}${activeCell.r.toFixed(2)}`
+                    : '—'}
+                </span>
+              </div>
+              <div>
+                <span className="font-sans text-[#486174]">{t(lang, 'Organizations:', 'Organismes :')} </span>
+                <span className="font-semibold text-[#153b59]">{activeCell.n}</span>
+              </div>
+              <span className="font-sans font-medium text-[#245E94]">{reliabilityLabel}</span>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-mono tabular-nums text-slate-700">
-            <div>
-              <span className="text-slate-500">r = </span>
-              <span className="font-semibold text-[#0F1D2E]">
-                {activeCell.r !== null
-                  ? `${activeCell.r > 0 ? '+' : ''}${activeCell.r.toFixed(3)}`
-                  : '—'}
-              </span>
-            </div>
-            <div>
-              <span className="text-slate-500">R² = </span>
-              <span className="font-semibold text-[#0F1D2E]">
-                {activeCell.rSquared !== null ? `${Math.round(activeCell.rSquared * 100)}%` : '—'}
-              </span>
-            </div>
-            <div>
-              <span className="text-slate-500">n = </span>
-              <span className="font-semibold text-[#0F1D2E]">{activeCell.n}</span>
-            </div>
-            <span className="text-slate-600">{activeCell.pBand}</span>
-          </div>
+          <p className="text-xs text-[#173044] bg-white border border-[#c6deee] rounded-md px-3 py-2">
+            {plainSummary}
+          </p>
         </div>
 
         <div className="p-4 sm:p-5">
@@ -488,7 +747,6 @@ export function CorrelationMatrixView({
                     `Nuage de points de ${xMetric.shortLabelFr} contre ${yMetric.shortLabelFr} pour ${pts.length} ministères`
                   )}
                 >
-                  {/* Gridlines */}
                   {xTicks.map((tv, idx) => {
                     const cx = scaleX(tv);
                     return (
@@ -539,7 +797,6 @@ export function CorrelationMatrixView({
                     );
                   })}
 
-                  {/* Mean crosshairs */}
                   {meanX !== null && (
                     <line
                       x1={scaleX(meanX)}
@@ -563,7 +820,6 @@ export function CorrelationMatrixView({
                     />
                   )}
 
-                  {/* OLS Regression Trendline */}
                   {regLine && (
                     <line
                       x1={regLine.x1}
@@ -577,14 +833,14 @@ export function CorrelationMatrixView({
                     />
                   )}
 
-                  {/* Axis labels */}
                   <text
                     x={pad.left + plotW / 2}
                     y={svgH - 6}
                     textAnchor="middle"
                     className="fill-slate-700 text-[11px] font-medium"
                   >
-                    {lang === 'fr' ? xMetric.shortLabelFr : xMetric.shortLabel} ({xMetric.unit})
+                    {lang === 'fr' ? xMetric.shortLabelFr : xMetric.shortLabel}
+                    {xMetric.unit !== 'count' ? ` (${xMetric.unit})` : ''}
                   </text>
                   <text
                     x={14}
@@ -593,10 +849,10 @@ export function CorrelationMatrixView({
                     transform={`rotate(-90 14 ${pad.top + plotH / 2})`}
                     className="fill-slate-700 text-[11px] font-medium"
                   >
-                    {lang === 'fr' ? yMetric.shortLabelFr : yMetric.shortLabel} ({yMetric.unit})
+                    {lang === 'fr' ? yMetric.shortLabelFr : yMetric.shortLabel}
+                    {yMetric.unit !== 'count' ? ` (${yMetric.unit})` : ''}
                   </text>
 
-                  {/* Department scatter points */}
                   {pts.map((pt) => {
                     const cx = scaleX(pt.x);
                     const cy = scaleY(pt.y);
@@ -651,7 +907,6 @@ export function CorrelationMatrixView({
                   })}
                 </svg>
 
-                {/* Hover readout bar (fixed below SVG to avoid covering points) */}
                 <div className="mt-2 min-h-[36px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-md flex flex-wrap items-center justify-between gap-2 text-xs">
                   {hoveredPoint ? (
                     <>
@@ -665,26 +920,22 @@ export function CorrelationMatrixView({
                         </span>
                       </div>
                       <div className="font-mono text-slate-700 tabular-nums">
-                        {xMetric.shortLabel}: <strong>{hoveredPoint.x}{xMetric.unit}</strong> ·{' '}
-                        {yMetric.shortLabel}: <strong>{hoveredPoint.y}{yMetric.unit}</strong> ·{' '}
-                        <span className={hoveredPoint.isOutlier ? 'text-[#B91C1C] font-semibold' : ''}>
-                          z = ({hoveredPoint.zX > 0 ? '+' : ''}{hoveredPoint.zX}, {hoveredPoint.zY > 0 ? '+' : ''}{hoveredPoint.zY})
-                        </span>
+                        {xMetric.shortLabel}: <strong>{hoveredPoint.x}{unitSuffix(xMetric.unit)}</strong> ·{' '}
+                        {yMetric.shortLabel}: <strong>{hoveredPoint.y}{unitSuffix(yMetric.unit)}</strong>
                       </div>
                     </>
                   ) : (
                     <span className="text-slate-500">
                       {t(
                         lang,
-                        'Hover any circle to inspect exact values and z-scores; click a department to open its full equity & branch dossier. Dashed crimson rings mark statistical outliers (|z| ≥ 1.85).',
-                        'Survolez un point pour voir les valeurs et scores z; cliquez sur un ministère pour ouvrir son dossier complet. Les anneaux rouges en pointillés signalent les anomalies statistiques.'
+                        'Hover any circle for exact department numbers; click a circle to open its full dossier. Dashed red rings mark standout departments far from the average.',
+                        'Survolez un point pour les chiffres exacts ou cliquez pour ouvrir le dossier complet. Les anneaux rouges marquent les ministères les plus éloignés de la moyenne.'
                       )}
                     </span>
                   )}
                 </div>
               </div>
 
-              {/* Sector legend */}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600 pt-1">
                 {activeSectors.map((sec) => (
                   <span key={sec} className="inline-flex items-center gap-1.5">

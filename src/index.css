@@ -1,41 +1,161 @@
 @import "tailwindcss";
 
+@theme {
+  /* Authentic ARAN / GC Equity typography — clean Canadian public-service system sans */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-display: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* Strict ARAN / GC Equity color system */
+  --color-aran-ink: #173044;
+  --color-aran-body: #2d4d65;
+  --color-aran-muted: #486174;
+  --color-aran-blue: #0a5795;
+  --color-aran-primary: #2d6099;
+  --color-aran-primary-dark: #083c6b;
+  --color-aran-crimson: #b23844;
+  --color-aran-copper: #9c3442;
+  --color-aran-cream: #f1f6f9;
+  --color-aran-soft: #eaf3fb;
+  --color-aran-line: #b9cad8;
+  --color-aran-line-soft: #d3e1ed;
+  --color-aran-focus: #ffbf47;
+}
+
 @layer base {
   :root {
-    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-body: 'Public Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --ink: #173044;
+    --body: #2d4d65;
+    --muted: #486174;
+    --blue: #0a5795;
+    --primary: #2d6099;
+    --primary-hover: #083c6b;
+    --copper: #9c3442;
+    --maple: #b23844;
+    --cream: #f1f6f9;
+    --soft: #eaf3fb;
+    --card: #ffffff;
+    --line: #b9cad8;
+    --line-soft: #d3e1ed;
+    --focus: #ffbf47;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--ink);
+    background-color: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[data-text-size="large"] {
+    font-size: 18px;
   }
 
   body {
-    font-family: var(--font-body);
-    color: #0f1d2e;
-    background-color: #f6f8fa;
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
   }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
-    text-wrap: balance;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    line-height: 1.23;
+    letter-spacing: -0.015em;
   }
 
-  .font-mono, .tabular-nums {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
+  :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
   }
 }
 
-/* Custom restrained scrollbars for dense matrices */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+/* Keep numeric figures cleanly aligned in proportional ARAN sans rather than code monospace */
+.font-mono,
+.tabular-nums {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
+
+.gc-hero-banner {
+  background: linear-gradient(120deg, #eaf3fb, #ffffff 64%);
+  border-bottom: 1px solid #d3e1ed;
 }
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+
+.gc-card {
+  background-color: #ffffff;
+  border: 1px solid #b9cad8;
+  border-radius: 0.75rem;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+
+.gc-card-accent {
+  background-color: #ffffff;
+  border: 1px solid #b9cad8;
+  border-top: 3px solid #2d6099;
+  border-radius: 0.75rem;
+}
+
+.gc-card-alert {
+  background-color: #ffffff;
+  border: 1px solid #b9cad8;
+  border-top: 3px solid #b23844;
+  border-radius: 0.75rem;
+}
+
+/* ARAN High-Contrast Accessibility Mode */
+html[data-contrast="on"] {
+  --ink: #000000;
+  --body: #000000;
+  --muted: #111111;
+  --cream: #ffffff;
+  --soft: #ffffff;
+  --line: #000000;
+  --line-soft: #000000;
+}
+
+html[data-contrast="on"] body,
+html[data-contrast="on"] #workspace-top {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html[data-contrast="on"] .gc-card,
+html[data-contrast="on"] .gc-card-accent,
+html[data-contrast="on"] .gc-card-alert,
+html[data-contrast="on"] .gc-hero-banner {
+  background: #ffffff !important;
+  border-color: #000000 !important;
+  color: #000000 !important;
+}
+
+html[data-contrast="on"] a {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
 }

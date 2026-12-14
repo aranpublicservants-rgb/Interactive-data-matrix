@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GC Equity / Équité GC — Systemic Equity &amp; Hidden Bias Explorer (2025)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-muted: #f1f5f9;
+    --border: #cbd5e1;
+    --border-strong: #94a3b8;
+    --navy: #1b2a4a;
+    --navy-light: #263b66;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --crimson: #be123c;
+    --crimson-soft: #ffe4e6;
+    --sky: #0284c7;
+    --sky-soft: #e0f2fe;
+    --slate: #475569;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --focus-ring: #0284c7;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  a { color: var(--teal); }
+  a:focus, button:focus, select:focus, input:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 14px;
+    z-index: 1000;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* ARAN / GC Equity Institutional Header */
+  .gc-banner {
+    background: var(--navy);
+    color: #ffffff;
+    border-bottom: 4px solid var(--teal);
+  }
+  .gc-banner-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand-block { display: flex; flex-direction: column; gap: 4px; }
+  .brand-eyebrow {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #99f6e4;
+    font-weight: 700;
+  }
+  .brand-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand-subtitle {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    max-width: 820px;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-lang {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border-color: rgba(255,255,255,0.3);
+  }
+  .btn-lang:hover { background: rgba(255,255,255,0.22); }
+  .btn-primary {
+    background: var(--teal);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #0d655e; }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--navy);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover { background: var(--surface-muted); }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
+  }
+
+  /* Global Control Ribbon */
+  .control-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .control-group { display: flex; flex-direction: column; gap: 5px; }
+  .control-group label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+  }
+  .control-group select, .control-group input[type="text"] {
+    padding: 8px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: #fff;
+    color: var(--text);
+  }
+
+  /* Executive KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-card.teal { border-top-color: var(--teal); }
+  .kpi-card.amber { border-top-color: var(--amber); }
+  .kpi-card.crimson { border-top-color: var(--crimson); }
+  .kpi-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .kpi-val {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 4px 0;
+  }
+  .kpi-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Navigation Tabs */
+  .tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    background: var(--surface-muted);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    padding: 10px 16px;
+    border-radius: 6px 6px 0 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: -2px;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--teal);
+    border-color: var(--border);
+    border-top: 3px solid var(--teal);
+    border-bottom: 2px solid var(--surface);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--surface-muted);
+    padding-bottom: 10px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .card-desc {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  /* Preset Pill Buttons */
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 980px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  /* Scatter SVG */
+  .chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  svg.scatter-svg {
+    width: 100%;
+    height: auto;
+    min-height: 440px;
+    display: block;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 0.83rem;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Pinned Department Diagnostic Card */
+  .dept-profile {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+  }
+  .dept-profile h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: var(--navy);
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    margin-right: 4px;
+  }
+  .badge-illusion { background: var(--amber-soft); color: #92400e; border: 1px solid #f59e0b; }
+  .badge-deficit { background: var(--crimson-soft); color: #9f1239; border: 1px solid #f43f5e; }
+  .badge-pipeline { background: var(--sky-soft); color: #075985; border: 1px solid #38bdf8; }
+  .badge-aligned { background: var(--teal-soft); color: #115e59; border: 1px solid #14b8a6; }
+  .badge-incomplete { background: #e2e8f0; color: #334155; }
+  .badge-priority { background: var(--navy); color: #fff; }
+
+  .metric-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 7px;
+  }
+  .metric-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .metric-list li strong { color: var(--navy); }
+
+  /* Correlation Matrix */
+  .matrix-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  table.matrix-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.78rem;
+  }
+  table.matrix-table th, table.matrix-table td {
+    border: 1px solid #e2e8f0;
+    padding: 6px 5px;
+    text-align: center;
+    min-width: 54px;
+  }
+  table.matrix-table th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 600;
+  }
+  table.matrix-table th.row-hdr {
+    text-align: left;
+    background: var(--surface-muted);
+    color: var(--navy);
+    min-width: 185px;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+  }
+  table.matrix-table td.cell-btn {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  table.matrix-table td.cell-btn:hover {
+    outline: 2px solid var(--navy);
+  }
+
+  /* Ranked Bars */
+  .bar-row {
+    display: grid;
+    grid-template-columns: 240px 1fr 86px;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--surface-muted);
+    font-size: 0.86rem;
+  }
+  .bar-track {
+    background: var(--surface-muted);
+    height: 16px;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 4px;
+  }
+  .bar-fill.warn { background: var(--amber); }
+  .bar-fill.crit { background: var(--crimson); }
+
+  /* Data Table */
+  .table-wrap {
+    overflow-x: auto;
+    max-height: 540px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  table.data-table th {
+    background: var(--navy);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    padding: 10px 10px;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  table.data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--surface-muted);
+    white-space: nowrap;
+  }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  table.data-table tr:hover { background: #e0f2fe; }
+
+  /* OLS Checkboxes */
+  .pred-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .pred-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-muted);
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .callout {
+    background: #f0fdfa;
+    border-left: 4px solid var(--teal);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.88rem;
+    margin-bottom: 16px;
+  }
+
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .tier-box {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    background: var(--surface-muted);
+  }
+  .tier-box h4 {
+    margin: 0 0 6px;
+    font-size: 0.92rem;
+    color: var(--navy);
+  }
+  .tier-box p {
+    margin: 0 0 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .tier-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tier-tag {
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .tier-tag:hover {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  footer {
+    background: var(--navy);
+    color: #cbd5e1;
+    padding: 20px 24px;
+    font-size: 0.84rem;
+    border-top: 3px solid var(--teal);
+  }
+  footer .footer-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media print {
+    .header-actions, .control-bar, .tablist, .preset-bar { display: none !important; }
+    .panel { display: block !important; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link" id="skip-link">Skip to main analytical workspace</a>
+
+<header class="gc-banner">
+  <div class="gc-banner-inner">
+    <div class="brand-block">
+      <span class="brand-eyebrow" id="eyebrow-text">GC Equity / Équité GC &bull; ARAN Diagnostic Module</span>
+      <h1 class="brand-title" id="main-title">Systemic Equity &amp; Hidden Bias Explorer (2025)</h1>
+      <p class="brand-subtitle" id="main-subtitle">Cross-dataset triangulation across Treasury Board Workforce Availability, PSES workplace climate, SNPS staffing bias, Duty to Accommodate, and Call to Action outcomes across 75 federal organizations.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-lang" id="lang-toggle" aria-label="Basculer en français">Français</button>
+      <button type="button" class="btn btn-primary" id="download-csv-btn">Export Enriched CSV (v4)</button>
+      <label class="btn btn-secondary" for="upload-csv-input" style="cursor:pointer;">
+        <span id="upload-label">Load Custom CSV</span>
+        <input type="file" id="upload-csv-input" accept=".csv" style="display:none;">
+      </label>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="container">
+  <!-- Global Analytical Controls -->
+  <section class="control-bar" aria-label="Analytical Controls">
+    <div class="control-group">
+      <label for="cohort-select" id="lbl-cohort">Organizational Cohort</label>
+      <select id="cohort-select">
+        <option value="ge250">Core Comparison (&ge;250 staff, n=48)</option>
+        <option value="ge2000">Large Departments (&ge;2,000 staff, n=23)</option>
+        <option value="all">All Organizations (n=75, incl. micro-agencies)</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="corr-method" id="lbl-method">Correlation Engine</label>
+      <select id="corr-method">
+        <option value="pearson">Pearson r (Unweighted)</option>
+        <option value="weighted">Workforce-Weighted Pearson r</option>
+        <option value="spearman">Spearman Rank &rho; (Outlier-Resistant)</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="sector-select" id="lbl-sector">Sector Filter</label>
+      <select id="sector-select">
+        <option value="ALL">All Sectors (8)</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="dept-search" id="lbl-search">Highlight Organization</label>
+      <input type="text" id="dept-search" placeholder="e.g., ISC, CSC, ESDC, GAC...">
+    </div>
+  </section>
+
+  <!-- KPI Summary Strip -->
+  <section class="kpi-grid" aria-label="Key Systemic Indicators">
+    <div class="kpi-card">
+      <div class="kpi-label" id="kpi1-lbl">Organizations / Workforce</div>
+      <div class="kpi-val" id="kpi1-val">48 / 263,401</div>
+      <div class="kpi-sub" id="kpi1-sub">Filtered cohort headcount coverage</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label" id="kpi2-lbl">Representation Illusion Rate</div>
+      <div class="kpi-val" id="kpi2-val">33.3% (16)</div>
+      <div class="kpi-sub" id="kpi2-sub">Meet WFA (&ge;0 pp) yet show high friction</div>
+    </div>
+    <div class="kpi-card crimson">
+      <div class="kpi-label" id="kpi3-lbl">Est. Affected Employees (Q65)</div>
+      <div class="kpi-val" id="kpi3-val">25,703</div>
+      <div class="kpi-sub" id="kpi3-sub">Workforce reporting discrimination</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-label" id="kpi4-lbl">Recourse-Discrimination Link</div>
+      <div class="kpi-val" id="kpi4-val">r = -0.769</div>
+      <div class="kpi-sub" id="kpi4-sub">Lower safety strongly tracks higher harm</div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <div class="tablist" role="tablist" aria-label="Analytical Models">
+    <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-quadrant" id="tab-quadrant">1. Representation Illusion &amp; Quadrant Scatter</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-matrix" id="tab-matrix">2. Correlation &amp; Denominator-Shift Matrix</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-indexes" id="tab-indexes">3. Cross-System Risk Indexes</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ols" id="tab-ols">4. Multivariable OLS Driver Model</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-brief" id="tab-brief">5. Portfolio Triage &amp; Data Table</button>
+  </div>
+
+  <!-- PANEL 1: QUADRANT SCATTER -->
+  <section id="panel-quadrant" class="panel active" role="tabpanel" aria-labelledby="tab-quadrant">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="p1-title">Representation Illusion &amp; Systemic Friction Map</h2>
+          <p class="card-desc" id="p1-desc">Tests whether meeting Workforce Availability (X-axis) translates into lower discrimination, safer recourse, or smaller branch pockets (Y-axis). Dashed line shows the OLS trend for the filtered cohort.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div>
+            <label for="x-axis-select" style="font-size:0.75rem; font-weight:700; display:block;">X-Axis</label>
+            <select id="x-axis-select"></select>
+          </div>
+          <div>
+            <label for="y-axis-select" style="font-size:0.75rem; font-weight:700; display:block;">Y-Axis</label>
+            <select id="y-axis-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- One-Click Analytical Presets -->
+      <div class="preset-bar" aria-label="Analytical View Presets">
+        <button type="button" class="preset-btn active" onclick="applyPreset('WFA_Gap_all_2025_pp','PSES_Discrimination_Q65_all_pct', this)">Preset 1: WFA Gap vs. Discrimination</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('PSES_Recourse_Safety_Q42_all_pct','PSES_Discrimination_Q65_all_pct', this)">Preset 2: Recourse Fear vs. Discrimination</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('PSES_Discrimination_Q65_all_pct','Branch_Peak_Q65_Gap_pp', this)">Preset 3: Dept Average vs. Branch Hotspot</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('DTA_Satisfaction_Gap_pp','FOL_Q65_Gap_pp', this)">Preset 4: DTA Friction vs. Official Languages Gap</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('CTA_Actions_Count','CTA_Rep_Change_21_25_pp', this)">Preset 5: CTA Actions vs. Rep Gain (2021–25)</button>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="chart-wrap">
+            <svg id="scatter-svg" class="scatter-svg" viewBox="0 0 760 460" role="img" aria-label="Interactive scatter plot of federal organizations"></svg>
+          </div>
+          <div class="legend-row" id="scatter-legend">
+            <span class="legend-item"><span class="dot" style="background:#b45309;"></span><span id="leg-illusion">Representation Illusion (Meets WFA, High Friction)</span></span>
+            <span class="legend-item"><span class="dot" style="background:#be123c;"></span><span id="leg-deficit">Compounded Deficit (Below WFA + High Friction)</span></span>
+            <span class="legend-item"><span class="dot" style="background:#0284c7;"></span><span id="leg-pipeline">Pipeline Gap Only (Below WFA, Lower Friction)</span></span>
+            <span class="legend-item"><span class="dot" style="background:#0f766e;"></span><span id="leg-aligned">Aligned Baseline (Meets WFA, Lower Friction)</span></span>
+          </div>
+        </div>
+
+        <aside class="dept-profile" id="dept-profile-card" aria-live="polite">
+          <h3 id="prof-name">Click any organization bubble</h3>
+          <div>
+            <span class="badge badge-aligned" id="prof-badge">Interactive Diagnostic</span>
+            <span class="badge badge-priority" id="prof-tier">Priority Tier</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin:4px 0 12px;" id="prof-sector">Select a point on the chart or search above to inspect cross-survey risk indicators, residual performance, and branch pocket ratios.</p>
+          <ul class="metric-list" id="prof-metrics"></ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 2: CORRELATION MATRIX -->
+  <section id="panel-matrix" class="panel" role="tabpanel" aria-labelledby="tab-matrix">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="p2-title">Cross-Dataset Correlation &amp; Denominator-Shift Matrix</h2>
+          <p class="card-desc" id="p2-desc">Click any cell to compare Raw (n=75), Core Cohort (&ge;250), Workforce-Weighted, and Spearman Rank values—and load that pair directly into the scatter plot.</p>
+        </div>
+      </div>
+
+      <div class="callout" id="cell-inspector">
+        <strong>Cell Inspector:</strong> Click any correlation cell below to compare Raw (n=75), Filtered (&ge;250), and Workforce-Weighted values and detect micro-agency denominator artifacts.
+      </div>
+
+      <div class="matrix-wrap">
+        <table class="matrix-table" id="corr-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 3: COMPOSITE INDEXES -->
+  <section id="panel-indexes" class="panel" role="tabpanel" aria-labelledby="tab-indexes">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="p3-title">Cross-System Diagnostic Indexes (Hidden Bias Detectors)</h2>
+          <p class="card-desc" id="p3-desc">Combines isolated indicators into operational risk ratios that expose silencing pressure, localized branch hotspots, sector-adjusted anomalies, and CTA activity-outcome gaps.</p>
+        </div>
+        <div>
+          <label for="index-select" style="font-size:0.75rem; font-weight:700; display:block;">Diagnostic Index</label>
+          <select id="index-select">
+            <option value="Silencing_Index">Silencing Index (Q65 Discrimination / Q42 Recourse Safety)</option>
+            <option value="Unreported_Harm_Burden_pct">Unreported Harm Burden (% of Staff Harmed &amp; Unsafe to Report)</option>
+            <option value="Pocket_Disparity_Ratio">Pocket Disparity Ratio (Branch Peak Q65 Gap / Dept Q65)</option>
+            <option value="Q65_Size_Adjusted_Residual_pp">Size-Adjusted Discrimination Residual (Actual minus Expected pp)</option>
+            <option value="Sector_Adjusted_Q65_Residual_pp">Sector-Adjusted Discrimination Residual (Actual minus Sector Mean pp)</option>
+            <option value="Action_Outcome_Gap_z">Action-Outcome Gap (CTA Actions z minus Rep Change z)</option>
+            <option value="Staffing_Trust_Deficit">Staffing Trust Deficit (STA14A Bias minus STA13 Doubt)</option>
+            <option value="Systemic_Friction_Score">Systemic Friction Score (0–100 Multi-Survey Percentile)</option>
+          </select>
+        </div>
+      </div>
+      <div id="index-explanation" class="callout"></div>
+      <div id="index-bars"></div>
+    </div>
+  </section>
+
+  <!-- PANEL 4: MULTIVARIABLE OLS DRIVER MODEL -->
+  <section id="panel-ols" class="panel" role="tabpanel" aria-labelledby="tab-ols">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="p4-title">Multivariable OLS Driver Model (Partial Effects)</h2>
+          <p class="card-desc" id="p4-desc">Controls simultaneously for organization size, representation, recourse safety, staffing bias, and DTA friction to isolate which factors independently drive workplace outcomes.</p>
+        </div>
+        <div>
+          <label for="ols-target" style="font-size:0.75rem; font-weight:700; display:block;">Dependent Outcome (Y)</label>
+          <select id="ols-target">
+            <option value="PSES_Discrimination_Q65_all_pct">PSES Discrimination (Q65 %)</option>
+            <option value="PSES_Harassment_Q58_all_pct">PSES Harassment (Q58 %)</option>
+            <option value="PSES_Promotion_Q45_all_pct">PSES Fair Promotion (Q45 %)</option>
+            <option value="CTA_Rep_Change_21_25_pp">CTA Representation Change 2021–25 (pp)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pred-grid" id="ols-predictors"></div>
+      <div id="ols-results"></div>
+    </div>
+  </section>
+
+  <!-- PANEL 5: BRIEFING & DATA TABLE -->
+  <section id="panel-brief" class="panel" role="tabpanel" aria-labelledby="tab-brief">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="p5-title">Systemic Risk Triage &amp; Enriched 39-Column Dataset</h2>
+          <p class="card-desc" id="p5-desc">Actionable portfolio segmentation across the 48 core federal organizations (&ge;250 staff), plus full searchable and sortable data table.</p>
+        </div>
+      </div>
+
+      <div class="tier-grid" id="governance-tiers"></div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="full-data-table"></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div><strong>GC Equity / Équité GC</strong> &bull; Open Government Analytical Triangulation (PSES, SNPS, TBS EE/WFA, CTA)</div>
+    <div>WCAG 2.1 AA Compliant &bull; Zero-Backend Static Architecture for GitHub Pages</div>
+  </div>
+</footer>
+
+<script>
+const RAW_DATA = [{"Department":"Employment and Social Development Canada","Acronym":"ESDC","Sector":"Economic, Social & Infrastructure","Employees_2025":38334.0,"Representation_all_2025_pct":31.2,"WFA_Gap_all_2025_pp":0.0,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":10.0,"PSES_Recourse_Safety_Q42_all_pct":54.0,"PSES_Promotion_Q45_all_pct":56.0,"SNPS_Staffing_Bias_STA14A_all_pct":13.0,"SNPS_Bias_Reduction_STA13_all_pct":45.0,"Branch_Peak_Q65_Gap_pp":23.0,"DTA_Satisfaction_Gap_pp":-17.0,"CTA_Actions_Count":15.0,"CTA_Rep_Change_21_25_pp":5.5,"Plan_2026_Targets":12.0,"FOL_Q65_Gap_pp":-1.0,"Acronym_FR":"EDSC","Department_FR":"Emploi et Développement social Canada","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":14.361,"Silencing_Index":0.167,"Unreported_Harm_Burden_pct":4.14,"Est_Affected_Employees":3450.0,"Pocket_Disparity_Ratio":2.56,"Action_Outcome_Gap_z":1.27,"Staffing_Trust_Deficit":-42.0,"Systemic_Friction_Score":49.2,"Q65_Size_Adjusted_Residual_pp":-2.09,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":1.0,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"National Defence","Acronym":"DND","Sector":"Defence & Foreign Affairs","Employees_2025":28241.0,"Representation_all_2025_pct":13.1,"WFA_Gap_all_2025_pp":-3.1,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":15.0,"PSES_Recourse_Safety_Q42_all_pct":56.0,"PSES_Promotion_Q45_all_pct":46.0,"SNPS_Staffing_Bias_STA14A_all_pct":16.0,"SNPS_Bias_Reduction_STA13_all_pct":46.0,"Branch_Peak_Q65_Gap_pp":33.0,"DTA_Satisfaction_Gap_pp":-7.0,"CTA_Actions_Count":13.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":8.0,"FOL_Q65_Gap_pp":-1.0,"Acronym_FR":"MDN","Department_FR":"Défense nationale","Governance_Type":"CPA","Sector_FR":"Défense et affaires étrangères","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":10.58,"Silencing_Index":0.161,"Unreported_Harm_Burden_pct":3.96,"Est_Affected_Employees":2542.0,"Pocket_Disparity_Ratio":3.67,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":-38.0,"Systemic_Friction_Score":51.5,"Q65_Size_Adjusted_Residual_pp":-2.39,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":-1.5,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Correctional Service Canada","Acronym":"CSC","Sector":"Justice, Security & Border","Employees_2025":18660.0,"Representation_all_2025_pct":15.5,"WFA_Gap_all_2025_pp":0.2,"PSES_Discrimination_Q65_all_pct":21.0,"PSES_Harassment_Q58_all_pct":29.0,"PSES_Recourse_Safety_Q42_all_pct":37.0,"PSES_Promotion_Q45_all_pct":48.0,"SNPS_Staffing_Bias_STA14A_all_pct":20.0,"SNPS_Bias_Reduction_STA13_all_pct":42.0,"Branch_Peak_Q65_Gap_pp":24.0,"DTA_Satisfaction_Gap_pp":-21.0,"CTA_Actions_Count":8.0,"CTA_Rep_Change_21_25_pp":3.4,"Plan_2026_Targets":6.0,"FOL_Q65_Gap_pp":1.0,"Acronym_FR":"SCC","Department_FR":"Service correctionnel Canada","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":6.99,"Silencing_Index":0.568,"Unreported_Harm_Burden_pct":13.23,"Est_Affected_Employees":3919.0,"Pocket_Disparity_Ratio":1.14,"Action_Outcome_Gap_z":-0.3,"Staffing_Trust_Deficit":-38.0,"Systemic_Friction_Score":84.1,"Q65_Size_Adjusted_Residual_pp":10.07,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":10.5,"Intervention_Priority":"Tier 1: Systemic Climate & Recourse Priority","Intervention_Priority_FR":"Niveau 1 : Priorité climat systémique et recours"},{"Department":"Public Services and Procurement Canada","Acronym":"PSPC","Sector":"Central Agencies & Operations","Employees_2025":18381.0,"Representation_all_2025_pct":21.6,"WFA_Gap_all_2025_pp":-0.2,"PSES_Discrimination_Q65_all_pct":8.0,"PSES_Harassment_Q58_all_pct":9.0,"PSES_Recourse_Safety_Q42_all_pct":56.0,"PSES_Promotion_Q45_all_pct":57.0,"SNPS_Staffing_Bias_STA14A_all_pct":12.0,"SNPS_Bias_Reduction_STA13_all_pct":47.0,"Branch_Peak_Q65_Gap_pp":30.0,"DTA_Satisfaction_Gap_pp":-14.0,"CTA_Actions_Count":11.0,"CTA_Rep_Change_21_25_pp":3.5,"Plan_2026_Targets":18.0,"FOL_Q65_Gap_pp":-2.0,"Acronym_FR":"SPAC","Department_FR":"Services publics et Approvisionnement Canada","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":6.886,"Silencing_Index":0.143,"Unreported_Harm_Burden_pct":3.52,"Est_Affected_Employees":1470.0,"Pocket_Disparity_Ratio":3.75,"Action_Outcome_Gap_z":0.74,"Staffing_Trust_Deficit":-41.0,"Systemic_Friction_Score":43.3,"Q65_Size_Adjusted_Residual_pp":-2.72,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":0.0,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Canada Border Services Agency","Acronym":"CBSA","Sector":"Justice, Security & Border","Employees_2025":16235.0,"Representation_all_2025_pct":24.6,"WFA_Gap_all_2025_pp":-0.9,"PSES_Discrimination_Q65_all_pct":16.0,"PSES_Harassment_Q58_all_pct":20.0,"PSES_Recourse_Safety_Q42_all_pct":39.0,"PSES_Promotion_Q45_all_pct":43.0,"SNPS_Staffing_Bias_STA14A_all_pct":16.0,"SNPS_Bias_Reduction_STA13_all_pct":35.0,"Branch_Peak_Q65_Gap_pp":25.0,"DTA_Satisfaction_Gap_pp":-13.0,"CTA_Actions_Count":13.0,"CTA_Rep_Change_21_25_pp":5.9,"Plan_2026_Targets":22.0,"FOL_Q65_Gap_pp":0.0,"Acronym_FR":"ASFC","Department_FR":"Agence des services frontaliers du Canada","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":6.082,"Silencing_Index":0.41,"Unreported_Harm_Burden_pct":9.76,"Est_Affected_Employees":2598.0,"Pocket_Disparity_Ratio":1.56,"Action_Outcome_Gap_z":0.37,"Staffing_Trust_Deficit":-49.0,"Systemic_Friction_Score":74.4,"Q65_Size_Adjusted_Residual_pp":5.49,"Bias_Typology":"Compounded Deficit","Bias_Typology_FR":"Déficit cumulatif","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":5.5,"Intervention_Priority":"Tier 1: Systemic Climate & Recourse Priority","Intervention_Priority_FR":"Niveau 1 : Priorité climat systémique et recours"},{"Department":"Fisheries and Oceans Canada","Acronym":"DFO","Sector":"Environment & Natural Resources","Employees_2025":13924.0,"Representation_all_2025_pct":12.4,"WFA_Gap_all_2025_pp":0.0,"PSES_Discrimination_Q65_all_pct":10.0,"PSES_Harassment_Q58_all_pct":13.0,"PSES_Recourse_Safety_Q42_all_pct":47.0,"PSES_Promotion_Q45_all_pct":50.0,"SNPS_Staffing_Bias_STA14A_all_pct":15.0,"SNPS_Bias_Reduction_STA13_all_pct":47.0,"Branch_Peak_Q65_Gap_pp":27.0,"DTA_Satisfaction_Gap_pp":-17.0,"CTA_Actions_Count":9.0,"CTA_Rep_Change_21_25_pp":4.6,"Plan_2026_Targets":37.0,"FOL_Q65_Gap_pp":2.0,"Acronym_FR":"MPO","Department_FR":"Pêches et Océans Canada","Governance_Type":"CPA","Sector_FR":"Environnement et ressources naturelles","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":5.216,"Silencing_Index":0.213,"Unreported_Harm_Burden_pct":5.3,"Est_Affected_Employees":1392.0,"Pocket_Disparity_Ratio":2.7,"Action_Outcome_Gap_z":-0.49,"Staffing_Trust_Deficit":-38.0,"Systemic_Friction_Score":68.8,"Q65_Size_Adjusted_Residual_pp":-0.76,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.4,"Sector_Adjusted_Q65_Residual_pp":1.6,"Intervention_Priority":"Tier 1: Systemic Climate & Recourse Priority","Intervention_Priority_FR":"Niveau 1 : Priorité climat systémique et recours"},{"Department":"Immigration, Refugees and Citizenship Canada","Acronym":"IRCC","Sector":"Economic, Social & Infrastructure","Employees_2025":10974.0,"Representation_all_2025_pct":41.0,"WFA_Gap_all_2025_pp":3.0,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":10.0,"PSES_Recourse_Safety_Q42_all_pct":51.0,"PSES_Promotion_Q45_all_pct":52.0,"SNPS_Staffing_Bias_STA14A_all_pct":15.0,"SNPS_Bias_Reduction_STA13_all_pct":41.0,"Branch_Peak_Q65_Gap_pp":35.0,"DTA_Satisfaction_Gap_pp":-18.0,"CTA_Actions_Count":10.0,"CTA_Rep_Change_21_25_pp":7.7,"Plan_2026_Targets":11.0,"FOL_Q65_Gap_pp":0.0,"Acronym_FR":"IRCC","Department_FR":"Immigration, Réfugiés et Citoyenneté Canada","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":4.111,"Silencing_Index":0.176,"Unreported_Harm_Burden_pct":4.41,"Est_Affected_Employees":988.0,"Pocket_Disparity_Ratio":3.89,"Action_Outcome_Gap_z":-1.55,"Staffing_Trust_Deficit":-44.0,"Systemic_Friction_Score":66.8,"Q65_Size_Adjusted_Residual_pp":-0.61,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":1.0,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Royal Canadian Mounted Police (public service employees)","Acronym":"RCMP","Sector":"Justice, Security & Border","Employees_2025":10822.0,"Representation_all_2025_pct":19.9,"WFA_Gap_all_2025_pp":-3.1,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":null,"PSES_Promotion_Q45_all_pct":null,"SNPS_Staffing_Bias_STA14A_all_pct":13.0,"SNPS_Bias_Reduction_STA13_all_pct":46.0,"Branch_Peak_Q65_Gap_pp":39.0,"DTA_Satisfaction_Gap_pp":-15.0,"CTA_Actions_Count":5.0,"CTA_Rep_Change_21_25_pp":4.2,"Plan_2026_Targets":8.0,"FOL_Q65_Gap_pp":-2.0,"Acronym_FR":"GRC","Department_FR":"Gendarmerie royale du Canada (employés de la fonction publique)","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":4.054,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":-1.75,"Staffing_Trust_Deficit":-41.0,"Systemic_Friction_Score":59.8,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Health Canada","Acronym":"HC","Sector":"Health & Public Safety","Employees_2025":9173.0,"Representation_all_2025_pct":34.2,"WFA_Gap_all_2025_pp":1.9,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":11.0,"PSES_Recourse_Safety_Q42_all_pct":47.0,"PSES_Promotion_Q45_all_pct":42.0,"SNPS_Staffing_Bias_STA14A_all_pct":18.0,"SNPS_Bias_Reduction_STA13_all_pct":43.0,"Branch_Peak_Q65_Gap_pp":30.0,"DTA_Satisfaction_Gap_pp":-9.0,"CTA_Actions_Count":16.0,"CTA_Rep_Change_21_25_pp":4.5,"Plan_2026_Targets":21.0,"FOL_Q65_Gap_pp":0.0,"Acronym_FR":"SC","Department_FR":"Santé Canada","Governance_Type":"CPA","Sector_FR":"Santé et sécurité publique","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":3.436,"Silencing_Index":0.191,"Unreported_Harm_Burden_pct":4.77,"Est_Affected_Employees":826.0,"Pocket_Disparity_Ratio":3.33,"Action_Outcome_Gap_z":2.1,"Staffing_Trust_Deficit":-39.0,"Systemic_Friction_Score":63.1,"Q65_Size_Adjusted_Residual_pp":-0.67,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.67,"Sector_Adjusted_Q65_Residual_pp":0.33,"Intervention_Priority":"Tier 3: Targeted Retention & Mobility","Intervention_Priority_FR":"Niveau 3 : Rétention et mobilité ciblées"},{"Department":"Shared Services Canada","Acronym":"SSC","Sector":"Central Agencies & Operations","Employees_2025":8671.0,"Representation_all_2025_pct":24.9,"WFA_Gap_all_2025_pp":-0.8,"PSES_Discrimination_Q65_all_pct":7.0,"PSES_Harassment_Q58_all_pct":9.0,"PSES_Recourse_Safety_Q42_all_pct":54.0,"PSES_Promotion_Q45_all_pct":53.0,"SNPS_Staffing_Bias_STA14A_all_pct":14.0,"SNPS_Bias_Reduction_STA13_all_pct":46.0,"Branch_Peak_Q65_Gap_pp":42.0,"DTA_Satisfaction_Gap_pp":-18.0,"CTA_Actions_Count":14.0,"CTA_Rep_Change_21_25_pp":4.1,"Plan_2026_Targets":7.0,"FOL_Q65_Gap_pp":1.0,"Acronym_FR":"SPC","Department_FR":"Services partagés Canada","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":3.248,"Silencing_Index":0.13,"Unreported_Harm_Burden_pct":3.22,"Est_Affected_Employees":607.0,"Pocket_Disparity_Ratio":6.0,"Action_Outcome_Gap_z":1.55,"Staffing_Trust_Deficit":-40.0,"Systemic_Friction_Score":55.9,"Q65_Size_Adjusted_Residual_pp":-2.92,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":-1.0,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Indigenous Services Canada","Acronym":"ISC","Sector":"Indigenous, Culture & Heritage","Employees_2025":8389.0,"Representation_all_2025_pct":21.0,"WFA_Gap_all_2025_pp":5.4,"PSES_Discrimination_Q65_all_pct":10.0,"PSES_Harassment_Q58_all_pct":16.0,"PSES_Recourse_Safety_Q42_all_pct":46.0,"PSES_Promotion_Q45_all_pct":51.0,"SNPS_Staffing_Bias_STA14A_all_pct":14.0,"SNPS_Bias_Reduction_STA13_all_pct":41.0,"Branch_Peak_Q65_Gap_pp":30.0,"DTA_Satisfaction_Gap_pp":-15.0,"CTA_Actions_Count":12.0,"CTA_Rep_Change_21_25_pp":3.4,"Plan_2026_Targets":1.0,"FOL_Q65_Gap_pp":-1.0,"Acronym_FR":"SAC","Department_FR":"Services aux Autochtones Canada","Governance_Type":"CPA","Sector_FR":"Affaires autochtones, culture et patrimoine","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":3.143,"Silencing_Index":0.217,"Unreported_Harm_Burden_pct":5.4,"Est_Affected_Employees":839.0,"Pocket_Disparity_Ratio":3.0,"Action_Outcome_Gap_z":1.15,"Staffing_Trust_Deficit":-45.0,"Systemic_Friction_Score":67.1,"Q65_Size_Adjusted_Residual_pp":-0.01,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":1.5,"Intervention_Priority":"Tier 3: Targeted Retention & Mobility","Intervention_Priority_FR":"Niveau 3 : Rétention et mobilité ciblées"},{"Department":"Environment and Climate Change Canada","Acronym":"ECCC","Sector":"Environment & Natural Resources","Employees_2025":8180.0,"Representation_all_2025_pct":22.2,"WFA_Gap_all_2025_pp":-1.6,"PSES_Discrimination_Q65_all_pct":7.0,"PSES_Harassment_Q58_all_pct":9.0,"PSES_Recourse_Safety_Q42_all_pct":55.0,"PSES_Promotion_Q45_all_pct":51.0,"SNPS_Staffing_Bias_STA14A_all_pct":13.0,"SNPS_Bias_Reduction_STA13_all_pct":46.0,"Branch_Peak_Q65_Gap_pp":44.0,"DTA_Satisfaction_Gap_pp":-19.0,"CTA_Actions_Count":10.0,"CTA_Rep_Change_21_25_pp":3.3,"Plan_2026_Targets":5.0,"FOL_Q65_Gap_pp":-1.0,"Acronym_FR":"ECCC","Department_FR":"Environnement et Changement climatique Canada","Governance_Type":"CPA","Sector_FR":"Environnement et ressources naturelles","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":3.064,"Silencing_Index":0.127,"Unreported_Harm_Burden_pct":3.15,"Est_Affected_Employees":573.0,"Pocket_Disparity_Ratio":6.29,"Action_Outcome_Gap_z":0.47,"Staffing_Trust_Deficit":-41.0,"Systemic_Friction_Score":54.5,"Q65_Size_Adjusted_Residual_pp":-2.95,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.4,"Sector_Adjusted_Q65_Residual_pp":-1.4,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Global Affairs Canada","Acronym":"GAC","Sector":"Defence & Foreign Affairs","Employees_2025":7210.0,"Representation_all_2025_pct":30.2,"WFA_Gap_all_2025_pp":1.2,"PSES_Discrimination_Q65_all_pct":12.0,"PSES_Harassment_Q58_all_pct":13.0,"PSES_Recourse_Safety_Q42_all_pct":38.0,"PSES_Promotion_Q45_all_pct":43.0,"SNPS_Staffing_Bias_STA14A_all_pct":18.0,"SNPS_Bias_Reduction_STA13_all_pct":41.0,"Branch_Peak_Q65_Gap_pp":42.0,"DTA_Satisfaction_Gap_pp":-1.0,"CTA_Actions_Count":8.0,"CTA_Rep_Change_21_25_pp":4.5,"Plan_2026_Targets":0.0,"FOL_Q65_Gap_pp":-1.0,"Acronym_FR":"AMC","Department_FR":"Affaires mondiales Canada","Governance_Type":"CPA","Sector_FR":"Défense et affaires étrangères","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":2.701,"Silencing_Index":0.316,"Unreported_Harm_Burden_pct":7.44,"Est_Affected_Employees":865.0,"Pocket_Disparity_Ratio":3.5,"Action_Outcome_Gap_z":-0.8,"Staffing_Trust_Deficit":-41.0,"Systemic_Friction_Score":75.3,"Q65_Size_Adjusted_Residual_pp":2.43,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":1.5,"Intervention_Priority":"Tier 1: Systemic Climate & Recourse Priority","Intervention_Priority_FR":"Niveau 1 : Priorité climat systémique et recours"},{"Department":"Statistics Canada","Acronym":"StatCan","Sector":"Central Agencies & Operations","Employees_2025":6845.0,"Representation_all_2025_pct":29.7,"WFA_Gap_all_2025_pp":-1.7,"PSES_Discrimination_Q65_all_pct":7.0,"PSES_Harassment_Q58_all_pct":8.0,"PSES_Recourse_Safety_Q42_all_pct":50.0,"PSES_Promotion_Q45_all_pct":52.0,"SNPS_Staffing_Bias_STA14A_all_pct":15.0,"SNPS_Bias_Reduction_STA13_all_pct":46.0,"Branch_Peak_Q65_Gap_pp":25.0,"DTA_Satisfaction_Gap_pp":-12.0,"CTA_Actions_Count":12.0,"CTA_Rep_Change_21_25_pp":5.8,"Plan_2026_Targets":14.0,"FOL_Q65_Gap_pp":-1.0,"Acronym_FR":"StatCan","Department_FR":"Statistique Canada","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":2.564,"Silencing_Index":0.14,"Unreported_Harm_Burden_pct":3.5,"Est_Affected_Employees":479.0,"Pocket_Disparity_Ratio":3.57,"Action_Outcome_Gap_z":0.05,"Staffing_Trust_Deficit":-39.0,"Systemic_Friction_Score":50.5,"Q65_Size_Adjusted_Residual_pp":-2.54,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":-1.0,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Transport Canada","Acronym":"TC","Sector":"Economic, Social & Infrastructure","Employees_2025":6361.0,"Representation_all_2025_pct":22.6,"WFA_Gap_all_2025_pp":-1.0,"PSES_Discrimination_Q65_all_pct":8.0,"PSES_Harassment_Q58_all_pct":12.0,"PSES_Recourse_Safety_Q42_all_pct":52.0,"PSES_Promotion_Q45_all_pct":50.0,"SNPS_Staffing_Bias_STA14A_all_pct":13.0,"SNPS_Bias_Reduction_STA13_all_pct":47.0,"Branch_Peak_Q65_Gap_pp":27.0,"DTA_Satisfaction_Gap_pp":-12.0,"CTA_Actions_Count":14.0,"CTA_Rep_Change_21_25_pp":3.8,"Plan_2026_Targets":14.0,"FOL_Q65_Gap_pp":1.0,"Acronym_FR":"TC","Department_FR":"Transports Canada","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":2.383,"Silencing_Index":0.154,"Unreported_Harm_Burden_pct":3.84,"Est_Affected_Employees":509.0,"Pocket_Disparity_Ratio":3.38,"Action_Outcome_Gap_z":1.69,"Staffing_Trust_Deficit":-40.0,"Systemic_Friction_Score":45.5,"Q65_Size_Adjusted_Residual_pp":-1.71,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":0.0,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Innovation, Science and Economic Development Canada","Acronym":"ISED","Sector":"Economic, Social & Infrastructure","Employees_2025":6091.0,"Representation_all_2025_pct":30.7,"WFA_Gap_all_2025_pp":0.4,"PSES_Discrimination_Q65_all_pct":8.0,"PSES_Harassment_Q58_all_pct":9.0,"PSES_Recourse_Safety_Q42_all_pct":51.0,"PSES_Promotion_Q45_all_pct":53.0,"SNPS_Staffing_Bias_STA14A_all_pct":13.0,"SNPS_Bias_Reduction_STA13_all_pct":47.0,"Branch_Peak_Q65_Gap_pp":33.0,"DTA_Satisfaction_Gap_pp":-12.0,"CTA_Actions_Count":11.0,"CTA_Rep_Change_21_25_pp":7.1,"Plan_2026_Targets":32.0,"FOL_Q65_Gap_pp":0.0,"Acronym_FR":"ISDE","Department_FR":"Innovation, Sciences et Développement économique Canada","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":2.282,"Silencing_Index":0.157,"Unreported_Harm_Burden_pct":3.92,"Est_Affected_Employees":487.0,"Pocket_Disparity_Ratio":4.12,"Action_Outcome_Gap_z":-0.91,"Staffing_Trust_Deficit":-40.0,"Systemic_Friction_Score":50.2,"Q65_Size_Adjusted_Residual_pp":-1.4,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":0.0,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Natural Resources Canada","Acronym":"NRCan","Sector":"Environment & Natural Resources","Employees_2025":5613.0,"Representation_all_2025_pct":25.2,"WFA_Gap_all_2025_pp":0.2,"PSES_Discrimination_Q65_all_pct":10.0,"PSES_Harassment_Q58_all_pct":12.0,"PSES_Recourse_Safety_Q42_all_pct":50.0,"PSES_Promotion_Q45_all_pct":51.0,"SNPS_Staffing_Bias_STA14A_all_pct":16.0,"SNPS_Bias_Reduction_STA13_all_pct":46.0,"Branch_Peak_Q65_Gap_pp":21.0,"DTA_Satisfaction_Gap_pp":-18.0,"CTA_Actions_Count":14.0,"CTA_Rep_Change_21_25_pp":8.0,"Plan_2026_Targets":1.0,"FOL_Q65_Gap_pp":-2.0,"Acronym_FR":"RNCan","Department_FR":"Ressources naturelles Canada","Governance_Type":"CPA","Sector_FR":"Environnement et ressources naturelles","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":2.103,"Silencing_Index":0.2,"Unreported_Harm_Burden_pct":5.0,"Est_Affected_Employees":561.0,"Pocket_Disparity_Ratio":2.1,"Action_Outcome_Gap_z":-0.23,"Staffing_Trust_Deficit":-38.0,"Systemic_Friction_Score":65.1,"Q65_Size_Adjusted_Residual_pp":0.5,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.4,"Sector_Adjusted_Q65_Residual_pp":1.6,"Intervention_Priority":"Tier 3: Targeted Retention & Mobility","Intervention_Priority_FR":"Niveau 3 : Rétention et mobilité ciblées"},{"Department":"Department of Justice Canada","Acronym":"JUS","Sector":"Justice, Security & Border","Employees_2025":5556.0,"Representation_all_2025_pct":29.1,"WFA_Gap_all_2025_pp":5.5,"PSES_Discrimination_Q65_all_pct":10.0,"PSES_Harassment_Q58_all_pct":12.0,"PSES_Recourse_Safety_Q42_all_pct":46.0,"PSES_Promotion_Q45_all_pct":49.0,"SNPS_Staffing_Bias_STA14A_all_pct":17.0,"SNPS_Bias_Reduction_STA13_all_pct":44.0,"Branch_Peak_Q65_Gap_pp":42.0,"DTA_Satisfaction_Gap_pp":3.0,"CTA_Actions_Count":15.0,"CTA_Rep_Change_21_25_pp":8.0,"Plan_2026_Targets":25.0,"FOL_Q65_Gap_pp":0.0,"Acronym_FR":"JUS","Department_FR":"Ministère de la Justice Canada","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":2.081,"Silencing_Index":0.217,"Unreported_Harm_Burden_pct":5.4,"Est_Affected_Employees":556.0,"Pocket_Disparity_Ratio":4.2,"Action_Outcome_Gap_z":0.13,"Staffing_Trust_Deficit":-39.0,"Systemic_Friction_Score":67.7,"Q65_Size_Adjusted_Residual_pp":0.63,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":-0.5,"Intervention_Priority":"Tier 3: Targeted Retention & Mobility","Intervention_Priority_FR":"Niveau 3 : Rétention et mobilité ciblées"},{"Department":"Agriculture and Agri-Food Canada","Acronym":"AAFC","Sector":"Environment & Natural Resources","Employees_2025":5041.0,"Representation_all_2025_pct":21.7,"WFA_Gap_all_2025_pp":-0.4,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":14.0,"PSES_Recourse_Safety_Q42_all_pct":53.0,"PSES_Promotion_Q45_all_pct":44.0,"SNPS_Staffing_Bias_STA14A_all_pct":15.0,"SNPS_Bias_Reduction_STA13_all_pct":50.0,"Branch_Peak_Q65_Gap_pp":39.0,"DTA_Satisfaction_Gap_pp":-13.0,"CTA_Actions_Count":9.0,"CTA_Rep_Change_21_25_pp":3.1,"Plan_2026_Targets":60.0,"FOL_Q65_Gap_pp":-2.0,"Acronym_FR":"AAC","Department_FR":"Agriculture et Agroalimentaire Canada","Governance_Type":"CPA","Sector_FR":"Environnement et ressources naturelles","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":1.888,"Silencing_Index":0.17,"Unreported_Harm_Burden_pct":4.23,"Est_Affected_Employees":454.0,"Pocket_Disparity_Ratio":4.33,"Action_Outcome_Gap_z":0.2,"Staffing_Trust_Deficit":-35.0,"Systemic_Friction_Score":61.1,"Q65_Size_Adjusted_Residual_pp":-0.52,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.4,"Sector_Adjusted_Q65_Residual_pp":0.6,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Veterans Affairs Canada","Acronym":"VAC","Sector":"Health & Public Safety","Employees_2025":3657.0,"Representation_all_2025_pct":11.9,"WFA_Gap_all_2025_pp":-1.2,"PSES_Discrimination_Q65_all_pct":7.0,"PSES_Harassment_Q58_all_pct":11.0,"PSES_Recourse_Safety_Q42_all_pct":53.0,"PSES_Promotion_Q45_all_pct":53.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":22.0,"DTA_Satisfaction_Gap_pp":-16.0,"CTA_Actions_Count":12.0,"CTA_Rep_Change_21_25_pp":1.7,"Plan_2026_Targets":15.0,"FOL_Q65_Gap_pp":4.0,"Acronym_FR":"ACC","Department_FR":"Anciens Combattants Canada","Governance_Type":"CPA","Sector_FR":"Santé et sécurité publique","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":1.37,"Silencing_Index":0.132,"Unreported_Harm_Burden_pct":3.29,"Est_Affected_Employees":256.0,"Pocket_Disparity_Ratio":3.14,"Action_Outcome_Gap_z":1.93,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":42.5,"Q65_Size_Adjusted_Residual_pp":-2.54,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.67,"Sector_Adjusted_Q65_Residual_pp":-1.67,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Public Health Agency of Canada","Acronym":"PHAC","Sector":"Health & Public Safety","Employees_2025":3164.0,"Representation_all_2025_pct":29.2,"WFA_Gap_all_2025_pp":-0.4,"PSES_Discrimination_Q65_all_pct":10.0,"PSES_Harassment_Q58_all_pct":12.0,"PSES_Recourse_Safety_Q42_all_pct":47.0,"PSES_Promotion_Q45_all_pct":37.0,"SNPS_Staffing_Bias_STA14A_all_pct":14.0,"SNPS_Bias_Reduction_STA13_all_pct":43.0,"Branch_Peak_Q65_Gap_pp":22.0,"DTA_Satisfaction_Gap_pp":-13.0,"CTA_Actions_Count":12.0,"CTA_Rep_Change_21_25_pp":4.5,"Plan_2026_Targets":23.0,"FOL_Q65_Gap_pp":0.0,"Acronym_FR":"ASPC","Department_FR":"Agence de la santé publique du Canada","Governance_Type":"CPA","Sector_FR":"Santé et sécurité publique","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":1.185,"Silencing_Index":0.213,"Unreported_Harm_Burden_pct":5.3,"Est_Affected_Employees":316.0,"Pocket_Disparity_Ratio":2.2,"Action_Outcome_Gap_z":0.65,"Staffing_Trust_Deficit":-43.0,"Systemic_Friction_Score":59.2,"Q65_Size_Adjusted_Residual_pp":1.16,"Bias_Typology":"Compounded Deficit","Bias_Typology_FR":"Déficit cumulatif","Sector_Mean_Q65_pct":8.67,"Sector_Adjusted_Q65_Residual_pp":1.33,"Intervention_Priority":"Tier 3: Targeted Retention & Mobility","Intervention_Priority_FR":"Niveau 3 : Rétention et mobilité ciblées"},{"Department":"Immigration and Refugee Board of Canada","Acronym":"IRB","Sector":"Economic, Social & Infrastructure","Employees_2025":2278.0,"Representation_all_2025_pct":47.6,"WFA_Gap_all_2025_pp":2.9,"PSES_Discrimination_Q65_all_pct":8.0,"PSES_Harassment_Q58_all_pct":10.0,"PSES_Recourse_Safety_Q42_all_pct":46.0,"PSES_Promotion_Q45_all_pct":43.0,"SNPS_Staffing_Bias_STA14A_all_pct":14.0,"SNPS_Bias_Reduction_STA13_all_pct":42.0,"Branch_Peak_Q65_Gap_pp":20.0,"DTA_Satisfaction_Gap_pp":-10.0,"CTA_Actions_Count":9.0,"CTA_Rep_Change_21_25_pp":11.1,"Plan_2026_Targets":10.0,"FOL_Q65_Gap_pp":-1.0,"Acronym_FR":"CISR","Department_FR":"Commission de l’immigration et du statut de réfugié du Canada","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":0.853,"Silencing_Index":0.174,"Unreported_Harm_Burden_pct":4.32,"Est_Affected_Employees":182.0,"Pocket_Disparity_Ratio":2.5,"Action_Outcome_Gap_z":-3.47,"Staffing_Trust_Deficit":-44.0,"Systemic_Friction_Score":48.1,"Q65_Size_Adjusted_Residual_pp":0.06,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":0.0,"Intervention_Priority":"Tier 3: Targeted Retention & Mobility","Intervention_Priority_FR":"Niveau 3 : Rétention et mobilité ciblées"},{"Department":"Treasury Board of Canada Secretariat","Acronym":"TBS","Sector":"Central Agencies & Operations","Employees_2025":2271.0,"Representation_all_2025_pct":27.2,"WFA_Gap_all_2025_pp":1.1,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":12.0,"PSES_Recourse_Safety_Q42_all_pct":45.0,"PSES_Promotion_Q45_all_pct":51.0,"SNPS_Staffing_Bias_STA14A_all_pct":18.0,"SNPS_Bias_Reduction_STA13_all_pct":42.0,"Branch_Peak_Q65_Gap_pp":45.0,"DTA_Satisfaction_Gap_pp":-9.0,"CTA_Actions_Count":9.0,"CTA_Rep_Change_21_25_pp":6.2,"Plan_2026_Targets":36.0,"FOL_Q65_Gap_pp":-2.0,"Acronym_FR":"SCT","Department_FR":"Secrétariat du Conseil du Trésor du Canada","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Large (>=2,000)","Include_In_Main_Corr":true,"Employment_Share_pct":0.851,"Silencing_Index":0.2,"Unreported_Harm_Burden_pct":4.95,"Est_Affected_Employees":204.0,"Pocket_Disparity_Ratio":5.0,"Action_Outcome_Gap_z":-1.22,"Staffing_Trust_Deficit":-40.0,"Systemic_Friction_Score":72.6,"Q65_Size_Adjusted_Residual_pp":0.4,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":1.0,"Intervention_Priority":"Tier 1: Systemic Climate & Recourse Priority","Intervention_Priority_FR":"Niveau 1 : Priorité climat systémique et recours"},{"Department":"Canadian Heritage","Acronym":"PCH","Sector":"Indigenous, Culture & Heritage","Employees_2025":1814.0,"Representation_all_2025_pct":21.5,"WFA_Gap_all_2025_pp":-0.2,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":10.0,"PSES_Recourse_Safety_Q42_all_pct":47.0,"PSES_Promotion_Q45_all_pct":51.0,"SNPS_Staffing_Bias_STA14A_all_pct":17.0,"SNPS_Bias_Reduction_STA13_all_pct":50.0,"Branch_Peak_Q65_Gap_pp":44.0,"DTA_Satisfaction_Gap_pp":-1.0,"CTA_Actions_Count":13.0,"CTA_Rep_Change_21_25_pp":4.9,"Plan_2026_Targets":31.0,"FOL_Q65_Gap_pp":-3.0,"Acronym_FR":"PCH","Department_FR":"Patrimoine canadien","Governance_Type":"CPA","Sector_FR":"Affaires autochtones, culture et patrimoine","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.68,"Silencing_Index":0.191,"Unreported_Harm_Burden_pct":4.77,"Est_Affected_Employees":163.0,"Pocket_Disparity_Ratio":4.89,"Action_Outcome_Gap_z":0.83,"Staffing_Trust_Deficit":-33.0,"Systemic_Friction_Score":64.5,"Q65_Size_Adjusted_Residual_pp":0.42,"Bias_Typology":"Compounded Deficit","Bias_Typology_FR":"Déficit cumulatif","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":0.5,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Crown-Indigenous Relations and Northern Affairs Canada","Acronym":"CIRNAC","Sector":"Indigenous, Culture & Heritage","Employees_2025":1808.0,"Representation_all_2025_pct":18.0,"WFA_Gap_all_2025_pp":2.1,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":14.0,"PSES_Recourse_Safety_Q42_all_pct":45.0,"PSES_Promotion_Q45_all_pct":50.0,"SNPS_Staffing_Bias_STA14A_all_pct":15.0,"SNPS_Bias_Reduction_STA13_all_pct":40.0,"Branch_Peak_Q65_Gap_pp":21.0,"DTA_Satisfaction_Gap_pp":-10.0,"CTA_Actions_Count":12.0,"CTA_Rep_Change_21_25_pp":1.4,"Plan_2026_Targets":18.0,"FOL_Q65_Gap_pp":-3.0,"Acronym_FR":"RCAANC","Department_FR":"Relations Couronne-Autochtones et Affaires du Nord Canada","Governance_Type":"CPA","Sector_FR":"Affaires autochtones, culture et patrimoine","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.677,"Silencing_Index":0.2,"Unreported_Harm_Burden_pct":4.95,"Est_Affected_Employees":163.0,"Pocket_Disparity_Ratio":2.33,"Action_Outcome_Gap_z":2.07,"Staffing_Trust_Deficit":-45.0,"Systemic_Friction_Score":57.0,"Q65_Size_Adjusted_Residual_pp":0.31,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":0.5,"Intervention_Priority":"Tier 3: Targeted Retention & Mobility","Intervention_Priority_FR":"Niveau 3 : Rétention et mobilité ciblées"},{"Department":"Public Safety Canada","Acronym":"PS","Sector":"Justice, Security & Border","Employees_2025":1628.0,"Representation_all_2025_pct":24.5,"WFA_Gap_all_2025_pp":0.9,"PSES_Discrimination_Q65_all_pct":10.0,"PSES_Harassment_Q58_all_pct":12.0,"PSES_Recourse_Safety_Q42_all_pct":46.0,"PSES_Promotion_Q45_all_pct":51.0,"SNPS_Staffing_Bias_STA14A_all_pct":14.0,"SNPS_Bias_Reduction_STA13_all_pct":42.0,"Branch_Peak_Q65_Gap_pp":46.0,"DTA_Satisfaction_Gap_pp":-7.0,"CTA_Actions_Count":13.0,"CTA_Rep_Change_21_25_pp":6.2,"Plan_2026_Targets":0.0,"FOL_Q65_Gap_pp":0.0,"Acronym_FR":"SP","Department_FR":"Sécurité publique Canada","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.61,"Silencing_Index":0.217,"Unreported_Harm_Burden_pct":5.4,"Est_Affected_Employees":163.0,"Pocket_Disparity_Ratio":4.6,"Action_Outcome_Gap_z":0.23,"Staffing_Trust_Deficit":-44.0,"Systemic_Friction_Score":66.6,"Q65_Size_Adjusted_Residual_pp":1.62,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":-0.5,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Housing, Infrastructure and Communities Canada","Acronym":"HICC","Sector":"Economic, Social & Infrastructure","Employees_2025":1552.0,"Representation_all_2025_pct":28.5,"WFA_Gap_all_2025_pp":-0.2,"PSES_Discrimination_Q65_all_pct":8.0,"PSES_Harassment_Q58_all_pct":9.0,"PSES_Recourse_Safety_Q42_all_pct":49.0,"PSES_Promotion_Q45_all_pct":55.0,"SNPS_Staffing_Bias_STA14A_all_pct":12.0,"SNPS_Bias_Reduction_STA13_all_pct":45.0,"Branch_Peak_Q65_Gap_pp":16.0,"DTA_Satisfaction_Gap_pp":-9.0,"CTA_Actions_Count":null,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":16.0,"FOL_Q65_Gap_pp":0.0,"Acronym_FR":"LICC","Department_FR":"Logement, Infrastructures et Collectivités Canada","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.581,"Silencing_Index":0.163,"Unreported_Harm_Burden_pct":4.08,"Est_Affected_Employees":124.0,"Pocket_Disparity_Ratio":2.0,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":-43.0,"Systemic_Friction_Score":37.7,"Q65_Size_Adjusted_Residual_pp":-0.21,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":0.0,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Elections Canada","Acronym":"EC","Sector":"Central Agencies & Operations","Employees_2025":1308.0,"Representation_all_2025_pct":28.2,"WFA_Gap_all_2025_pp":0.9,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":null,"PSES_Promotion_Q45_all_pct":null,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":4.0,"CTA_Rep_Change_21_25_pp":7.0,"Plan_2026_Targets":null,"FOL_Q65_Gap_pp":null,"Acronym_FR":"EC","Department_FR":"Élections Canada","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.49,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":-3.4,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":null,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Public Prosecution Service of Canada","Acronym":"PPSC","Sector":"Regulators & Specialized Agencies","Employees_2025":1136.0,"Representation_all_2025_pct":23.2,"WFA_Gap_all_2025_pp":0.2,"PSES_Discrimination_Q65_all_pct":12.0,"PSES_Harassment_Q58_all_pct":14.0,"PSES_Recourse_Safety_Q42_all_pct":48.0,"PSES_Promotion_Q45_all_pct":46.0,"SNPS_Staffing_Bias_STA14A_all_pct":24.0,"SNPS_Bias_Reduction_STA13_all_pct":48.0,"Branch_Peak_Q65_Gap_pp":29.0,"DTA_Satisfaction_Gap_pp":-8.0,"CTA_Actions_Count":4.0,"CTA_Rep_Change_21_25_pp":6.5,"Plan_2026_Targets":21.0,"FOL_Q65_Gap_pp":-8.0,"Acronym_FR":"SPPC","Department_FR":"Service des poursuites pénales du Canada","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.426,"Silencing_Index":0.25,"Unreported_Harm_Burden_pct":6.24,"Est_Affected_Employees":136.0,"Pocket_Disparity_Ratio":2.42,"Action_Outcome_Gap_z":-3.17,"Staffing_Trust_Deficit":-28.0,"Systemic_Friction_Score":68.2,"Q65_Size_Adjusted_Residual_pp":3.91,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":3.5,"Intervention_Priority":"Tier 1: Systemic Climate & Recourse Priority","Intervention_Priority_FR":"Niveau 1 : Priorité climat systémique et recours"},{"Department":"Privy Council Office","Acronym":"PCO","Sector":"Central Agencies & Operations","Employees_2025":1130.0,"Representation_all_2025_pct":28.0,"WFA_Gap_all_2025_pp":0.7,"PSES_Discrimination_Q65_all_pct":8.0,"PSES_Harassment_Q58_all_pct":12.0,"PSES_Recourse_Safety_Q42_all_pct":51.0,"PSES_Promotion_Q45_all_pct":42.0,"SNPS_Staffing_Bias_STA14A_all_pct":9.0,"SNPS_Bias_Reduction_STA13_all_pct":39.0,"Branch_Peak_Q65_Gap_pp":46.0,"DTA_Satisfaction_Gap_pp":-6.0,"CTA_Actions_Count":11.0,"CTA_Rep_Change_21_25_pp":8.1,"Plan_2026_Targets":53.0,"FOL_Q65_Gap_pp":-2.0,"Acronym_FR":"BCP","Department_FR":"Bureau du Conseil privé","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.423,"Silencing_Index":0.157,"Unreported_Harm_Burden_pct":3.92,"Est_Affected_Employees":90.0,"Pocket_Disparity_Ratio":5.75,"Action_Outcome_Gap_z":-1.37,"Staffing_Trust_Deficit":-52.0,"Systemic_Friction_Score":45.2,"Q65_Size_Adjusted_Residual_pp":0.07,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":0.0,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Library and Archives Canada","Acronym":"LAC","Sector":"Indigenous, Culture & Heritage","Employees_2025":1108.0,"Representation_all_2025_pct":11.3,"WFA_Gap_all_2025_pp":-3.4,"PSES_Discrimination_Q65_all_pct":5.0,"PSES_Harassment_Q58_all_pct":8.0,"PSES_Recourse_Safety_Q42_all_pct":55.0,"PSES_Promotion_Q45_all_pct":51.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":24.0,"DTA_Satisfaction_Gap_pp":-30.0,"CTA_Actions_Count":10.0,"CTA_Rep_Change_21_25_pp":2.4,"Plan_2026_Targets":1.0,"FOL_Q65_Gap_pp":-3.0,"Acronym_FR":"BAC","Department_FR":"Bibliothèque et Archives Canada","Governance_Type":"CPA","Sector_FR":"Affaires autochtones, culture et patrimoine","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.415,"Silencing_Index":0.091,"Unreported_Harm_Burden_pct":2.25,"Est_Affected_Employees":55.0,"Pocket_Disparity_Ratio":4.8,"Action_Outcome_Gap_z":0.89,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":46.5,"Q65_Size_Adjusted_Residual_pp":-3.46,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":-3.5,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Department of Finance Canada","Acronym":"FIN","Sector":"Central Agencies & Operations","Employees_2025":946.0,"Representation_all_2025_pct":24.8,"WFA_Gap_all_2025_pp":-2.7,"PSES_Discrimination_Q65_all_pct":6.0,"PSES_Harassment_Q58_all_pct":6.0,"PSES_Recourse_Safety_Q42_all_pct":49.0,"PSES_Promotion_Q45_all_pct":57.0,"SNPS_Staffing_Bias_STA14A_all_pct":6.0,"SNPS_Bias_Reduction_STA13_all_pct":53.0,"Branch_Peak_Q65_Gap_pp":18.0,"DTA_Satisfaction_Gap_pp":-25.0,"CTA_Actions_Count":8.0,"CTA_Rep_Change_21_25_pp":6.1,"Plan_2026_Targets":3.0,"FOL_Q65_Gap_pp":1.0,"Acronym_FR":"FIN","Department_FR":"Ministère des Finances Canada","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.354,"Silencing_Index":0.122,"Unreported_Harm_Burden_pct":3.06,"Est_Affected_Employees":57.0,"Pocket_Disparity_Ratio":3.0,"Action_Outcome_Gap_z":-1.54,"Staffing_Trust_Deficit":-41.0,"Systemic_Friction_Score":41.2,"Q65_Size_Adjusted_Residual_pp":-1.87,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":-2.0,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Canadian Space Agency","Acronym":"CSA","Sector":"Economic, Social & Infrastructure","Employees_2025":900.0,"Representation_all_2025_pct":23.8,"WFA_Gap_all_2025_pp":0.4,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":12.0,"PSES_Recourse_Safety_Q42_all_pct":51.0,"PSES_Promotion_Q45_all_pct":51.0,"SNPS_Staffing_Bias_STA14A_all_pct":13.0,"SNPS_Bias_Reduction_STA13_all_pct":62.0,"Branch_Peak_Q65_Gap_pp":31.0,"DTA_Satisfaction_Gap_pp":19.0,"CTA_Actions_Count":13.0,"CTA_Rep_Change_21_25_pp":5.5,"Plan_2026_Targets":11.0,"FOL_Q65_Gap_pp":-2.0,"Acronym_FR":"ASC","Department_FR":"Agence spatiale canadienne","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.337,"Silencing_Index":0.176,"Unreported_Harm_Burden_pct":4.41,"Est_Affected_Employees":81.0,"Pocket_Disparity_Ratio":3.44,"Action_Outcome_Gap_z":0.55,"Staffing_Trust_Deficit":-25.0,"Systemic_Friction_Score":44.1,"Q65_Size_Adjusted_Residual_pp":1.14,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":1.0,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Courts Administration Service","Acronym":"CAS","Sector":"Justice, Security & Border","Employees_2025":823.0,"Representation_all_2025_pct":29.4,"WFA_Gap_all_2025_pp":0.5,"PSES_Discrimination_Q65_all_pct":7.0,"PSES_Harassment_Q58_all_pct":12.0,"PSES_Recourse_Safety_Q42_all_pct":50.0,"PSES_Promotion_Q45_all_pct":40.0,"SNPS_Staffing_Bias_STA14A_all_pct":15.0,"SNPS_Bias_Reduction_STA13_all_pct":43.0,"Branch_Peak_Q65_Gap_pp":15.0,"DTA_Satisfaction_Gap_pp":4.0,"CTA_Actions_Count":13.0,"CTA_Rep_Change_21_25_pp":4.3,"Plan_2026_Targets":7.0,"FOL_Q65_Gap_pp":-10.0,"Acronym_FR":"SATJ","Department_FR":"Service administratif des tribunaux judiciaires","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.308,"Silencing_Index":0.14,"Unreported_Harm_Burden_pct":3.5,"Est_Affected_Employees":58.0,"Pocket_Disparity_Ratio":2.14,"Action_Outcome_Gap_z":1.1,"Staffing_Trust_Deficit":-42.0,"Systemic_Friction_Score":36.3,"Q65_Size_Adjusted_Residual_pp":-0.59,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":-3.5,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Public Service Commission of Canada","Acronym":"PSC","Sector":"Central Agencies & Operations","Employees_2025":771.0,"Representation_all_2025_pct":23.1,"WFA_Gap_all_2025_pp":2.7,"PSES_Discrimination_Q65_all_pct":8.0,"PSES_Harassment_Q58_all_pct":11.0,"PSES_Recourse_Safety_Q42_all_pct":52.0,"PSES_Promotion_Q45_all_pct":43.0,"SNPS_Staffing_Bias_STA14A_all_pct":10.0,"SNPS_Bias_Reduction_STA13_all_pct":61.0,"Branch_Peak_Q65_Gap_pp":13.0,"DTA_Satisfaction_Gap_pp":-26.0,"CTA_Actions_Count":11.0,"CTA_Rep_Change_21_25_pp":0.8,"Plan_2026_Targets":30.0,"FOL_Q65_Gap_pp":1.0,"Acronym_FR":"CFP","Department_FR":"Commission de la fonction publique du Canada","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.289,"Silencing_Index":0.154,"Unreported_Harm_Burden_pct":3.84,"Est_Affected_Employees":62.0,"Pocket_Disparity_Ratio":1.62,"Action_Outcome_Gap_z":1.98,"Staffing_Trust_Deficit":-29.0,"Systemic_Friction_Score":42.5,"Q65_Size_Adjusted_Residual_pp":0.26,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":0.0,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Canadian Radio-television and Telecommunications Commission","Acronym":"CRTC","Sector":"Indigenous, Culture & Heritage","Employees_2025":689.0,"Representation_all_2025_pct":25.3,"WFA_Gap_all_2025_pp":1.2,"PSES_Discrimination_Q65_all_pct":10.0,"PSES_Harassment_Q58_all_pct":10.0,"PSES_Recourse_Safety_Q42_all_pct":45.0,"PSES_Promotion_Q45_all_pct":50.0,"SNPS_Staffing_Bias_STA14A_all_pct":12.0,"SNPS_Bias_Reduction_STA13_all_pct":49.0,"Branch_Peak_Q65_Gap_pp":49.0,"DTA_Satisfaction_Gap_pp":-4.0,"CTA_Actions_Count":14.0,"CTA_Rep_Change_21_25_pp":5.8,"Plan_2026_Targets":21.0,"FOL_Q65_Gap_pp":-2.0,"Acronym_FR":"CRTC","Department_FR":"Conseil de la radiodiffusion et des télécommunications canadiennes","Governance_Type":"CPA","Sector_FR":"Affaires autochtones, culture et patrimoine","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.258,"Silencing_Index":0.222,"Unreported_Harm_Burden_pct":5.5,"Est_Affected_Employees":69.0,"Pocket_Disparity_Ratio":4.9,"Action_Outcome_Gap_z":0.77,"Staffing_Trust_Deficit":-39.0,"Systemic_Friction_Score":63.1,"Q65_Size_Adjusted_Residual_pp":2.44,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":1.5,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Administrative Tribunals Support Service of Canada","Acronym":"ATSSC","Sector":"Justice, Security & Border","Employees_2025":571.0,"Representation_all_2025_pct":25.4,"WFA_Gap_all_2025_pp":1.5,"PSES_Discrimination_Q65_all_pct":8.0,"PSES_Harassment_Q58_all_pct":9.0,"PSES_Recourse_Safety_Q42_all_pct":52.0,"PSES_Promotion_Q45_all_pct":45.0,"SNPS_Staffing_Bias_STA14A_all_pct":14.0,"SNPS_Bias_Reduction_STA13_all_pct":47.0,"Branch_Peak_Q65_Gap_pp":47.0,"DTA_Satisfaction_Gap_pp":-25.0,"CTA_Actions_Count":12.0,"CTA_Rep_Change_21_25_pp":9.4,"Plan_2026_Targets":8.0,"FOL_Q65_Gap_pp":-1.0,"Acronym_FR":"SCDATA","Department_FR":"Service canadien d’appui aux tribunaux administratifs","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.214,"Silencing_Index":0.154,"Unreported_Harm_Burden_pct":3.84,"Est_Affected_Employees":46.0,"Pocket_Disparity_Ratio":5.88,"Action_Outcome_Gap_z":-1.6,"Staffing_Trust_Deficit":-39.0,"Systemic_Friction_Score":66.4,"Q65_Size_Adjusted_Residual_pp":0.61,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":-2.5,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Canada School of Public Service","Acronym":"CSPS","Sector":"Central Agencies & Operations","Employees_2025":571.0,"Representation_all_2025_pct":24.7,"WFA_Gap_all_2025_pp":2.3,"PSES_Discrimination_Q65_all_pct":11.0,"PSES_Harassment_Q58_all_pct":11.0,"PSES_Recourse_Safety_Q42_all_pct":50.0,"PSES_Promotion_Q45_all_pct":48.0,"SNPS_Staffing_Bias_STA14A_all_pct":17.0,"SNPS_Bias_Reduction_STA13_all_pct":54.0,"Branch_Peak_Q65_Gap_pp":32.0,"DTA_Satisfaction_Gap_pp":-11.0,"CTA_Actions_Count":12.0,"CTA_Rep_Change_21_25_pp":6.3,"Plan_2026_Targets":1.0,"FOL_Q65_Gap_pp":-2.0,"Acronym_FR":"EFPC","Department_FR":"École de la fonction publique du Canada","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.214,"Silencing_Index":0.22,"Unreported_Harm_Burden_pct":5.5,"Est_Affected_Employees":63.0,"Pocket_Disparity_Ratio":2.91,"Action_Outcome_Gap_z":-0.18,"Staffing_Trust_Deficit":-29.0,"Systemic_Friction_Score":67.5,"Q65_Size_Adjusted_Residual_pp":3.59,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":3.0,"Intervention_Priority":"Tier 3: Targeted Retention & Mobility","Intervention_Priority_FR":"Niveau 3 : Rétention et mobilité ciblées"},{"Department":"Atlantic Canada Opportunities Agency","Acronym":"ACOA","Sector":"Economic, Social & Infrastructure","Employees_2025":564.0,"Representation_all_2025_pct":9.9,"WFA_Gap_all_2025_pp":1.4,"PSES_Discrimination_Q65_all_pct":6.0,"PSES_Harassment_Q58_all_pct":6.0,"PSES_Recourse_Safety_Q42_all_pct":56.0,"PSES_Promotion_Q45_all_pct":50.0,"SNPS_Staffing_Bias_STA14A_all_pct":10.0,"SNPS_Bias_Reduction_STA13_all_pct":65.0,"Branch_Peak_Q65_Gap_pp":13.0,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":10.0,"CTA_Rep_Change_21_25_pp":3.7,"Plan_2026_Targets":9.0,"FOL_Q65_Gap_pp":-3.0,"Acronym_FR":"APECA","Department_FR":"Agence de promotion économique du Canada atlantique","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.211,"Silencing_Index":0.107,"Unreported_Harm_Burden_pct":2.64,"Est_Affected_Employees":34.0,"Pocket_Disparity_Ratio":2.17,"Action_Outcome_Gap_z":0.29,"Staffing_Trust_Deficit":-25.0,"Systemic_Friction_Score":19.2,"Q65_Size_Adjusted_Residual_pp":-1.88,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":-2.0,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Impact Assessment Agency of Canada","Acronym":"IAAC","Sector":"Environment & Natural Resources","Employees_2025":550.0,"Representation_all_2025_pct":23.3,"WFA_Gap_all_2025_pp":2.0,"PSES_Discrimination_Q65_all_pct":6.0,"PSES_Harassment_Q58_all_pct":9.0,"PSES_Recourse_Safety_Q42_all_pct":53.0,"PSES_Promotion_Q45_all_pct":57.0,"SNPS_Staffing_Bias_STA14A_all_pct":15.0,"SNPS_Bias_Reduction_STA13_all_pct":51.0,"Branch_Peak_Q65_Gap_pp":33.0,"DTA_Satisfaction_Gap_pp":-29.0,"CTA_Actions_Count":13.0,"CTA_Rep_Change_21_25_pp":3.9,"Plan_2026_Targets":10.0,"FOL_Q65_Gap_pp":1.0,"Acronym_FR":"AEIC","Department_FR":"Agence d’évaluation d’impact du Canada","Governance_Type":"CPA","Sector_FR":"Environnement et ressources naturelles","Size_Tier":"Medium (500-1,999)","Include_In_Main_Corr":true,"Employment_Share_pct":0.206,"Silencing_Index":0.113,"Unreported_Harm_Burden_pct":2.82,"Est_Affected_Employees":33.0,"Pocket_Disparity_Ratio":5.5,"Action_Outcome_Gap_z":1.28,"Staffing_Trust_Deficit":-34.0,"Systemic_Friction_Score":58.9,"Q65_Size_Adjusted_Residual_pp":-1.42,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":8.4,"Sector_Adjusted_Q65_Residual_pp":-2.4,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Western Economic Diversification Canada (incl. PacifiCan and PrairiesCan)","Acronym":"WD","Sector":"Economic, Social & Infrastructure","Employees_2025":476.0,"Representation_all_2025_pct":30.7,"WFA_Gap_all_2025_pp":0.3,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":null,"PSES_Promotion_Q45_all_pct":null,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":null,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":null,"FOL_Q65_Gap_pp":null,"Acronym_FR":"DEO","Department_FR":"Diversification de l’économie de l’Ouest Canada (incl. PacifiCan et PrairiesCan)","Governance_Type":"CPA_Historical","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Small (100-499)","Include_In_Main_Corr":true,"Employment_Share_pct":0.178,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":null,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Canadian Grain Commission","Acronym":"CGC","Sector":"Regulators & Specialized Agencies","Employees_2025":449.0,"Representation_all_2025_pct":33.0,"WFA_Gap_all_2025_pp":-1.0,"PSES_Discrimination_Q65_all_pct":5.0,"PSES_Harassment_Q58_all_pct":10.0,"PSES_Recourse_Safety_Q42_all_pct":62.0,"PSES_Promotion_Q45_all_pct":49.0,"SNPS_Staffing_Bias_STA14A_all_pct":10.0,"SNPS_Bias_Reduction_STA13_all_pct":63.0,"Branch_Peak_Q65_Gap_pp":8.0,"DTA_Satisfaction_Gap_pp":-12.0,"CTA_Actions_Count":7.0,"CTA_Rep_Change_21_25_pp":6.7,"Plan_2026_Targets":0.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CCG","Department_FR":"Commission canadienne des grains","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Small (100-499)","Include_In_Main_Corr":true,"Employment_Share_pct":0.168,"Silencing_Index":0.081,"Unreported_Harm_Burden_pct":1.9,"Est_Affected_Employees":22.0,"Pocket_Disparity_Ratio":1.6,"Action_Outcome_Gap_z":-2.18,"Staffing_Trust_Deficit":-27.0,"Systemic_Friction_Score":19.0,"Q65_Size_Adjusted_Residual_pp":-1.91,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":-3.5,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Parole Board of Canada","Acronym":"PBC","Sector":"Justice, Security & Border","Employees_2025":448.0,"Representation_all_2025_pct":19.4,"WFA_Gap_all_2025_pp":-0.1,"PSES_Discrimination_Q65_all_pct":8.0,"PSES_Harassment_Q58_all_pct":11.0,"PSES_Recourse_Safety_Q42_all_pct":55.0,"PSES_Promotion_Q45_all_pct":49.0,"SNPS_Staffing_Bias_STA14A_all_pct":6.0,"SNPS_Bias_Reduction_STA13_all_pct":54.0,"Branch_Peak_Q65_Gap_pp":20.0,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":13.0,"CTA_Rep_Change_21_25_pp":4.3,"Plan_2026_Targets":0.0,"FOL_Q65_Gap_pp":-8.0,"Acronym_FR":"CLCC","Department_FR":"Commission des libérations conditionnelles du Canada","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Small (100-499)","Include_In_Main_Corr":true,"Employment_Share_pct":0.168,"Silencing_Index":0.145,"Unreported_Harm_Burden_pct":3.6,"Est_Affected_Employees":36.0,"Pocket_Disparity_Ratio":2.5,"Action_Outcome_Gap_z":1.1,"Staffing_Trust_Deficit":-40.0,"Systemic_Friction_Score":27.5,"Q65_Size_Adjusted_Residual_pp":0.64,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":-2.5,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Women and Gender Equality Canada","Acronym":"WAGE","Sector":"Indigenous, Culture & Heritage","Employees_2025":376.0,"Representation_all_2025_pct":24.5,"WFA_Gap_all_2025_pp":1.3,"PSES_Discrimination_Q65_all_pct":8.0,"PSES_Harassment_Q58_all_pct":10.0,"PSES_Recourse_Safety_Q42_all_pct":47.0,"PSES_Promotion_Q45_all_pct":42.0,"SNPS_Staffing_Bias_STA14A_all_pct":14.0,"SNPS_Bias_Reduction_STA13_all_pct":47.0,"Branch_Peak_Q65_Gap_pp":16.0,"DTA_Satisfaction_Gap_pp":-29.0,"CTA_Actions_Count":12.0,"CTA_Rep_Change_21_25_pp":2.2,"Plan_2026_Targets":0.0,"FOL_Q65_Gap_pp":1.0,"Acronym_FR":"FEGC","Department_FR":"Femmes et Égalité des genres Canada","Governance_Type":"CPA","Sector_FR":"Affaires autochtones, culture et patrimoine","Size_Tier":"Small (100-499)","Include_In_Main_Corr":true,"Employment_Share_pct":0.141,"Silencing_Index":0.17,"Unreported_Harm_Burden_pct":4.24,"Est_Affected_Employees":30.0,"Pocket_Disparity_Ratio":2.0,"Action_Outcome_Gap_z":1.7,"Staffing_Trust_Deficit":-39.0,"Systemic_Friction_Score":57.3,"Q65_Size_Adjusted_Residual_pp":0.97,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":-0.5,"Intervention_Priority":"Tier 2: Localized Branch & DTA Audit","Intervention_Priority_FR":"Niveau 2 : Audit ciblé directions et OPPH"},{"Department":"Canada Economic Development for Quebec Regions","Acronym":"CED","Sector":"Economic, Social & Infrastructure","Employees_2025":362.0,"Representation_all_2025_pct":22.7,"WFA_Gap_all_2025_pp":0.8,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":11.0,"PSES_Recourse_Safety_Q42_all_pct":46.0,"PSES_Promotion_Q45_all_pct":50.0,"SNPS_Staffing_Bias_STA14A_all_pct":14.0,"SNPS_Bias_Reduction_STA13_all_pct":56.0,"Branch_Peak_Q65_Gap_pp":23.0,"DTA_Satisfaction_Gap_pp":11.0,"CTA_Actions_Count":9.0,"CTA_Rep_Change_21_25_pp":3.1,"Plan_2026_Targets":5.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"DEC","Department_FR":"Développement économique Canada pour les régions du Québec","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Small (100-499)","Include_In_Main_Corr":true,"Employment_Share_pct":0.136,"Silencing_Index":0.196,"Unreported_Harm_Burden_pct":4.86,"Est_Affected_Employees":33.0,"Pocket_Disparity_Ratio":2.56,"Action_Outcome_Gap_z":0.2,"Staffing_Trust_Deficit":-30.0,"Systemic_Friction_Score":48.0,"Q65_Size_Adjusted_Residual_pp":1.95,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":1.0,"Intervention_Priority":"Tier 3: Targeted Retention & Mobility","Intervention_Priority_FR":"Niveau 3 : Rétention et mobilité ciblées"},{"Department":"Canadian Transportation Agency","Acronym":"CTA","Sector":"Economic, Social & Infrastructure","Employees_2025":335.0,"Representation_all_2025_pct":24.2,"WFA_Gap_all_2025_pp":0.6,"PSES_Discrimination_Q65_all_pct":6.0,"PSES_Harassment_Q58_all_pct":6.0,"PSES_Recourse_Safety_Q42_all_pct":52.0,"PSES_Promotion_Q45_all_pct":37.0,"SNPS_Staffing_Bias_STA14A_all_pct":11.0,"SNPS_Bias_Reduction_STA13_all_pct":44.0,"Branch_Peak_Q65_Gap_pp":18.0,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":10.0,"CTA_Rep_Change_21_25_pp":5.3,"Plan_2026_Targets":0.0,"FOL_Q65_Gap_pp":-2.0,"Acronym_FR":"OTC","Department_FR":"Office des transports du Canada","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Small (100-499)","Include_In_Main_Corr":true,"Employment_Share_pct":0.125,"Silencing_Index":0.115,"Unreported_Harm_Burden_pct":2.88,"Est_Affected_Employees":20.0,"Pocket_Disparity_Ratio":3.0,"Action_Outcome_Gap_z":-0.45,"Staffing_Trust_Deficit":-45.0,"Systemic_Friction_Score":28.9,"Q65_Size_Adjusted_Residual_pp":-0.93,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":-2.0,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Offices of the Information and Privacy Commissioners of Canada","Acronym":"OIC-OPC","Sector":"Central Agencies & Operations","Employees_2025":333.0,"Representation_all_2025_pct":20.1,"WFA_Gap_all_2025_pp":0.0,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":null,"PSES_Promotion_Q45_all_pct":null,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":null,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":null,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CI-CPVP","Department_FR":"Commissariats à l’information et à la protection de la vie privée du Canada","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Small (100-499)","Include_In_Main_Corr":true,"Employment_Share_pct":0.125,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":null,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Canadian Human Rights Commission","Acronym":"CHRC","Sector":"Justice, Security & Border","Employees_2025":264.0,"Representation_all_2025_pct":28.8,"WFA_Gap_all_2025_pp":4.3,"PSES_Discrimination_Q65_all_pct":4.0,"PSES_Harassment_Q58_all_pct":6.0,"PSES_Recourse_Safety_Q42_all_pct":64.0,"PSES_Promotion_Q45_all_pct":51.0,"SNPS_Staffing_Bias_STA14A_all_pct":31.0,"SNPS_Bias_Reduction_STA13_all_pct":56.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":-19.0,"CTA_Actions_Count":11.0,"CTA_Rep_Change_21_25_pp":8.2,"Plan_2026_Targets":14.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CCDP","Department_FR":"Commission canadienne des droits de la personne","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Small (100-499)","Include_In_Main_Corr":true,"Employment_Share_pct":0.099,"Silencing_Index":0.062,"Unreported_Harm_Burden_pct":1.44,"Est_Affected_Employees":11.0,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":-1.41,"Staffing_Trust_Deficit":-13.0,"Systemic_Friction_Score":50.4,"Q65_Size_Adjusted_Residual_pp":-2.56,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":-6.5,"Intervention_Priority":"Tier 4: Peer Benchmark / Pipeline Focus","Intervention_Priority_FR":"Niveau 4 : Référence comparative / bassin"},{"Department":"Federal Economic Development Agency for Southern Ontario","Acronym":"FedDev Ontario","Sector":"Economic, Social & Infrastructure","Employees_2025":237.0,"Representation_all_2025_pct":30.8,"WFA_Gap_all_2025_pp":2.5,"PSES_Discrimination_Q65_all_pct":10.0,"PSES_Harassment_Q58_all_pct":13.0,"PSES_Recourse_Safety_Q42_all_pct":53.0,"PSES_Promotion_Q45_all_pct":29.0,"SNPS_Staffing_Bias_STA14A_all_pct":12.0,"SNPS_Bias_Reduction_STA13_all_pct":52.0,"Branch_Peak_Q65_Gap_pp":14.0,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":15.0,"CTA_Rep_Change_21_25_pp":2.1,"Plan_2026_Targets":16.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"FedDev Ontario","Department_FR":"Agence fédérale de développement économique pour le Sud de l’Ontario","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Small (100-499)","Include_In_Main_Corr":false,"Employment_Share_pct":0.089,"Silencing_Index":0.189,"Unreported_Harm_Burden_pct":4.7,"Est_Affected_Employees":24.0,"Pocket_Disparity_Ratio":1.4,"Action_Outcome_Gap_z":2.84,"Staffing_Trust_Deficit":-36.0,"Systemic_Friction_Score":41.7,"Q65_Size_Adjusted_Residual_pp":3.6,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":2.0,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Registrar of the Supreme Court of Canada","Acronym":"RSCC","Sector":"Regulators & Specialized Agencies","Employees_2025":226.0,"Representation_all_2025_pct":15.5,"WFA_Gap_all_2025_pp":-2.0,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":null,"PSES_Promotion_Q45_all_pct":null,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":63.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":6.0,"CTA_Rep_Change_21_25_pp":5.9,"Plan_2026_Targets":0.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"BCSC","Department_FR":"Registraire de la Cour suprême du Canada","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Small (100-499)","Include_In_Main_Corr":false,"Employment_Share_pct":0.085,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":-2.17,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":null,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Transportation Safety Board of Canada","Acronym":"TSB","Sector":"Economic, Social & Infrastructure","Employees_2025":216.0,"Representation_all_2025_pct":13.0,"WFA_Gap_all_2025_pp":-4.2,"PSES_Discrimination_Q65_all_pct":6.0,"PSES_Harassment_Q58_all_pct":9.0,"PSES_Recourse_Safety_Q42_all_pct":59.0,"PSES_Promotion_Q45_all_pct":30.0,"SNPS_Staffing_Bias_STA14A_all_pct":11.0,"SNPS_Bias_Reduction_STA13_all_pct":49.0,"Branch_Peak_Q65_Gap_pp":10.0,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":7.0,"CTA_Rep_Change_21_25_pp":1.1,"Plan_2026_Targets":4.0,"FOL_Q65_Gap_pp":2.0,"Acronym_FR":"BST","Department_FR":"Bureau de la sécurité des transports du Canada","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Small (100-499)","Include_In_Main_Corr":false,"Employment_Share_pct":0.081,"Silencing_Index":0.102,"Unreported_Harm_Burden_pct":2.46,"Est_Affected_Employees":13.0,"Pocket_Disparity_Ratio":1.67,"Action_Outcome_Gap_z":0.39,"Staffing_Trust_Deficit":-40.0,"Systemic_Friction_Score":17.0,"Q65_Size_Adjusted_Residual_pp":-0.89,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":-2.0,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Office of the Commissioner of Official Languages","Acronym":"OCOL","Sector":"Indigenous, Culture & Heritage","Employees_2025":159.0,"Representation_all_2025_pct":13.2,"WFA_Gap_all_2025_pp":-4.8,"PSES_Discrimination_Q65_all_pct":5.0,"PSES_Harassment_Q58_all_pct":5.0,"PSES_Recourse_Safety_Q42_all_pct":58.0,"PSES_Promotion_Q45_all_pct":49.0,"SNPS_Staffing_Bias_STA14A_all_pct":7.0,"SNPS_Bias_Reduction_STA13_all_pct":56.0,"Branch_Peak_Q65_Gap_pp":4.0,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":8.0,"CTA_Rep_Change_21_25_pp":2.1,"Plan_2026_Targets":3.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CLO","Department_FR":"Commissariat aux langues officielles","Governance_Type":"CPA","Sector_FR":"Affaires autochtones, culture et patrimoine","Size_Tier":"Small (100-499)","Include_In_Main_Corr":false,"Employment_Share_pct":0.06,"Silencing_Index":0.086,"Unreported_Harm_Burden_pct":2.1,"Est_Affected_Employees":8.0,"Pocket_Disparity_Ratio":0.8,"Action_Outcome_Gap_z":0.3,"Staffing_Trust_Deficit":-37.0,"Systemic_Friction_Score":11.9,"Q65_Size_Adjusted_Residual_pp":-1.6,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":-3.5,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Office of the Secretary to the Governor General","Acronym":"OSGG","Sector":"Regulators & Specialized Agencies","Employees_2025":140.0,"Representation_all_2025_pct":17.1,"WFA_Gap_all_2025_pp":-1.8,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":17.0,"PSES_Recourse_Safety_Q42_all_pct":39.0,"PSES_Promotion_Q45_all_pct":35.0,"SNPS_Staffing_Bias_STA14A_all_pct":9.0,"SNPS_Bias_Reduction_STA13_all_pct":63.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":7.0,"CTA_Rep_Change_21_25_pp":2.2,"Plan_2026_Targets":null,"FOL_Q65_Gap_pp":null,"Acronym_FR":"BSGG","Department_FR":"Bureau du secrétaire du gouverneur général","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Small (100-499)","Include_In_Main_Corr":false,"Employment_Share_pct":0.052,"Silencing_Index":0.231,"Unreported_Harm_Burden_pct":5.49,"Est_Affected_Employees":13.0,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":-0.11,"Staffing_Trust_Deficit":-28.0,"Systemic_Friction_Score":57.6,"Q65_Size_Adjusted_Residual_pp":2.64,"Bias_Typology":"Compounded Deficit","Bias_Typology_FR":"Déficit cumulatif","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":0.5,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Veterans Review and Appeal Board","Acronym":"VRAB","Sector":"Health & Public Safety","Employees_2025":129.0,"Representation_all_2025_pct":0.0,"WFA_Gap_all_2025_pp":-7.3,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":72.0,"PSES_Promotion_Q45_all_pct":73.0,"SNPS_Staffing_Bias_STA14A_all_pct":6.0,"SNPS_Bias_Reduction_STA13_all_pct":62.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":11.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":0.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"TACRA","Department_FR":"Tribunal des anciens combattants (révision et appel)","Governance_Type":"CPA","Sector_FR":"Santé et sécurité publique","Size_Tier":"Small (100-499)","Include_In_Main_Corr":false,"Employment_Share_pct":0.048,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":-32.0,"Systemic_Friction_Score":7.6,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.67,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Canadian Northern Economic Development Agency","Acronym":"CanNor","Sector":"Economic, Social & Infrastructure","Employees_2025":113.0,"Representation_all_2025_pct":21.2,"WFA_Gap_all_2025_pp":2.3,"PSES_Discrimination_Q65_all_pct":11.0,"PSES_Harassment_Q58_all_pct":17.0,"PSES_Recourse_Safety_Q42_all_pct":55.0,"PSES_Promotion_Q45_all_pct":51.0,"SNPS_Staffing_Bias_STA14A_all_pct":0.0,"SNPS_Bias_Reduction_STA13_all_pct":60.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":9.0,"CTA_Rep_Change_21_25_pp":3.1,"Plan_2026_Targets":5.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CanNor","Department_FR":"Agence canadienne de développement économique du Nord","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Small (100-499)","Include_In_Main_Corr":false,"Employment_Share_pct":0.042,"Silencing_Index":0.2,"Unreported_Harm_Burden_pct":4.95,"Est_Affected_Employees":12.0,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":0.2,"Staffing_Trust_Deficit":-40.0,"Systemic_Friction_Score":41.5,"Q65_Size_Adjusted_Residual_pp":4.98,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":3.0,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Federal Economic Development Agency for Northern Ontario","Acronym":"FedNor","Sector":"Economic, Social & Infrastructure","Employees_2025":99.0,"Representation_all_2025_pct":12.1,"WFA_Gap_all_2025_pp":4.7,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":10.0,"PSES_Recourse_Safety_Q42_all_pct":48.0,"PSES_Promotion_Q45_all_pct":61.0,"SNPS_Staffing_Bias_STA14A_all_pct":23.0,"SNPS_Bias_Reduction_STA13_all_pct":65.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":4.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":8.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"FedNor","Department_FR":"Agence fédérale de développement économique pour le Nord de l’Ontario","Governance_Type":"CPA","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.037,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":-12.0,"Systemic_Friction_Score":83.0,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Civilian Review and Complaints Commission for the RCMP","Acronym":"CRCC","Sector":"Justice, Security & Border","Employees_2025":92.0,"Representation_all_2025_pct":19.6,"WFA_Gap_all_2025_pp":-2.1,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":58.0,"PSES_Promotion_Q45_all_pct":49.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":null,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":null,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CCETP","Department_FR":"Commission civile d’examen et de traitement des plaintes relatives à la GRC","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.034,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":20.6,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Canadian Dairy Commission","Acronym":"CDC","Sector":"Regulators & Specialized Agencies","Employees_2025":84.0,"Representation_all_2025_pct":23.8,"WFA_Gap_all_2025_pp":-3.8,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":58.0,"PSES_Promotion_Q45_all_pct":51.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":4.0,"CTA_Rep_Change_21_25_pp":7.9,"Plan_2026_Targets":null,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CCL","Department_FR":"Commission canadienne du lait","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.031,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":-3.81,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":20.6,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Patented Medicine Prices Review Board Canada","Acronym":"PMPRB","Sector":"Regulators & Specialized Agencies","Employees_2025":78.0,"Representation_all_2025_pct":24.4,"WFA_Gap_all_2025_pp":0.5,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":8.0,"PSES_Recourse_Safety_Q42_all_pct":64.0,"PSES_Promotion_Q45_all_pct":43.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":64.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":11.0,"CTA_Rep_Change_21_25_pp":6.8,"Plan_2026_Targets":8.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CEPMB","Department_FR":"Conseil d’examen du prix des médicaments brevetés Canada","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.029,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":-0.77,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":11.0,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Office of the Commissioner for Federal Judicial Affairs Canada","Acronym":"FJA","Sector":"Regulators & Specialized Agencies","Employees_2025":63.0,"Representation_all_2025_pct":11.1,"WFA_Gap_all_2025_pp":-6.2,"PSES_Discrimination_Q65_all_pct":0.0,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":59.0,"PSES_Promotion_Q45_all_pct":40.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":57.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":2.0,"CTA_Rep_Change_21_25_pp":-1.0,"Plan_2026_Targets":4.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CMF","Department_FR":"Commissariat à la magistrature fédérale Canada","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.024,"Silencing_Index":0.0,"Unreported_Harm_Burden_pct":0.0,"Est_Affected_Employees":0.0,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":-0.45,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":11.0,"Q65_Size_Adjusted_Residual_pp":-5.81,"Bias_Typology":"Pipeline Gap Only","Bias_Typology_FR":"Écart de bassin uniquement","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":-8.5,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Accessibility Standards Canada","Acronym":"ASC","Sector":"Central Agencies & Operations","Employees_2025":57.0,"Representation_all_2025_pct":29.8,"WFA_Gap_all_2025_pp":10.6,"PSES_Discrimination_Q65_all_pct":11.0,"PSES_Harassment_Q58_all_pct":12.0,"PSES_Recourse_Safety_Q42_all_pct":43.0,"PSES_Promotion_Q45_all_pct":32.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":74.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":7.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":21.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"NAC","Department_FR":"Normes d’accessibilité Canada","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.021,"Silencing_Index":0.256,"Unreported_Harm_Burden_pct":6.27,"Est_Affected_Employees":6.0,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":91.3,"Q65_Size_Adjusted_Residual_pp":5.89,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":3.0,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Military Grievances External Review Committee","Acronym":"MGERC","Sector":"Regulators & Specialized Agencies","Employees_2025":50.0,"Representation_all_2025_pct":20.0,"WFA_Gap_all_2025_pp":3.7,"PSES_Discrimination_Q65_all_pct":0.0,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":73.0,"PSES_Promotion_Q45_all_pct":49.0,"SNPS_Staffing_Bias_STA14A_all_pct":0.0,"SNPS_Bias_Reduction_STA13_all_pct":70.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":11.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":11.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CEEGM","Department_FR":"Comité externe d’examen des griefs militaires","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.019,"Silencing_Index":0.0,"Unreported_Harm_Burden_pct":0.0,"Est_Affected_Employees":0.0,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":-30.0,"Systemic_Friction_Score":4.6,"Q65_Size_Adjusted_Residual_pp":-5.31,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":-8.5,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Canadian Intergovernmental Conference Secretariat","Acronym":"CICS","Sector":"Regulators & Specialized Agencies","Employees_2025":36.0,"Representation_all_2025_pct":33.3,"WFA_Gap_all_2025_pp":15.6,"PSES_Discrimination_Q65_all_pct":13.0,"PSES_Harassment_Q58_all_pct":25.0,"PSES_Recourse_Safety_Q42_all_pct":45.0,"PSES_Promotion_Q45_all_pct":63.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":72.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":10.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":3.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"SCIC","Department_FR":"Secrétariat des conférences intergouvernementales canadiennes","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.013,"Silencing_Index":0.289,"Unreported_Harm_Burden_pct":7.15,"Est_Affected_Employees":5.0,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":92.8,"Q65_Size_Adjusted_Residual_pp":8.43,"Bias_Typology":"Representation Illusion","Bias_Typology_FR":"Illusion de représentation","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":4.5,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Office of the Public Sector Integrity Commissioner of Canada","Acronym":"PSIC","Sector":"Regulators & Specialized Agencies","Employees_2025":33.0,"Representation_all_2025_pct":24.2,"WFA_Gap_all_2025_pp":3.1,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":0.0,"PSES_Recourse_Safety_Q42_all_pct":74.0,"PSES_Promotion_Q45_all_pct":36.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":92.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":2.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":0.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"ISPC","Department_FR":"Commissariat à l’intégrité du secteur public du Canada","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.012,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":4.4,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Office of the Commissioner of Lobbying of Canada","Acronym":"OCL","Sector":"Central Agencies & Operations","Employees_2025":32.0,"Representation_all_2025_pct":21.9,"WFA_Gap_all_2025_pp":0.0,"PSES_Discrimination_Q65_all_pct":0.0,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":88.0,"PSES_Promotion_Q45_all_pct":39.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":70.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":6.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":4.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CAL","Department_FR":"Commissariat au lobbying du Canada","Governance_Type":"CPA","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.012,"Silencing_Index":0.0,"Unreported_Harm_Burden_pct":0.0,"Est_Affected_Employees":0.0,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":2.5,"Q65_Size_Adjusted_Residual_pp":-4.83,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":-8.0,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"International Joint Commission","Acronym":"IJC","Sector":"Defence & Foreign Affairs","Employees_2025":28.0,"Representation_all_2025_pct":null,"WFA_Gap_all_2025_pp":9.9,"PSES_Discrimination_Q65_all_pct":0.0,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":75.0,"PSES_Promotion_Q45_all_pct":35.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":53.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":5.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":null,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CMI","Department_FR":"Commission mixte internationale","Governance_Type":"CPA","Sector_FR":"Défense et affaires étrangères","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.01,"Silencing_Index":0.0,"Unreported_Harm_Burden_pct":0.0,"Est_Affected_Employees":0.0,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":4.0,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Aligned Baseline","Bias_Typology_FR":"Base alignée","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":-10.5,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Military Police Complaints Commission of Canada","Acronym":"MPCC","Sector":"Justice, Security & Border","Employees_2025":25.0,"Representation_all_2025_pct":40.0,"WFA_Gap_all_2025_pp":21.4,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":83.0,"PSES_Promotion_Q45_all_pct":62.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":92.0,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":9.0,"CTA_Rep_Change_21_25_pp":12.7,"Plan_2026_Targets":1.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CPPM","Department_FR":"Commission d’examen des plaintes concernant la police militaire du Canada","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.009,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":-4.2,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":1.5,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"RCMP External Review Committee","Acronym":"ERC","Sector":"Justice, Security & Border","Employees_2025":22.0,"Representation_all_2025_pct":null,"WFA_Gap_all_2025_pp":null,"PSES_Discrimination_Q65_all_pct":0.0,"PSES_Harassment_Q58_all_pct":0.0,"PSES_Recourse_Safety_Q42_all_pct":71.0,"PSES_Promotion_Q45_all_pct":42.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":null,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":8.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CEE","Department_FR":"Comité externe d’examen de la GRC","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.008,"Silencing_Index":0.0,"Unreported_Harm_Burden_pct":0.0,"Est_Affected_Employees":0.0,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":6.9,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":-10.5,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Copyright Board Canada","Acronym":"CB","Sector":"Regulators & Specialized Agencies","Employees_2025":20.0,"Representation_all_2025_pct":null,"WFA_Gap_all_2025_pp":-3.0,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":63.0,"PSES_Promotion_Q45_all_pct":44.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":6.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":17.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CDA","Department_FR":"Commission du droit d’auteur Canada","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.007,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":13.2,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Secretariat of the National Security and Intelligence Committee of Parliamentarians","Acronym":"NSICOP","Sector":"Justice, Security & Border","Employees_2025":8.0,"Representation_all_2025_pct":0.0,"WFA_Gap_all_2025_pp":-13.6,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":null,"PSES_Promotion_Q45_all_pct":null,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":4.0,"CTA_Rep_Change_21_25_pp":0.0,"Plan_2026_Targets":1.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"SCNSRP","Department_FR":"Secrétariat du Comité des parlementaires sur la sécurité nationale et le renseignement","Governance_Type":"CPA","Sector_FR":"Justice, sécurité et frontières","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.003,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":-0.19,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":null,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":10.5,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Law Commission of Canada","Acronym":"LCC","Sector":"Regulators & Specialized Agencies","Employees_2025":5.0,"Representation_all_2025_pct":null,"WFA_Gap_all_2025_pp":-7.7,"PSES_Discrimination_Q65_all_pct":null,"PSES_Harassment_Q58_all_pct":null,"PSES_Recourse_Safety_Q42_all_pct":null,"PSES_Promotion_Q45_all_pct":null,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":null,"DTA_Satisfaction_Gap_pp":null,"CTA_Actions_Count":null,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":0.0,"FOL_Q65_Gap_pp":null,"Acronym_FR":"CDC","Department_FR":"Commission du droit du Canada","Governance_Type":"CPA","Sector_FR":"Organismes de réglementation et agences spécialisées","Size_Tier":"Micro (<100)","Include_In_Main_Corr":false,"Employment_Share_pct":0.002,"Silencing_Index":null,"Unreported_Harm_Burden_pct":null,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":null,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":null,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.5,"Sector_Adjusted_Q65_Residual_pp":null,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Canada Revenue Agency","Acronym":"CRA","Sector":"Central Agencies & Operations","Employees_2025":null,"Representation_all_2025_pct":null,"WFA_Gap_all_2025_pp":null,"PSES_Discrimination_Q65_all_pct":7.0,"PSES_Harassment_Q58_all_pct":8.0,"PSES_Recourse_Safety_Q42_all_pct":54.0,"PSES_Promotion_Q45_all_pct":54.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":13.0,"DTA_Satisfaction_Gap_pp":-19.0,"CTA_Actions_Count":14.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":30.0,"FOL_Q65_Gap_pp":0.0,"Acronym_FR":"ARC","Department_FR":"Agence du revenu du Canada","Governance_Type":"Separate_Agency","Sector_FR":"Organismes centraux et opérations","Size_Tier":"Separate_Agency","Include_In_Main_Corr":false,"Employment_Share_pct":null,"Silencing_Index":0.13,"Unreported_Harm_Burden_pct":3.22,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":1.86,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":39.5,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":-1.0,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Parks Canada","Acronym":"PC","Sector":"Environment & Natural Resources","Employees_2025":null,"Representation_all_2025_pct":null,"WFA_Gap_all_2025_pp":null,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":16.0,"PSES_Recourse_Safety_Q42_all_pct":51.0,"PSES_Promotion_Q45_all_pct":53.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":35.0,"DTA_Satisfaction_Gap_pp":-1.0,"CTA_Actions_Count":12.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":13.0,"FOL_Q65_Gap_pp":-4.0,"Acronym_FR":"PC","Department_FR":"Parcs Canada","Governance_Type":"Separate_Agency","Sector_FR":"Environnement et ressources naturelles","Size_Tier":"Separate_Agency","Include_In_Main_Corr":false,"Employment_Share_pct":null,"Silencing_Index":0.176,"Unreported_Harm_Burden_pct":4.41,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":3.89,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":50.5,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.4,"Sector_Adjusted_Q65_Residual_pp":0.6,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"Canadian Food Inspection Agency","Acronym":"CFIA","Sector":"Health & Public Safety","Employees_2025":null,"Representation_all_2025_pct":null,"WFA_Gap_all_2025_pp":null,"PSES_Discrimination_Q65_all_pct":9.0,"PSES_Harassment_Q58_all_pct":12.0,"PSES_Recourse_Safety_Q42_all_pct":50.0,"PSES_Promotion_Q45_all_pct":45.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":24.0,"DTA_Satisfaction_Gap_pp":-12.0,"CTA_Actions_Count":12.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":47.0,"FOL_Q65_Gap_pp":1.0,"Acronym_FR":"ACIA","Department_FR":"Agence canadienne d’inspection des aliments","Governance_Type":"Separate_Agency","Sector_FR":"Santé et sécurité publique","Size_Tier":"Separate_Agency","Include_In_Main_Corr":false,"Employment_Share_pct":null,"Silencing_Index":0.18,"Unreported_Harm_Burden_pct":4.5,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":2.67,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":52.9,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.67,"Sector_Adjusted_Q65_Residual_pp":0.33,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"},{"Department":"National Research Council Canada","Acronym":"NRC","Sector":"Economic, Social & Infrastructure","Employees_2025":null,"Representation_all_2025_pct":null,"WFA_Gap_all_2025_pp":null,"PSES_Discrimination_Q65_all_pct":6.0,"PSES_Harassment_Q58_all_pct":9.0,"PSES_Recourse_Safety_Q42_all_pct":57.0,"PSES_Promotion_Q45_all_pct":50.0,"SNPS_Staffing_Bias_STA14A_all_pct":null,"SNPS_Bias_Reduction_STA13_all_pct":null,"Branch_Peak_Q65_Gap_pp":37.0,"DTA_Satisfaction_Gap_pp":-17.0,"CTA_Actions_Count":9.0,"CTA_Rep_Change_21_25_pp":null,"Plan_2026_Targets":10.0,"FOL_Q65_Gap_pp":0.0,"Acronym_FR":"CNRC","Department_FR":"Conseil national de recherches Canada","Governance_Type":"Separate_Agency","Sector_FR":"Économie, affaires sociales et infrastructures","Size_Tier":"Separate_Agency","Include_In_Main_Corr":false,"Employment_Share_pct":null,"Silencing_Index":0.105,"Unreported_Harm_Burden_pct":2.58,"Est_Affected_Employees":null,"Pocket_Disparity_Ratio":6.17,"Action_Outcome_Gap_z":null,"Staffing_Trust_Deficit":null,"Systemic_Friction_Score":47.1,"Q65_Size_Adjusted_Residual_pp":null,"Bias_Typology":"Incomplete Data","Bias_Typology_FR":"Données incomplètes","Sector_Mean_Q65_pct":8.0,"Sector_Adjusted_Q65_Residual_pp":-2.0,"Intervention_Priority":"Small / Separate Agency Monitor","Intervention_Priority_FR":"Suivi petits organismes / agences distinctes"}];
+
+let currentData = [...RAW_DATA];
+let lang = 'en';
+let selectedDept = 'CSC';
+let sortCol = 'Employees_2025';
+let sortAsc = false;
+
+const METRICS = [
+  { key: 'Employees_2025', en: 'Employees (2025)', fr: 'Effectif (2025)', fmt: v => v == null ? '—' : Math.round(v).toLocaleString() },
+  { key: 'Representation_all_2025_pct', en: 'Representation (%)', fr: 'Représentation (%)', fmt: v => v == null ? '—' : v.toFixed(1) + '%' },
+  { key: 'WFA_Gap_all_2025_pp', en: 'WFA Gap (pp)', fr: 'Écart DMW (pp)', fmt: v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1) + ' pp' },
+  { key: 'PSES_Discrimination_Q65_all_pct', en: 'PSES Discrimination Q65 (%)', fr: 'Discrimination SAFF Q65 (%)', fmt: v => v == null ? '—' : v.toFixed(1) + '%' },
+  { key: 'PSES_Harassment_Q58_all_pct', en: 'PSES Harassment Q58 (%)', fr: 'Harcèlement SAFF Q58 (%)', fmt: v => v == null ? '—' : v.toFixed(1) + '%' },
+  { key: 'PSES_Recourse_Safety_Q42_all_pct', en: 'Recourse Safety Q42 (%)', fr: 'Sécurité des recours Q42 (%)', fmt: v => v == null ? '—' : v.toFixed(1) + '%' },
+  { key: 'PSES_Promotion_Q45_all_pct', en: 'Fair Promotion Q45 (%)', fr: 'Promotion équitable Q45 (%)', fmt: v => v == null ? '—' : v.toFixed(1) + '%' },
+  { key: 'SNPS_Staffing_Bias_STA14A_all_pct', en: 'SNPS Staffing Bias STA14A (%)', fr: 'Biais dotation ESDI STA14A (%)', fmt: v => v == null ? '—' : v.toFixed(1) + '%' },
+  { key: 'SNPS_Bias_Reduction_STA13_all_pct', en: 'SNPS Bias Reduction STA13 (%)', fr: 'Réduction biais ESDI STA13 (%)', fmt: v => v == null ? '—' : v.toFixed(1) + '%' },
+  { key: 'Branch_Peak_Q65_Gap_pp', en: 'Branch Peak Q65 Gap (pp)', fr: 'Écart maximal direction Q65 (pp)', fmt: v => v == null ? '—' : v.toFixed(1) + ' pp' },
+  { key: 'DTA_Satisfaction_Gap_pp', en: 'DTA Satisfaction Gap (pp)', fr: 'Écart satisfaction OPPH (pp)', fmt: v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1) + ' pp' },
+  { key: 'FOL_Q65_Gap_pp', en: 'Official Lang Q65 Gap (pp)', fr: 'Écart langues off. Q65 (pp)', fmt: v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1) + ' pp' },
+  { key: 'CTA_Actions_Count', en: 'CTA Actions Count', fr: 'Nombre d’actions Appel à l’action', fmt: v => v == null ? '—' : v.toFixed(0) },
+  { key: 'CTA_Rep_Change_21_25_pp', en: 'CTA Rep Change 21–25 (pp)', fr: 'Variation repr. 21-25 (pp)', fmt: v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1) + ' pp' },
+  { key: 'Plan_2026_Targets', en: '2026 Plan Targets', fr: 'Cibles plan 2026', fmt: v => v == null ? '—' : v.toFixed(0) },
+  { key: 'Silencing_Index', en: 'Silencing Index (Q65/Q42)', fr: 'Indice de silence (Q65/Q42)', fmt: v => v == null ? '—' : v.toFixed(3) },
+  { key: 'Unreported_Harm_Burden_pct', en: 'Unreported Harm Burden (%)', fr: 'Fardeau préjudice non signalé (%)', fmt: v => v == null ? '—' : v.toFixed(2) + '%' },
+  { key: 'Pocket_Disparity_Ratio', en: 'Pocket Disparity Ratio', fr: 'Ratio de disparité par direction', fmt: v => v == null ? '—' : v.toFixed(2) + 'x' },
+  { key: 'Q65_Size_Adjusted_Residual_pp', en: 'Size-Adjusted Q65 Residual (pp)', fr: 'Résidu Q65 ajusté selon taille (pp)', fmt: v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) + ' pp' },
+  { key: 'Sector_Adjusted_Q65_Residual_pp', en: 'Sector-Adjusted Q65 Residual (pp)', fr: 'Résidu Q65 ajusté selon secteur (pp)', fmt: v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) + ' pp' },
+  { key: 'Action_Outcome_Gap_z', en: 'Action-Outcome Gap (z)', fr: 'Écart action-résultat (z)', fmt: v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) },
+  { key: 'Staffing_Trust_Deficit', en: 'Staffing Trust Deficit', fr: 'Déficit de confiance dotation', fmt: v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1) },
+  { key: 'Systemic_Friction_Score', en: 'Systemic Friction Score (0–100)', fr: 'Score de friction systémique (0-100)', fmt: v => v == null ? '—' : v.toFixed(1) }
+];
+
+const MATRIX_COLS = [
+  'Employees_2025', 'Representation_all_2025_pct', 'WFA_Gap_all_2025_pp',
+  'PSES_Discrimination_Q65_all_pct', 'PSES_Harassment_Q58_all_pct', 'PSES_Recourse_Safety_Q42_all_pct',
+  'PSES_Promotion_Q45_all_pct', 'SNPS_Staffing_Bias_STA14A_all_pct', 'SNPS_Bias_Reduction_STA13_all_pct',
+  'Branch_Peak_Q65_Gap_pp', 'DTA_Satisfaction_Gap_pp', 'FOL_Q65_Gap_pp',
+  'CTA_Actions_Count', 'CTA_Rep_Change_21_25_pp', 'Silencing_Index', 'Systemic_Friction_Score'
+];
+
+const OLS_PREDICTORS = [
+  { key: 'Log_Employees', en: 'Log10 Organization Size', fr: 'Taille de l’organisation (Log10)' },
+  { key: 'Representation_all_2025_pct', en: 'Representation (%)', fr: 'Représentation (%)' },
+  { key: 'PSES_Recourse_Safety_Q42_all_pct', en: 'Recourse Safety Q42 (%)', fr: 'Sécurité des recours Q42 (%)' },
+  { key: 'SNPS_Staffing_Bias_STA14A_all_pct', en: 'Observed Staffing Bias STA14A (%)', fr: 'Biais de dotation observé STA14A (%)' },
+  { key: 'SNPS_Bias_Reduction_STA13_all_pct', en: 'Bias Reduction Confidence STA13 (%)', fr: 'Confiance réduction des biais STA13 (%)' },
+  { key: 'DTA_Satisfaction_Gap_pp', en: 'DTA Satisfaction Gap (pp)', fr: 'Écart satisfaction OPPH (pp)' }
+];
+
+function getMetricLabel(key) {
+  const m = METRICS.find(x => x.key === key);
+  return m ? (lang === 'fr' ? m.fr : m.en) : key;
+}
+
+function formatVal(key, val) {
+  const m = METRICS.find(x => x.key === key);
+  return m ? m.fmt(val) : (val == null ? '—' : val);
+}
+
+function getFilteredData() {
+  const cohort = document.getElementById('cohort-select').value;
+  const sector = document.getElementById('sector-select').value;
+  return currentData.filter(d => {
+    const emp = d.Employees_2025 || 0;
+    if (cohort === 'ge250' && emp < 250) return false;
+    if (cohort === 'ge2000' && emp < 2000) return false;
+    if (sector !== 'ALL' && d.Sector !== sector) return false;
+    return true;
+  });
+}
+
+function computeCorr(rows, k1, k2, method = 'pearson') {
+  const valid = rows.filter(r => r[k1] != null && r[k2] != null && !isNaN(r[k1]) && !isNaN(r[k2]));
+  if (valid.length < 4) return { r: null, n: valid.length, slope: 0, intercept: 0 };
+  let x = valid.map(r => r[k1]);
+  let y = valid.map(r => r[k2]);
+  let w = valid.map(r => method === 'weighted' ? (r.Employees_2025 || 1) : 1);
+
+  if (method === 'spearman') {
+    const rank = arr => {
+      const sorted = [...arr].map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v);
+      const ranks = new Array(arr.length);
+      for (let i = 0; i < sorted.length; i++) ranks[sorted[i].i] = i + 1;
+      return ranks;
+    };
+    x = rank(x);
+    y = rank(y);
+  }
+
+  const wSum = w.reduce((a, b) => a + b, 0);
+  const mx = x.reduce((acc, v, i) => acc + w[i] * v, 0) / wSum;
+  const my = y.reduce((acc, v, i) => acc + w[i] * v, 0) / wSum;
+  let num = 0, dx2 = 0, dy2 = 0;
+  for (let i = 0; i < x.length; i++) {
+    const dx = x[i] - mx;
+    const dy = y[i] - my;
+    num += w[i] * dx * dy;
+    dx2 += w[i] * dx * dx;
+    dy2 += w[i] * dy * dy;
+  }
+  const denom = Math.sqrt(dx2 * dy2);
+  const slope = dx2 === 0 ? 0 : num / dx2;
+  const intercept = my - slope * mx;
+  return { r: denom === 0 ? 0 : num / denom, n: valid.length, slope, intercept };
+}
+
+function applyPreset(xKey, yKey, btnEl) {
+  document.getElementById('x-axis-select').value = xKey;
+  document.getElementById('y-axis-select').value = yKey;
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  renderScatter();
+}
+
+function populateDropdowns() {
+  const sectorSel = document.getElementById('sector-select');
+  const prevSec = sectorSel.value || 'ALL';
+  const sectors = [...new Set(currentData.map(d => d.Sector))].sort();
+  sectorSel.innerHTML = `<option value="ALL">${lang === 'fr' ? 'Tous les secteurs (8)' : 'All Sectors (8)'}</option>` +
+    sectors.map(s => {
+      const row = currentData.find(d => d.Sector === s);
+      const label = lang === 'fr' ? (row.Sector_FR || s) : s;
+      return `<option value="${s}">${label}</option>`;
+    }).join('');
+  sectorSel.value = prevSec;
+
+  const xSel = document.getElementById('x-axis-select');
+  const ySel = document.getElementById('y-axis-select');
+  const prevX = xSel.value || 'WFA_Gap_all_2025_pp';
+  const prevY = ySel.value || 'PSES_Discrimination_Q65_all_pct';
+  const opts = METRICS.map(m => `<option value="${m.key}">${lang === 'fr' ? m.fr : m.en}</option>`).join('');
+  xSel.innerHTML = opts;
+  ySel.innerHTML = opts;
+  xSel.value = prevX;
+  ySel.value = prevY;
+}
+
+function updateKPIs() {
+  const rows = getFilteredData();
+  const method = document.getElementById('corr-method').value;
+  const totalEmp = rows.reduce((acc, r) => acc + (r.Employees_2025 || 0), 0);
+  const affected = rows.reduce((acc, r) => acc + (r.Est_Affected_Employees || 0), 0);
+  const illusionCount = rows.filter(r => r.Bias_Typology === 'Representation Illusion').length;
+  const illusionPct = rows.length ? (illusionCount / rows.length * 100).toFixed(1) : '0.0';
+  const corr = computeCorr(rows, 'PSES_Discrimination_Q65_all_pct', 'PSES_Recourse_Safety_Q42_all_pct', method);
+
+  document.getElementById('kpi1-val').textContent = `${rows.length} / ${Math.round(totalEmp).toLocaleString()}`;
+  document.getElementById('kpi2-val').textContent = `${illusionPct}% (${illusionCount})`;
+  document.getElementById('kpi3-val').textContent = Math.round(affected).toLocaleString();
+  document.getElementById('kpi4-val').textContent = corr.r != null ? `r = ${corr.r.toFixed(3)}` : '—';
+}
+
+function renderScatter() {
+  const svg = document.getElementById('scatter-svg');
+  const rows = getFilteredData();
+  const xKey = document.getElementById('x-axis-select').value;
+  const yKey = document.getElementById('y-axis-select').value;
+  const method = document.getElementById('corr-method').value;
+  const query = document.getElementById('dept-search').value.trim().toLowerCase();
+
+  const valid = rows.filter(r => r[xKey] != null && r[yKey] != null);
+  if (!valid.length) {
+    svg.innerHTML = `<text x="380" y="230" text-anchor="middle" fill="#475569">No valid data for selected filter</text>`;
+    return;
+  }
+
+  const pad = { l: 68, r: 30, t: 30, b: 54 };
+  const W = 760, H = 460;
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+
+  const xs = valid.map(r => r[xKey]);
+  const ys = valid.map(r => r[yKey]);
+  let xMin = Math.min(...xs), xMax = Math.max(...xs);
+  let yMin = Math.min(...ys), yMax = Math.max(...ys);
+  const xSpan = (xMax - xMin) || 1;
+  const ySpan = (yMax - yMin) || 1;
+  xMin -= xSpan * 0.08; xMax += xSpan * 0.08;
+  yMin -= ySpan * 0.08; yMax += ySpan * 0.08;
+
+  const sx = v => pad.l + ((v - xMin) / (xMax - xMin)) * plotW;
+  const sy = v => pad.t + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+  const colorMap = {
+    'Representation Illusion': '#b45309',
+    'Compounded Deficit': '#be123c',
+    'Pipeline Gap Only': '#0284c7',
+    'Aligned Baseline': '#0f766e',
+    'Incomplete Data': '#64748b'
+  };
+
+  let gridHtml = '';
+  for (let i = 0; i <= 5; i++) {
+    const xv = xMin + (i / 5) * (xMax - xMin);
+    const yv = yMin + (i / 5) * (yMax - yMin);
+    const gx = sx(xv), gy = sy(yv);
+    gridHtml += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + plotH}" stroke="#e2e8f0" stroke-width="1"/>`;
+    gridHtml += `<text x="${gx}" y="${pad.t + plotH + 18}" text-anchor="middle" font-size="11" fill="#475569">${xv.toFixed(1)}</text>`;
+    gridHtml += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + plotW}" y2="${gy}" stroke="#e2e8f0" stroke-width="1"/>`;
+    gridHtml += `<text x="${pad.l - 8}" y="${gy + 4}" text-anchor="end" font-size="11" fill="#475569">${yv.toFixed(1)}</text>`;
+  }
+
+  if (xMin < 0 && xMax > 0) {
+    gridHtml += `<line x1="${sx(0)}" y1="${pad.t}" x2="${sx(0)}" y2="${pad.t + plotH}" stroke="#1b2a4a" stroke-dasharray="5,4" stroke-width="1.5"/>`;
+  }
+
+  // Trendline (for linear Pearson or Weighted)
+  const fit = computeCorr(valid, xKey, yKey, method === 'spearman' ? 'pearson' : method);
+  let trendHtml = '';
+  if (fit.r != null) {
+    const y1 = fit.intercept + fit.slope * xMin;
+    const y2 = fit.intercept + fit.slope * xMax;
+    const cy1 = Math.max(pad.t, Math.min(pad.t + plotH, sy(y1)));
+    const cy2 = Math.max(pad.t, Math.min(pad.t + plotH, sy(y2)));
+    trendHtml = `
+      <line x1="${pad.l}" y1="${cy1}" x2="${pad.l + plotW}" y2="${cy2}" stroke="#0f766e" stroke-width="2" stroke-dasharray="6,4" opacity="0.75"/>
+      <rect x="${W - pad.r - 148}" y="${pad.t + 6}" width="142" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e"/>
+      <text x="${W - pad.r - 77}" y="${pad.t + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">r = ${fit.r.toFixed(3)} (n=${fit.n})</text>
+    `;
+  }
+
+  const circlesHtml = valid.map(r => {
+    const cx = sx(r[xKey]);
+    const cy = sy(r[yKey]);
+    const emp = r.Employees_2025 || 200;
+    const rad = Math.max(5.5, Math.min(22, Math.sqrt(emp) / 9));
+    const acr = lang === 'fr' ? r.Acronym_FR : r.Acronym;
+    const name = lang === 'fr' ? r.Department_FR : r.Department;
+    const isMatch = query && (acr.toLowerCase().includes(query) || name.toLowerCase().includes(query));
+    const isSel = r.Acronym === selectedDept;
+    const col = colorMap[r.Bias_Typology] || '#64748b';
+    const stroke = isSel || isMatch ? '#0f172a' : '#ffffff';
+    const sw = isSel || isMatch ? 3 : 1.3;
+    const showLbl = emp >= 7000 || isSel || isMatch || Math.abs(r[yKey]) >= (yMax - ySpan*0.18);
+
+    return `
+      <g class="pt-group" style="cursor:pointer;" onclick="selectDept('${r.Acronym}')">
+        <circle cx="${cx}" cy="${cy}" r="${rad}" fill="${col}" fill-opacity="0.82" stroke="${stroke}" stroke-width="${sw}">
+          <title>${acr} — ${name} | ${getMetricLabel(xKey)}: ${formatVal(xKey, r[xKey])} | ${getMetricLabel(yKey)}: ${formatVal(yKey, r[yKey])}</title>
+        </circle>
+        ${showLbl ? `<text x="${cx}" y="${cy - rad - 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2a4a">${acr}</text>` : ''}
+      </g>
+    `;
+  }).join('');
+
+  svg.innerHTML = `
+    ${gridHtml}
+    ${trendHtml}
+    <line x1="${pad.l}" y1="${pad.t + plotH}" x2="${pad.l + plotW}" y2="${pad.t + plotH}" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + plotH}" stroke="#64748b" stroke-width="1.5"/>
+    <text x="${pad.l + plotW / 2}" y="${H - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2a4a">${getMetricLabel(xKey)}</text>
+    <text x="18" y="${pad.t + plotH / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2a4a" transform="rotate(-90 18 ${pad.t + plotH / 2})">${getMetricLabel(yKey)}</text>
+    ${circlesHtml}
+  `;
+}
+
+function selectDept(acr) {
+  selectedDept = acr;
+  const r = currentData.find(d => d.Acronym === acr) || currentData[0];
+  if (!r) return;
+
+  const badgeClass = {
+    'Representation Illusion': 'badge-illusion',
+    'Compounded Deficit': 'badge-deficit',
+    'Pipeline Gap Only': 'badge-pipeline',
+    'Aligned Baseline': 'badge-aligned'
+  }[r.Bias_Typology] || 'badge-incomplete';
+
+  document.getElementById('prof-name').textContent = `${lang === 'fr' ? r.Acronym_FR : r.Acronym} — ${lang === 'fr' ? r.Department_FR : r.Department}`;
+  const badge = document.getElementById('prof-badge');
+  badge.className = `badge ${badgeClass}`;
+  badge.textContent = lang === 'fr' ? r.Bias_Typology_FR : r.Bias_Typology;
+  document.getElementById('prof-tier').textContent = lang === 'fr' ? r.Intervention_Priority_FR : r.Intervention_Priority;
+  document.getElementById('prof-sector').textContent = `${lang === 'fr' ? r.Sector_FR : r.Sector} • ${r.Size_Tier}`;
+
+  const keys = [
+    'Employees_2025', 'Representation_all_2025_pct', 'WFA_Gap_all_2025_pp',
+    'PSES_Discrimination_Q65_all_pct', 'PSES_Recourse_Safety_Q42_all_pct',
+    'Silencing_Index', 'Unreported_Harm_Burden_pct', 'Branch_Peak_Q65_Gap_pp',
+    'Pocket_Disparity_Ratio', 'Q65_Size_Adjusted_Residual_pp',
+    'Sector_Adjusted_Q65_Residual_pp', 'DTA_Satisfaction_Gap_pp',
+    'Systemic_Friction_Score'
+  ];
+
+  document.getElementById('prof-metrics').innerHTML = keys.map(k => `
+    <li><span>${getMetricLabel(k)}</span><strong>${formatVal(k, r[k])}</strong></li>
+  `).join('');
+
+  renderScatter();
+}
+
+function renderMatrix() {
+  const tbl = document.getElementById('corr-table');
+  const rows = getFilteredData();
+  const method = document.getElementById('corr-method').value;
+
+  const shortLabels = {
+    Employees_2025: 'Emp 2025', Representation_all_2025_pct: 'Rep %', WFA_Gap_all_2025_pp: 'WFA Gap',
+    PSES_Discrimination_Q65_all_pct: 'Discrim Q65', PSES_Harassment_Q58_all_pct: 'Harass Q58',
+    PSES_Recourse_Safety_Q42_all_pct: 'Recourse Q42', PSES_Promotion_Q45_all_pct: 'Promo Q45',
+    SNPS_Staffing_Bias_STA14A_all_pct: 'Bias STA14A', SNPS_Bias_Reduction_STA13_all_pct: 'Mitig STA13',
+    Branch_Peak_Q65_Gap_pp: 'Branch Gap', DTA_Satisfaction_Gap_pp: 'DTA Gap', FOL_Q65_Gap_pp: 'FOL Gap',
+    CTA_Actions_Count: 'CTA Acts', CTA_Rep_Change_21_25_pp: 'Rep Chg', Silencing_Index: 'Silence Idx',
+    Systemic_Friction_Score: 'Friction'
+  };
+
+  let thead = `<thead><tr><th class="row-hdr">Variable</th>` +
+    MATRIX_COLS.map(c => `<th title="${getMetricLabel(c)}">${shortLabels[c] || c}</th>`).join('') + `</tr></thead>`;
+
+  let tbody = '<tbody>' + MATRIX_COLS.map((rKey, i) => {
+    let tds = MATRIX_COLS.map((cKey, j) => {
+      if (i === j) return `<td style="background:#e2e8f0; color:#475569;">1.00</td>`;
+      const res = computeCorr(rows, rKey, cKey, method);
+      if (res.r == null) return `<td>—</td>`;
+      const r = res.r;
+      const alpha = Math.min(0.85, Math.abs(r) * 0.9);
+      const bg = r >= 0 ? `rgba(15, 118, 110, ${alpha})` : `rgba(190, 18, 60, ${alpha})`;
+      const fg = Math.abs(r) > 0.45 ? '#ffffff' : '#0f172a';
+      return `<td class="cell-btn" style="background:${bg}; color:${fg};" onclick="inspectPair('${rKey}','${cKey}')">${r.toFixed(2)}</td>`;
+    }).join('');
+    return `<tr><th class="row-hdr">${getMetricLabel(rKey)}</th>${tds}</tr>`;
+  }).join('') + '</tbody>';
+
+  tbl.innerHTML = thead + tbody;
+}
+
+function inspectPair(k1, k2) {
+  const allRows = currentData;
+  const ge250Rows = currentData.filter(d => (d.Employees_2025 || 0) >= 250);
+  const cAll = computeCorr(allRows, k1, k2, 'pearson');
+  const c250 = computeCorr(ge250Rows, k1, k2, 'pearson');
+  const cWgt = computeCorr(ge250Rows, k1, k2, 'weighted');
+  const cSpr = computeCorr(ge250Rows, k1, k2, 'spearman');
+
+  const shift = (cAll.r != null && c250.r != null) ? (c250.r - cAll.r).toFixed(3) : '—';
+  document.getElementById('cell-inspector').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <strong>${getMetricLabel(k1)} &harr; ${getMetricLabel(k2)}</strong><br>
+        &bull; <strong>All 75 Orgs (Unweighted Pearson):</strong> r = ${cAll.r != null ? cAll.r.toFixed(3) : '—'} (n=${cAll.n})<br>
+        &bull; <strong>Core Cohort (&ge;250 staff, Pearson):</strong> r = ${c250.r != null ? c250.r.toFixed(3) : '—'} (n=${c250.n}) &mdash; <em>Denominator shift: ${shift}</em><br>
+        &bull; <strong>Workforce-Weighted (&ge;250 staff):</strong> r = ${cWgt.r != null ? cWgt.r.toFixed(3) : '—'} &bull; <strong>Spearman Rank:</strong> &rho; = ${cSpr.r != null ? cSpr.r.toFixed(3) : '—'}
+      </div>
+      <button type="button" class="btn btn-primary" onclick="jumpToScatter('${k1}','${k2}')">Plot in Scatter View</button>
+    </div>
+  `;
+}
+
+function jumpToScatter(k1, k2) {
+  document.getElementById('x-axis-select').value = k1;
+  document.getElementById('y-axis-select').value = k2;
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-quadrant').click();
+  renderScatter();
+}
+
+function renderIndexes() {
+  const idxKey = document.getElementById('index-select').value;
+  const rows = getFilteredData().filter(r => r[idxKey] != null);
+  rows.sort((a, b) => b[idxKey] - a[idxKey]);
+
+  const explanations = {
+    Silencing_Index: 'Silencing Index (Q65 / Q42): Flags organizations where discrimination is high AND employees report low confidence using formal recourse without fear of reprisal.',
+    Unreported_Harm_Burden_pct: 'Unreported Harm Burden (%): Estimates the share of total organizational staff who experienced discrimination AND do not feel safe using recourse.',
+    Pocket_Disparity_Ratio: 'Pocket Disparity Ratio (Branch Peak Q65 Gap / Dept Q65): Exposes severe localized discrimination hotspots masked by low departmental averages.',
+    Q65_Size_Adjusted_Residual_pp: 'Size-Adjusted Q65 Residual (pp): Actual discrimination minus OLS-predicted discrimination based on organization headcount and representation.',
+    Sector_Adjusted_Q65_Residual_pp: 'Sector-Adjusted Q65 Residual (pp): Actual discrimination minus the average discrimination rate of the organization’s operational sector (e.g., Justice/Security vs. Central Agencies).',
+    Action_Outcome_Gap_z: 'Action-Outcome Gap (z): Standardized CTA action count minus standardized 2021–2025 representation change; highlights high-activity / low-outcome gaps.',
+    Staffing_Trust_Deficit: 'Staffing Trust Deficit: Observed staffing bias (STA14A) minus disbelief in management bias mitigation (100 - STA13).',
+    Systemic_Friction_Score: 'Systemic Friction Score (0–100): Multi-survey percentile index across discrimination, recourse fear, branch spikes, staffing bias, and DTA gaps.'
+  };
+  document.getElementById('index-explanation').textContent = explanations[idxKey] || '';
+
+  const top = rows.slice(0, 20);
+  const maxVal = Math.max(...top.map(r => Math.abs(r[idxKey])), 0.01);
+
+  document.getElementById('index-bars').innerHTML = top.map((r, i) => {
+    const val = r[idxKey];
+    const pct = Math.min(100, Math.max(4, (Math.abs(val) / maxVal) * 100));
+    const cls = i < 3 ? 'crit' : (i < 8 ? 'warn' : '');
+    const acr = lang === 'fr' ? r.Acronym_FR : r.Acronym;
+    return `
+      <div class="bar-row" style="cursor:pointer;" onclick="selectDept('${r.Acronym}')">
+        <div><strong>${i + 1}. ${acr}</strong> <span style="color:var(--text-muted); font-size:0.78rem;">(${Math.round(r.Employees_2025 || 0).toLocaleString()})</span></div>
+        <div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%;"></div></div>
+        <div style="text-align:right; font-weight:700;">${formatVal(idxKey, val)}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderOLSCheckboxes() {
+  const box = document.getElementById('ols-predictors');
+  box.innerHTML = OLS_PREDICTORS.map((p, idx) => `
+    <label class="pred-item">
+      <input type="checkbox" class="ols-chk" value="${p.key}" ${idx < 5 ? 'checked' : ''} onchange="runOLS()">
+      <span>${lang === 'fr' ? p.fr : p.en}</span>
+    </label>
+  `).join('');
+}
+
+function runOLS() {
+  const yKey = document.getElementById('ols-target').value;
+  const selectedPreds = [...document.querySelectorAll('.ols-chk:checked')].map(el => el.value);
+  const rows = getFilteredData().map(r => ({
+    ...r,
+    Log_Employees: r.Employees_2025 > 0 ? Math.log10(r.Employees_2025) : null
+  })).filter(r => r[yKey] != null && selectedPreds.every(p => r[p] != null));
+
+  const out = document.getElementById('ols-results');
+  if (rows.length <= selectedPreds.length + 2 || selectedPreds.length === 0) {
+    out.innerHTML = `<p>Select at least one predictor with sufficient complete observations (n=${rows.length}).</p>`;
+    return;
+  }
+
+  const standardize = arr => {
+    const m = arr.reduce((a, b) => a + b, 0) / arr.length;
+    const s = Math.sqrt(arr.reduce((a, b) => a + (b - m) ** 2, 0) / (arr.length - 1)) || 1;
+    return arr.map(v => (v - m) / s);
+  };
+
+  const Y = standardize(rows.map(r => r[yKey]));
+  const Xs = selectedPreds.map(p => standardize(rows.map(r => r[p])));
+  const k = selectedPreds.length;
+  const n = rows.length;
+
+  const XtX = Array.from({ length: k }, (_, i) =>
+    Array.from({ length: k }, (_, j) => Xs[i].reduce((acc, v, idx) => acc + v * Xs[j][idx], 0))
+  );
+  const XtY = Array.from({ length: k }, (_, i) =>
+    Xs[i].reduce((acc, v, idx) => acc + v * Y[idx], 0)
+  );
+
+  const aug = XtX.map((row, i) => [...row, XtY[i]]);
+  for (let i = 0; i < k; i++) {
+    let maxRow = i;
+    for (let r = i + 1; r < k; r++) if (Math.abs(aug[r][i]) > Math.abs(aug[maxRow][i])) maxRow = r;
+    [aug[i], aug[maxRow]] = [aug[maxRow], aug[i]];
+    const piv = aug[i][i] || 1e-9;
+    for (let c = i; c <= k; c++) aug[i][c] /= piv;
+    for (let r = 0; r < k; r++) {
+      if (r !== i) {
+        const factor = aug[r][i];
+        for (let c = i; c <= k; c++) aug[r][c] -= factor * aug[i][c];
+      }
+    }
+  }
+  const betas = aug.map(row => row[k]);
+
+  let ssRes = 0, ssTot = 0;
+  for (let idx = 0; idx < n; idx++) {
+    let pred = 0;
+    for (let j = 0; j < k; j++) pred += betas[j] * Xs[j][idx];
+    ssRes += (Y[idx] - pred) ** 2;
+    ssTot += Y[idx] ** 2;
+  }
+  const r2 = Math.max(0, 1 - ssRes / ssTot);
+
+  out.innerHTML = `
+    <div class="callout">
+      <strong>Model Fit:</strong> n = ${n} organizations &bull; <strong>R&sup2; = ${(r2 * 100).toFixed(1)}%</strong> of variance explained in <em>${getMetricLabel(yKey)}</em>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Predictor Variable</th>
+          <th>Standardized &beta;</th>
+          <th>Direction &amp; Relative Strength</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${selectedPreds.map((p, i) => {
+          const b = betas[i];
+          const pObj = OLS_PREDICTORS.find(x => x.key === p);
+          const lbl = lang === 'fr' ? pObj.fr : pObj.en;
+          const barW = Math.min(100, Math.abs(b) * 100);
+          const col = b >= 0 ? '#0f766e' : '#be123c';
+          return `
+            <tr>
+              <td><strong>${lbl}</strong></td>
+              <td style="font-weight:700; color:${col};">${b >= 0 ? '+' : ''}${b.toFixed(3)}</td>
+              <td style="width:45%;">
+                <div class="bar-track"><div class="bar-fill" style="width:${barW}%; background:${col};"></div></div>
+              </td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderGovernanceTiers() {
+  const box = document.getElementById('governance-tiers');
+  const core = currentData.filter(d => d.Include_In_Main_Corr);
+  const tiers = [
+    {
+      key: 'Tier 1: Systemic Climate & Recourse Priority',
+      titleEn: 'Tier 1: Systemic Climate & Recourse Priority',
+      titleFr: 'Niveau 1 : Priorité climat systémique et recours',
+      descEn: 'Systemic Friction >= 68: High discrimination paired with low recourse confidence and staffing bias.',
+      descFr: 'Friction systémique >= 68 : Discrimination élevée combinée à une faible confiance envers les recours.',
+      border: '#be123c'
+    },
+    {
+      key: 'Tier 2: Localized Branch & DTA Audit',
+      titleEn: 'Tier 2: Localized Branch & DTA Audit',
+      titleFr: 'Niveau 2 : Audit ciblé directions et OPPH',
+      descEn: 'Pocket Ratio >= 4.5x or DTA Gap <= -20 pp: Severe branch hotspots or accommodation friction despite low dept averages.',
+      descFr: 'Ratio direction >= 4,5x ou écart OPPH <= -20 pp : Points chauds localisés malgré une moyenne faible.',
+      border: '#b45309'
+    },
+    {
+      key: 'Tier 3: Targeted Retention & Mobility',
+      titleEn: 'Tier 3: Targeted Retention & Mobility',
+      titleFr: 'Niveau 3 : Rétention et mobilité ciblées',
+      descEn: 'Representation Illusion or Compounded Deficit: Focus on promotion equity (Q45) and executive feeder mobility.',
+      descFr: 'Illusion de représentation ou déficit cumulatif : Priorité à l’équité des promotions (Q45).',
+      border: '#0284c7'
+    }
+  ];
+
+  box.innerHTML = tiers.map(t => {
+    const members = core.filter(d => d.Intervention_Priority === t.key);
+    return `
+      <div class="tier-box" style="border-top: 4px solid ${t.border};">
+        <h4>${lang === 'fr' ? t.titleFr : t.titleEn} (${members.length})</h4>
+        <p>${lang === 'fr' ? t.descFr : t.descEn}</p>
+        <div class="tier-tags">
+          ${members.map(m => `<span class="tier-tag" onclick="selectDept('${m.Acronym}'); document.getElementById('tab-quadrant').click();">${lang === 'fr' ? m.Acronym_FR : m.Acronym}</span>`).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderTable() {
+  const tbl = document.getElementById('full-data-table');
+  const rows = getFilteredData();
+  const query = document.getElementById('dept-search').value.trim().toLowerCase();
+
+  const filtered = query ? rows.filter(r =>
+    (r.Department || '').toLowerCase().includes(query) ||
+    (r.Department_FR || '').toLowerCase().includes(query) ||
+    (r.Acronym || '').toLowerCase().includes(query)
+  ) : rows;
+
+  filtered.sort((a, b) => {
+    const va = a[sortCol], vb = b[sortCol];
+    if (va == null) return 1;
+    if (vb == null) return -1;
+    if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    return sortAsc ? va - vb : vb - va;
+  });
+
+  const cols = [
+    { key: 'Acronym', lbl: 'Acronym' },
+    { key: 'Department', lbl: lang === 'fr' ? 'Organisation' : 'Organization' },
+    { key: 'Employees_2025', lbl: 'Emp 2025' },
+    { key: 'Representation_all_2025_pct', lbl: 'Rep %' },
+    { key: 'WFA_Gap_all_2025_pp', lbl: 'WFA Gap' },
+    { key: 'PSES_Discrimination_Q65_all_pct', lbl: 'Q65 %' },
+    { key: 'PSES_Recourse_Safety_Q42_all_pct', lbl: 'Q42 %' },
+    { key: 'Silencing_Index', lbl: 'Silence Idx' },
+    { key: 'Pocket_Disparity_Ratio', lbl: 'Pocket Ratio' },
+    { key: 'Q65_Size_Adjusted_Residual_pp', lbl: 'Size Resid' },
+    { key: 'Sector_Adjusted_Q65_Residual_pp', lbl: 'Sector Resid' },
+    { key: 'Systemic_Friction_Score', lbl: 'Friction' },
+    { key: 'Intervention_Priority', lbl: lang === 'fr' ? 'Priorité' : 'Priority Tier' }
+  ];
+
+  const thead = `<thead><tr>` + cols.map(c =>
+    `<th onclick="sortTable('${c.key}')">${c.lbl} ${sortCol === c.key ? (sortAsc ? '▲' : '▼') : ''}</th>`
+  ).join('') + `</tr></thead>`;
+
+  const tbody = `<tbody>` + filtered.map(r => `
+    <tr onclick="selectDept('${r.Acronym}')" style="cursor:pointer;">
+      <td><strong>${lang === 'fr' ? r.Acronym_FR : r.Acronym}</strong></td>
+      <td>${lang === 'fr' ? r.Department_FR : r.Department}</td>
+      <td>${formatVal('Employees_2025', r.Employees_2025)}</td>
+      <td>${formatVal('Representation_all_2025_pct', r.Representation_all_2025_pct)}</td>
+      <td>${formatVal('WFA_Gap_all_2025_pp', r.WFA_Gap_all_2025_pp)}</td>
+      <td>${formatVal('PSES_Discrimination_Q65_all_pct', r.PSES_Discrimination_Q65_all_pct)}</td>
+      <td>${formatVal('PSES_Recourse_Safety_Q42_all_pct', r.PSES_Recourse_Safety_Q42_all_pct)}</td>
+      <td>${formatVal('Silencing_Index', r.Silencing_Index)}</td>
+      <td>${formatVal('Pocket_Disparity_Ratio', r.Pocket_Disparity_Ratio)}</td>
+      <td>${formatVal('Q65_Size_Adjusted_Residual_pp', r.Q65_Size_Adjusted_Residual_pp)}</td>
+      <td>${formatVal('Sector_Adjusted_Q65_Residual_pp', r.Sector_Adjusted_Q65_Residual_pp)}</td>
+      <td><strong>${formatVal('Systemic_Friction_Score', r.Systemic_Friction_Score)}</strong></td>
+      <td>${lang === 'fr' ? r.Intervention_Priority_FR : r.Intervention_Priority}</td>
+    </tr>
+  `).join('') + `</tbody>`;
+
+  tbl.innerHTML = thead + tbody;
+}
+
+function sortTable(col) {
+  if (sortCol === col) sortAsc = !sortAsc;
+  else { sortCol = col; sortAsc = false; }
+  renderTable();
+}
+
+function refreshAll() {
+  updateKPIs();
+  renderScatter();
+  renderMatrix();
+  renderIndexes();
+  runOLS();
+  renderGovernanceTiers();
+  renderTable();
+}
+
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.setAttribute('aria-selected', 'true');
+    document.getElementById(btn.getAttribute('aria-controls')).classList.add('active');
+  });
+});
+
+// Language toggle
+document.getElementById('lang-toggle').addEventListener('click', () => {
+  lang = lang === 'en' ? 'fr' : 'en';
+  document.documentElement.lang = lang;
+  document.getElementById('lang-toggle').textContent = lang === 'en' ? 'Français' : 'English';
+  document.getElementById('main-title').textContent = lang === 'fr'
+    ? 'Explorateur d’équité systémique et de biais cachés (2025)'
+    : 'Systemic Equity & Hidden Bias Explorer (2025)';
+  document.getElementById('main-subtitle').textContent = lang === 'fr'
+    ? 'Triangulation inter-ensembles de données (disponibilité de la main-d’œuvre, SAFF, ESDI, OPPH et Appel à l’action) pour 75 organisations fédérales.'
+    : 'Cross-dataset triangulation across Treasury Board Workforce Availability, PSES workplace climate, SNPS staffing bias, Duty to Accommodate, and Call to Action outcomes across 75 federal organizations.';
+  populateDropdowns();
+  renderOLSCheckboxes();
+  selectDept(selectedDept);
+  refreshAll();
+});
+
+// Export CSV
+document.getElementById('download-csv-btn').addEventListener('click', () => {
+  const headers = Object.keys(currentData[0]);
+  const csvRows = [
+    headers.join(','),
+    ...currentData.map(row => headers.map(h => {
+      const val = row[h] == null ? '' : String(row[h]);
+      return val.includes(',') || val.includes('"') ? `"${val.replace(/"/g, '""')}"` : val;
+    }).join(','))
+  ];
+  const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'gc-equity-correlations-all-2025-v4.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// Custom CSV Upload parser
+document.getElementById('upload-csv-input').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    const text = evt.target.result;
+    const lines = text.split(/\r?\n/).filter(l => l.trim());
+    if (lines.length < 2) return;
+    const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+    const parsed = lines.slice(1).map(line => {
+      const vals = line.split(',');
+      const obj = {};
+      headers.forEach((h, idx) => {
+        const raw = (vals[idx] || '').trim().replace(/^"|"$/g, '');
+        if (raw === '' || raw === 'NaN' || raw === 'null') obj[h] = null;
+        else if (!isNaN(Number(raw)) && h !== 'Acronym' && h !== 'Acronym_FR') obj[h] = Number(raw);
+        else obj[h] = raw;
+      });
+      return obj;
+    });
+    if (parsed.length) {
+      currentData = parsed;
+      populateDropdowns();
+      refreshAll();
+    }
+  };
+  reader.readAsText(file);
+});
+
+// Controls listeners
+['cohort-select', 'corr-method', 'sector-select', 'x-axis-select', 'y-axis-select', 'index-select', 'ols-target'].forEach(id => {
+  document.getElementById(id).addEventListener('change', refreshAll);
+});
+document.getElementById('dept-search').addEventListener('input', () => {
+  renderScatter();
+  renderTable();
+});
+
+// Initialize
+populateDropdowns();
+renderOLSCheckboxes();
+selectDept('CSC');
+refreshAll();
+</script>
+</body>
+</html>

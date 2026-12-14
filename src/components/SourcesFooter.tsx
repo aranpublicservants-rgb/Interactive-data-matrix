@@ -9,40 +9,59 @@ interface SourcesFooterProps {
 
 export function SourcesFooter({ snapshot, lang }: SourcesFooterProps) {
   return (
-    <footer className="mt-10 border-t border-slate-200 bg-white">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-4 text-xs text-slate-600">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-2xl space-y-1">
-            <p className="font-medium text-[#0F1D2E]">
+    <footer className="mt-10 border-t border-[#b9cad8] bg-white">
+      <div className="max-w-[1260px] mx-auto px-3 sm:px-6 py-6 space-y-4 text-xs text-[#486174]">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+          <div className="max-w-2xl space-y-1.5">
+            <p className="font-bold text-[#173044]">
               {t(
                 lang,
-                'Independent companion analytics page built for GC-Equity-Equite-GC.',
-                'Page d’analyse complémentaire indépendante conçue pour Équité-GC.'
+                'Independent resource using published Government of Canada data. Not an official Government of Canada website.',
+                'Ressource indépendante utilisant des données publiées du gouvernement du Canada. Ce site n’est pas un site officiel du gouvernement du Canada.'
               )}
             </p>
-            <p className="leading-relaxed">
+            <p className="leading-relaxed text-[#2d4d65]">
               {t(
                 lang,
-                'All metrics come directly from published Government of Canada datasets hosted on GC-Equity-Equite-GC (TBS Employment Equity 2017–2025, PSES 2022 & 2024, SNPS 2025, Salary Disproportionality Index 2017–2025, and PSES Branch Q65 extracts). Populations, suppression rules, and reference periods vary by publisher. Not an official Government of Canada website.',
-                'Tous les indicateurs proviennent directement des jeux de données publiés par le gouvernement du Canada et hébergés sur Équité-GC (SCT 2017–2025, SAFF 2022 et 2024, SDIP 2025, indice de disproportionnalité salariale 2017–2025 et extraits par direction Q65). Ce site n’est pas un site officiel du gouvernement du Canada.'
+                'Built as an interactive visual companion for GC Equity (GC-Equity-Equite-GC) and the Anti-Racism Ambassadors Network (ARAN). Figures are drawn directly from 20 published federal datasets covering workforce representation (2017–2025), Public Service Employee Surveys (2019–2024), 68 intersectional groups, 15 disability types, workplace accommodations, the 2025 Hiring Fairness Survey, salary bands, Call to Action reports, 2026–27 Departmental Plans, 2SLGBTQIA+ experience, official languages, student hiring, harassment prevention, recourse tribunals, and 1,297 branch comparisons.',
+                'Conçu comme compagnon visuel interactif pour Équité-GC (GC-Equity-Equite-GC) et le Réseau des ambassadeurs antiracisme (RAAR). Chaque chiffre provient directement des 20 jeux de données fédéraux publiés sur Équité-GC.'
               )}
             </p>
           </div>
 
-          <div className="flex flex-col sm:items-end gap-1.5 shrink-0">
-            <a
-              href={`https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sources.html?lang=${lang}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#0F2942] hover:underline"
-            >
-              <span>{t(lang, 'Source register & methodology on GC Equity', 'Registre des sources et méthodologie')}</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-            <div className="text-[11px] text-slate-500 font-mono tabular-nums">
+          <div className="flex flex-col lg:items-end gap-2 lg:shrink-0 min-w-0">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <a
+                href={`https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sources.html?lang=${lang}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-[#0a5795] hover:text-[#083c6b] underline underline-offset-2"
+              >
+                <span>{t(lang, 'Where the data come from', 'Provenance des données')}</span>
+                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              </a>
+              <a
+                href={`https://aranpublicservants-rgb.github.io/aran-raar/?lang=${lang}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-[#0a5795] hover:text-[#083c6b] underline underline-offset-2"
+              >
+                <span>{t(lang, 'Anti-Racism Ambassadors Network (ARAN)', 'Réseau des ambassadeurs antiracisme (RAAR)')}</span>
+                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              </a>
+              <a
+                href="#workspace-top"
+                className="font-semibold text-[#0a5795] hover:text-[#083c6b] underline underline-offset-2"
+              >
+                {t(lang, 'Back to top', 'Haut de page')}
+              </a>
+            </div>
+            <div className="text-[11px] text-[#486174] tabular-nums">
+              {snapshot.datasetCatalogue?.length || 20} {t(lang, 'datasets', 'jeux')} ·{' '}
               {snapshot.meta.departmentCount} {t(lang, 'organizations', 'organisations')} ·{' '}
-              {snapshot.meta.departmentsWithPses} PSES · {snapshot.meta.departmentsWithSnps} SNPS ·{' '}
-              {snapshot.meta.departmentsWithBranches} {t(lang, 'branch profiles', 'profils directions')}
+              {snapshot.meta.departmentsWithPses} {t(lang, 'employee surveys', 'sondages employés')} ·{' '}
+              {snapshot.meta.departmentsWithSnps} {t(lang, 'hiring surveys', 'sondages dotation')} ·{' '}
+              {snapshot.meta.departmentsWithBranches} {t(lang, 'branch datasets', 'jeux par direction')}
             </div>
           </div>
         </div>

@@ -6,7 +6,7 @@ import {
   MetricDefinition,
   SmartInsight,
 } from '../types/equity';
-import { extractDepartmentMetric, mean } from '../utils/analytics';
+import { extractDepartmentMetric, isTautologicalPair, mean } from '../utils/analytics';
 import { getGroupLabel, t } from '../utils/i18n';
 
 interface KpiStripProps {
@@ -38,13 +38,13 @@ export function KpiStrip({
     .filter((v): v is number => v !== null);
   const avgSta14a = mean(sta14aVals);
 
-  // Peak cross-family correlation
   let peakPair: { r: number; label: string; n: number } | null = null;
   for (let i = 0; i < metrics.length; i++) {
     for (let j = i + 1; j < metrics.length; j++) {
       const mx = metrics[i];
       const my = metrics[j];
       if (mx.family === my.family) continue;
+      if (isTautologicalPair(mx.id, my.id)) continue;
       const cell = matrix[`${mx.id}__${my.id}`];
       if (cell && cell.r !== null && cell.n >= 8) {
         if (!peakPair || Math.abs(cell.r) > Math.abs(peakPair.r)) {
@@ -67,83 +67,91 @@ export function KpiStrip({
   return (
     <section
       aria-label={t(lang, 'Summary indicators', 'Indicateurs clés')}
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-white border border-slate-200 rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-slate-200"
+      className="grid grid-cols-2 lg:grid-cols-4 gc-card overflow-hidden"
     >
-      <div className="p-4">
-        <div className="text-xs font-medium text-slate-500">
-          {t(lang, 'Organizations in Scope', 'Organisations analysées')}
+      <div className="p-3 sm:p-4 border-b border-r lg:border-b-0 border-[#d3e1ed] min-w-0">
+        <div className="text-[11px] sm:text-xs font-semibold text-[#486174] leading-snug">
+          {t(lang, 'Organizations in scope', 'Organisations analysées')}
         </div>
-        <div className="mt-1 flex items-baseline gap-2">
-          <span className="font-mono text-2xl font-semibold text-[#0F1D2E] tabular-nums">
+        <div className="mt-1 flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
+          <span className="text-xl sm:text-2xl font-bold text-[#173044] tabular-nums">
             {departments.length}
           </span>
-          <span className="text-xs text-slate-500 font-mono tabular-nums">
-            {totalEmployees.toLocaleString()} {t(lang, 'core staff', 'employés')}
+          <span className="text-[11px] sm:text-xs text-[#486174] tabular-nums">
+            {totalEmployees.toLocaleString()} {t(lang, 'employees', 'employés')}
           </span>
         </div>
-        <div className="mt-1 text-xs text-slate-500">
-          {t(lang, 'Reference year', 'Année de référence')} {filters.year} · {grpShort}
+        <div className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-[#486174] truncate">
+          {t(lang, '20 datasets · ', '20 jeux · ')}{filters.year} · {grpShort}
         </div>
       </div>
 
-      <div className="p-4">
-        <div className="text-xs font-medium text-slate-500">
-          {t(lang, 'Strongest Cross-Dataset Link', 'Corrélation inter-jeux max.')}
+      <div className="p-3 sm:p-4 border-b lg:border-b-0 lg:border-r border-[#d3e1ed] min-w-0">
+        <div className="text-[11px] sm:text-xs font-semibold text-[#486174] leading-snug">
+          {t(lang, 'Strongest cross-dataset link', 'Lien inter-jeux le plus fort')}
         </div>
-        <div className="mt-1 flex items-baseline gap-2">
+        <div className="mt-1 flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
           <span
-            className={`font-mono text-2xl font-semibold tabular-nums ${
-              peakPair && Math.abs(peakPair.r) >= 0.45 ? 'text-[#0F2942]' : 'text-slate-700'
+            className={`text-xl sm:text-2xl font-bold tabular-nums ${
+              peakPair && Math.abs(peakPair.r) >= 0.45 ? 'text-[#0a5795]' : 'text-[#173044]'
             }`}
           >
             {peakPair ? `${peakPair.r > 0 ? '+' : ''}${peakPair.r.toFixed(2)}` : '—'}
           </span>
-          <span className="text-xs text-slate-500 font-mono tabular-nums">
-            {peakPair ? `n = ${peakPair.n}` : t(lang, 'Need n ≥ 8', 'n ≥ 8 requis')}
+          <span className="text-[11px] sm:text-xs text-[#486174] tabular-nums">
+            {peakPair
+              ? `${peakPair.n} ${t(lang, 'orgs', 'org.')}`
+              : t(lang, '8+ orgs needed', '8+ org. requis')}
           </span>
         </div>
-        <div className="mt-1 text-xs text-slate-500 truncate" title={peakPair?.label || ''}>
-          {peakPair ? peakPair.label : t(lang, 'Adjust filters to broaden sample', 'Élargir le filtre')}
+        <div className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-[#486174] truncate" title={peakPair?.label || ''}>
+          {peakPair ? peakPair.label : t(lang, 'Broaden filters', 'Élargir le filtre')}
         </div>
       </div>
 
-      <div className="p-4">
-        <div className="text-xs font-medium text-slate-500">
-          {t(lang, 'Mean Discrimination & Staffing Bias', 'Discrimination et préjugés moy.')}
+      <div className="p-3 sm:p-4 border-r border-[#d3e1ed] min-w-0">
+        <div className="text-[11px] sm:text-xs font-semibold text-[#486174] leading-snug">
+          {t(lang, 'Discrimination and hiring bias', 'Discrimination et biais en dotation')}
         </div>
-        <div className="mt-1 flex items-baseline gap-3">
-          <span className="font-mono text-2xl font-semibold text-[#B91C1C] tabular-nums">
+        <div className="mt-1 flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
+          <span className="text-xl sm:text-2xl font-bold text-[#9c3442] tabular-nums">
             {avgQ65 !== null ? `${avgQ65.toFixed(1)}%` : '—'}
           </span>
-          <span className="text-xs text-slate-500 font-mono tabular-nums">
-            Q65 · {avgSta14a !== null ? `${avgSta14a.toFixed(1)}% STA_14A` : 'SNPS n/a'}
+          <span className="text-[11px] sm:text-xs text-[#486174] tabular-nums">
+            {avgSta14a !== null
+              ? `${avgSta14a.toFixed(1)}% ${t(lang, 'hiring', 'dotation')}`
+              : t(lang, 'n/a', 's.o.')}
           </span>
         </div>
-        <div className="mt-1 text-xs text-slate-500">
+        <div className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-[#486174] truncate">
           {t(
             lang,
-            `PSES 2024 (${q65Vals.length} orgs) · SNPS 2025 (${sta14aVals.length} orgs)`,
-            `SAFF 2024 (${q65Vals.length} org.) · SDIP 2025 (${sta14aVals.length} org.)`
+            `2024 Survey (${q65Vals.length}) · 2025 Hiring (${sta14aVals.length})`,
+            `Sondage 2024 (${q65Vals.length}) · Dotation (${sta14aVals.length})`
           )}
         </div>
       </div>
 
-      <div className="p-4">
-        <div className="text-xs font-medium text-slate-500">
-          {t(lang, 'Automated Barrier Signals', 'Signaux d’obstacles détectés')}
+      <div className="p-3 sm:p-4 min-w-0">
+        <div className="text-[11px] sm:text-xs font-semibold text-[#486174] leading-snug">
+          {t(lang, 'Key barrier signals', 'Signaux d’obstacles relevés')}
         </div>
-        <div className="mt-1 flex items-baseline gap-2">
-          <span className="font-mono text-2xl font-semibold text-[#0F1D2E] tabular-nums">
+        <div className="mt-1 flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
+          <span className="text-xl sm:text-2xl font-bold text-[#173044] tabular-nums">
             {insights.length}
           </span>
-          <span className="text-xs text-slate-600 font-mono tabular-nums">
+          <span className="text-[11px] sm:text-xs text-[#9c3442] font-semibold tabular-nums">
             {criticalCount > 0
-              ? t(lang, `${criticalCount} high-severity`, `${criticalCount} critiques`)
-              : t(lang, 'all reviewed', 'analysés')}
+              ? t(lang, `${criticalCount} high priority`, `${criticalCount} prioritaires`)
+              : t(lang, 'reviewed', 'analysés')}
           </span>
         </div>
-        <div className="mt-1 text-xs text-slate-500">
-          {t(lang, 'Pearson r · z-score outliers · branch spikes', 'Pearson r · anomalies z · pics directions')}
+        <div className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-[#486174] truncate">
+          {t(
+            lang,
+            'Cross-dataset · orgs · branches',
+            'Liens · ministères · directions'
+          )}
         </div>
       </div>
     </section>

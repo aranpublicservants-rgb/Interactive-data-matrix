@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import rawSnapshot from './data/gcEquitySnapshot.json';
 import {
   DashboardFilters,
@@ -8,21 +8,28 @@ import {
   ViewTab,
 } from './types/equity';
 import {
+  AVAILABLE_YEARS,
   buildCorrelationMatrix,
   buildFilteredCsv,
   filterDepartments,
+  generatePlainLanguageConclusions,
   generateSmartInsights,
   getMetricCatalog,
 } from './utils/analytics';
 import { TopBar } from './components/TopBar';
 import { FilterToolbar } from './components/FilterToolbar';
 import { KpiStrip } from './components/KpiStrip';
+import { ConclusionsAtlasView } from './components/ConclusionsAtlasView';
+import { HiddenBiasExplorerView } from './components/HiddenBiasExplorerView';
+import { SpatialObservatory3D } from './components/SpatialObservatory3D';
+import { PredictiveLabView } from './components/PredictiveLabView';
 import { CorrelationMatrixView } from './components/CorrelationMatrixView';
 import { IdentityBarriersView } from './components/IdentityBarriersView';
 import { TimelinesView } from './components/TimelinesView';
 import { BranchesSectorsView } from './components/BranchesSectorsView';
 import { SmartInsightsPanel } from './components/SmartInsightsPanel';
 import { DepartmentDossierModal } from './components/DepartmentDossierModal';
+import { PlainLanguageGuide } from './components/PlainLanguageGuide';
 import { SourcesFooter } from './components/SourcesFooter';
 import { t } from './utils/i18n';
 
@@ -44,13 +51,67 @@ function getInitialLang(): Language {
 
 export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLang);
-  const [activeView, setActiveView] = useState<ViewTab>('matrix');
+  const [activeView, setActiveView] = useState<ViewTab>('conclusions');
   const [filters, setFilters] = useState<DashboardFilters>(INITIAL_FILTERS);
+  const [isPlayingTimeline, setIsPlayingTimeline] = useState<boolean>(false);
   const [selectedPair, setSelectedPair] = useState<{ xId: string; yId: string }>({
     xId: 'snps_sta14a',
     yId: 'pses_q65',
   });
   const [activeDeptId, setActiveDeptId] = useState<string | null>(null);
+  const [guideOpen, setGuideOpen] = useState<boolean>(false);
+  const [textSize, setTextSize] = useState<'standard' | 'large'>('standard');
+  const [highContrast, setHighContrast] = useState<boolean>(false);
+
+  // Sync ARAN accessibility preferences to <html>
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (textSize === 'large') {
+      document.documentElement.dataset.textSize = 'large';
+    } else {
+      delete document.documentElement.dataset.textSize;
+    }
+    if (highContrast) {
+      document.documentElement.dataset.contrast = 'on';
+    } else {
+      delete document.documentElement.dataset.contrast;
+    }
+  }, [textSize, highContrast]);
+
+  // Keep document title, language, and ?lang= query parameter synced for GC Equity GitHub Pages linking
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    document.documentElement.lang = lang;
+    document.title =
+      lang === 'fr'
+        ? 'Carrefour interactif de visualisation des données — Équité-GC'
+        : 'Interactive Data Visualisation Hub — GC Equity';
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('lang') !== lang) {
+        url.searchParams.set('lang', lang);
+        window.history.replaceState({}, '', url.toString());
+      }
+    } catch {
+      // Ignore history errors inside restricted sandboxes
+    }
+  }, [lang]);
+
+  // 4D Timeline playback (cycles smoothly 2017 -> 2025)
+  useEffect(() => {
+    if (!isPlayingTimeline) return;
+    const id = window.setInterval(() => {
+      setFilters((prev) => {
+        const idx = (AVAILABLE_YEARS as readonly number[]).indexOf(prev.year);
+        const nextYr =
+          idx < 0 || idx >= AVAILABLE_YEARS.length - 1
+            ? AVAILABLE_YEARS[0]
+            : AVAILABLE_YEARS[idx + 1];
+        return { ...prev, year: nextYr };
+      });
+    }, 1150);
+    return () => window.clearInterval(id);
+  }, [isPlayingTimeline]);
 
   const sectors = useMemo(
     () => [...new Set(snapshot.departments.map((d) => d.sector))].sort(),
@@ -90,16 +151,31 @@ export default function App() {
     [filteredDepartments, filters, matrix, metrics]
   );
 
+  const conclusions = useMemo(
+    () =>
+      generatePlainLanguageConclusions(
+        snapshot,
+        filteredDepartments,
+        filters,
+        matrix
+      ),
+    [filteredDepartments, filters, matrix]
+  );
+
   const activeDepartment = useMemo(
     () => snapshot.departments.find((d) => d.id === activeDeptId) || null,
     [activeDeptId]
   );
 
   const handleChangeFilters = (next: Partial<DashboardFilters>) => {
+    if (next.year !== undefined) {
+      setIsPlayingTimeline(false);
+    }
     setFilters((prev) => ({ ...prev, ...next }));
   };
 
   const handleResetFilters = () => {
+    setIsPlayingTimeline(false);
     setFilters(INITIAL_FILTERS);
   };
 
@@ -131,12 +207,26 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
+  const isFullWidthStage =
+    activeView === 'spatial' || activeView === 'predictive' || activeView === 'bias';
+  const isDeepDiveView =
+    activeView === 'barriers' || activeView === 'timelines' || activeView === 'branches';
+
   return (
-    <div id="workspace-top" className="min-h-screen flex flex-col bg-[#F6F8FA] text-[#0F1D2E]">
+    <div
+      id="workspace-top"
+      className="min-h-screen flex flex-col bg-[#f1f6f9] text-[#173044] overflow-x-clip"
+    >
       <TopBar
         activeView={activeView}
         onSelectView={setActiveView}
         onExportCsv={handleExportCsv}
+        onToggleLang={() => setLang((prev) => (prev === 'en' ? 'fr' : 'en'))}
+        onOpenGuide={() => setGuideOpen(true)}
+        textSize={textSize}
+        onChangeTextSize={setTextSize}
+        highContrast={highContrast}
+        onToggleHighContrast={() => setHighContrast((v) => !v)}
         lang={lang}
       />
 
@@ -146,12 +236,13 @@ export default function App() {
         lang={lang}
         filteredCount={filteredDepartments.length}
         totalCount={snapshot.departments.length}
+        isPlayingTimeline={isPlayingTimeline}
+        onTogglePlayTimeline={() => setIsPlayingTimeline((p) => !p)}
         onChangeFilters={handleChangeFilters}
         onResetFilters={handleResetFilters}
-        onToggleLang={() => setLang((prev) => (prev === 'en' ? 'fr' : 'en'))}
       />
 
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+      <main className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
         <KpiStrip
           departments={filteredDepartments}
           filters={filters}
@@ -161,31 +252,126 @@ export default function App() {
           lang={lang}
         />
 
+        {isDeepDiveView && (
+          <div
+            role="tablist"
+            aria-label={t(lang, 'Detailed deep dive sections', 'Sections d’analyse détaillée')}
+            className="flex flex-wrap items-center gap-1.5 gc-card p-1.5"
+          >
+            {(
+              [
+                {
+                  id: 'branches',
+                  en: 'Branches to Watch Out For & Sectors',
+                  fr: 'Directions à surveiller et secteurs',
+                },
+                {
+                  id: 'barriers',
+                  en: 'Identity & Intersectional Groups (68+)',
+                  fr: 'Identités et groupes intersectionnels (68+)',
+                },
+                {
+                  id: 'timelines',
+                  en: 'Timelines, Pay & Career Pipelines',
+                  fr: 'Tendances, salaires et filières',
+                },
+              ] as Array<{ id: ViewTab; en: string; fr: string }>
+            ).map((sub) => {
+              const active = activeView === sub.id;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveView(sub.id)}
+                  className={`px-3.5 py-1.5 text-xs font-medium rounded-[0.48rem] transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-[#2D6099] text-white font-semibold'
+                      : 'text-[#2d4d65] hover:text-[#083c6b] hover:bg-[#eaf3fb]'
+                  }`}
+                >
+                  {lang === 'fr' ? sub.fr : sub.en}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {filteredDepartments.length === 0 ? (
-          <section className="bg-white border border-slate-200 rounded-lg p-10 text-center space-y-3">
-            <h2 className="font-display text-base font-bold text-[#0F1D2E]">
+          <section className="gc-card p-10 text-center space-y-3">
+            <h2 className="font-display text-base font-bold text-[#153b59]">
               {t(lang, 'No organizations match your filters', 'Aucune organisation ne correspond à vos filtres')}
             </h2>
-            <p className="text-xs text-slate-600 max-w-md mx-auto">
+            <p className="text-xs text-[#486174] max-w-md mx-auto">
               {t(
                 lang,
-                'Try clearing the search query or broadening the sector and organization size filters to restore cross-dataset correlations.',
-                'Essayez d’effacer la recherche ou d’élargir les filtres de secteur et de taille pour afficher les corrélations.'
+                'Try clearing the search box or choosing a broader sector or organization size to see cross-dataset comparisons.',
+                'Essayez d’effacer la recherche ou d’élargir les filtres de secteur et de taille pour afficher les comparaisons.'
               )}
             </p>
             <button
               type="button"
               onClick={handleResetFilters}
-              className="px-4 py-2 text-xs font-semibold text-white bg-[#0F2942] hover:bg-[#193B5C] rounded-md cursor-pointer"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#245E94] hover:bg-[#153b59] rounded-md cursor-pointer"
             >
               {t(lang, 'Reset all filters', 'Réinitialiser tous les filtres')}
             </button>
           </section>
+        ) : isFullWidthStage ? (
+          <div className="space-y-6">
+            {activeView === 'bias' && (
+              <HiddenBiasExplorerView
+                departments={snapshot.departments}
+                identityGroup={filters.identityGroup}
+                year={filters.year}
+                lang={lang}
+                onOpenDepartment={setActiveDeptId}
+              />
+            )}
+
+            {activeView === 'spatial' && (
+              <SpatialObservatory3D
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                metrics={metrics}
+                filters={filters}
+                lang={lang}
+                isPlayingTimeline={isPlayingTimeline}
+                onTogglePlayTimeline={() => setIsPlayingTimeline((p) => !p)}
+                onOpenDepartment={setActiveDeptId}
+              />
+            )}
+
+            {activeView === 'predictive' && (
+              <PredictiveLabView
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                identityGroup={filters.identityGroup}
+                year={filters.year}
+                lang={lang}
+                onOpenDepartment={setActiveDeptId}
+              />
+            )}
+          </div>
         ) : (
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             <div className="xl:col-span-8 min-w-0">
+              {activeView === 'conclusions' && (
+                <ConclusionsAtlasView
+                  snapshot={snapshot}
+                  departments={filteredDepartments}
+                  conclusions={conclusions}
+                  identityGroup={filters.identityGroup}
+                  lang={lang}
+                  onAction={handleInsightAction}
+                  onOpenDepartment={setActiveDeptId}
+                />
+              )}
+
               {activeView === 'matrix' && (
                 <CorrelationMatrixView
+                  departments={filteredDepartments}
                   metrics={metrics}
                   matrix={matrix}
                   selectedPair={selectedPair}
@@ -198,6 +384,7 @@ export default function App() {
 
               {activeView === 'barriers' && (
                 <IdentityBarriersView
+                  snapshot={snapshot}
                   departments={filteredDepartments}
                   year={filters.year}
                   lang={lang}
@@ -218,6 +405,7 @@ export default function App() {
 
               {activeView === 'branches' && (
                 <BranchesSectorsView
+                  snapshot={snapshot}
                   departments={filteredDepartments}
                   allDepartments={snapshot.departments}
                   identityGroup={filters.identityGroup}
@@ -247,6 +435,12 @@ export default function App() {
         department={activeDepartment}
         lang={lang}
         onClose={() => setActiveDeptId(null)}
+      />
+
+      <PlainLanguageGuide
+        open={guideOpen}
+        lang={lang}
+        onClose={() => setGuideOpen(false)}
       />
     </div>
   );

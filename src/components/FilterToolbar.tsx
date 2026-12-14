@@ -1,7 +1,16 @@
-import { ExternalLink, RotateCcw, Search } from 'lucide-react';
+import { useState } from 'react';
+import {
+  ChevronDown,
+  ChevronUp,
+  Pause,
+  Play,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { DashboardFilters, IdentityGroupKey, Language, SizeBand } from '../types/equity';
 import { AVAILABLE_YEARS } from '../utils/analytics';
-import { IDENTITY_GROUPS, getSectorLabel, t } from '../utils/i18n';
+import { IDENTITY_GROUPS, getGroupLabel, getSectorLabel, t } from '../utils/i18n';
 
 interface FilterToolbarProps {
   filters: DashboardFilters;
@@ -9,16 +18,17 @@ interface FilterToolbarProps {
   lang: Language;
   filteredCount: number;
   totalCount: number;
+  isPlayingTimeline: boolean;
+  onTogglePlayTimeline: () => void;
   onChangeFilters: (next: Partial<DashboardFilters>) => void;
   onResetFilters: () => void;
-  onToggleLang: () => void;
 }
 
 const SIZE_BANDS: Array<{ value: SizeBand; en: string; fr: string }> = [
-  { value: 'All', en: 'All org sizes', fr: 'Toutes tailles' },
-  { value: 'Large (10,000+)', en: 'Large (10,000+)', fr: 'Grandes (10 000+)' },
-  { value: 'Medium (2,000–9,999)', en: 'Medium (2,000–9,999)', fr: 'Moyennes (2 000–9 999)' },
-  { value: 'Small (<2,000)', en: 'Small (<2,000)', fr: 'Petites (<2 000)' },
+  { value: 'All', en: 'All organization sizes', fr: 'Toutes tailles d’organisation' },
+  { value: 'Large (10,000+)', en: 'Large (10,000+ staff)', fr: 'Grandes (10 000+ employés)' },
+  { value: 'Medium (2,000–9,999)', en: 'Medium (2,000–9,999 staff)', fr: 'Moyennes (2 000–9 999)' },
+  { value: 'Small (<2,000)', en: 'Small (under 2,000 staff)', fr: 'Petites (moins de 2 000)' },
 ];
 
 export function FilterToolbar({
@@ -27,10 +37,13 @@ export function FilterToolbar({
   lang,
   filteredCount,
   totalCount,
+  isPlayingTimeline,
+  onTogglePlayTimeline,
   onChangeFilters,
   onResetFilters,
-  onToggleLang,
 }: FilterToolbarProps) {
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
   const hasActiveFilters =
     filters.identityGroup !== 'all' ||
     filters.sector !== 'All' ||
@@ -38,184 +51,236 @@ export function FilterToolbar({
     filters.year !== 2025 ||
     filters.search.trim() !== '';
 
+  const activeGroupShort = getGroupLabel(filters.identityGroup, lang, true);
+
   return (
     <section
       aria-label={t(lang, 'Dataset filters', 'Filtres des jeux de données')}
-      className="bg-white border-b border-slate-200"
+      className="gc-hero-banner"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 space-y-3.5">
-        {/* Top editorial context row */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0F1D2E]">
-              {t(
-                lang,
-                'Federal Public Service Cross-Dataset Barrier Explorer',
-                'Explorateur inter-jeux des obstacles dans la fonction publique fédérale'
-              )}
-            </h1>
-            <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
-              {t(
-                lang,
-                'Correlating TBS representation (2017–2025), PSES 2024 workplace surveys, SNPS 2025 staffing fairness, pay equity, and branch-level gaps.',
-                'Corrélation des données du SCT (2017–2025), du SAFF 2024, du SDIP 2025, de l’équité salariale et des écarts par direction.'
-              )}
-            </p>
+      <div className="max-w-[1260px] mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-3 sm:space-y-4">
+        {/* Authentic ARAN / GC Equity Hero Editorial Block */}
+        <div className="max-w-3xl space-y-1.5">
+          <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] text-[#9c3442]">
+            {t(lang, 'GC Equity · ARAN / RAAR', 'Équité-GC · RAAR / ARAN')}
           </div>
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-[#173044] leading-tight">
+            {t(
+              lang,
+              'Interactive Data Visualisation Hub',
+              'Carrefour interactif de visualisation des données'
+            )}
+          </h1>
+          <p className="text-sm sm:text-[15px] text-[#2d4d65] leading-relaxed">
+            {t(
+              lang,
+              'Compare representation, employee experiences, hiring fairness, accommodations and branch disparities across 20 published federal public service datasets.',
+              'Comparez la représentation, les expériences du personnel, l’équité en dotation, les mesures d’adaptation et les écarts par direction à travers 20 jeux de données fédéraux publiés.'
+            )}
+          </p>
+          <p className="text-xs text-[#486174]">
+            {t(
+              lang,
+              'Independent resource based on published federal data. Not an official Government of Canada website.',
+              'Ressource indépendante fondée sur des données fédérales publiées. Ce site n’est pas un site officiel du gouvernement du Canada.'
+            )}
+          </p>
+        </div>
 
-          <div className="flex items-center gap-4 text-xs text-slate-600 shrink-0">
-            <a
-              href={`https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html?lang=${lang}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 font-medium text-[#0F2942] hover:underline whitespace-nowrap"
-            >
-              <span>{t(lang, 'GC-Equity-Equite-GC Portal', 'Portail Équité-GC')}</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-            <span aria-hidden="true" className="text-slate-300">·</span>
+        {/* Compact mobile filter bar toggle so phone users see page content right away */}
+        <div className="md:hidden flex items-center justify-between gap-2 pt-0.5">
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen((v) => !v)}
+            aria-expanded={mobileFiltersOpen}
+            className="flex-1 min-w-0 flex items-center justify-between gap-2 px-3 py-2 text-xs font-semibold text-[#173044] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded-[0.48rem] cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-1.5 min-w-0 truncate">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#0a5795] shrink-0" aria-hidden="true" />
+              <span className="truncate">
+                {t(lang, 'Filters:', 'Filtres :')} {activeGroupShort} · {filters.year} ·{' '}
+                {filteredCount}/{totalCount}
+              </span>
+            </span>
+            {mobileFiltersOpen ? (
+              <ChevronUp className="w-4 h-4 text-[#0a5795] shrink-0" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-[#0a5795] shrink-0" aria-hidden="true" />
+            )}
+          </button>
+
+          {hasActiveFilters && (
             <button
               type="button"
-              onClick={onToggleLang}
-              className="px-2.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded transition-colors cursor-pointer whitespace-nowrap"
-              aria-label={t(lang, 'Switch language to French', 'Passer en anglais')}
+              onClick={onResetFilters}
+              title={t(lang, 'Reset all filters', 'Réinitialiser tous les filtres')}
+              aria-label={t(lang, 'Reset all filters', 'Réinitialiser tous les filtres')}
+              className="inline-flex items-center justify-center w-9 h-9 text-[#173044] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded-[0.48rem] transition-colors cursor-pointer shrink-0"
             >
-              {lang === 'en' ? 'Français' : 'English'}
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
-          </div>
+          )}
         </div>
 
-        {/* Identity Group segmented selector */}
-        <div className="flex flex-col lg:flex-row lg:items-center gap-3">
-          <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
-            <span className="text-xs font-medium text-slate-500 whitespace-nowrap shrink-0">
-              {t(lang, 'Identity group:', 'Groupe d’identité :')}
-            </span>
-            <div
-              role="group"
-              aria-label={t(lang, 'Identity group filter', 'Filtre par groupe d’identité')}
-              className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-md"
-            >
-              {IDENTITY_GROUPS.map((g) => {
-                const active = filters.identityGroup === g.key;
-                return (
-                  <button
-                    key={g.key}
-                    type="button"
-                    onClick={() => onChangeFilters({ identityGroup: g.key as IdentityGroupKey })}
-                    aria-pressed={active}
-                    className={`px-2.5 py-1.5 text-xs font-medium rounded transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0F2942] ${
-                      active
-                        ? 'bg-white text-[#0F2942] font-semibold shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {lang === 'fr' ? g.shortFr : g.shortEn}
-                  </button>
-                );
-              })}
+        {/* Filter Controls Drawer (collapsible on phone, always visible on tablet/desktop) */}
+        <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} md:block space-y-2.5 sm:space-y-3 pt-1`}>
+          {/* Identity Group segmented selector */}
+          <div className="flex flex-col lg:flex-row lg:items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 overflow-x-auto pb-0.5 max-w-full">
+              <span className="text-xs font-semibold text-[#173044] whitespace-nowrap shrink-0">
+                {t(lang, 'Identity group:', 'Groupe d’identité :')}
+              </span>
+              <div
+                role="group"
+                aria-label={t(lang, 'Identity group filter', 'Filtre par groupe d’identité')}
+                className="inline-flex items-center gap-1 p-1 bg-white border border-[#b9cad8] rounded-[0.48rem]"
+              >
+                {IDENTITY_GROUPS.map((g) => {
+                  const active = filters.identityGroup === g.key;
+                  return (
+                    <button
+                      key={g.key}
+                      type="button"
+                      onClick={() => onChangeFilters({ identityGroup: g.key as IdentityGroupKey })}
+                      aria-pressed={active}
+                      className={`px-2.5 py-1.5 text-xs font-medium rounded-[0.36rem] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                        active
+                          ? 'bg-[#2D6099] text-white font-semibold'
+                          : 'text-[#2d4d65] hover:text-[#083c6b] hover:bg-[#eaf3fb]'
+                      }`}
+                    >
+                      {lang === 'fr' ? g.shortFr : g.shortEn}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Secondary controls row: Sector, Size, Timeline Year, Search, Reset */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center pt-1">
-          <div className="lg:col-span-3">
-            <label htmlFor="filter-sector" className="sr-only">
-              {t(lang, 'Sector or portfolio', 'Secteur ou portefeuille')}
-            </label>
-            <select
-              id="filter-sector"
-              value={filters.sector}
-              onChange={(e) => onChangeFilters({ sector: e.target.value })}
-              className="w-full h-9 px-3 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded-md focus:border-[#0F2942] focus:outline-none"
-            >
-              <option value="All">{getSectorLabel('All', lang)}</option>
-              {sectors.map((s) => (
-                <option key={s} value={s}>
-                  {getSectorLabel(s, lang)}
-                </option>
-              ))}
-            </select>
-          </div>
+          {/* Secondary controls row: Sector, Size, Timeline Year, Search, Reset */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
+            <div className="lg:col-span-3">
+              <label htmlFor="filter-sector" className="sr-only">
+                {t(lang, 'Sector or portfolio', 'Secteur ou portefeuille')}
+              </label>
+              <select
+                id="filter-sector"
+                value={filters.sector}
+                onChange={(e) => onChangeFilters({ sector: e.target.value })}
+                className="w-full h-9 px-3 text-xs font-medium text-[#173044] bg-white border border-[#b9cad8] rounded-[0.48rem] focus:border-[#0a5795]"
+              >
+                <option value="All">{getSectorLabel('All', lang)}</option>
+                {sectors.map((s) => (
+                  <option key={s} value={s}>
+                    {getSectorLabel(s, lang)}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div className="lg:col-span-2">
-            <label htmlFor="filter-size" className="sr-only">
-              {t(lang, 'Organization size', 'Taille de l’organisation')}
-            </label>
-            <select
-              id="filter-size"
-              value={filters.sizeBand}
-              onChange={(e) => onChangeFilters({ sizeBand: e.target.value as SizeBand })}
-              className="w-full h-9 px-3 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded-md focus:border-[#0F2942] focus:outline-none"
-            >
-              {SIZE_BANDS.map((sb) => (
-                <option key={sb.value} value={sb.value}>
-                  {lang === 'fr' ? sb.fr : sb.en}
-                </option>
-              ))}
-            </select>
-          </div>
+            <div className="lg:col-span-2">
+              <label htmlFor="filter-size" className="sr-only">
+                {t(lang, 'Organization size', 'Taille de l’organisation')}
+              </label>
+              <select
+                id="filter-size"
+                value={filters.sizeBand}
+                onChange={(e) => onChangeFilters({ sizeBand: e.target.value as SizeBand })}
+                className="w-full h-9 px-3 text-xs font-medium text-[#173044] bg-white border border-[#b9cad8] rounded-[0.48rem] focus:border-[#0a5795]"
+              >
+                {SIZE_BANDS.map((sb) => (
+                  <option key={sb.value} value={sb.value}>
+                    {lang === 'fr' ? sb.fr : sb.en}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div className="lg:col-span-3 flex items-center gap-2.5 px-3 h-9 border border-slate-300 rounded-md bg-white">
-            <label
-              htmlFor="filter-year"
-              className="text-xs font-medium text-slate-600 whitespace-nowrap shrink-0"
-            >
-              {t(lang, 'Timeline:', 'Année :')}
-            </label>
-            <input
-              id="filter-year"
-              type="range"
-              min={AVAILABLE_YEARS[0]}
-              max={AVAILABLE_YEARS[AVAILABLE_YEARS.length - 1]}
-              step={1}
-              value={filters.year}
-              onChange={(e) => onChangeFilters({ year: Number(e.target.value) })}
-              className="w-full accent-[#0F2942] cursor-pointer"
-            />
-            <span className="font-mono text-xs font-semibold text-[#0F2942] tabular-nums shrink-0">
-              {filters.year}
-            </span>
-          </div>
-
-          <div className="lg:col-span-3 relative">
-            <label htmlFor="filter-search" className="sr-only">
-              {t(lang, 'Search departments or branches', 'Rechercher ministères ou directions')}
-            </label>
-            <Search
-              className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              id="filter-search"
-              type="search"
-              value={filters.search}
-              onChange={(e) => onChangeFilters({ search: e.target.value })}
-              placeholder={t(
-                lang,
-                'Filter department, acronym, or branch…',
-                'Filtrer ministère, sigle ou direction…'
-              )}
-              className="w-full h-9 pl-8 pr-3 text-xs text-slate-800 bg-white border border-slate-300 rounded-md placeholder:text-slate-400 focus:border-[#0F2942] focus:outline-none"
-            />
-          </div>
-
-          <div className="lg:col-span-1 flex items-center justify-between lg:justify-end gap-2">
-            <span className="text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap">
-              {filteredCount}/{totalCount}
-            </span>
-            {hasActiveFilters && (
+            <div className="lg:col-span-3 flex items-center gap-2 px-2.5 h-9 border border-[#b9cad8] rounded-[0.48rem] bg-white">
               <button
                 type="button"
-                onClick={onResetFilters}
-                title={t(lang, 'Reset all filters', 'Réinitialiser tous les filtres')}
-                aria-label={t(lang, 'Reset all filters', 'Réinitialiser tous les filtres')}
-                className="inline-flex items-center justify-center w-8 h-8 text-slate-600 hover:text-[#0F2942] hover:bg-slate-100 rounded-md transition-colors cursor-pointer"
+                onClick={onTogglePlayTimeline}
+                title={
+                  isPlayingTimeline
+                    ? t(lang, 'Pause timeline playback', 'Mettre en pause')
+                    : t(lang, 'Play 2017–2025 timeline animation', 'Animer 2017–2025')
+                }
+                aria-label={
+                  isPlayingTimeline
+                    ? t(lang, 'Pause timeline playback', 'Mettre en pause')
+                    : t(lang, 'Play 2017–2025 timeline animation', 'Animer 2017–2025')
+                }
+                className={`inline-flex items-center justify-center w-6 h-6 rounded shrink-0 cursor-pointer transition-colors ${
+                  isPlayingTimeline
+                    ? 'bg-[#B23844] text-white'
+                    : 'bg-[#eaf3fb] text-[#0a5795] hover:bg-[#d3e1ed]'
+                }`}
               >
-                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                {isPlayingTimeline ? (
+                  <Pause className="w-3 h-3" aria-hidden="true" />
+                ) : (
+                  <Play className="w-3 h-3" aria-hidden="true" />
+                )}
               </button>
-            )}
+              <label
+                htmlFor="filter-year"
+                className="text-xs font-medium text-[#486174] whitespace-nowrap shrink-0"
+              >
+                {t(lang, 'Year:', 'An :')}
+              </label>
+              <input
+                id="filter-year"
+                type="range"
+                min={AVAILABLE_YEARS[0]}
+                max={AVAILABLE_YEARS[AVAILABLE_YEARS.length - 1]}
+                step={1}
+                value={filters.year}
+                onChange={(e) => onChangeFilters({ year: Number(e.target.value) })}
+                className="w-full accent-[#2D6099] cursor-pointer"
+              />
+              <span className="text-xs font-bold text-[#173044] tabular-nums shrink-0">
+                {filters.year}
+              </span>
+            </div>
+
+            <div className="lg:col-span-3 relative">
+              <label htmlFor="filter-search" className="sr-only">
+                {t(lang, 'Search departments or branches', 'Rechercher ministères ou directions')}
+              </label>
+              <Search
+                className="w-3.5 h-3.5 text-[#486174] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                id="filter-search"
+                type="search"
+                value={filters.search}
+                onChange={(e) => onChangeFilters({ search: e.target.value })}
+                placeholder={t(
+                  lang,
+                  'Filter department or branch…',
+                  'Filtrer ministère ou direction…'
+                )}
+                className="w-full h-9 pl-8 pr-3 text-xs text-[#173044] bg-white border border-[#b9cad8] rounded-[0.48rem] placeholder:text-[#486174]/80 focus:border-[#0a5795]"
+              />
+            </div>
+
+            <div className="lg:col-span-1 flex items-center justify-between lg:justify-end gap-2">
+              <span className="text-xs text-[#173044] font-semibold tabular-nums whitespace-nowrap">
+                {filteredCount}/{totalCount}
+              </span>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={onResetFilters}
+                  title={t(lang, 'Reset all filters', 'Réinitialiser tous les filtres')}
+                  aria-label={t(lang, 'Reset all filters', 'Réinitialiser tous les filtres')}
+                  className="inline-flex items-center justify-center w-8 h-8 text-[#173044] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded-[0.48rem] transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

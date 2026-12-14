@@ -11,6 +11,7 @@ import {
   computeZScores,
   extractDepartmentMetric,
   filterDepartments,
+  generatePlainLanguageConclusions,
   generateSmartInsights,
   getMetricCatalog,
 } from './analytics';
@@ -43,32 +44,46 @@ test('computeZScores identifies statistical outliers accurately', () => {
   assert.ok(res.zScores[5] > 1.9, `expected outlier z > 1.9, got ${res.zScores[5]}`);
 });
 
-test('live snapshot loads all 75 departments and builds valid cross-dataset correlation matrix', () => {
+test('live snapshot loads all 75 departments, 20 dataset domains, and builds valid cross-dataset correlation matrix', () => {
   assert.ok(snapshot.departments.length >= 70);
+  assert.ok((snapshot.datasetCatalogue?.length ?? 0) >= 18, 'expected >= 18 catalogued datasets');
+  assert.ok((snapshot.disabilityTypes?.length ?? 0) >= 12);
+  assert.ok((snapshot.reasonsNotFiling?.length ?? 0) >= 10);
+  assert.ok((snapshot.recourseSummary?.totalCases ?? 0) >= 150);
+  assert.ok((snapshot.hazardOccurrences?.timeline.length ?? 0) >= 4);
+
   const metrics = getMetricCatalog('all', 2025);
+  assert.ok(metrics.length >= 14, 'expected expanded metric catalog with CTA, DTA, Plans, and FOL');
   const matrix = buildCorrelationMatrix(snapshot.departments, metrics, 'all', 2025);
 
-  // Discrimination Q65 vs Harassment Q58 should have strong positive correlation across federal departments
   const discHar = matrix['pses_q65__pses_q58'];
   assert.ok(discHar && discHar.r !== null, 'expected valid r for Q65 vs Q58');
   assert.ok(discHar.r! > 0.5, `expected strong positive r > 0.5 for Q65 vs Q58, got ${discHar.r}`);
   assert.ok(discHar.n >= 50, `expected n >= 50, got ${discHar.n}`);
 
-  // Staffing Bias STA_14A vs Discrimination Q65 should have valid cross-dataset pairing
   const biasDisc = matrix['snps_sta14a__pses_q65'];
   assert.ok(biasDisc && biasDisc.r !== null && biasDisc.n >= 35);
+
+  // Verify Call to Action and Duty to Accommodate cross-dataset cells populate with real n
+  const ctaChg = matrix['cta_actions__cta_rep_chg'];
+  assert.ok(ctaChg && ctaChg.n >= 40, `expected >= 40 CTA paired orgs, got ${ctaChg?.n}`);
+  const dtaDisc = matrix['dta_sat_gap__pses_q65'];
+  assert.ok(dtaDisc && dtaDisc.n >= 40, `expected >= 40 DTA paired orgs, got ${dtaDisc?.n}`);
 });
 
-test('extractDepartmentMetric respects identity group and timeline year', () => {
+test('extractDepartmentMetric respects identity group, timeline year, and new dataset families', () => {
   const hc = snapshot.departments.find((d) => d.name === 'Health Canada');
   assert.ok(hc, 'Health Canada must exist in snapshot');
   assert.equal(extractDepartmentMetric(hc, 'pses_q65', 'all', 2025), 9);
   assert.equal(extractDepartmentMetric(hc, 'pses_q65', 'pwd', 2025), 20);
   assert.equal(extractDepartmentMetric(hc, 'pses_q65', 'black', 2025), 14);
   assert.equal(extractDepartmentMetric(hc, 'pses_q65', 'all', 2022), 7);
+  assert.ok(extractDepartmentMetric(hc, 'cta_actions', 'all', 2025) !== null);
+  assert.ok(extractDepartmentMetric(hc, 'plan_targets', 'all', 2025) !== null);
+  assert.ok(extractDepartmentMetric(hc, 'dta_sat_gap', 'rac', 2025) !== null);
 });
 
-test('identity barrier table, sector rollups, smart insights, and CSV export run cleanly', () => {
+test('identity barrier table, sector rollups, smart insights, plain-language conclusions, and CSV export run cleanly', () => {
   const filters: DashboardFilters = {
     identityGroup: 'pwd',
     sector: 'All',
@@ -80,6 +95,7 @@ test('identity barrier table, sector rollups, smart insights, and CSV export run
   const metrics = getMetricCatalog(filters.identityGroup, filters.year);
   const matrix = buildCorrelationMatrix(filtered, metrics, filters.identityGroup, filters.year);
   const insights = generateSmartInsights(snapshot, filtered, filters, matrix, metrics);
+  const conclusions = generatePlainLanguageConclusions(snapshot, filtered, filters, matrix);
 
   assert.ok(insights.length >= 4, `expected at least 4 smart insights, got ${insights.length}`);
   assert.ok(insights.some((i) => i.category === 'correlation'));
@@ -90,6 +106,17 @@ test('identity barrier table, sector rollups, smart insights, and CSV export run
   assert.ok(insights.some((i) => i.category === 'anomaly'));
   assert.ok(insights.some((i) => i.category === 'branch'));
 
+  assert.equal(conclusions.length, 12, 'expected 12 numbered plain-language conclusions');
+  for (let i = 0; i < conclusions.length; i++) {
+    assert.equal(conclusions[i].number, i + 1);
+    assert.ok(conclusions[i].title.length > 15);
+    assert.ok(conclusions[i].whatItShows.length > 30);
+    assert.ok(conclusions[i].whyItMatters.length > 20);
+    assert.ok((conclusions[i].rootCause?.length ?? 0) > 20);
+    assert.ok((conclusions[i].forecast2030?.length ?? 0) > 20);
+    assert.ok((conclusions[i].whatWorks?.length ?? 0) > 20);
+  }
+
   const table = buildIdentityBarrierTable(filtered, 'pses_q65', 2025);
   assert.equal(table.length, filtered.length);
   assert.ok(table.some((r) => r.gaps.pwd !== null && r.gaps.pwd > 5));
@@ -99,4 +126,5 @@ test('identity barrier table, sector rollups, smart insights, and CSV export run
 
   const csv = buildFilteredCsv(filtered.slice(0, 5), 'pwd', 2025);
   assert.equal(csv.split('\n').length, 6);
+  assert.ok(csv.includes('CTA_Actions_Count'));
 });
