@@ -51,7 +51,7 @@ function getInitialLang(): Language {
 
 export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLang);
-  const [activeView, setActiveView] = useState<ViewTab>('conclusions');
+  const [activeView, setActiveView] = useState<ViewTab>('matrix');
   const [filters, setFilters] = useState<DashboardFilters>(INITIAL_FILTERS);
   const [isPlayingTimeline, setIsPlayingTimeline] = useState<boolean>(false);
   const [selectedPair, setSelectedPair] = useState<{ xId: string; yId: string }>({
@@ -243,6 +243,9 @@ export default function App() {
       />
 
       <main className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
+        <p className="border-s-[3px] border-[#B23844] ps-3 text-sm leading-relaxed text-[#486174]">
+          {t(lang, 'Correlations compare organizations. They do not show that one measure caused another. The scenario tools show what might happen under the assumptions you select, not a prediction of actual results.', 'Les corrélations comparent les organismes. Elles ne montrent pas qu’une mesure en cause une autre. Les outils de scénarios illustrent ce qui pourrait se produire selon les hypothèses choisies, sans prédire les résultats réels.')}
+        </p>
         <KpiStrip
           departments={filteredDepartments}
           filters={filters}

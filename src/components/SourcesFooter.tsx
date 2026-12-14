@@ -23,8 +23,8 @@ export function SourcesFooter({ snapshot, lang }: SourcesFooterProps) {
             <p className="leading-relaxed text-[#2d4d65]">
               {t(
                 lang,
-                'Built as an interactive visual companion for GC Equity (GC-Equity-Equite-GC) and the Anti-Racism Ambassadors Network (ARAN). Figures are drawn directly from 20 published federal datasets covering workforce representation (2017–2025), Public Service Employee Surveys (2019–2024), 68 intersectional groups, 15 disability types, workplace accommodations, the 2025 Hiring Fairness Survey, salary bands, Call to Action reports, 2026–27 Departmental Plans, 2SLGBTQIA+ experience, official languages, student hiring, harassment prevention, recourse tribunals, and 1,297 branch comparisons.',
-                'Conçu comme compagnon visuel interactif pour Équité-GC (GC-Equity-Equite-GC) et le Réseau des ambassadeurs antiracisme (RAAR). Chaque chiffre provient directement des 20 jeux de données fédéraux publiés sur Équité-GC.'
+                'A companion to GC Equity and the Anti-Racism Ambassadors Network. It brings together published federal results on representation, staffing, pay and workplace experience. Comparisons describe the available data and do not establish causes.',
+                'Un outil complémentaire à Équité-GC et au Réseau des ambassadeurs de l’antiracisme. Il réunit des résultats fédéraux sur la représentation, la dotation, la rémunération et le vécu au travail. Les comparaisons décrivent les données disponibles sans établir de liens de cause à effet.'
               )}
             </p>
           </div>
@@ -57,7 +57,7 @@ export function SourcesFooter({ snapshot, lang }: SourcesFooterProps) {
               </a>
             </div>
             <div className="text-[11px] text-[#486174] tabular-nums">
-              {snapshot.datasetCatalogue?.length || 20} {t(lang, 'datasets', 'jeux')} ·{' '}
+              {snapshot.datasetCatalogue?.length ?? 0} {t(lang, 'datasets', 'jeux')} ·{' '}
               {snapshot.meta.departmentCount} {t(lang, 'organizations', 'organisations')} ·{' '}
               {snapshot.meta.departmentsWithPses} {t(lang, 'employee surveys', 'sondages employés')} ·{' '}
               {snapshot.meta.departmentsWithSnps} {t(lang, 'hiring surveys', 'sondages dotation')} ·{' '}

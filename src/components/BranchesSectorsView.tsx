@@ -141,29 +141,6 @@ export function BranchesSectorsView({
 
   const maxSectorDisc = Math.max(1, ...sectorRollups.map((s) => s.avgDiscriminationQ65 ?? 0));
   const reasonsNotFiling = snapshot.reasonsNotFiling || [];
-  const hazard = snapshot.hazardOccurrences;
-  const recourse = snapshot.recourseSummary;
-
-  const claims2425 = useMemo(() => {
-    const workplaceRows = new Set([
-      'Heyder–Beattie class action',
-      'Claims labelled as publication-exempt',
-      'Grievance settlements and payments under Board decisions',
-      'Employment, wrongful dismissal and labour relations',
-      'Phoenix pay-system compensation',
-      'Other human rights claims',
-      'External investigation contract values, research sample',
-    ]);
-    return (recourse?.costs || [])
-      .filter(
-        (c) =>
-          workplaceRows.has(c.typeEn) &&
-          (c.fiscalYear === '2024-25' || c.typeEn.includes('External investigation'))
-      )
-      .sort((a, b) => b.amountCad - a.amountCad)
-      .slice(0, 6);
-  }, [recourse]);
-
   return (
     <div className="space-y-6">
       {/* Section 1: Expanded Branches to Watch Out For Watchlist */}
@@ -580,7 +557,10 @@ export function BranchesSectorsView({
                     : notFileGroup === 'lgbt'
                     ? r.lgbtPct
                     : r.transPct;
-                const pct = val ?? 0;
+                if (val == null) {
+                  return <p key={r.code}>{lang === 'fr' ? r.reasonFr : r.reasonEn}: {t(lang, 'Not published', 'Non publié')}</p>;
+                }
+                const pct = val;
                 return (
                   <div key={r.code} className="space-y-1 text-xs">
                     <div className="flex items-start justify-between gap-2">
@@ -603,88 +583,16 @@ export function BranchesSectorsView({
           </section>
         )}
 
-        <section className="gc-card overflow-hidden flex flex-col">
-          <div className="p-4 border-b border-[#d3e1ed]">
-            <h3 className="font-display text-base font-bold text-[#173044]">
-              {t(lang, 'Reported Workplace Incidents, Tribunals & Taxpayer Costs', 'Incidents déclarés, tribunaux et coûts publics')}
-            </h3>
-            <p className="mt-0.5 text-xs text-[#486174]">
-              {t(
-                lang,
-                'Plain-language conclusion: Official harassment and violence reports rose 51% from 2021 to 2024, while accommodation and harassment disputes dominate tribunal decisions and taxpayer settlements.',
-                'Conclusion simple : Les incidents officiels ont bondi de 51 % (2021–2024), et les mesures d’adaptation ainsi que le harcèlement dominent les recours et règlements.'
-              )}
-            </p>
-          </div>
-          <div className="p-4 space-y-5 flex-1">
-            {hazard && (
-              <div className="space-y-2">
-                <div className="text-[11px] font-semibold text-[#173044] uppercase tracking-wide">
-                  {t(lang, 'Reported Federal Harassment & Violence Incidents (2021–2024)', 'Incidents fédéraux déclarés (2021–2024)')}
-                </div>
-                <div className="grid grid-cols-4 gap-2 text-center">
-                  {hazard.timeline.map((row) => {
-                    const maxOcc = Math.max(...hazard.timeline.map((x) => x.totalOccurrences ?? 0), 1);
-                    const hPct = Math.round(((row.totalOccurrences ?? 0) / maxOcc) * 100);
-                    return (
-                      <div key={row.year} className="border border-[#d3e1ed] rounded-md p-2 flex flex-col items-center justify-end bg-[#f1f6f9]/60">
-                        <span className="font-mono text-xs font-bold text-[#173044] tabular-nums">
-                          {row.totalOccurrences?.toLocaleString()}
-                        </span>
-                        <div className="w-full h-14 flex items-end justify-center my-1">
-                          <div className="w-7 bg-[#2D6099] rounded-t-xs" style={{ height: `${hPct}%` }} />
-                        </div>
-                        <span className="font-mono text-[10px] text-[#486174]">{row.year}</span>
-                        <span className="font-mono text-[10px] text-[#9c3442]">
-                          {row.discriminationLinked} {t(lang, 'linked to bias', 'liés à un motif')}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-                <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#486174] pt-1">
-                  <span className="font-semibold text-[#173044]">{t(lang, '2024 discrimination grounds:', 'Motifs 2024 :')}</span>
-                  {hazard.grounds2024.map((g) => (
-                    <span key={g.groundEn} className="font-mono">
-                      {lang === 'fr' ? g.groundFr : g.groundEn}: <strong>{g.count}</strong>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {recourse && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#d3e1ed] text-xs">
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-semibold text-[#173044]">
-                    {t(lang, `Top Issues in ${recourse.totalCases} Legal Decisions`, `Motifs clés (${recourse.totalCases} décisions)`)}
-                  </div>
-                  {recourse.byIssue.slice(0, 6).map((iss) => (
-                    <div key={iss.issue} className="flex items-center justify-between">
-                      <span className="capitalize text-[#173044]">{iss.issue.replace(/-/g, ' ')}</span>
-                      <span className="font-mono font-bold text-[#173044] tabular-nums">{iss.count}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-semibold text-[#173044]">
-                    {t(lang, 'Public Accounts Workplace Claims (2024–25)', 'Réclamations publiques (2024–25)')}
-                  </div>
-                  {claims2425.map((c) => (
-                    <div key={c.typeEn} className="flex items-center justify-between gap-2">
-                      <span className="truncate text-[#173044]" title={lang === 'fr' ? c.typeFr : c.typeEn}>
-                        {lang === 'fr' ? c.typeFr : c.typeEn}
-                      </span>
-                      <span className="font-mono font-bold text-[#9c3442] tabular-nums shrink-0">
-                        ${(c.amountCad / 1_000_000).toFixed(1)}M
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+        <section className="gc-card p-4">
+          <h3 className="font-display text-base font-semibold text-[#173044]">
+            {t(lang, 'Workplace recourse resources', 'Ressources sur les recours au travail')}
+          </h3>
+          <p className="mt-2 text-sm text-[#486174]">
+            {t(lang, 'Employee survey responses are separate from formal complaints and decisions.', 'Les réponses au sondage sont distinctes des plaintes officielles et des décisions.')}
+          </p>
+          <a className="mt-2 inline-block underline" href={`https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/?lang=${lang}`}>
+            {t(lang, 'Explore recourse options', 'Explorer les options de recours')}
+          </a>
         </section>
       </div>
     </div>

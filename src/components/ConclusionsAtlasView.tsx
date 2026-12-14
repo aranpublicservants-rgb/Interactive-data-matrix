@@ -317,7 +317,7 @@ export function ConclusionsAtlasView({
               {t(
                 lang,
                 'Plain-Language Conclusions Across All 20 Federal Datasets',
-                'Conclusions en langage clair sur les 20 jeux de données fédéraux'
+                'Conclusions en langage clair sur les jeux de données fédéraux'
               )}
             </h2>
             <p className="mt-1 text-xs text-[#486174] max-w-2xl">
