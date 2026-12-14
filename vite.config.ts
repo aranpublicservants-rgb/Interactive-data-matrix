@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/Interactive-data-matrix/',
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
