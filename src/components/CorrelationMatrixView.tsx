@@ -688,22 +688,22 @@ export function CorrelationMatrixView({
       </section>
 
       {/* Synchronized Scatter & Plain-Language Drill-Down */}
-      <section className="gc-card overflow-hidden">
+      <section className="gc-card overflow-hidden" aria-labelledby="matrix-selected-pair-title">
         <div className="p-4 sm:p-5 border-b border-[#d8e6f1] space-y-2.5 bg-[#f7fafd]/70">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="min-w-0 flex-1">
+          <div className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between xl:gap-4">
+            <div className="w-full min-w-0 xl:w-auto xl:flex-1">
               <div className="text-xs font-medium text-[#486174]">
                 {t(lang, 'Selected Pair Drill-Down', 'Analyse détaillée de la paire sélectionnée')} ·{' '}
                 {FAMILY_LABELS[xMetric.family][lang]} × {FAMILY_LABELS[yMetric.family][lang]}
               </div>
-              <h3 className="mt-0.5 font-display text-base font-bold text-[#153b59]">
+              <h3 id="matrix-selected-pair-title" className="mt-0.5 break-words font-display text-base font-bold leading-snug text-[#153b59]">
                 {lang === 'fr'
                   ? `${xMetric.labelFr} c. ${yMetric.labelFr}`
                   : `${xMetric.label} vs. ${yMetric.label}`}
               </h3>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono tabular-nums text-[#35536b]">
+            <div className="flex w-full min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono tabular-nums text-[#35536b] xl:w-auto xl:max-w-[48%] xl:justify-end">
               <div>
                 <span className="font-sans text-[#486174]">{t(lang, 'Link strength:', 'Lien :')} </span>
                 <span className="font-semibold text-[#153b59]">
