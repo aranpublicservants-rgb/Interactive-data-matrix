@@ -59,9 +59,9 @@ const KEY_TERMS: Array<{
     termEn: 'Workplace Accommodation Satisfaction Gap',
     termFr: 'Écart de satisfaction en mesures d’adaptation',
     meaningEn:
-      'Question 87 measures satisfaction with accommodation measures that were implemented. The Matrix comparison is under review.',
+      'Question 87 measures satisfaction with accommodation measures that were implemented. See the separate Workplace accommodation view for verified results.',
     meaningFr:
-      'La question 87 mesure la satisfaction à l’égard des mesures d’adaptation mises en place. La comparaison de la matrice est en cours de vérification.',
+      'La question 87 mesure la satisfaction à l’égard des mesures d’adaptation mises en place. Consultez les résultats vérifiés dans la vue Adaptation au travail.',
   },
   {
     termEn: 'Branch Gap (Hidden Hotspot)',
