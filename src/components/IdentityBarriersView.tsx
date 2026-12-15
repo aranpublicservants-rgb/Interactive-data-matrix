@@ -602,11 +602,14 @@ export function IdentityBarriersView({
                   <p className="mt-0.5 text-xs text-[#486174]">
                     {t(
                       lang,
-                      'This shows who reported requesting an accommodation. The satisfaction comparison is under review.',
-                      'Ces résultats portent sur les demandes déclarées. La comparaison de la satisfaction est en cours de vérification.'
+                      'This shows who reported requesting an accommodation. The separate satisfaction question appears in the Workplace accommodation view.',
+                      'Ces résultats portent sur les demandes déclarées. La question distincte sur la satisfaction se trouve dans la vue Adaptation au travail.'
                     )}
                   </p>
                 </div>
+                <a className="text-xs underline text-[#245E94]" href={`?lang=${lang}&view=accommodation`}>
+                  {t(lang, 'View satisfaction results', 'Voir les résultats sur la satisfaction')}
+                </a>
                 <div className="space-y-2.5">
                   {dtaSummary.map((row) => (
                     <div key={row.groupEn} className="space-y-1 text-xs">
