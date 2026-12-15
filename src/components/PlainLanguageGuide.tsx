@@ -59,9 +59,9 @@ const KEY_TERMS: Array<{
     termEn: 'Workplace Accommodation Satisfaction Gap',
     termFr: 'Écart de satisfaction en mesures d’adaptation',
     meaningEn:
-      'The difference in satisfaction with how a department handled workplace accommodation requests (such as ergonomic equipment, flexible schedules, or disability supports). A negative number means equity-group staff are less satisfied than coworkers.',
+      'Question 87 measures satisfaction with accommodation measures that were implemented. The Matrix comparison is under review.',
     meaningFr:
-      'La différence de satisfaction concernant le traitement des demandes d’adaptation au travail. Un nombre négatif indique une satisfaction moindre que chez les collègues.',
+      'La question 87 mesure la satisfaction à l’égard des mesures d’adaptation mises en place. La comparaison de la matrice est en cours de vérification.',
   },
   {
     termEn: 'Branch Gap (Hidden Hotspot)',

@@ -482,8 +482,8 @@ export function PredictiveLabView({
               <p className="text-[11px] text-[#486174] leading-snug">
                 {t(
                   lang,
-                  'Fast-track approvals and portable accessibility passports to close the 19-point satisfaction gap.',
-                  'Approbations accélérées et passeport d’accessibilité pour combler l’écart de satisfaction de 19 points.'
+                  'Model faster approvals and portable accessibility passports. This is a scenario assumption.',
+                  'Modélisez des approbations plus rapides et un passeport d’accessibilité transférable. Il s’agit d’une hypothèse.'
                 )}
               </p>
             </div>
@@ -1072,8 +1072,8 @@ export function PredictiveLabView({
           <p className="mt-0.5 text-xs text-[#486174] max-w-3xl">
             {t(
               lang,
-              'Counts how many of the 6 independent federal warning indicators are elevated inside each organization right now, plus projected 2030 discrimination if current 2019–2024 trends continue unchanged. Click any row to open its full profile.',
-              'Compte combien des 6 signaux d’alerte fédéraux indépendants sont élevés dans chaque organisation et projette la discrimination en 2030 si rien ne change.'
+              'Counts how many of the five selected indicators are elevated inside each organization right now, plus projected 2030 discrimination if current 2019–2024 trends continue unchanged. Click any row to open its full profile.',
+              'Compte combien des cinq indicateurs sélectionnés sont élevés dans chaque organisation et projette la discrimination en 2030 si rien ne change.'
             )}
           </p>
         </div>
@@ -1088,7 +1088,7 @@ export function PredictiveLabView({
                 <th className="text-right py-2.5 px-2.5 font-semibold">{t(lang, 'Hiring Bias', 'Préjugés embauche')}</th>
                 <th className="text-right py-2.5 px-2.5 font-semibold">{t(lang, 'Safe Complaints', 'Plaintes sûres')}</th>
                 <th className="text-right py-2.5 px-2.5 font-semibold">{t(lang, 'Worst Branch Gap', 'Pire écart dir.')}</th>
-                <th className="text-right py-2.5 px-2.5 font-semibold">{t(lang, 'Accommodation Gap', 'Écart adaptation')}</th>
+                <th className="text-right py-2.5 px-2.5 font-semibold">{t(lang, 'Accommodation comparison on hold', 'Comparaison sur l’adaptation suspendue')}</th>
                 <th className="text-right py-2.5 px-4 font-semibold">{t(lang, '2030 Est. Discr.', 'Est. 2030 Discr.')}</th>
               </tr>
             </thead>
@@ -1153,7 +1153,7 @@ export function PredictiveLabView({
                       row.flags.steepAccommodationGap ? 'text-[#9c3442] font-bold' : 'text-[#173044]'
                     }`}
                   >
-                    {row.values.dtaGap !== null ? `${row.values.dtaGap} pts` : '—'}
+                    {t(lang, 'Under review', 'En cours de vérification')}
                   </td>
                   <td className="py-2.5 px-4 text-right font-semibold text-[#173044]">
                     {row.projected2030Q65 !== null ? `${row.projected2030Q65}%` : '—'}

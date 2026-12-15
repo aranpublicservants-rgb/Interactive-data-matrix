@@ -283,24 +283,9 @@ export function DepartmentDossierModal({
                   </div>
                 )}
                 {department.dta2024 && (
-                  <div className="border border-[#d3e1ed] bg-[#f1f6f9] rounded-md p-3 space-y-1">
-                    <div className="text-[#486174] font-medium">
-                      {t(lang, 'Workplace Accommodation Satisfaction', 'Satisfaction envers les mesures d’adaptation')}
-                    </div>
-                    <div className="font-mono text-sm font-semibold text-[#173044]">
-                      {t(lang, 'Racialized', 'Racisés')}: {department.dta2024.rac?.satisfiedQ85 ?? '—'}%{' '}
-                      {t(lang, 'vs.', 'c.')} {t(lang, 'Non-racialized', 'Non-racisés')}: {department.dta2024.nonRac?.satisfiedQ85 ?? '—'}%
-                    </div>
-                    {department.dta2024.racSatGapPP != null && (
-                      <div className={`font-mono text-[11px] ${department.dta2024.racSatGapPP < -5 ? 'text-[#9c3442] font-semibold' : 'text-[#2d4d65]'}`}>
-                        {t(lang, 'Gap:', 'Écart :')} {department.dta2024.racSatGapPP > 0 ? '+' : ''}
-                        {department.dta2024.racSatGapPP} {t(lang, 'percentage points', 'points de pourcentage')}
-                        {department.dta2024.black?.satisfiedQ85 != null
-                          ? ` · ${t(lang, 'Black employees:', 'Employés noirs :')} ${department.dta2024.black.satisfiedQ85}%`
-                          : ''}
-                      </div>
-                    )}
-                  </div>
+                  <p className="text-[#486174]">
+                    {t(lang, 'Workplace accommodation satisfaction comparison under review.', 'Comparaison de la satisfaction envers les mesures d’adaptation en cours de vérification.')}
+                  </p>
                 )}
                 {(department.fol2024 || department.pride2024) && (
                   <div className="border border-[#d3e1ed] bg-[#f1f6f9] rounded-md p-3 space-y-1">

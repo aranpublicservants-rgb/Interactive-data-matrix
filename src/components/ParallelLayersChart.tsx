@@ -20,7 +20,6 @@ const AXES = [
   { id: 'snps_sta14a', en: 'Hiring Bias', fr: 'Préj. dot.', unit: '%', higherIsBarrier: true },
   { id: 'pses_q65', en: 'Discrimination', fr: 'Discrimination', unit: '%', higherIsBarrier: true },
   { id: 'pses_q42', en: 'Safe Complaints', fr: 'Recours sûrs', unit: '%', higherIsBarrier: false },
-  { id: 'dta_sat_gap', en: 'Accomm. Gap', fr: 'Écart adapt.', unit: ' pts', higherIsBarrier: false },
   { id: 'branch_max_gap', en: 'Branch Peak', fr: 'Pic direction', unit: ' pts', higherIsBarrier: true },
 ] as const;
 
@@ -87,8 +86,8 @@ export function ParallelLayersChart({
         <p className="text-slate-600 max-w-2xl">
           {t(
             lang,
-            `Each ribbon traces one federal organization simultaneously across 6 separate equity layers for ${getGroupLabel(filters.identityGroup, 'en')} (${filters.year}). Hover any ribbon to trace its full profile, or click to open its dossier.`,
-            `Chaque ruban suit une organisation fédérale à travers 6 couches d’équité pour ${getGroupLabel(filters.identityGroup, 'fr')} (${filters.year}).`
+            `Each ribbon traces one federal organization simultaneously across five measures for ${getGroupLabel(filters.identityGroup, 'en')} (${filters.year}). Hover any ribbon to trace its full profile, or click to open its dossier.`,
+            `Chaque ruban suit une organisation fédérale à travers cinq mesures pour ${getGroupLabel(filters.identityGroup, 'fr')} (${filters.year}).`
           )}
         </p>
 
@@ -123,7 +122,7 @@ export function ParallelLayersChart({
             viewBox={`0 0 ${svgW} ${svgH}`}
             className="w-full h-auto max-h-[360px] select-none"
             role="img"
-            aria-label={t(lang, '6-axis multi-layer parallel coordinates chart', 'Graphique en coordonnées parallèles à 6 axes')}
+            aria-label={t(lang, '5-axis multi-layer parallel coordinates chart', 'Graphique en coordonnées parallèles à 5 axes')}
           >
             {/* Axis vertical guide rails & top/bottom bounds */}
             {AXES.map((ax, idx) => {
@@ -263,8 +262,8 @@ export function ParallelLayersChart({
               <span className="text-slate-500">
                 {t(
                   lang,
-                  `Tracing ${rows.length} federal organizations across 6 equity layers. Notice how Justice/Border ribbons (crimson) often peak simultaneously on Hiring Bias, Discrimination, and Branch Hotspots while dipping on Safe Recourse.`,
-                  `Suivi de ${rows.length} organisations sur 6 couches d’équité. Survolez un ruban ou cliquez pour ouvrir son dossier.`
+                  `Tracing ${rows.length} federal organizations across five measures. Notice how Justice/Border ribbons (crimson) often peak simultaneously on Hiring Bias, Discrimination, and Branch Hotspots while dipping on Safe Recourse.`,
+                  `Suivi de ${rows.length} organisations sur cinq mesures. Survolez un ruban ou cliquez pour ouvrir son dossier.`
                 )}
               </span>
             )}

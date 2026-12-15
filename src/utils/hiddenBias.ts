@@ -1293,11 +1293,11 @@ export function parseCustomHiddenBiasCsv(csvText: string): HiddenBiasOrgRow[] {
     const employees = numAt(vals, idxOf('Employees_2025', 'Employees', 'employees'));
     const representationPct = numAt(
       vals,
-      idxOf('Representation_pct', 'Representation_all_2025_pct', 'representationPct')
+      idxOf('Representation_pct', 'Representation_racialized_2025_pct', 'Representation_all_2025_pct', 'representationPct')
     );
     const labourMarketGap = numAt(
       vals,
-      idxOf('Labour_Market_Gap_pts', 'WFA_Gap_all_2025_pp', 'labourMarketGap')
+      idxOf('Labour_Market_Gap_pts', 'Mean_Available_WFA_Gaps_Indigenous_Disability_Racialized_2025_pp', 'WFA_Gap_all_2025_pp', 'labourMarketGap')
     );
     const discriminationPct = numAt(
       vals,
@@ -1329,7 +1329,7 @@ export function parseCustomHiddenBiasCsv(csvText: string): HiddenBiasOrgRow[] {
     );
     const accommodationGap = numAt(
       vals,
-      idxOf('Accommodation_Gap_pts', 'DTA_Satisfaction_Gap_pp', 'accommodationGap')
+      idxOf('Accommodation_Gap_pts', 'accommodationGap')
     );
     const officialLangGap = numAt(
       vals,
@@ -1341,7 +1341,7 @@ export function parseCustomHiddenBiasCsv(csvText: string): HiddenBiasOrgRow[] {
     );
     const ctaRepChange = numAt(
       vals,
-      idxOf('Workforce_Growth_21_25_pts', 'CTA_Rep_Change_21_25_pp', 'ctaRepChange')
+      idxOf('Workforce_Growth_21_25_pts', 'CTA_Rep_Change_racialized_21_25_pp', 'CTA_Rep_Change_21_25_pp', 'ctaRepChange')
     );
     const plan2026Targets = numAt(vals, idxOf('Plan_2026_Targets', 'plan2026Targets'));
 
