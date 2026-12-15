@@ -23,6 +23,7 @@ import { ConclusionsAtlasView } from './components/ConclusionsAtlasView';
 import { HiddenBiasExplorerView } from './components/HiddenBiasExplorerView';
 import { SpatialObservatory3D } from './components/SpatialObservatory3D';
 import { PredictiveLabView } from './components/PredictiveLabView';
+import { ThemeOverview } from './components/ThemeOverview';
 import { CorrelationMatrixView } from './components/CorrelationMatrixView';
 import { IdentityBarriersView } from './components/IdentityBarriersView';
 import { TimelinesView } from './components/TimelinesView';
@@ -51,6 +52,7 @@ function getInitialLang(): Language {
 
 export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLang);
+  const [simpleMatrix, setSimpleMatrix] = useState(() => new URLSearchParams(window.location.search).get('view') !== 'matrix');
   const [activeView, setActiveView] = useState<ViewTab>('matrix');
   const [filters, setFilters] = useState<DashboardFilters>(INITIAL_FILTERS);
   const [isPlayingTimeline, setIsPlayingTimeline] = useState<boolean>(false);
@@ -182,6 +184,7 @@ export default function App() {
   const handleInsightAction = (action: NonNullable<SmartInsight['action']>) => {
     if (action.type === 'select_pair' && action.xMetricId && action.yMetricId) {
       setSelectedPair({ xId: action.xMetricId, yId: action.yMetricId });
+      setSimpleMatrix(false);
       setActiveView('matrix');
     } else if (action.type === 'open_dept' && action.deptId) {
       setActiveDeptId(action.deptId);
@@ -243,6 +246,22 @@ export default function App() {
       />
 
       <main className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
+        {activeView === 'matrix' && (
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t(lang, 'Comparison view', 'Vue de comparaison')}>
+            <button type="button" aria-pressed={simpleMatrix} onClick={() => setSimpleMatrix(true)}
+              className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
+              {t(lang, 'Compare by theme', 'Comparer par thème')}
+            </button>
+            <button type="button" aria-pressed={!simpleMatrix} onClick={() => setSimpleMatrix(false)}
+              className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
+              {t(lang, 'Advanced matrix', 'Matrice avancée')}
+            </button>
+          </div>
+        )}
+        {activeView === 'matrix' && simpleMatrix && (
+          <ThemeOverview departments={filteredDepartments} filters={filters} lang={lang} onOpenDepartment={setActiveDeptId} />
+        )}
+        {!(activeView === 'matrix' && simpleMatrix) && <>
         <p className="border-s-[3px] border-[#B23844] ps-3 text-sm leading-relaxed text-[#486174]">
           {t(lang, 'Correlations compare organizations. They do not show that one measure caused another. The scenario tools show what might happen under the assumptions you select, not a prediction of actual results.', 'Les corrélations comparent les organismes. Elles ne montrent pas qu’une mesure en cause une autre. Les outils de scénarios illustrent ce qui pourrait se produire selon les hypothèses choisies, sans prédire les résultats réels.')}
         </p>
@@ -430,6 +449,7 @@ export default function App() {
             </div>
           </div>
         )}
+        </>}
       </main>
 
       <SourcesFooter snapshot={snapshot} lang={lang} />

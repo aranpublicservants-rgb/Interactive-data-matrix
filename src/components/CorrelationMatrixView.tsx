@@ -254,38 +254,19 @@ export function CorrelationMatrixView({
   const meanY = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : null;
   const activeSectors = [...new Set(pts.map((p) => p.sector))];
 
-  // Plain-language explanation of selected pair
-  const plainSummary = (() => {
-    if (activeCell.r === null || pts.length < 4) {
-      return t(
-        lang,
-        'Not enough organizations have published numbers in both datasets under the active filters.',
-        'Trop peu d’organisations disposent de données dans les deux jeux pour les filtres actuels.'
-      );
-    }
-    const absR = Math.abs(activeCell.r);
-    if (absR < 0.2) {
-      return t(
-        lang,
-        `Plain-language conclusion: Across ${activeCell.n} departments, "${xMetric.shortLabel}" and "${yMetric.shortLabel}" show little to no direct link (link strength: ${activeCell.r.toFixed(2)}). One does not reliably predict the other.`,
-        `Conclusion simple : Dans ${activeCell.n} ministères, « ${xMetric.shortLabelFr} » et « ${yMetric.shortLabelFr} » ne montrent presque aucun lien direct (force du lien : ${activeCell.r.toFixed(2)}).`
-      );
-    }
-    const str = describeStrength(activeCell.r, lang);
-    const sameDir = activeCell.r > 0;
-    return lang === 'fr'
-      ? `Conclusion simple : Dans ${activeCell.n} ministères, « ${xMetric.shortLabelFr} » et « ${yMetric.shortLabelFr} » évoluent ${str} ${sameDir ? 'dans le même sens' : 'en sens opposé'} (force du lien : ${sameDir ? '+' : ''}${activeCell.r.toFixed(2)}).`
-      : `Plain-language conclusion: Across ${activeCell.n} departments, "${xMetric.shortLabel}" and "${yMetric.shortLabel}" move ${str} ${sameDir ? 'together in the same direction' : 'in opposite directions'} (link strength: ${sameDir ? '+' : ''}${activeCell.r.toFixed(2)}).`;
-  })();
-
-  const reliabilityLabel =
-    activeCell.pBand === 'p < 0.001' || activeCell.pBand === 'p < 0.01'
-      ? t(lang, 'Highly reliable pattern', 'Tendance très fiable')
-      : activeCell.pBand === 'p < 0.05'
-      ? t(lang, 'Reliable pattern', 'Tendance fiable')
-      : activeCell.pBand === 'insufficient'
-      ? t(lang, 'Too few organizations', 'Trop peu d’organismes')
-      : t(lang, 'Could be chance', 'Lien non concluant');
+  const isSelf = xMetric.id === yMetric.id;
+  const sharesInput = [xMetric.id, yMetric.id].includes('rep') && [xMetric.id, yMetric.id].includes('wfa_gap');
+  const plainSummary = isSelf
+    ? t(lang, 'This compares a measure with itself. It does not tell you anything about a second measure.', 'Cette comparaison porte sur une seule mesure. Elle ne renseigne pas sur une deuxième mesure.')
+    : sharesInput
+      ? t(lang, 'These measures share an input. The availability gap is calculated from a workforce share and a benchmark.', 'Ces mesures partagent une donnée de départ. L’écart de disponibilité est calculé à partir d’une part de l’effectif et d’un repère.')
+      : pts.length < 4
+        ? t(lang, 'Fewer than four organizations have results for both measures with these filters.', 'Moins de quatre organisations ont des résultats pour les deux mesures avec ces filtres.')
+        : activeCell.r === null
+          ? t(lang, 'There is not enough variation in the results to calculate a correlation.', 'Les résultats ne varient pas assez pour calculer une corrélation.')
+          : t(lang,
+          'Each point is an organization with results for both measures. The results can come from different years or groups of respondents. A link across organizations does not show cause.',
+          'Chaque point correspond à une organisation qui a des résultats pour les deux mesures. Ces résultats peuvent provenir d’années ou de groupes de répondants différents. Un lien entre organisations n’établit pas une cause.');
 
   const unitSuffix = (u: MetricDefinition['unit']) => (u === '%' ? '%' : u === 'pp' ? ' pts' : '');
 
@@ -722,7 +703,7 @@ export function CorrelationMatrixView({
               <div>
                 <span className="font-sans text-[#486174]">{t(lang, 'Link strength:', 'Lien :')} </span>
                 <span className="font-semibold text-[#153b59]">
-                  {activeCell.r !== null
+                  {!isSelf && activeCell.r !== null
                     ? `${activeCell.r > 0 ? '+' : ''}${activeCell.r.toFixed(2)}`
                     : '—'}
                 </span>
@@ -731,7 +712,6 @@ export function CorrelationMatrixView({
                 <span className="font-sans text-[#486174]">{t(lang, 'Organizations:', 'Organismes :')} </span>
                 <span className="font-semibold text-[#153b59]">{activeCell.n}</span>
               </div>
-              <span className="font-sans font-medium text-[#245E94]">{reliabilityLabel}</span>
             </div>
           </div>
 
@@ -935,8 +915,8 @@ export function CorrelationMatrixView({
                         </span>
                       </div>
                       <div className="font-mono text-slate-700 tabular-nums">
-                        {xMetric.shortLabel}: <strong>{hoveredPoint.x}{unitSuffix(xMetric.unit)}</strong> ·{' '}
-                        {yMetric.shortLabel}: <strong>{hoveredPoint.y}{unitSuffix(yMetric.unit)}</strong>
+                        {t(lang, xMetric.shortLabel, xMetric.shortLabelFr)}: <strong>{hoveredPoint.x}{unitSuffix(xMetric.unit)}</strong> ·{' '}
+                        {t(lang, yMetric.shortLabel, yMetric.shortLabelFr)}: <strong>{hoveredPoint.y}{unitSuffix(yMetric.unit)}</strong>
                       </div>
                     </>
                   ) : (
@@ -951,6 +931,30 @@ export function CorrelationMatrixView({
                 </div>
               </div>
 
+              <details className="rounded-md border border-[#b9cad8] p-3 text-sm">
+                <summary className="cursor-pointer font-semibold text-[#245E94]">
+                  {t(lang, 'View the numbers in this chart', 'Voir les chiffres du graphique')}
+                </summary>
+                <table className="mt-2 w-full table-fixed text-sm">
+                  <caption className="sr-only">{t(lang, 'Organization results for the selected measures', 'Résultats par organisation pour les mesures sélectionnées')}</caption>
+                  <thead className="bg-[#eaf3fb]">
+                    <tr>
+                      <th scope="col" className="p-2 text-start w-1/2">{t(lang, 'Organization', 'Organisation')}</th>
+                      <th scope="col" className="p-2 text-end break-words">{t(lang, xMetric.shortLabel, xMetric.shortLabelFr)}</th>
+                      <th scope="col" className="p-2 text-end break-words">{t(lang, yMetric.shortLabel, yMetric.shortLabelFr)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pts.map((point) => <tr key={point.deptId} className="border-b border-[#d8e6f1]">
+                      <th scope="row" className="p-2 text-start font-normal break-words">
+                        <button type="button" className="underline text-[#245E94] text-start min-h-9" onClick={() => onOpenDepartment(point.deptId)}>{lang === 'fr' ? point.nameFr : point.name}</button>
+                      </th>
+                      <td className="p-2 text-end tabular-nums">{point.x}{unitSuffix(xMetric.unit)}</td>
+                      <td className="p-2 text-end tabular-nums">{point.y}{unitSuffix(yMetric.unit)}</td>
+                    </tr>)}
+                  </tbody>
+                </table>
+              </details>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600 pt-1">
                 {activeSectors.map((sec) => (
                   <span key={sec} className="inline-flex items-center gap-1.5">
