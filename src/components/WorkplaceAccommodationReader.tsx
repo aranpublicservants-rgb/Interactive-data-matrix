@@ -130,7 +130,7 @@ export function WorkplaceAccommodationReader({ lang, organizations, activeOrgani
           </>;
           return <tr key={row.id} className="border-b border-[#d8e6f1]">
             <th scope="row" className="text-left p-1.5 sm:p-2 font-normal break-words">
-              {onOpenDepartment ? <button type="button" className="text-left min-h-9 underline text-[#245E94]" onClick={() => onOpenDepartment(row.id)}>{name}</button> : name}
+              {onOpenDepartment ? <button type="button" className="block w-full text-left min-h-9 underline text-[#245E94] [overflow-wrap:anywhere]" onClick={() => onOpenDepartment(row.id)}>{name}</button> : name}
             </th>
             <td className="text-right p-1.5 sm:p-2 break-words tabular-nums">{cell(row.first)}</td>
             <td className="text-right p-1.5 sm:p-2 break-words tabular-nums">{cell(row.second)}</td>
