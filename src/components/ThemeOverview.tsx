@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { WorkloadComparison } from './WorkloadComparison';
 import type { DashboardFilters, DepartmentRecord, Language } from '../types/equity';
 import { extractDepartmentMetric, getMetricCatalog } from '../utils/analytics';
 import { getGroupLabel, t } from '../utils/i18n';
@@ -75,9 +76,7 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment }: 
         : 'https://www.canada.ca/en/public-service-commission/services/publications/2025-staffing-non-partisanship-survey.html')
       : `https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html?lang=${lang}`;
 
-  const moreEvidence = theme.id === 'workplace'
-    ? { path: 'public-service-employee-survey/', anchor: 'pses-2022-23-workload', en: 'Workload and work stress by organization', fr: 'Charge de travail et stress par organisation' }
-    : theme.id === 'staffing'
+  const moreEvidence = theme.id === 'staffing'
       ? { path: 'staffing.html', anchor: 'psc-annual-regional-hiring-workforce', en: 'External hiring by region', fr: 'Embauche externe par région' }
       : { path: 'organizations.html', anchor: 'tbs-age-employment-2024', en: 'Age and employment type by equity group', fr: 'Âge et type d’emploi par groupe visé par l’équité' };
 
@@ -157,6 +156,7 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment }: 
         <p aria-live="polite">{t(lang, `${published} of ${rows.length} listed organizations have a result in this view.`, `${published} organisations sur ${rows.length} ont un résultat dans cette vue.`)}</p>
         <a className="underline text-[#245E94]" href={source}>{t(lang, 'Source and details', 'Source et détails')}</a>
       </div>
+      {theme.id === 'workplace' && <WorkloadComparison lang={lang} />}
       <table className="w-full table-fixed text-sm text-[#173044]">
         <caption className="sr-only">{measure[lang]} · {year}</caption>
         <thead className="bg-[#eaf3fb]">
@@ -191,10 +191,10 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment }: 
           {t(lang, 'Download this measure (CSV)', 'Télécharger cette mesure (CSV)')}
         </button>
       </div>
-      <div className="border-t border-[#b9cad8] pt-3 text-sm">
+      {theme.id !== 'workplace' && <div className="border-t border-[#b9cad8] pt-3 text-sm">
         <h3 className="font-semibold">{t(lang, 'More evidence on GC Equity', 'Autres données sur Équité-GC')}</h3>
         <a className="underline text-[#245E94]" href={`https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/${moreEvidence.path}?lang=${lang}#${moreEvidence.anchor}`}>{moreEvidence[lang]}</a>
-      </div>
+      </div>}
     </section>
   );
 }
