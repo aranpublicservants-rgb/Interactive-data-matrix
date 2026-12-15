@@ -74,8 +74,8 @@ export function FilterToolbar({
           <p className="text-sm sm:text-[15px] text-[#2d4d65] leading-relaxed">
             {t(
               lang,
-              'Compare representation, employee experiences, hiring fairness, accommodations and branch disparities across 20 published federal public service datasets.',
-              'Comparez la représentation, les expériences du personnel, l’équité en dotation, les mesures d’adaptation et les écarts par direction à travers jeux de données fédéraux publiés.'
+              'Compare workforce representation, staffing and workplace experience across federal organizations.',
+              'Comparez la représentation dans l’effectif, la dotation et l’expérience au travail dans les organisations fédérales.'
             )}
           </p>
           <p className="text-xs text-[#486174]">
