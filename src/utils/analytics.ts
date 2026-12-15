@@ -164,8 +164,8 @@ export function filterDepartments(
 export function getMetricCatalog(group: IdentityGroupKey, year: number): MetricDefinition[] {
   const grpEn = group === 'all' ? 'Racialized' : getGroupLabel(group, 'en', true);
   const grpFr = group === 'all' ? 'Racisés' : getGroupLabel(group, 'fr', true);
-  const wfaLabelEn = group === 'all' ? 'Avg Labour Market Gap' : `${grpEn} Labour Market Gap`;
-  const wfaLabelFr = group === 'all' ? 'Écart moyen au marché' : `Écart au marché (${grpFr})`;
+  const wfaLabelEn = group === 'all' ? 'Average of Three Availability Gaps' : `${grpEn} Labour Market Gap`;
+  const wfaLabelFr = group === 'all' ? 'Moyenne de trois écarts de disponibilité' : `Écart au marché (${grpFr})`;
 
   return [
     {
@@ -192,17 +192,21 @@ export function getMetricCatalog(group: IdentityGroupKey, year: number): MetricD
       shortLabelFr: `${wfaLabelFr} (${year})`,
       label:
         group === 'all'
-          ? `Average Gap vs. Canadian Labour Market (${year})`
+          ? `Average of Available Gaps for Three Equity Groups (${year})`
           : `${getGroupLabel(group, 'en')} Gap vs. Canadian Labour Market (${year})`,
       labelFr:
         group === 'all'
-          ? `Écart moyen au marché du travail canadien (${year})`
+          ? `Moyenne des écarts disponibles pour trois groupes visés par l’équité en matière d’emploi (${year})`
           : `Écart au marché du travail : ${getGroupLabel(group, 'fr')} (${year})`,
       family: 'tbs',
       unit: 'pp',
       higherIsBarrier: false,
-      description: 'Negative numbers mean the department employs fewer people from this group than are available in Canada.',
-      descriptionFr: 'Un nombre négatif indique une sous-représentation par rapport au marché du travail.',
+      description: group === 'all'
+        ? 'Unweighted average of available workforce availability gaps for Indigenous, disability and racialized groups. It excludes women and is not a published overall benchmark.'
+        : 'Negative values indicate a workforce share below the published workforce availability benchmark.',
+      descriptionFr: group === 'all'
+        ? 'Moyenne non pondérée des écarts disponibles pour les Autochtones, les personnes en situation de handicap et les personnes racisées. Elle exclut les femmes et ne constitue pas un repère global publié.'
+        : 'Une valeur négative indique une part de l’effectif inférieure à la disponibilité publiée.'
     },
     {
       id: 'pses_q65',
@@ -232,8 +236,8 @@ export function getMetricCatalog(group: IdentityGroupKey, year: number): MetricD
       id: 'pses_q42',
       shortLabel: 'Safe to Complain',
       shortLabelFr: 'Recours sans crainte',
-      label: 'Feel Safe Filing a Formal Complaint (2024 Survey)',
-      labelFr: 'Se sentent en sécurité pour déposer une plainte (Sondage 2024)',
+      label: 'Feel Able to Start Formal Recourse Without Fear of Reprisal (2024 Survey)',
+      labelFr: 'Estiment pouvoir entamer un recours officiel sans crainte de représailles (sondage de 2024)',
       family: 'pses',
       unit: '%',
       higherIsBarrier: false,
@@ -256,13 +260,13 @@ export function getMetricCatalog(group: IdentityGroupKey, year: number): MetricD
       id: 'pses_q45',
       shortLabel: 'Fair Promotion Access',
       shortLabelFr: 'Accès aux promotions',
-      label: 'See Fair Promotion Opportunities (2024 Survey)',
-      labelFr: 'Voient des possibilités équitables de promotion (Sondage 2024)',
+      label: 'Report Opportunities for Promotion (2024 Survey, Q45)',
+      labelFr: 'Déclarent avoir des possibilités de promotion (sondage de 2024, Q45)',
       family: 'pses',
       unit: '%',
       higherIsBarrier: false,
-      description: 'Share of staff who believe they have real opportunities to move up in their department.',
-      descriptionFr: 'Part du personnel croyant avoir des possibilités d’avancement dans le ministère.',
+      description: 'Share of survey respondents who agree they have opportunities for promotion given their education, skills and experience. It does not measure actual promotions.',
+      descriptionFr: 'Part des répondants qui estiment avoir des possibilités de promotion compte tenu de leurs études, de leurs compétences et de leur expérience. Ce résultat ne mesure pas les promotions obtenues.',
     },
     {
       id: 'snps_sta14a',
@@ -299,18 +303,6 @@ export function getMetricCatalog(group: IdentityGroupKey, year: number): MetricD
       higherIsBarrier: true,
       description: 'Worst discrimination gap inside a specific branch, often hidden by the overall department average.',
       descriptionFr: 'Plus grand écart interne au niveau d’une direction, souvent masqué par la moyenne.',
-    },
-    {
-      id: 'dta_sat_gap',
-      shortLabel: 'Accommodation Gap',
-      shortLabelFr: 'Écart d’adaptation',
-      label: 'Workplace Accommodation Satisfaction Gap (Racialized vs. Coworkers)',
-      labelFr: 'Écart de satisfaction envers les mesures d’adaptation (Racisés c. collègues)',
-      family: 'dta',
-      unit: 'pp',
-      higherIsBarrier: false,
-      description: 'Difference in satisfaction with workplace accommodations (negative = lower satisfaction for racialized and Black staff).',
-      descriptionFr: 'Différence de satisfaction envers les mesures d’adaptation (négatif = satisfaction plus faible).',
     },
     {
       id: 'cta_actions',
@@ -377,6 +369,12 @@ export function resolveSnpsCode(metricId: string): string {
   return SNPS_METRIC_TO_CODE[metricId] || metricId.replace('snps_', '').toUpperCase();
 }
 
+// 2024 PSES Subset 1, Q45, POSITIVE. Published organization totals only.
+export const PSES_2024_Q45_ADDITIONS: Readonly<Record<string, { sourceId: number; positive: number; responses: number }>> = Object.freeze({
+  'royal-canadian-mounted-police': { sourceId: 16, positive: 54, responses: 4455 },
+  'registrar-of-the-supreme-court-of-canada': { sourceId: 44, positive: 48, responses: 140 },
+});
+
 export function extractDepartmentMetric(
   dept: DepartmentRecord,
   metricId: string,
@@ -438,7 +436,10 @@ export function extractDepartmentMetric(
       return dept.psesYoy[qCode].a!;
     }
     if (group === 'all') {
-      return dept.psesAll?.[qCode] ?? null;
+      const addition = year === 2025 && qCode === 'Q45' && Object.hasOwn(PSES_2024_Q45_ADDITIONS, dept.id)
+        ? PSES_2024_Q45_ADDITIONS[dept.id].positive
+        : null;
+      return dept.psesAll?.[qCode] ?? addition;
     }
     // Use Pride dataset fallback if lgbt is missing in psesGroups
     if (group === 'lgbt' && dept.pride2024) {
@@ -470,11 +471,8 @@ export function extractDepartmentMetric(
     return Math.max(...matching.map((m) => m.gapPP));
   }
 
-  if (metricId === 'dta_sat_gap') {
-    if (!dept.dta2024) return null;
-    if (group === 'black') return dept.dta2024.blackSatGapPP ?? dept.dta2024.racSatGapPP;
-    return dept.dta2024.racSatGapPP;
-  }
+  // The archived gap uses PSES Q85, which does not measure satisfaction.
+  if (metricId === 'dta_sat_gap') return null;
 
   if (metricId === 'cta_actions') {
     return dept.cta?.totalActions ?? null;
@@ -814,7 +812,6 @@ export function generateSmartInsights(
   const anomalyMetrics: Array<{ id: string; higherIsBad: boolean; unit: string; en: string; fr: string }> = [
     { id: 'pses_q65', higherIsBad: true, unit: '%', en: 'workplace discrimination', fr: 'la discrimination au travail' },
     { id: 'snps_sta14a', higherIsBad: true, unit: '%', en: 'hiring bias and barriers', fr: 'les préjugés en dotation' },
-    { id: 'dta_sat_gap', higherIsBad: false, unit: ' pts', en: 'accommodation satisfaction gap', fr: 'l’écart de satisfaction en adaptation' },
     { id: 'wfa_gap', higherIsBad: false, unit: ' pts', en: 'labour-market representation shortfall', fr: 'le déficit de représentation' },
   ];
 
@@ -1205,51 +1202,22 @@ export function generatePlainLanguageConclusions(
     },
   });
 
-  // Conclusion 4: Duty to Accommodate Shows a Steep Racial Gap
-  const dtaBlack = snapshot.dtaGroupSummary?.find((d) => d.groupEn.includes('Black'));
-  const dtaNonRac = snapshot.dtaGroupSummary?.find((d) => d.groupEn.includes('Non-racialized'));
-  const dtaGap =
-    dtaBlack?.satisfiedQ85 != null && dtaNonRac?.satisfiedQ85 != null
-      ? dtaNonRac.satisfiedQ85 - dtaBlack.satisfiedQ85
-      : 19;
-
   conclusions.push({
     id: 'conc-4-accommodations',
     number: 4,
-    domain: 'Workplace Accommodations',
+    domain: 'Workplace accommodations',
     domainFr: 'Mesures d’adaptation',
-    severity: 'critical',
-    title: 'Black and racialized employees ask for workplace accommodations at the same rate—but are far less likely to be satisfied',
-    titleFr: 'Les employés noirs et racisés demandent autant d’adaptations, mais sont bien moins satisfaits du résultat',
-    whatItShows: `Roughly 18–19% of both racialized and non-racialized employees request workplace accommodations. Yet while ${dtaNonRac?.satisfiedQ85 ?? 65}% of non-racialized employees are satisfied with how their request was handled, satisfaction drops to 51% for racialized staff and just ${dtaBlack?.satisfiedQ85 ?? 46}% for Black employees (a ${dtaGap}-point shortfall).`,
-    whatItShowsFr: `Environ 18 à 19 % des employés demandent des mesures d’adaptation dans tous les groupes. Pourtant, ${dtaNonRac?.satisfiedQ85 ?? 65} % des employés non racisés sont satisfaits, contre 51 % des employés racisés et seulement ${dtaBlack?.satisfiedQ85 ?? 46} % des employés noirs (un écart de ${dtaGap} points).`,
-    whyItMatters:
-      'Read the published workplace accommodation responses separately from formal complaints or legal decisions.',
-    whyItMattersFr:
-      'Consultez les réponses sur les mesures d’adaptation séparément des plaintes officielles et des décisions judiciaires.',
-    rootCause:
-      'Accommodation approvals remain decentralized to individual managers with heavy medical-documentation demands, causing inconsistent denials and months-long waits that disproportionately penalize Black and disabled employees.',
-    rootCauseFr:
-      'Les approbations restent décentralisées chez les gestionnaires avec de lourdes exigences médicales, entraînant des délais et refus disproportionnés.',
-    forecast2030:
-      'Every 10-point improvement in accommodation satisfaction correlates with significantly lower workplace discrimination and fewer costly labour and human rights tribunal disputes by 2030.',
-    forecast2030Fr:
-      'Chaque gain de 10 points en satisfaction envers l’adaptation s’accompagne d’une baisse mesurable de la discrimination et des litiges devant les tribunaux.',
-    whatWorks:
-      'Adopt a centralized accommodation fund, enforce a 15-business-day service standard, and make the Government of Canada Workplace Accessibility Passport portable across job transfers.',
-    whatWorksFr:
-      'Établir un fonds centralisé d’adaptation, une norme de service de 15 jours ouvrables et un Passeport d’accessibilité transférable.',
-    affectedDepts: topByMetric('dta_sat_gap', false, ' pts', 4),
-    keyNumber: `${dtaBlack?.satisfiedQ85 ?? 46}% vs. ${dtaNonRac?.satisfiedQ85 ?? 65}% satisfied`,
-    datasetSource: 'Workplace Accommodations Survey (2024) + Federal Tribunal Cases',
-    datasetSourceFr: 'Sondage sur les mesures d’adaptation (2024) + Décisions de tribunaux',
-    action: {
-      type: 'select_pair',
-      label: 'Correlate Accommodation Gap',
-      labelFr: 'Corréler l’écart d’adaptation',
-      xMetricId: 'dta_sat_gap',
-      yMetricId: 'pses_q65',
-    },
+    severity: 'notable',
+    title: 'Workplace accommodation satisfaction comparison is under review',
+    titleFr: 'La comparaison de la satisfaction à l’égard des mesures d’adaptation est en cours de vérification',
+    whatItShows: 'Question 85 asks whether a request related to a disability. Question 87 asks about satisfaction with accommodations that were implemented.',
+    whatItShowsFr: 'La question 85 porte sur les demandes liées à un handicap. La question 87 porte sur la satisfaction à l’égard des mesures mises en place.',
+    whyItMatters: 'The two questions measure different things. The earlier comparison is not used in the Matrix or its download.',
+    whyItMattersFr: 'Les deux questions mesurent des éléments différents. La comparaison précédente n’est pas utilisée dans la matrice ni dans son fichier téléchargeable.',
+    affectedDepts: [],
+    keyNumber: 'Q85 / Q87',
+    datasetSource: '2024 Public Service Employee Survey',
+    datasetSourceFr: 'Sondage auprès des fonctionnaires fédéraux de 2024',
   });
 
   // Conclusion 5: The Hiring, Pay & Executive Glass Ceiling (Plus Austerity Risk)
@@ -1436,14 +1404,12 @@ export function generatePlainLanguageConclusions(
       const sta = extractDepartmentMetric(d, 'snps_sta14a', filters.identityGroup, filters.year);
       const q42 = extractDepartmentMetric(d, 'pses_q42', filters.identityGroup, filters.year);
       const br = extractDepartmentMetric(d, 'branch_max_gap', filters.identityGroup, filters.year);
-      const dta = extractDepartmentMetric(d, 'dta_sat_gap', filters.identityGroup, filters.year);
       const wfa = extractDepartmentMetric(d, 'wfa_gap', filters.identityGroup, filters.year);
       let hits = 0;
       if (q65 !== null && q65 >= q65Avg + 2.5) hits++;
       if (sta !== null && sta >= staAvg + 3.0) hits++;
       if (q42 !== null && q42 <= q42Avg - 4.0) hits++;
       if (br !== null && br >= 25) hits++;
-      if (dta !== null && dta <= -14) hits++;
       if (wfa !== null && wfa <= -2.0) hits++;
       return { dept: d, hits };
     })
@@ -1459,8 +1425,8 @@ export function generatePlainLanguageConclusions(
     severity: 'critical',
     title: `${severeCompoundCount} organizations trigger 3 or more independent barrier alarms simultaneously`,
     titleFr: `${severeCompoundCount} organisations déclenchent simultanément au moins 3 signaux d’obstacles indépendants`,
-    whatItShows: `When you stack all 6 independent barrier layers—workforce shortfalls, hiring bias, workplace discrimination, unsafe complaints, accommodation gaps, and branch hotspots—${severeCompoundCount} of ${filteredDepartments.length} filtered organizations cross severe thresholds on 3 or more layers at the exact same time, concentrated heavily in Justice, Security & Border and large operational agencies.`,
-    whatItShowsFr: `En superposant les 6 couches indépendantes d’obstacles, ${severeCompoundCount} des ${filteredDepartments.length} organisations filtrées dépassent les seuils critiques sur 3 couches ou plus simultanément, surtout dans les organismes opérationnels et de sécurité.`,
+    whatItShows: `${severeCompoundCount} of ${filteredDepartments.length} filtered organizations meet at least three thresholds across workforce availability, staffing, workplace discrimination, recourse confidence and branch gaps.`,
+    whatItShowsFr: `Parmi les ${filteredDepartments.length} organismes affichés, ${severeCompoundCount} atteignent au moins trois seuils liés à la disponibilité de l’effectif, à la dotation, à la discrimination, à la confiance dans les recours et aux écarts par direction.`,
     whyItMatters:
       'Fixing just one layer (such as recruitment) inside a multi-layer hotspot fails because newly hired equity-deserving staff immediately hit accommodation delays, branch bias, and unsafe complaints—driving rapid turnover.',
     whyItMattersFr:
@@ -1483,8 +1449,8 @@ export function generatePlainLanguageConclusions(
       stat: `${x.hits}/6 layers`,
     })),
     keyNumber: `${severeCompoundCount} multi-layer hotspots`,
-    datasetSource: 'All 6 Core Barrier Layers Combined (Workforce + Surveys + Accommodations + Branches)',
-    datasetSourceFr: '6 couches d’obstacles combinées (Effectif + Sondages + Adaptation + Directions)',
+    datasetSource: 'Five selected workforce, staffing and workplace survey measures',
+    datasetSourceFr: 'Cinq mesures sélectionnées sur l’effectif, la dotation et le milieu de travail',
     action: {
       type: 'switch_view',
       label: 'Inspect in 3D / 4D Studio',
@@ -1628,8 +1594,8 @@ export function buildFilteredCsv(
     'Acronym',
     'Sector',
     'Employees_2025',
-    `Representation_${group}_${year}_pct`,
-    `WFA_Gap_${group}_${year}_pp`,
+    `Representation_${group === 'all' ? 'racialized' : group}_${year}_pct`,
+    group === 'all' ? `Mean_Available_WFA_Gaps_Indigenous_Disability_Racialized_${year}_pp` : `WFA_Gap_${group}_${year}_pp`,
     `PSES_Discrimination_Q65_${group}_pct`,
     `PSES_Harassment_Q58_${group}_pct`,
     `PSES_Recourse_Safety_Q42_${group}_pct`,
@@ -1637,9 +1603,9 @@ export function buildFilteredCsv(
     `SNPS_Staffing_Bias_STA14A_${group}_pct`,
     `SNPS_Bias_Reduction_STA13_${group}_pct`,
     'Branch_Peak_Q65_Gap_pp',
-    'DTA_Satisfaction_Gap_pp',
+    'DTA_Satisfaction_Gap_Under_Review',
     'CTA_Actions_Count',
-    'CTA_Rep_Change_21_25_pp',
+    `CTA_Rep_Change_${['ind', 'pwd', 'black'].includes(group) ? group : 'racialized'}_21_25_pp`,
     'Plan_2026_Targets',
     'FOL_Q65_Gap_pp',
   ];

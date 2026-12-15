@@ -60,12 +60,6 @@ const PRESET_PAIRS: Array<{ xId: string; yId: string; en: string; fr: string }> 
     fr: 'Recours × Harcèlement',
   },
   {
-    xId: 'dta_sat_gap',
-    yId: 'pses_q65',
-    en: 'Accommodation Gap × Discrimination',
-    fr: 'Écart adaptation × Discrimination',
-  },
-  {
     xId: 'cta_actions',
     yId: 'cta_rep_chg',
     en: 'Equity Pledges × Workforce Growth',
@@ -90,7 +84,6 @@ const COMPACT_COL_LABELS: Record<string, { en: string; fr: string }> = {
   snps_sta14a: { en: 'Hiring', fr: 'Dotation' },
   snps_sta13: { en: 'Fair Hire', fr: 'Équité' },
   branch_max_gap: { en: 'Branches', fr: 'Directions' },
-  dta_sat_gap: { en: 'Accomm.', fr: 'Adapt.' },
   cta_actions: { en: 'Pledges', fr: 'Actions' },
   cta_rep_chg: { en: 'Growth', fr: 'Croiss.' },
   plan_targets: { en: 'Targets', fr: 'Cibles' },
@@ -307,8 +300,8 @@ export function CorrelationMatrixView({
                 {displayMode === 'matrix'
                   ? t(
                       lang,
-                      'Cross-Dataset Correlation Matrix (8 Dataset Families)',
-                      'Matrice de corrélation inter-jeux (8 familles de données)'
+                      'Compare measures across organizations',
+                      'Comparer les mesures entre organisations'
                     )
                   : displayMode === 'network'
                   ? t(
@@ -319,8 +312,8 @@ export function CorrelationMatrixView({
                   : displayMode === 'parallel'
                   ? t(
                       lang,
-                      'Multi-Layer Parallel Explorer (6 Simultaneous Equity Layers)',
-                      'Explorateur parallèle multi-couches (6 couches simultanées)'
+                      'Multi-Layer Parallel Explorer',
+                      'Explorateur parallèle multi-couches'
                     )
                   : t(
                       lang,
@@ -344,15 +337,37 @@ export function CorrelationMatrixView({
                   : displayMode === 'parallel'
                   ? t(
                       lang,
-                      'Follow every department simultaneously across workforce share, hiring bias, discrimination, safe recourse, accommodations, and worst branch spikes.',
-                      'Suivez chaque ministère sur 6 couches d’équité à la fois pour repérer les obstacles cumulatifs.'
+                      'Follow every department simultaneously across workforce share, hiring bias, discrimination, confidence in recourse and branch gaps.',
+                      'Suivez chaque ministère sur plusieurs mesures d’équité à la fois pour repérer les obstacles cumulatifs.'
                     )
                   : t(
                       lang,
-                      'Compare up to 3 federal organizations side-by-side across 6 independent barrier dimensions and view plain-language contrasts.',
-                      'Comparez jusqu’à 3 organisations côte à côte sur 6 dimensions d’obstacles.'
+                      'Compare up to 3 federal organizations side-by-side across several measures and view plain-language contrasts.',
+                      'Comparez jusqu’à 3 organisations côte à côte sur plusieurs mesures.'
                     )}
               </p>
+              <details className="mt-3 text-xs text-[#486174]">
+                <summary className="cursor-pointer font-semibold text-[#245E94]">
+                  {t(lang, 'About these figures and the CSV', 'À propos des chiffres et du fichier CSV')}
+                </summary>
+                <p className="mt-2">
+                  {t(lang,
+                    'The workforce year does not change the date of every source. The 2025 workforce view includes the 2024 employee survey and the 2025 staffing survey. In the all-employee view, representation refers to racialized employees. The availability gap averages the available gaps for three groups. A blank is not zero.',
+                    'L’année de l’effectif ne change pas la date de chaque source. La vue de l’effectif de 2025 comprend le sondage de 2024 auprès du personnel et le sondage de 2025 sur la dotation. Dans la vue d’ensemble, la représentation concerne le personnel racisé. L’écart de disponibilité est la moyenne des écarts disponibles pour trois groupes. Une case vide ne signifie pas zéro.')}
+                </p>
+                <p className="mt-2">
+                  {t(lang,
+                    'The accommodation satisfaction comparison is on hold because the old export used the wrong survey question. A correlation shows an association between organization-level figures. It does not establish cause or describe individuals.',
+                    'La comparaison de la satisfaction envers les mesures d’adaptation est suspendue : l’ancien fichier utilisait la mauvaise question. Une corrélation montre un lien entre des chiffres par organisation. Elle n’établit pas de cause et ne décrit pas les personnes.')}
+                </p>
+                <p className="mt-2">
+                  <a className="underline" href={lang === 'fr'
+                    ? 'https://open.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f'
+                    : 'https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f'}>
+                    {t(lang, '2024 employee survey source (Subset 1, question 45)', 'Source du sondage de 2024 (sous-ensemble 1, question 45)')}
+                  </a>
+                </p>
+              </details>
             </div>
 
             <div className="flex flex-wrap items-center gap-1 p-1 bg-[#eaf3fb] border border-[#b9cad8] rounded-md w-full lg:w-auto lg:shrink-0">

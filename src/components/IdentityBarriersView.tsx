@@ -597,13 +597,13 @@ export function IdentityBarriersView({
               <div className="border border-[#d3e1ed] rounded-md p-4 space-y-3">
                 <div>
                   <h3 className="font-display text-sm font-bold text-[#173044]">
-                    {t(lang, 'Workplace Accommodations: Equal Requests, Unequal Satisfaction', 'Mesures d’adaptation : demandes égales, satisfaction inégale')}
+                    {t(lang, 'Requests for workplace accommodation (Q84)', 'Demandes de mesures d’adaptation au travail (Q84)')}
                   </h3>
                   <p className="mt-0.5 text-xs text-[#486174]">
                     {t(
                       lang,
-                      'All communities request accommodations at roughly 18–19%, yet satisfaction with how the request was handled drops 19 percentage points for Black employees.',
-                      'Tous les groupes demandent des adaptations (~18–19 %), mais la satisfaction chute de 19 points chez les employés noirs.'
+                      'This shows who reported requesting an accommodation. The satisfaction comparison is under review.',
+                      'Ces résultats portent sur les demandes déclarées. La comparaison de la satisfaction est en cours de vérification.'
                     )}
                   </p>
                 </div>
@@ -615,19 +615,15 @@ export function IdentityBarriersView({
                           {lang === 'fr' ? row.groupFr : row.groupEn}
                         </span>
                         <span className="font-mono text-[11px] tabular-nums text-[#486174]">
-                          {t(lang, 'Satisfied', 'Satisfaits')}:{' '}
-                          <strong className={(row.satisfiedQ85 ?? 100) <= 52 ? 'text-[#9c3442]' : 'text-[#0a5795]'}>
-                            {row.satisfiedQ85}%
-                          </strong>{' '}
-                          · {t(lang, 'Requested', 'Demandé')}: {row.requestedQ84}%
+                          {row.requestedQ84 == null ? t(lang, 'Not published', 'Non publié') : `${row.requestedQ84}%`}
                         </span>
                       </div>
                       <div className="h-2 bg-[#eaf3fb] rounded-xs overflow-hidden">
                         <div
                           className="h-full rounded-xs"
                           style={{
-                            width: `${row.satisfiedQ85 ?? 0}%`,
-                            backgroundColor: (row.satisfiedQ85 ?? 100) <= 52 ? '#B23844' : '#2D6099',
+                            width: `${row.requestedQ84 ?? 0}%`,
+                            backgroundColor: '#2D6099',
                           }}
                         />
                       </div>

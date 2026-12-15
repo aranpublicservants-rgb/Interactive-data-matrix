@@ -1597,8 +1597,8 @@ export function HiddenBiasExplorerView({
               <span>
                 {t(
                   lang,
-                  `Select at least one factor with enough complete organizations (currently n=${driverModel.n}). Try unchecking Accommodation Satisfaction Gap if filtering to a small sector.`,
-                  `Sélectionnez au moins un facteur avec suffisamment d’organisations complètes (actuellement n=${driverModel.n}).`
+                  `Select at least one factor with enough complete organizations (currently n=${driverModel.n}). Try selecting fewer factors.`,
+                  `Sélectionnez au moins un facteur avec suffisamment d’organisations complètes (actuellement n=${driverModel.n}). Essayez de sélectionner moins de facteurs.`
                 )}
               </span>
             </div>

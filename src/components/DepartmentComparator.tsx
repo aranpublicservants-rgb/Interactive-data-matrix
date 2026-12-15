@@ -22,7 +22,6 @@ const RADAR_AXES = [
   { id: 'snps_sta14a', en: 'Hiring Bias', fr: 'Préjugés embauche', max: 32, invert: false, unit: '%' },
   { id: 'pses_q42', en: 'Recourse Gap', fr: 'Écart recours', max: 65, invert: true, unit: '%' },
   { id: 'branch_max_gap', en: 'Branch Peak', fr: 'Pic direction', max: 52, invert: false, unit: ' pts' },
-  { id: 'dta_sat_gap', en: 'Accommodation Gap', fr: 'Écart adaptation', max: 32, invert: true, unit: ' pts' },
   { id: 'pses_q58', en: 'Harassment', fr: 'Harcèlement', max: 26, invert: false, unit: '%' },
 ] as const;
 
@@ -89,9 +88,6 @@ export function DepartmentComparator({
         if (raw === null) return 0.15;
         if (ax.id === 'pses_q42') {
           return Math.max(0.08, Math.min(1, (100 - raw) / ax.max));
-        }
-        if (ax.id === 'dta_sat_gap') {
-          return Math.max(0.08, Math.min(1, Math.max(0, -raw) / ax.max));
         }
         return Math.max(0.08, Math.min(1, Math.max(0, raw) / ax.max));
       });
@@ -166,7 +162,7 @@ export function DepartmentComparator({
             viewBox="0 0 460 340"
             className="w-full max-w-[420px] h-auto select-none"
             role="img"
-            aria-label={t(lang, '6-layer department comparison radar', 'Radar comparatif à 6 couches')}
+            aria-label={t(lang, '5-layer department comparison radar', 'Radar comparatif à 5 couches')}
           >
             {/* Concentric hexagon rings */}
             {[0.25, 0.5, 0.75, 1].map((ring) => {

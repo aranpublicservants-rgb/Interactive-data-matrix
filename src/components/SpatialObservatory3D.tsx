@@ -71,16 +71,9 @@ const LAYER_META = [
     hex: '#c96872',
   },
   {
-    key: 'accommodations' as const,
-    en: 'Layer 4 · Accommodations & Languages',
-    fr: 'Couche 4 · Adaptation et langues',
-    color: 0x7a91a3,
-    hex: '#7a91a3',
-  },
-  {
     key: 'branchSpike' as const,
-    en: 'Layer 5 · Branch Hotspots',
-    fr: 'Couche 5 · Pics par direction',
+    en: 'Layer 4 · Branch Hotspots',
+    fr: 'Couche 4 · Pics par direction',
     color: 0xb23844,
     hex: '#B23844',
   },
@@ -776,7 +769,7 @@ export function SpatialObservatory3D({
         dataGroup.add(new THREE.Mesh(surfGeo, surfMat));
       }
     } else if (mode === 'layers') {
-      // Exploded 5-Layer Equity Stack!
+      // Exploded 4-Layer Equity Stack!
       const sep = 0.55 + (layerExplosion / 100) * 1.95; // vertical gap between strata
       const topDepts = [...nodes]
         .sort((a, b) => b.activeBarrierLayers - a.activeBarrierLayers || b.employees - a.employees)
@@ -1006,8 +999,8 @@ export function SpatialObservatory3D({
       : mode === 'layers'
       ? t(
           lang,
-          'Exploded 5-Layer Equity Stack revealing how organizations experience simultaneous barriers across Workforce, Hiring, Workplace Discrimination, Accommodations, and Branch Hotspots. Drag the separation slider to inspect inside.',
-          'Pile éclatée à 5 couches montrant comment les obstacles s’accumulent entre effectif, embauche, discrimination, adaptation et directions.'
+          'Inspect four layers: workforce, hiring, workplace discrimination and branch gaps. Use the slider to separate the layers.',
+          'Explorez quatre couches : effectif, dotation, discrimination et écarts par direction. Le curseur sépare les couches.'
         )
       : t(
           lang,
@@ -1039,7 +1032,7 @@ export function SpatialObservatory3D({
                 : mode === 'cube'
                 ? t(lang, '3D Multi-Axis Correlation Cube', 'Cube 3D de corrélation multiaxe')
                 : mode === 'layers'
-                ? t(lang, 'Exploded 5-Layer Systemic Barrier Stack', 'Pile éclatée des 5 couches d’obstacles')
+                ? t(lang, 'Exploded 4-Layer Systemic Barrier Stack', 'Pile éclatée des 4 couches d’obstacles')
                 : t(lang, '4D Predictive Futures Tunnel (2017 → 2035)', 'Tunnel prédictif 4D (2017 → 2035)')}
             </h2>
           </div>
@@ -1054,7 +1047,7 @@ export function SpatialObservatory3D({
               [
                 { id: 'topography', en: '4D Topography', fr: 'Topographie 4D' },
                 { id: 'cube', en: '3D Cube', fr: 'Cube 3D' },
-                { id: 'layers', en: '5 Layers', fr: '5 Couches' },
+                { id: 'layers', en: '4 Layers', fr: '4 couches' },
                 { id: 'futures', en: '4D Futures', fr: 'Futurs 4D' },
               ] as Array<{ id: SpatialMode; en: string; fr: string }>
             ).map((tab) => {
@@ -1302,7 +1295,7 @@ export function SpatialObservatory3D({
                         htmlFor="layer-explosion-slider"
                         className="text-[#d3e1ed] whitespace-nowrap font-medium"
                       >
-                        {t(lang, 'Exploded Layer Separation:', 'Écartement des 5 couches :')}
+                        {t(lang, 'Exploded Layer Separation:', 'Écartement des 4 couches :')}
                       </label>
                       <input
                         id="layer-explosion-slider"
