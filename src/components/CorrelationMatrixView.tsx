@@ -338,8 +338,8 @@ export function CorrelationMatrixView({
                 </p>
                 <p className="mt-2">
                   {t(lang,
-                    'The accommodation satisfaction comparison is on hold because the old export used the wrong survey question. A correlation shows an association between organization-level figures. It does not establish cause or describe individuals.',
-                    'La comparaison de la satisfaction envers les mesures d’adaptation est suspendue : l’ancien fichier utilisait la mauvaise question. Une corrélation montre un lien entre des chiffres par organisation. Elle n’établit pas de cause et ne décrit pas les personnes.')}
+                    'The old export used the wrong accommodation question. Verified satisfaction figures are separate in the Workplace accommodation view. A correlation shows an association between organization-level figures. It does not establish cause or describe individuals.',
+                    'L’ancien fichier utilisait la mauvaise question sur l’adaptation. Les résultats vérifiés sur la satisfaction sont dans la vue Adaptation au travail. Une corrélation montre un lien entre des chiffres par organisation. Elle n’établit pas de cause et ne décrit pas les personnes.')}
                 </p>
                 <p className="mt-2">
                   <a className="underline" href={lang === 'fr'

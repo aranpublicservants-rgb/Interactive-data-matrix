@@ -284,7 +284,9 @@ export function DepartmentDossierModal({
                 )}
                 {department.dta2024 && (
                   <p className="text-[#486174]">
-                    {t(lang, 'Workplace accommodation satisfaction comparison under review.', 'Comparaison de la satisfaction envers les mesures d’adaptation en cours de vérification.')}
+                    <a className="underline text-[#245E94]" href={`?lang=${lang}&view=accommodation`}>
+                      {t(lang, 'View workplace accommodation satisfaction results', 'Voir les résultats sur la satisfaction envers les mesures d’adaptation')}
+                    </a>
                   </p>
                 )}
                 {(department.fol2024 || department.pride2024) && (
