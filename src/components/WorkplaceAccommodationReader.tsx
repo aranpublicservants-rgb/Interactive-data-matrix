@@ -18,7 +18,7 @@ const copy = {
     group2: 'Black and not-Black employees',
     group3: 'Employees with and without disabilities',
     federal: 'Federal public service result',
-    federalNote: 'This is the separately published federal result. It is not an average of the organizations below. Organization filters change only the table and its CSV.',
+    federalNote: 'This is the separately published federal result. It is not an average of the organizations below. Organization filters do not change this federal result.',
     find: 'Filter by organization name',
     count: (n: number, total: number) => `${n} of ${total} verified organizations match the filters.`,
     noMatch: 'No organization in this view matches your search.',
@@ -42,7 +42,7 @@ const copy = {
     group2: 'Personnel noir et non noir',
     group3: 'Personnel avec et sans handicap',
     federal: 'Résultat pour la fonction publique fédérale',
-    federalNote: 'Ce résultat est publié séparément pour la fonction publique fédérale. Il ne s’agit pas d’une moyenne des organismes ci-dessous. Les filtres d’organisme modifient uniquement le tableau et son fichier CSV.',
+    federalNote: 'Ce résultat est publié séparément pour la fonction publique fédérale. Il ne s’agit pas d’une moyenne des organismes ci-dessous. Les filtres d’organisme ne changent pas ce résultat fédéral.',
     find: 'Filtrer par nom d’organisme',
     count: (n: number, total: number) => `${n} organismes sur ${total} correspondent aux filtres.`,
     noMatch: 'Aucun organisme dans cette vue ne correspond à votre recherche.',
@@ -66,6 +66,7 @@ export function WorkplaceAccommodationReader({ lang, organizations, activeOrgani
   const [filter, setFilter] = useState('');
   const [order, setOrder] = useState('name');
   const [showAll, setShowAll] = useState(false);
+  const [chartId, setChartId] = useState('');
   const t = copy[lang];
   const locale = lang === 'fr' ? 'fr-CA' : 'en-CA';
   const fmt = useMemo(() => new Intl.NumberFormat(locale), [locale]);
@@ -76,6 +77,7 @@ export function WorkplaceAccommodationReader({ lang, organizations, activeOrgani
     ? [...selected].sort((a,b) => (b.gap == null ? -1 : Math.abs(b.gap)) - (a.gap == null ? -1 : Math.abs(a.gap)))
     : selected, [selected, order]);
   const [a,b] = pairLabels(pair, lang);
+  const chartRow = selected.find(row => row.id === chartId);
   const percent = (v: number | null) => v === null ? t.notPublished
     : new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }).format(v / 100);
   const federal = pair === 'disability' ? federalDisability() : null;
@@ -96,14 +98,17 @@ export function WorkplaceAccommodationReader({ lang, organizations, activeOrgani
         <p className="text-sm">{data.question[lang]}</p>
         <p className="text-sm text-[#486174]">{lang === 'fr' ? 'Choisissez les groupes ci-dessous. Les filtres d’organisation s’appliquent. Le groupe général et l’année de l’effectif ne changent pas cette comparaison de 2024. Utilisez le téléchargement de cette section pour obtenir les résultats.' : 'Choose the groups below. Organization filters still apply. The general employee group and workforce year do not change this 2024 comparison. Use the download in this section for these results.'}</p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <label htmlFor={id+'-pair'} className="text-sm font-semibold">{t.pair}
-          <select className="mt-1 min-h-11 w-full rounded-md px-2 border border-[#b9cad8]" id={id+'-pair'} value={pair} onChange={e => {setPair(e.target.value === 'disability' ? 'disability' : e.target.value === 'black' ? 'black' : 'racialized'); setShowAll(false);}}>
-            <option value="racialized">{t.group1}</option>
-            <option value="black">{t.group2}</option>
-            <option value="disability">{t.group3}</option>
-          </select>
-        </label>
+      <fieldset className="min-w-0">
+        <legend className="text-sm font-semibold mb-2">{t.pair}</legend>
+        <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
+          {([['racialized', t.group1], ['black', t.group2], ['disability', t.group3]] as const).map(([value,label]) =>
+            <label key={value} className="flex min-w-0 min-h-11 items-center gap-2 break-words rounded-md border border-[#b9cad8] px-3 py-2 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-[#245E94]">
+              <input type="radio" name={id+'-pair'} checked={pair === value} onChange={() => {setPair(value); setShowAll(false);}} />
+              <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+            </label>)}
+        </div>
+      </fieldset>
+      <div className="grid gap-3 sm:grid-cols-2">
         <label htmlFor={id+'-search'} className="text-sm font-semibold">{t.find}
           <input className="mt-1 min-h-11 w-full rounded-md px-2 border border-[#b9cad8]" id={id+'-search'} type="search" value={filter} onChange={e => {setFilter(e.target.value); setShowAll(false);}} />
         </label>
@@ -129,6 +134,38 @@ export function WorkplaceAccommodationReader({ lang, organizations, activeOrgani
         </dl>
         <p className="mt-2">{t.federalNote}</p>
       </aside>}
+      <details className="min-w-0 rounded-md border border-[#b9cad8] p-3 text-sm">
+        <summary className="min-h-11 cursor-pointer content-center font-semibold">{lang === 'fr' ? 'Voir les résultats d’un organisme en graphique' : 'Chart results for one organization'}</summary>
+        <div className="min-w-0 space-y-3">
+          <label htmlFor={id+'-chart-org'} className="block font-semibold">{lang === 'fr' ? 'Choisir un organisme dans les résultats filtrés' : 'Choose an organization from the filtered results'}</label>
+          <select id={id+'-chart-org'} className="min-h-11 w-full rounded-md border border-[#b9cad8] px-2" value={chartRow?.id ?? ''} onChange={e => setChartId(e.target.value)}>
+            <option value="">{lang === 'fr' ? 'Choisir un organisme' : 'Choose an organization'}</option>
+            {selected.map(row => <option key={row.id} value={row.id}>{lang === 'fr' ? row.nameFr : row.name}</option>)}
+          </select>
+          {chartId && !chartRow && <p role="status">{lang === 'fr' ? 'L’organisme choisi ne figure pas dans les résultats filtrés.' : 'The selected organization is outside the filtered results.'}</p>}
+          {chartRow && <figure className="min-w-0 space-y-3">
+            <figcaption className="break-words font-semibold">
+              {lang === 'fr' ? chartRow.nameFr : chartRow.name}: {t.percent}
+            </figcaption>
+            {([[a, chartRow.first, '#245E94'], [b, chartRow.second, '#50697F']] as const)
+              .map(([name, [share, count], color], index) =>
+                <div key={index} className="min-w-0">
+                  <p className="break-words">
+                    <span className="font-semibold">{name}: {percent(share)}</span>
+                    {count !== null && <span> ({fmt.format(count)} {lang === 'fr' ? 'réponses' : 'responses'})</span>}
+                  </p>
+                  {share !== null && <div aria-hidden="true" className="mt-1 h-3 w-full border border-[#b9cad8] bg-[#eaf3fb]">
+                    <div className="h-full" style={{width: `${share}%`, backgroundColor: color}} />
+                  </div>}
+                </div>)}
+            {(chartRow.first[0] !== null || chartRow.second[0] !== null) &&
+              <p className="flex justify-between text-xs text-[#486174]">
+                <span>{percent(0)}</span><span>{percent(100)}</span>
+              </p>}
+            <p>{t.gap}: {chartRow.gap === null ? t.noGap : gapFormat.format(chartRow.gap)}</p>
+          </figure>}
+        </div>
+      </details>
       <table className="w-full table-fixed text-xs sm:text-sm text-[#173044]">
         <caption className="sr-only">{a} / {b}: {data.questionCode} ({data.surveyYear})</caption>
         <thead className="bg-[#eaf3fb]">
