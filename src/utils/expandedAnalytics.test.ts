@@ -74,15 +74,15 @@ test('survey vs formal reality accurately reports 2024 employee survey experienc
   assert.equal(reality.fearReprisalPct, 45);
 });
 
-test('newly added workplace well-being metrics extract cleanly across 50+ departments', () => {
+test('unverified workplace well-being metrics stay out of the public catalogue', () => {
   const catalog = getMetricCatalog('all', 2025);
   const newIds = ['pses_q81', 'pses_q77', 'pses_q78', 'pses_q53', 'pses_q88', 'exec_gap_q81'];
   for (const id of newIds) {
-    assert.ok(catalog.some((m) => m.id === id), `Metric ${id} missing from catalog`);
+    assert.ok(!catalog.some((m) => m.id === id), `Held metric ${id} appeared in the public catalogue`);
     const count = snapshot.departments.filter(
       (d) => extractDepartmentMetric(d, id, 'all', 2025) !== null
     ).length;
-    assert.ok(count >= 45, `Expected >=45 reporting departments for ${id}, got ${count}`);
+    assert.equal(count, 0, `Held metric ${id} produced public department results`);
   }
   const esdc = snapshot.departments.find((d) => d.name.includes('Employment and Social Development'));
   assert.ok(esdc);

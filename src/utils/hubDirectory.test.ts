@@ -87,9 +87,9 @@ test('buildHeadToHeadComparison compares CBSA vs Health Canada accurately and pr
   assert.equal(cmp.rows.length, 10);
 
   const q81Row = cmp.rows.find((r) => r.id === 'pses_q81');
-  assert.ok(q81Row && q81Row.valA !== null && q81Row.valB !== null);
-  assert.equal(q81Row.valA, 43); // Verified CBSA Q81
-  assert.equal(q81Row.betterSide, 'B', 'Health Canada scores higher on psychological health than CBSA');
+  assert.ok(q81Row);
+  assert.equal(q81Row.valA, null);
+  assert.equal(q81Row.valB, null);
 
   assert.ok(cmp.takeawaysEn.length >= 2);
   assert.ok(cmp.takeawaysFr.length >= 2);
