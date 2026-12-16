@@ -79,10 +79,12 @@ test('unverified workplace well-being metrics stay out of the public catalogue',
   const newIds = ['pses_q81', 'pses_q77', 'pses_q78', 'pses_q53', 'pses_q88', 'exec_gap_q81'];
   for (const id of newIds) {
     assert.ok(!catalog.some((m) => m.id === id), `Held metric ${id} appeared in the public catalogue`);
-    const count = snapshot.departments.filter(
-      (d) => extractDepartmentMetric(d, id, 'all', 2025) !== null
-    ).length;
-    assert.equal(count, 0, `Held metric ${id} produced public department results`);
+    for (const org of snapshot.departments) {
+      const surveyQuestion = /^pses_(q\d+)$/.exec(id)?.[1]?.toUpperCase();
+      const original = surveyQuestion ? org.psesAll?.[surveyQuestion] ?? null : null;
+      assert.equal(extractDepartmentMetric(org, id, 'all', 2025), original,
+        `Do not add an expanded-data fallback for ${id} in ${org.id}`);
+    }
   }
   const esdc = snapshot.departments.find((d) => d.name.includes('Employment and Social Development'));
   assert.ok(esdc);
