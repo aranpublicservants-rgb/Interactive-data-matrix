@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import type { DepartmentRecord, IdentityGroupKey, Language } from '../types/equity';
 import { IDENTITY_GROUPS, getGroupLabel, t } from '../utils/i18n';
-import { chartCsv, chartMeasures, chartRows, chartSvg, maxChartOrganizations, starterIds } from '../utils/chartBuilder';
+import { chartCsv, chartMeasures, chartRows, chartSvg, hasPublishedChartRows, maxChartOrganizations, starterIds } from '../utils/chartBuilder';
 import type { ChartMeasure } from '../utils/chartBuilder';
 
 function download(text: string, type: string, filename: string) {
@@ -23,13 +23,14 @@ export function CreateChart({ departments, lang, initialGroup }: { departments: 
   const [query,setQuery] = useState('');
   const selected = chartMeasures.find(x => x.id === measure)!;
   const title = label(selected.en,selected.fr);
-  const missing = label('Not published','Non publié');
+  const missing = label('Not available in this view','Non disponible dans cette vue');
   const respondent = group === 'all' ? label('All survey respondents','Ensemble des personnes répondantes') : getGroupLabel(group,lang);
   const survey = label('2024 Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux de 2024');
   const context = survey + ' · ' + respondent;
   const source = 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/public-service-employee-survey/?lang=' + lang;
   const fmt = new Intl.NumberFormat(locale);
   const rows = chartRows(departments,ids,measure,group,lang);
+  const hasPublishedRows = hasPublishedChartRows(rows);
   const names = departments.filter(d => (!selectedOnly || ids.includes(d.id)) &&
     [d.name,d.nameFr,d.acronym].some(s=>s?.toLocaleLowerCase(locale).includes(query.trim().toLocaleLowerCase(locale))));
   const toggle = (id: string) => setIds(prev => prev.includes(id) ? prev.filter(x=>x!==id) : prev.length < maxChartOrganizations ? [...prev,id] : prev);
@@ -63,18 +64,19 @@ export function CreateChart({ departments, lang, initialGroup }: { departments: 
     <div>
       <h3 className="font-semibold">{title}</h3>
       <p>{context}</p>
-      <p className="text-sm">{label('Percent of respondents represented in each published result for this question and group. Response bases can differ by organization. A blank result is not zero. This chart does not establish cause.','Pourcentage des personnes répondantes représentées dans chaque résultat publié pour cette question et ce groupe. Les bases de réponse peuvent varier selon l’organisme. Une donnée manquante ne vaut pas zéro. Le graphique ne montre pas de relation de cause à effet.')}</p>
+      <p>{label(selected.enNote,selected.frNote)}</p>
+      <p className="text-sm">{label('The number of respondents can differ by organization. A missing result is not zero. The chart does not show cause and effect.','Le nombre de personnes répondantes peut varier selon l’organisme. Un résultat manquant ne vaut pas zéro. Le graphique ne montre pas de relation de cause à effet.')}</p>
       <a className="inline-flex min-h-11 items-center underline" href={source}>{label('Survey explorer and source notes','Explorateur du sondage et notes sur les sources')}</a>
     </div>
     {rows.length===0?<p role="status">{label('Choose at least one organization.','Choisissez au moins un organisme.')}</p>:<>
-      <div aria-hidden="true" className="space-y-2">
+      {!hasPublishedRows ? <p role="status">{label('No chart is available for this selection. You can still download the table data.','Aucun graphique n’est disponible pour cette sélection. Vous pouvez tout de même télécharger les données du tableau.')}</p> : <div aria-hidden="true" className="space-y-2">
         <div className="flex justify-between text-sm"><span>0 %</span><span>100 %</span></div>
         {rows.map(r=><div key={r.id} className="min-w-0"><p className="break-words text-sm">{r.label} · {r.value===null?missing:fmt.format(r.value)+' %'}</p>
           {r.value!==null&&<div className="relative mx-1 h-3 rounded bg-[#eaf3fb]">{dots?
             <span className="absolute top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-[#245E94]" style={{left:r.value+'%'}} />:
             <span className="block h-3 rounded bg-[#245E94]" style={{width:r.value+'%'}} />}</div>}
         </div>)}
-      </div>
+      </div>}
       <table className="w-full table-fixed text-sm">
         <caption className="text-start font-semibold">{label('Chart data','Données du graphique')}</caption>
         <thead><tr><th scope="col" className="w-2/3 text-start">{label('Organization','Organisme')}</th><th scope="col" className="text-start">{label('Result','Résultat')}</th></tr></thead>
@@ -82,7 +84,7 @@ export function CreateChart({ departments, lang, initialGroup }: { departments: 
       </table>
       <div className="flex flex-wrap gap-2">
         <button className={button} type="button" onClick={()=>download(chartCsv(rows,measure,group,source),'text/csv;charset=utf-8','gc-equity-chart-2024.csv')}>{label('Download chart data (CSV)','Télécharger les données (CSV)')}</button>
-        <button className={button} type="button" onClick={()=>download(chartSvg(rows,title,context+' · '+label('Source: GC Equity Survey Explorer','Source : Explorateur du sondage Équité-GC'),missing,dots,locale),'image/svg+xml','gc-equity-chart-2024.svg')}>{label('Download chart (SVG)','Télécharger le graphique (SVG)')}</button>
+        <button className={button} type="button" disabled={!hasPublishedRows} onClick={()=>download(chartSvg(rows,title,context+' · '+label('Source: GC Equity Survey Explorer','Source : Explorateur du sondage Équité-GC'),missing,dots,locale),'image/svg+xml','gc-equity-chart-2024.svg')}>{label('Download chart (SVG)','Télécharger le graphique (SVG)')}</button>
       </div>
     </>}
   </section>;
