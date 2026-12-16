@@ -36,6 +36,7 @@ test('table model and standalone CSV and SVG preserve zero and unavailable', () 
   const rows = chartRows([zero, absent], [zero.id, absent.id], 'pses_q65', 'all', 'fr');
   assert.deepEqual(rows.map(r => r.value), [0, null]);
   const csv = chartCsv(rows, 'pses_q65', 'all', source);
+  assert.equal(csv.charCodeAt(0), 0xfeff);
   assert.ok(csv.includes('"test-zero","A & B","Q65","2024","all","0","published"'));
   assert.ok(csv.includes('"test-absent","Manquant","Q65","2024","all",,"unavailable_in_view"'));
   for (const dots of [false, true]) {
