@@ -137,9 +137,11 @@ export default function App() {
     }
   }, [lang]);
 
+  const chartOpening = activeView === 'matrix' && matrixMode === 'chart';
+
   // 4D Timeline playback (cycles smoothly 2017 -> 2025)
   useEffect(() => {
-    if (!isPlayingTimeline) return;
+    if (!isPlayingTimeline || chartOpening) return;
     const id = window.setInterval(() => {
       setFilters((prev) => {
         const idx = (AVAILABLE_YEARS as readonly number[]).indexOf(prev.year);
@@ -151,7 +153,7 @@ export default function App() {
       });
     }, 1150);
     return () => window.clearInterval(id);
-  }, [isPlayingTimeline]);
+  }, [isPlayingTimeline, chartOpening]);
 
   const sectors = useMemo(
     () => [...new Set(snapshot.departments.map((d) => d.sector))].sort(),
@@ -287,7 +289,7 @@ export default function App() {
         lang={lang}
       />
 
-      {!themeOpening && scopeFilters}
+      {!themeOpening && !chartOpening && scopeFilters}
 
       <main className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
         {activeView === 'matrix' && (
@@ -316,7 +318,7 @@ export default function App() {
         {activeView === 'matrix' && matrixMode === 'accommodation' && (
           <WorkplaceAccommodationReader lang={lang} organizations={filteredDepartments} onOpenDepartment={setActiveDeptId} />
         )}
-        {activeView === 'matrix' && matrixMode === 'chart' && (
+        {chartOpening && (
           <CreateChart departments={snapshot.departments} lang={lang} initialGroup={filters.identityGroup} />
         )}
         {!(activeView === 'matrix' && matrixMode !== 'advanced') && <>
