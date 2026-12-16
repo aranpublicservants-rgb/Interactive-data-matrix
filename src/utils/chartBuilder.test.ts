@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import snapshot from '../data/gcEquitySnapshot.json';
 import type { DepartmentRecord, GcEquitySnapshot } from '../types/equity';
 import { extractDepartmentMetric } from './analytics';
-import { chartCsv, chartMeasures, chartRows, chartSvg, maxChartOrganizations, starterIds } from './chartBuilder';
+import { chartCsv, chartMeasures, chartRows, chartSvg, hasPublishedChartRows, maxChartOrganizations, starterIds } from './chartBuilder';
 
 const departments = (snapshot as unknown as GcEquitySnapshot).departments;
 const source = 'https://example.invalid/survey?lang=fr';
@@ -37,7 +37,7 @@ test('table model and standalone CSV and SVG preserve zero and unavailable', () 
   assert.deepEqual(rows.map(r => r.value), [0, null]);
   const csv = chartCsv(rows, 'pses_q65', 'all', source);
   assert.ok(csv.includes('"test-zero","A & B","Q65","2024","all","0","published"'));
-  assert.ok(csv.includes('"test-absent","Manquant","Q65","2024","all",,"not_published"'));
+  assert.ok(csv.includes('"test-absent","Manquant","Q65","2024","all",,"unavailable_in_view"'));
   for (const dots of [false, true]) {
     const svg = chartSvg(rows, 'Q65 <test>', 'Sondage 2024', 'Non publié', dots, 'fr-CA');
     assert.ok(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'));
@@ -48,4 +48,20 @@ test('table model and standalone CSV and SVG preserve zero and unavailable', () 
     assert.equal((svg.match(dots ? /<circle/g : /<rect x=/g) ?? []).length, 1);
     assert.ok(!svg.includes('href='));
   }
+});
+
+test('an SVG requires at least one published result, including a true zero', () => {
+  assert.equal(hasPublishedChartRows([]), false);
+  assert.equal(hasPublishedChartRows([{ id: 'a', label: 'A', value: null }]), false);
+  assert.equal(hasPublishedChartRows([{ id: 'a', label: 'A', value: 0 }]), true);
+});
+
+test('CSV neutralizes spreadsheet formulas in dynamic text without changing numbers', () => {
+  for (const prefix of ['=', '+', '-', '@', '  =', '\t', '\r', '\n', '\uFEFF+']) {
+    const label = prefix + 'Unsafe';
+    const result = chartCsv([{ id: 'org', label, value: 0 }], 'pses_q42', 'all', source);
+    assert.ok(result.includes('"\'' + label + '"'));
+    assert.ok(result.includes(',"0","published"'));
+  }
+  assert.ok(chartCsv([{ id: 'org', label: 'A "quoted" entry', value: 12.5 }], 'pses_q42', 'all', source).includes('"A ""quoted"" entry"'));
 });
