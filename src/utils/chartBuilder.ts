@@ -31,7 +31,7 @@ const csvCell = (v: string | number | null) => {
 
 export const hasPublishedChartRows = (rows: ChartRow[]) => rows.some(r => r.value !== null);
 export function chartCsv(rows: ChartRow[], measure: ChartMeasure, group: IdentityGroupKey, source: string) {
-  return [
+  return '\uFEFF' + [
     ['organization_id','organization','question','survey_year','group','value_percent','status','source'],
     ...rows.map(r => [r.id,r.label,measure.replace('pses_','').toUpperCase(),2024,group,r.value,r.value === null ? 'unavailable_in_view' : 'published',source]),
   ].map(r => r.map(csvCell).join(',')).join('\n') + '\n';
