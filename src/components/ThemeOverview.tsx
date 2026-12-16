@@ -31,13 +31,12 @@ const THEMES = [
   },
 ] as const;
 
-export function ThemeOverview({ departments, filters, lang, onOpenDepartment, scopeFilters, overviewActions }: {
+export function ThemeOverview({ departments, filters, lang, onOpenDepartment, scopeFilters }: {
   departments: DepartmentRecord[];
   filters: DashboardFilters;
   lang: Language;
   onOpenDepartment: (id: string) => void;
   scopeFilters: ReactNode;
-  overviewActions?: ReactNode;
 }) {
   const [themeId, setThemeId] = useState<string>('workplace');
   const [measureId, setMeasureId] = useState<string>('pses_q65');
@@ -110,7 +109,6 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment, sc
       <div className="space-y-1">
         <h1 className="font-display font-bold text-xl sm:text-2xl text-[#173044]">{t(lang, 'Interactive Data Visualisation Hub', 'Carrefour interactif de visualisation des données')}</h1>
         <p className="text-xs text-[#486174]">{t(lang, 'Independent resource using published data about federal organizations. Not an official Government of Canada site.', 'Ressource indépendante fondée sur les données publiées sur les organisations fédérales. Ce site n’est pas un site officiel du gouvernement du Canada.')}</p>
-        {overviewActions}
         <h2 id="overview-title" className="font-display font-bold text-lg text-[#173044]">
           {t(lang, 'Compare federal organizations', 'Comparer les organisations fédérales')}
         </h2>
