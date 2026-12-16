@@ -106,7 +106,7 @@ export function GuidedWorkplacePair({ organizations, lang }: {
           </svg>
           <p className="text-center text-sm font-semibold">{discriminationLabel}</p>
           <figcaption className="mt-2 text-sm">
-            {t(lang, 'Each dot marks an organization. A dot farther right means more respondents reported discrimination. A dot higher up means more respondents felt able to start formal recourse without fear of reprisal.',
+            {t(lang, 'Each dot marks an organization. Farther right means a higher share reported discrimination. Higher up means a higher share felt they could start formal recourse without fear of reprisal.',
               'Chaque point représente une organisation. Plus un point est à droite, plus la part des répondants ayant signalé de la discrimination est élevée. Plus un point est haut, plus la part des répondants qui se croyaient en mesure d’entamer un recours officiel sans crainte de représailles est élevée.')}
           </figcaption>
         </figure>
