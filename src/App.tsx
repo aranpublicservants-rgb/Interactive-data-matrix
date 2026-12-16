@@ -35,7 +35,22 @@ import { PlainLanguageGuide } from './components/PlainLanguageGuide';
 import { SourcesFooter } from './components/SourcesFooter';
 import { t } from './utils/i18n';
 
-const snapshot = rawSnapshot as unknown as GcEquitySnapshot;
+const originalSnapshot = rawSnapshot as unknown as GcEquitySnapshot;
+// The source uses English for these four nameFr fields. Keep the original
+// records and use the organizations' published French names at the app boundary.
+const officialFrenchNames: Readonly<Partial<Record<string, string>>> = {
+  'canada-revenue-agency': 'Agence du revenu du Canada',
+  'canadian-food-inspection-agency': 'Agence canadienne d’inspection des aliments',
+  'parks-canada': 'Parcs Canada',
+  'national-research-council-canada': 'Conseil national de recherches Canada',
+};
+const snapshot: GcEquitySnapshot = {
+  ...originalSnapshot,
+  departments: originalSnapshot.departments.map((department) => {
+    const nameFr = officialFrenchNames[department.id];
+    return nameFr ? { ...department, nameFr } : department;
+  }),
+};
 
 const INITIAL_FILTERS: DashboardFilters = {
   identityGroup: 'all',
