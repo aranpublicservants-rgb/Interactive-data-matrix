@@ -1434,66 +1434,49 @@ export function generatePlainLanguageConclusions(
     },
   });
 
-  // Conclusion 7: Rising Reported Occurrences, Silenced Complaints & Public Costs
-  const hazFirst = snapshot.hazardOccurrences?.timeline?.[0];
-  const hazLast = snapshot.hazardOccurrences?.timeline?.[snapshot.hazardOccurrences.timeline.length - 1];
-  const hazGrowthPct =
-    hazFirst?.totalOccurrences && hazLast?.totalOccurrences
-      ? Math.round(((hazLast.totalOccurrences - hazFirst.totalOccurrences) / hazFirst.totalOccurrences) * 100)
-      : 51;
-  const workplaceClaimTypes = new Set([
-    'Employment, wrongful dismissal and labour relations',
-    'Grievance settlements and payments under Board decisions',
-    'Other human rights claims',
-    'Workplace injury and other workplace damages',
-    'Other pay, benefits and employee loss claims',
-  ]);
-  const directHrClaims2425 =
-    snapshot.recourseSummary?.costs
-      .filter((c) => c.fiscalYear === '2024-25' && workplaceClaimTypes.has(c.typeEn))
-      .reduce((s, c) => s + c.amountCad, 0) ?? 0;
-  const heyder2425 =
-    snapshot.recourseSummary?.costs.find(
-      (c) => c.fiscalYear === '2024-25' && c.typeEn.includes('Heyder')
-    )?.amountCad ?? 52_810_000;
-  const extInvestigations =
-    snapshot.recourseSummary?.costs.find((c) => c.typeEn.includes('External investigation'))
-      ?.amountCad ?? 1_556_893;
+  // Conclusion 7: Silenced Complaints & Confidence in Formal Recourse
+  const q42All = snapshot.publicServiceBenchmark.psesAll?.Q42 ?? 51;
+  const q42Pwd = snapshot.publicServiceBenchmark.psesGroups?.pwd?.Q42 ?? 41;
+  const q42Black = snapshot.publicServiceBenchmark.psesGroups?.black?.Q42 ?? 44;
+  const q69NoDiff =
+    snapshot.reasonsNotFiling?.find((r) => r.code === 'Q69n')?.racializedPct ?? 62;
+  const q69Reprisal =
+    snapshot.reasonsNotFiling?.find((r) => r.code === 'Q69l')?.racializedPct ?? 45;
 
   conclusions.push({
     id: 'conc-7-recourse-cost',
     number: 7,
-    domain: 'Complaints, Silence & Public Cost',
-    domainFr: 'Recours, silence et coûts publics',
+    domain: 'Complaints & Psychological Safety',
+    domainFr: 'Recours et sécurité psychologique',
     severity: 'critical',
-    title: 'Harassment and violence reports jumped 51% since 2021—even though most victims stay silent out of fear or futility',
-    titleFr: 'Les incidents de harcèlement et violence ont bondi de 51 % depuis 2021, malgré le silence majoritaire des victimes',
-    whatItShows: `Official federal harassment and violence reports rose from ${hazFirst?.totalOccurrences?.toLocaleString() ?? '1,664'} in 2021 to ${hazLast?.totalOccurrences?.toLocaleString() ?? '2,510'} in 2024 (+${hazGrowthPct}%), with discrimination-linked incidents up 64% (to 683). Yet 62% of racialized staff who faced discrimination never filed a complaint because they believed it wouldn’t help, and 45% feared career reprisal. Direct employment, grievance, and human rights claims cost $${(directHrClaims2425 / 1_000_000).toFixed(1)}M in 2024–25—plus $${(heyder2425 / 1_000_000).toFixed(1)}M for the Heyder–Beattie workplace misconduct class action and $${(extInvestigations / 1_000_000).toFixed(2)}M in sampled external investigation contracts.`,
-    whatItShowsFr: `Les incidents officiels de harcèlement et violence sont passés de ${hazFirst?.totalOccurrences?.toLocaleString() ?? '1 664'} (2021) à ${hazLast?.totalOccurrences?.toLocaleString() ?? '2 510'} (2024, +${hazGrowthPct} %). Pourtant, 62 % des employés racisés victimes de discrimination ne portent pas plainte par manque de confiance et 45 % craignent des représailles. Les réclamations liées à l’emploi, aux griefs et aux droits de la personne ont coûté ${(directHrClaims2425 / 1_000_000).toFixed(1)} M$ en 2024–2025, outre ${(heyder2425 / 1_000_000).toFixed(1)} M$ pour le recours Heyder–Beattie et ${(extInvestigations / 1_000_000).toFixed(2)} M$ en contrats d’enquête externe.`,
+    title: 'Most staff who face discrimination stay silent — citing low trust that filing will help and fear of reprisal',
+    titleFr: 'La majorité des employés victimes de discrimination gardent le silence par manque de confiance et crainte de représailles',
+    whatItShows: `In the 2024 federal employee survey, ${q69NoDiff}% of racialized staff who experienced discrimination did not file a formal complaint because they believed it would not make a difference, and ${q69Reprisal}% feared career reprisal. Only ${q42All}% of public servants overall feel safe initiating a formal complaint—dropping to ${q42Pwd}% for employees with disabilities and ${q42Black}% for Black employees.`,
+    whatItShowsFr: `Dans le sondage fédéral 2024, ${q69NoDiff} % des employés racisés victimes de discrimination n’ont pas porté plainte parce qu’ils ne croyaient pas que cela changerait quoi que ce soit, et ${q69Reprisal} % craignaient des représailles. Seuls ${q42All} % des fonctionnaires se sentent en sécurité pour déposer une plainte officielle — un taux qui tombe à ${q42Pwd} % chez les personnes en situation de handicap et à ${q42Black} % chez les employés noirs.`,
     whyItMatters:
-      'Preventing barriers early is both fairer for employees and far less costly than litigation, grievance settlements, external investigators, and losing experienced talent.',
+      'When staff do not trust internal complaint channels, formal counts dramatically understate everyday workplace discrimination and allow preventable issues to persist.',
     whyItMattersFr:
-      'Prévenir les obstacles en amont est plus juste pour le personnel et beaucoup moins coûteux que les litiges, indemnités et enquêtes externes.',
+      'Lorsque le personnel n’a pas confiance dans les recours internes, les plaintes officielles sous-estiment fortement la réalité quotidienne et laissent les problèmes persister.',
     rootCause:
-      'Because internal complaint processes take years and rarely protect employees from subtle career stalling, minor issues fester until they become formal tribunals or class-action lawsuits.',
+      'Lengthy internal processes, fear of subtle career consequences, and limited transparency on outcomes discourage employees from reporting incidents early.',
     rootCauseFr:
-      'Les processus internes longs et la crainte de représailles laissent les conflits s’aggraver jusqu’aux tribunaux ou aux recours collectifs.',
+      'La lenteur des processus internes, la crainte de répercussions sur la carrière et le manque de transparence découragent le signalement précoce.',
     forecast2030:
-      'Proactive safe-complaint and bias reforms can avoid an estimated $3.5M to $5.8M annually in direct workplace settlements and external investigation costs by 2030.',
+      'Organizations that strengthen safe-complaint confidence and visible leadership follow-through show measurably lower discrimination rates and stronger retention over time.',
     forecast2030Fr:
-      'La prévention et des recours crédibles permettraient d’éviter environ 3,5 M$ à 5,8 M$ par an en réclamations et enquêtes externes d’ici 2030.',
+      'Les organisations qui renforcent la confiance dans les recours et le suivi transparent affichent des taux de discrimination nettement plus bas et une meilleure rétention.',
     whatWorks:
-      'Establish independent, trauma-informed complaint intake with strict anti-reprisal monitoring and publish anonymized resolution timelines and outcomes.',
+      'Establish independent, trauma-informed complaint intake with clear anti-reprisal safeguards and publish anonymized resolution timelines and outcomes.',
     whatWorksFr:
-      'Instaurer un guichet indépendant avec surveillance anti-représailles et publication anonymisée des délais et issues.',
+      'Instaurer un guichet indépendant avec des garanties anti-représailles claires et publier de façon anonymisée les délais et issues des recours.',
     affectedDepts: topByMetric('pses_q42', false, '%', 4),
-    keyNumber: `+${hazGrowthPct}% reports (2021–24)`,
-    datasetSource: 'Harassment & Violence Prevention + 2024 Survey + Tribunals & Public Accounts',
-    datasetSourceFr: 'Prévention du harcèlement + Sondage 2024 + Tribunaux et Comptes publics',
+    keyNumber: `${q69NoDiff}% doubted filing would help`,
+    datasetSource: '2024 Public Service Employee Survey (PSES)',
+    datasetSourceFr: 'Sondage auprès des fonctionnaires fédéraux (SAFF 2024)',
     action: {
       type: 'switch_view',
-      label: 'Open Recourse & Safety',
-      labelFr: 'Voir recours et sécurité',
+      label: 'Open Branches & Groups',
+      labelFr: 'Voir directions et groupes',
       view: 'branches',
     },
   });

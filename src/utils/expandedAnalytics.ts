@@ -396,26 +396,26 @@ export function getSurveyVsFormalReality(snapshot: GcEquitySnapshot, lang: Langu
   const totalStaff = expandedData.workforceTenureHistory.at(-1)?.total ?? 345282;
   const discPct = snapshot.publicServiceBenchmark.psesAll?.Q65 ?? 9;
   const harPct = snapshot.publicServiceBenchmark.psesAll?.Q58 ?? 12;
+  const safeComplainPct = snapshot.publicServiceBenchmark.psesAll?.Q42 ?? 51;
   const estDiscEmployees = Math.round((totalStaff * discPct) / 100);
   const estHarEmployees = Math.round((totalStaff * harPct) / 100);
-  const latestHazard = snapshot.hazardOccurrences?.timeline?.at(-1);
-  const formalOccurrences2024 = latestHazard?.totalOccurrences ?? 2436;
-  const formalDiscLinked2024 = latestHazard?.discriminationLinked ?? 449;
-  const recourseIndexCases = snapshot.recourseSummary?.totalCases ?? 182;
+  const noDiffPct =
+    snapshot.reasonsNotFiling?.find((r) => r.code === 'Q69n')?.racializedPct ?? 62;
+  const fearReprisalPct =
+    snapshot.reasonsNotFiling?.find((r) => r.code === 'Q69l')?.racializedPct ?? 45;
 
   return {
     totalStaff,
     discPct,
     harPct,
+    safeComplainPct,
     estDiscEmployees,
     estHarEmployees,
-    formalOccurrences2024,
-    formalDiscLinked2024,
-    recourseIndexCases,
-    ratioDiscSurveyToFormal: formalDiscLinked2024 > 0 ? Math.round(estDiscEmployees / formalDiscLinked2024) : 0,
+    noDiffPct,
+    fearReprisalPct,
     plainSummary:
       lang === 'fr'
-        ? `Dans le sondage 2024, ${discPct} % du personnel (environ ${estDiscEmployees.toLocaleString('fr-CA')} personnes) déclare avoir vécu de la discrimination — mais seuls ${formalDiscLinked2024.toLocaleString('fr-CA')} incidents officiels liés à la discrimination ont été consignés par les employeurs (un rapport d’environ ${Math.round(estDiscEmployees / Math.max(1, formalDiscLinked2024))} pour 1).`
-        : `In the 2024 employee survey, ${discPct}% of staff (roughly ${estDiscEmployees.toLocaleString()} employees) reported experiencing discrimination — yet employers recorded only ${formalDiscLinked2024.toLocaleString()} formal discrimination-linked workplace occurrences (roughly ${Math.round(estDiscEmployees / Math.max(1, formalDiscLinked2024))} survey reports for every 1 formal employer record).`,
+        ? `Dans le sondage 2024, ${discPct} % du personnel (environ ${estDiscEmployees.toLocaleString('fr-CA')} personnes) déclare avoir vécu de la discrimination — pourtant seuls ${safeComplainPct} % des fonctionnaires se sentent en sécurité pour porter plainte, ${noDiffPct} % des employés racisés n’ayant pas porté plainte estimaient que cela ne changerait rien et ${fearReprisalPct} % craignaient des représailles.`
+        : `In the 2024 employee survey, ${discPct}% of staff (roughly ${estDiscEmployees.toLocaleString()} employees) reported experiencing discrimination — yet only ${safeComplainPct}% overall feel safe filing a formal complaint, ${noDiffPct}% of racialized staff who stayed silent believed filing would make no difference, and ${fearReprisalPct}% feared reprisal.`,
   };
 }

@@ -1525,15 +1525,15 @@ export function EverydayTopicsExplorer({ snapshot, lang }: EverydayTopicsExplore
               <h4 className="text-sm font-bold text-[#173044]">
                 {t(
                   lang,
-                  'What Employees Report in Surveys vs. What Employers Officially Record',
-                  'Ce que vivent les employés dans les sondages c. les dossiers officiels des employeurs'
+                  'What Employees Report in Surveys vs. Comfort Filing Formal Complaints',
+                  'Ce que vivent les employés dans les sondages c. la confiance dans les plaintes officielles'
                 )}
               </h4>
               <p className="text-xs text-[#486174]">
                 {t(
                   lang,
-                  'What am I looking at? Side-by-side comparison of estimated federal employees reporting discrimination in the anonymous 2024 survey against formal employer workplace incident records and indexed tribunal cases.',
-                  'Comparaison entre le nombre estimé de fonctionnaires déclarant de la discrimination dans le sondage anonyme 2024 et les dossiers officiels d’incidents et de tribunaux.'
+                  'What am I looking at? Side-by-side comparison of estimated federal employees reporting discrimination in the anonymous 2024 survey against the top reasons staff chose not to file a formal complaint.',
+                  'Comparaison entre le nombre estimé de fonctionnaires déclarant de la discrimination dans le sondage anonyme 2024 et les principales raisons pour lesquelles ils n’ont pas porté plainte.'
                 )}
               </p>
             </div>
@@ -1557,32 +1557,32 @@ export function EverydayTopicsExplorer({ snapshot, lang }: EverydayTopicsExplore
 
               <div className="bg-[#f7fafd] border border-[#b9cad8] rounded-lg p-3.5">
                 <div className="text-[11px] font-bold uppercase text-[#0a5795]">
-                  {t(lang, 'Formal Employer Records (2024)', 'Dossiers officiels employeurs (2024)')}
+                  {t(lang, 'Did Not Believe Filing Helps', 'Ne croyaient pas que cela aiderait')}
                 </div>
                 <div className="text-2xl font-bold text-[#083c6b] mt-1 tabular-nums">
-                  {surveyVsFormal.formalDiscLinked2024.toLocaleString()}
+                  {surveyVsFormal.noDiffPct}%
                 </div>
                 <div className="text-xs text-[#173044] mt-1">
                   {t(
                     lang,
-                    `Discrimination-linked notices out of ${surveyVsFormal.formalOccurrences2024.toLocaleString()} total formal occurrences`,
-                    `Avis liés à la discrimination sur ${surveyVsFormal.formalOccurrences2024.toLocaleString('fr-CA')} incidents officiels`
+                    'Of racialized staff who faced discrimination and did not file a complaint (2024)',
+                    'Des employés racisés victimes de discrimination qui n’ont pas porté plainte (2024)'
                   )}
                 </div>
               </div>
 
               <div className="bg-[#f7fafd] border border-[#b9cad8] rounded-lg p-3.5">
                 <div className="text-[11px] font-bold uppercase text-[#486174]">
-                  {t(lang, 'Indexed Tribunal Decisions', 'Décisions de tribunaux indexées')}
+                  {t(lang, 'Feared Career Reprisal', 'Craignaient des représailles')}
                 </div>
                 <div className="text-2xl font-bold text-[#173044] mt-1 tabular-nums">
-                  {surveyVsFormal.recourseIndexCases.toLocaleString()}
+                  {surveyVsFormal.fearReprisalPct}%
                 </div>
                 <div className="text-xs text-[#173044] mt-1">
                   {t(
                     lang,
-                    'Curated formal recourse decisions indexed across CHRT, FPSLREB & Federal Court',
-                    'Décisions formelles indexées (TCDP, CRTESPF et Cour fédérale)'
+                    `Only ${surveyVsFormal.safeComplainPct}% of public servants overall feel safe filing a formal complaint`,
+                    `Seuls ${surveyVsFormal.safeComplainPct} % des fonctionnaires se sentent en sécurité pour porter plainte`
                   )}
                 </div>
               </div>

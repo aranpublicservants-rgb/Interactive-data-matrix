@@ -66,11 +66,12 @@ test('promotion barriers and NCR concentration compute finite, accurate figures'
   assert.ok(ncr.ncrPct > 40 && ncr.ncrPct < 45);
 });
 
-test('survey vs formal reality accurately contrasts anonymous survey reports with employer records', () => {
+test('survey vs formal reality accurately reports 2024 employee survey experience and non-filing rates', () => {
   const reality = getSurveyVsFormalReality(snapshot, 'en');
   assert.ok(reality.estDiscEmployees > 25000);
-  assert.equal(reality.formalDiscLinked2024, 683);
-  assert.ok(reality.ratioDiscSurveyToFormal >= 40);
+  assert.equal(reality.safeComplainPct, 51);
+  assert.equal(reality.noDiffPct, 62);
+  assert.equal(reality.fearReprisalPct, 45);
 });
 
 test('newly added workplace well-being metrics extract cleanly across 50+ departments', () => {

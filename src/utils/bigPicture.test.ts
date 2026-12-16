@@ -74,17 +74,16 @@ test('buildHiringFunnel computes exact 9-stage gaps from published SNPS 2025 sta
   assert.ok(indFr.plainSummary.includes('pts'));
 });
 
-test('buildSilenceAndHarm matches exact 2024 PSES non-filing reasons and 2021-2024 hazard growth', () => {
+test('buildSilenceAndHarm matches exact 2024 PSES non-filing reasons and group complaint safety benchmarks', () => {
   const res = buildSilenceAndHarm(snapshot, 'trans', 'en');
   assert.equal(res.topReasons.length, 6);
   assert.equal(res.topReasons[0].code, 'Q69n');
   assert.equal(res.topReasons[0].pct, 75);
-  assert.equal(res.hazardTimeline.length, 4);
-  assert.equal(res.hazardTimeline[0].total, 1664);
-  assert.equal(res.hazardTimeline[3].total, 2510);
-  assert.equal(res.totalGrowthPct, 51);
-  assert.equal(res.discGrowthPct, 64);
-  assert.equal(res.hazardGrounds2024.length, 5);
+  assert.equal(res.overallSafeComplainPct, 51);
+  assert.equal(res.complaintSafetyByGroup.length, 6);
+  assert.equal(res.complaintSafetyByGroup[0].id, 'pwd');
+  assert.equal(res.complaintSafetyByGroup[0].safeComplainPct, 41);
+  assert.ok(res.plainSummary.includes('75%'));
 });
 
 test('buildDepartmentReportCard evaluates department vs federal average with proper barrier directionality', () => {

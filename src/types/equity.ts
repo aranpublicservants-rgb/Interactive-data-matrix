@@ -346,34 +346,6 @@ export interface FswepRow {
   sharePct: number | null;
 }
 
-export interface HazardOccurrencesData {
-  timeline: Array<{
-    year: number;
-    totalOccurrences: number | null;
-    discriminationLinked: number | null;
-  }>;
-  grounds2024: Array<{
-    groundEn: string;
-    groundFr: string;
-    count: number | null;
-  }>;
-}
-
-export interface RecourseSummaryData {
-  totalCases: number;
-  byBody: Array<{ body: string; count: number }>;
-  byIssue: Array<{ issue: string; count: number }>;
-  costs: Array<{
-    typeEn: string;
-    typeFr: string;
-    fiscalYear: string;
-    amountCad: number;
-    recordType: string;
-  }>;
-  contractsTotalCad: number;
-  contractsCount: number;
-}
-
 export interface AusterityYearRow {
   year: number;
   allEmployees?: number | null;
@@ -454,8 +426,6 @@ export interface GcEquitySnapshot {
   folFederal?: FolFederalRow[];
   womenIntentionToLeave?: WomenIntentionRow[];
   fswep?: FswepRow[];
-  hazardOccurrences?: HazardOccurrencesData;
-  recourseSummary?: RecourseSummaryData;
   equityUnderAusterity?: AusterityYearRow[];
 }
 

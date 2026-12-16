@@ -503,7 +503,7 @@ function D3SilenceReasonsChart({
   );
 }
 
-function D3HazardTrendChart({
+function D3ComplaintSafetyChart({
   data,
   lang,
 }: {
@@ -518,11 +518,13 @@ function D3HazardTrendChart({
     const svg = d3.select(el);
     svg.selectAll('*').remove();
 
-    const width = 420;
-    const height = 248;
-    const margin = { top: 28, right: 16, bottom: 32, left: 46 };
+    const rows = data.complaintSafetyByGroup;
+    const width = 460;
+    const rowH = 38;
+    const margin = { top: 28, right: 48, bottom: 20, left: 190 };
+    const innerH = Math.max(140, rows.length * rowH);
+    const height = margin.top + innerH + margin.bottom;
     const innerW = width - margin.left - margin.right;
-    const innerH = height - margin.top - margin.bottom;
 
     svg
       .attr('viewBox', `0 0 ${width} ${height}`)
@@ -531,125 +533,86 @@ function D3HazardTrendChart({
       .style('display', 'block')
       .style('font-family', FONT_STACK);
 
-    // Legend
-    const leg = svg.append('g').attr('transform', `translate(${margin.left}, 13)`);
-    leg.append('rect').attr('x', 0).attr('y', -6).attr('width', 10).attr('height', 10).attr('rx', 2).attr('fill', '#B23844');
-    leg
-      .append('text')
-      .attr('x', 14)
-      .attr('y', 3)
-      .attr('fill', '#173044')
-      .attr('font-size', '10.5px')
-      .attr('font-weight', '700')
-      .text(t(lang, 'Discrimination-linked', 'Liés à la discrimination'));
-
-    leg.append('rect').attr('x', 152).attr('y', -6).attr('width', 10).attr('height', 10).attr('rx', 2).attr('fill', '#8db1d6');
-    leg
-      .append('text')
-      .attr('x', 166)
-      .attr('y', 3)
-      .attr('fill', '#486174')
-      .attr('font-size', '10.5px')
-      .attr('font-weight', '600')
-      .text(t(lang, 'Other workplace incidents', 'Autres incidents'));
-
     const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
-    const x = d3
+    const x = d3.scaleLinear().domain([0, 75]).range([0, innerW]);
+    const y = d3
       .scaleBand<string>()
-      .domain(data.hazardTimeline.map((p) => String(p.year)))
-      .range([0, innerW])
-      .padding(0.32);
+      .domain(rows.map((r) => r.id))
+      .range([0, innerH])
+      .padding(0.28);
 
-    const maxTotal = Math.max(2600, ...data.hazardTimeline.map((p) => p.total)) * 1.12;
-    const y = d3.scaleLinear().domain([0, maxTotal]).nice().range([innerH, 0]);
-
-    g.append('g')
-      .call(
-        d3
-          .axisLeft(y)
-          .ticks(4)
-          .tickSize(-innerW)
-          .tickFormat((d) => Number(d).toLocaleString())
-      )
-      .call((ax) => ax.select('.domain').remove())
-      .call((ax) => ax.selectAll('.tick line').attr('stroke', '#e3edf5'))
-      .call((ax) => ax.selectAll('text').attr('fill', '#486174').attr('font-size', '10px'));
-
-    data.hazardTimeline.forEach((pt) => {
-      const bx = x(String(pt.year)) ?? 0;
-      const bw = x.bandwidth();
-      const yTotal = y(pt.total);
-      const yDisc = y(pt.discriminationLinked);
-
-      // Other portion (top)
-      g.append('rect')
-        .attr('x', bx)
-        .attr('y', yTotal)
-        .attr('width', bw)
-        .attr('height', Math.max(0, yDisc - yTotal))
-        .attr('rx', 3)
-        .attr('fill', '#8db1d6');
-
-      // Discrimination-linked portion (bottom)
-      g.append('rect')
-        .attr('x', bx)
-        .attr('y', yDisc)
-        .attr('width', bw)
-        .attr('height', Math.max(0, innerH - yDisc))
-        .attr('rx', 3)
-        .attr('fill', '#B23844');
-
-      // Total label on top
-      g.append('text')
-        .attr('x', bx + bw / 2)
-        .attr('y', yTotal - 6)
-        .attr('text-anchor', 'middle')
-        .attr('fill', '#173044')
-        .attr('font-size', '11.5px')
-        .attr('font-weight', '700')
-        .style('font-variant-numeric', 'tabular-nums')
-        .text(pt.total.toLocaleString());
-
-      // Discrimination label inside crimson block
-      g.append('text')
-        .attr('x', bx + bw / 2)
-        .attr('y', yDisc + (innerH - yDisc) / 2)
-        .attr('dy', '0.35em')
-        .attr('text-anchor', 'middle')
-        .attr('fill', '#ffffff')
-        .attr('font-size', '10.5px')
-        .attr('font-weight', '700')
-        .style('font-variant-numeric', 'tabular-nums')
-        .text(String(pt.discriminationLinked));
-
-      // Year label
-      g.append('text')
-        .attr('x', bx + bw / 2)
-        .attr('y', innerH + 18)
-        .attr('text-anchor', 'middle')
-        .attr('fill', '#173044')
-        .attr('font-size', '11.5px')
-        .attr('font-weight', '700')
-        .text(String(pt.year));
-    });
-
+    // Overall benchmark line
+    const avgX = x(data.overallSafeComplainPct);
     g.append('line')
-      .attr('x1', 0)
-      .attr('x2', innerW)
-      .attr('y1', innerH)
+      .attr('x1', avgX)
+      .attr('x2', avgX)
+      .attr('y1', -6)
       .attr('y2', innerH)
-      .attr('stroke', '#b9cad8');
+      .attr('stroke', '#083c6b')
+      .attr('stroke-width', 1.5)
+      .attr('stroke-dasharray', '4,3');
+
+    g.append('text')
+      .attr('x', avgX)
+      .attr('y', -11)
+      .attr('text-anchor', 'middle')
+      .attr('fill', '#083c6b')
+      .attr('font-size', '10px')
+      .attr('font-weight', '700')
+      .text(`${t(lang, 'Overall', 'Ensemble')}: ${data.overallSafeComplainPct}%`);
+
+    rows.forEach((row) => {
+      const ry = y(row.id) ?? 0;
+      const label = lang === 'fr' ? row.labelFr : row.labelEn;
+      const belowAvg = row.safeComplainPct < data.overallSafeComplainPct;
+
+      g.append('text')
+        .attr('x', -8)
+        .attr('y', ry + y.bandwidth() / 2)
+        .attr('dy', '0.35em')
+        .attr('text-anchor', 'end')
+        .attr('fill', '#173044')
+        .attr('font-size', '11px')
+        .attr('font-weight', belowAvg ? '700' : '500')
+        .text(label.length > 28 ? `${label.slice(0, 27)}…` : label);
+
+      g.append('rect')
+        .attr('x', 0)
+        .attr('y', ry)
+        .attr('width', innerW)
+        .attr('height', y.bandwidth())
+        .attr('rx', 3)
+        .attr('fill', '#f1f6f9');
+
+      g.append('rect')
+        .attr('x', 0)
+        .attr('y', ry)
+        .attr('width', Math.max(3, x(row.safeComplainPct)))
+        .attr('height', y.bandwidth())
+        .attr('rx', 3)
+        .attr('fill', belowAvg ? '#B23844' : '#2D6099');
+
+      g.append('text')
+        .attr('x', x(row.safeComplainPct) + 6)
+        .attr('y', ry + y.bandwidth() / 2)
+        .attr('dy', '0.35em')
+        .attr('fill', belowAvg ? '#9c3442' : '#083c6b')
+        .attr('font-size', '11.5px')
+        .attr('font-weight', '700')
+        .style('font-variant-numeric', 'tabular-nums')
+        .text(`${row.safeComplainPct}%`);
+    });
   }, [data, lang]);
 
   return (
     <svg
       ref={svgRef}
-      data-testid="d3-hazard-trend-svg"
+      data-testid="d3-complaint-safety-svg"
       role="img"
       aria-label={t(
         lang,
-        'Official workplace harassment and violence incidents from 2021 to 2024',
-        'Incidents officiels de harcèlement et de violence au travail de 2021 à 2024'
+        'Share of employees by identity group who feel safe initiating a formal complaint (2024)',
+        'Part des employés par groupe qui se sentent en sécurité pour déposer une plainte officielle (2024)'
       )}
     />
   );
@@ -1481,24 +1444,24 @@ export function BigPictureView({
         )}
       </section>
 
-      {/* CHART 4: WHY PEOPLE STAY SILENT + RISING OFFICIAL INCIDENTS */}
+      {/* CHART 4: WHY PEOPLE STAY SILENT + COMPLAINT SAFETY BY GROUP */}
       <section className="gc-card p-4 sm:p-5 space-y-4">
         <div className="space-y-1">
           <div className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#0a5795]">
-            {t(lang, '4 · Connects 2024 Survey + Official Workplace Incident Reports', '4 · Relie le sondage 2024 et les incidents officiels')}
+            {t(lang, '4 · 2024 Federal Employee Survey', '4 · Sondage auprès des fonctionnaires fédéraux 2024')}
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#173044]">
             {t(
               lang,
-              'Why Employees Stay Silent — Even as Official Workplace Incidents Surge',
-              'Pourquoi le personnel garde le silence — alors que les incidents officiels bondissent'
+              'Why Employees Stay Silent — and Who Feels Safe Filing a Complaint',
+              'Pourquoi le personnel garde le silence — et qui se sent en sécurité pour se plaindre'
             )}
           </h3>
           <p className="text-xs text-[#486174]">
             {t(
               lang,
-              'What am I looking at? On the left: top reasons staff gave for NOT filing a formal complaint after experiencing discrimination. On the right: official reported harassment and violence occurrences across federal workplaces (2021–2024).',
-              'Que montrent ces graphiques ? À gauche : les principales raisons pour lesquelles les employés n’ont pas porté plainte. À droite : les incidents officiels déclarés de harcèlement et violence (2021–2024).'
+              'What am I looking at? On the left: top reasons staff gave for not filing a formal complaint after experiencing discrimination. On the right: share of each employee group who feel safe initiating a formal complaint.',
+              'Que montrent ces graphiques ? À gauche : les principales raisons pour lesquelles les employés n’ont pas porté plainte. À droite : la part de chaque groupe qui se sent en sécurité pour déposer une plainte officielle.'
             )}
           </p>
         </div>
@@ -1528,32 +1491,13 @@ export function BigPictureView({
           <div className="lg:col-span-6 border border-[#d3e1ed] rounded-lg bg-white p-3.5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-xs font-bold text-[#173044]">
-                {t(lang, 'Official Harassment & Violence Incidents (2021–2024)', 'Incidents officiels de harcèlement et violence (2021–2024)')}
+                {t(lang, 'Feel Safe Filing a Formal Complaint by Group (2024)', 'Se sentent en sécurité pour porter plainte selon le groupe (2024)')}
               </div>
-              {silenceHarm.totalGrowthPct !== null && (
-                <span className="text-xs font-bold text-[#9c3442] tabular-nums">
-                  +{silenceHarm.totalGrowthPct}% {t(lang, 'in 3 years', 'en 3 ans')}
-                </span>
-              )}
+              <span className="text-xs font-bold text-[#083c6b] tabular-nums">
+                {t(lang, `Overall: ${silenceHarm.overallSafeComplainPct}%`, `Ensemble : ${silenceHarm.overallSafeComplainPct} %`)}
+              </span>
             </div>
-            <D3HazardTrendChart data={silenceHarm} lang={lang} />
-
-            {/* 2024 Grounds Breakdown */}
-            <div className="pt-2 border-t border-[#e3edf5]">
-              <div className="text-[11px] font-semibold text-[#486174] mb-1.5">
-                {t(lang, '2024 Discrimination-Linked Incidents by Ground (683 total):', 'Incidents liés à la discrimination en 2024 par motif (683 au total) :')}
-              </div>
-              <div className="flex flex-wrap gap-2 text-[11px]">
-                {silenceHarm.hazardGrounds2024.map((gr) => (
-                  <span
-                    key={gr.label}
-                    className="px-2 py-0.5 bg-[#f7fafd] border border-[#d3e1ed] rounded text-[#173044] font-medium tabular-nums"
-                  >
-                    <strong className="text-[#9c3442]">{gr.count}</strong> {gr.label}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <D3ComplaintSafetyChart data={silenceHarm} lang={lang} />
           </div>
         </div>
 

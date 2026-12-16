@@ -85,22 +85,20 @@ export interface SilenceReasonRow {
   nonRacPct: number | null;
 }
 
-export interface HazardTrendPoint {
-  year: number;
-  total: number;
-  discriminationLinked: number;
-  other: number;
-  discSharePct: number;
+export interface ComplaintSafetyBar {
+  id: string;
+  labelEn: string;
+  labelFr: string;
+  safeComplainPct: number;
+  discriminationPct: number;
 }
 
 export interface SilenceAndHarmData {
   group: SilenceGroupKey;
   groupLabel: string;
   topReasons: SilenceReasonRow[];
-  hazardTimeline: HazardTrendPoint[];
-  hazardGrounds2024: Array<{ label: string; count: number; sharePct: number }>;
-  totalGrowthPct: number | null;
-  discGrowthPct: number | null;
+  complaintSafetyByGroup: ComplaintSafetyBar[];
+  overallSafeComplainPct: number;
   plainSummary: string;
 }
 
@@ -693,59 +691,51 @@ export function buildSilenceAndHarm(
     .sort((a, b) => b.pct - a.pct)
     .slice(0, 6);
 
-  const hazardTimeline: HazardTrendPoint[] = (snapshot.hazardOccurrences?.timeline || [])
-    .filter((row) => row.totalOccurrences != null && row.discriminationLinked != null)
-    .map((row) => {
-      const total = row.totalOccurrences as number;
-      const disc = row.discriminationLinked as number;
+  const psesAll = snapshot.publicServiceBenchmark.psesAll;
+  const psesGroups = snapshot.publicServiceBenchmark.psesGroups || {};
+  const overallSafeComplainPct = psesAll?.Q42 ?? 51;
+
+  const groupMeta: Array<{ key: string; en: string; fr: string }> = [
+    { key: 'pwd', en: 'Employees with disabilities', fr: 'Personnes en situation de handicap' },
+    { key: 'ind', en: 'Indigenous employees', fr: 'Employés autochtones' },
+    { key: 'black', en: 'Black employees', fr: 'Employés noirs' },
+    { key: 'lgbt', en: '2SLGBTQIA+ employees', fr: 'Employés 2ELGBTQIA+' },
+    { key: 'rac', en: 'Racialized employees', fr: 'Employés racisés' },
+    { key: 'woman', en: 'Women', fr: 'Femmes' },
+  ];
+
+  const complaintSafetyByGroup: ComplaintSafetyBar[] = groupMeta
+    .map((m) => {
+      const g = psesGroups[m.key];
+      if (!g || typeof g.Q42 !== 'number' || typeof g.Q65 !== 'number') return null;
       return {
-        year: row.year,
-        total,
-        discriminationLinked: disc,
-        other: Math.max(0, total - disc),
-        discSharePct: Number(((disc / total) * 100).toFixed(1)),
+        id: m.key,
+        labelEn: m.en,
+        labelFr: m.fr,
+        safeComplainPct: g.Q42,
+        discriminationPct: g.Q65,
       };
-    });
-
-  const groundsRaw = snapshot.hazardOccurrences?.grounds2024 || [];
-  const groundsSum = groundsRaw.reduce((acc, g) => acc + (g.count || 0), 0);
-  const hazardGrounds2024 = groundsRaw
-    .filter((g) => g.count != null)
-    .map((g) => ({
-      label: lang === 'fr' ? g.groundFr : g.groundEn,
-      count: g.count as number,
-      sharePct: groundsSum > 0 ? Number((((g.count as number) / groundsSum) * 100).toFixed(1)) : 0,
-    }));
-
-  const first = hazardTimeline[0];
-  const last = hazardTimeline[hazardTimeline.length - 1];
-  const totalGrowthPct =
-    first && last && first.total > 0
-      ? Math.round(((last.total - first.total) / first.total) * 100)
-      : null;
-  const discGrowthPct =
-    first && last && first.discriminationLinked > 0
-      ? Math.round(((last.discriminationLinked - first.discriminationLinked) / first.discriminationLinked) * 100)
-      : null;
+    })
+    .filter((row): row is ComplaintSafetyBar => row !== null)
+    .sort((a, b) => a.safeComplainPct - b.safeComplainPct);
 
   const topReason = topReasons[0];
   const reprisal = topReasons.find((r) => r.code === 'Q69l');
+  const lowestSafety = complaintSafetyByGroup[0];
 
   const plainSummary =
-    topReason && first && last
+    topReason
       ? lang === 'fr'
-        ? `Parmi les « ${groupLabels[group].fr} » qui n’ont pas porté plainte, ${topReason.pct} % ne croyaient pas que cela changerait quoi que ce soit${reprisal ? ` et ${reprisal.pct} % craignaient des représailles` : ''}. Parallèlement, les incidents officiels ont bondi de ${first.total.toLocaleString()} (${first.year}) à ${last.total.toLocaleString()} (${last.year}, +${totalGrowthPct ?? 0} %).`
-        : `Among ${groupLabels[group].en} who did not file a formal complaint, ${topReason.pct}% didn't believe it would make a difference${reprisal ? ` and ${reprisal.pct}% feared retaliation` : ''}. Meanwhile, official reported workplace incidents jumped from ${first.total.toLocaleString()} (${first.year}) to ${last.total.toLocaleString()} (${last.year}, +${totalGrowthPct ?? 0}%).`
+        ? `Parmi les « ${groupLabels[group].fr} » qui n’ont pas porté plainte, ${topReason.pct} % ne croyaient pas que cela changerait quoi que ce soit${reprisal ? ` et ${reprisal.pct} % craignaient des représailles` : ''}.${lowestSafety ? ` Parallèlement, seuls ${lowestSafety.safeComplainPct} % des ${lowestSafety.labelFr.toLowerCase()} se sentent en sécurité pour déposer une plainte officielle (contre ${overallSafeComplainPct} % dans l’ensemble).` : ''}`
+        : `Among ${groupLabels[group].en} who did not file a formal complaint, ${topReason.pct}% didn't believe it would make a difference${reprisal ? ` and ${reprisal.pct}% feared retaliation` : ''}.${lowestSafety ? ` Across the public service, only ${lowestSafety.safeComplainPct}% of ${lowestSafety.labelEn.toLowerCase()} feel safe filing a formal complaint, compared with ${overallSafeComplainPct}% overall.` : ''}`
       : '';
 
   return {
     group,
     groupLabel: groupLabels[group][lang],
     topReasons,
-    hazardTimeline,
-    hazardGrounds2024,
-    totalGrowthPct,
-    discGrowthPct,
+    complaintSafetyByGroup,
+    overallSafeComplainPct,
     plainSummary,
   };
 }

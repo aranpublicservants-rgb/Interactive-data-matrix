@@ -845,6 +845,20 @@ export interface GcEquityCompletePartition {
 
 const partitionCache = new Map<string, Promise<unknown>>();
 
+const PARTITION_IMPORTERS: Record<PartitionFile, () => Promise<{ default: unknown }>> = {
+  'manifest.json': () => import('../data/partitions/manifest.json'),
+  'pses-history.json': () => import('../data/partitions/pses-history.json'),
+  'snps-complete.json': () => import('../data/partitions/snps-complete.json'),
+  'staffing-outcomes.json': () => import('../data/partitions/staffing-outcomes.json'),
+  'workforce-leadership.json': () => import('../data/partitions/workforce-leadership.json'),
+  'austerity-fte.json': () => import('../data/partitions/austerity-fte.json'),
+  'specialized-employers.json': () => import('../data/partitions/specialized-employers.json'),
+  'justice-accountability.json': () => import('../data/partitions/justice-accountability.json'),
+  'coverage-register.json': () => import('../data/partitions/coverage-register.json'),
+  'additional-evidence.json': () => import('../data/partitions/additional-evidence.json'),
+  'gc-equity-complete.json': () => import('../data/partitions/gc-equity-complete.json'),
+};
+
 export function getPartitionUrl(file: PartitionFile): string {
   const base =
     typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL
@@ -856,11 +870,13 @@ export function getPartitionUrl(file: PartitionFile): string {
 
 export function fetchPartition<T>(file: PartitionFile): Promise<T> {
   if (!partitionCache.has(file)) {
-    const url = getPartitionUrl(file);
-    const req = fetch(url).then((res) => {
-      if (!res.ok) throw new Error(`Unable to load partition ${file} (HTTP ${res.status})`);
-      return res.json() as Promise<T>;
-    });
+    const importer = PARTITION_IMPORTERS[file];
+    const req = importer
+      ? importer().then((mod) => mod.default as T)
+      : fetch(getPartitionUrl(file)).then((res) => {
+          if (!res.ok) throw new Error(`Unable to load partition ${file} (HTTP ${res.status})`);
+          return res.json() as Promise<T>;
+        });
     partitionCache.set(file, req);
   }
   return partitionCache.get(file) as Promise<T>;
