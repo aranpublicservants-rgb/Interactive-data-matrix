@@ -272,8 +272,319 @@ export function CorrelationMatrixView({
 
   return (
     <div className="space-y-6">
+      {/* Start with the selected comparison; more tools are available below. */}
+      <section className="gc-card overflow-hidden" aria-labelledby="matrix-selected-pair-title">
+        <div className="p-4 sm:p-5 border-b border-[#d8e6f1] space-y-2.5 bg-[#f7fafd]/70">
+          <div className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between xl:gap-4">
+            <div className="w-full min-w-0 xl:w-auto xl:flex-1">
+              <div className="text-xs font-medium text-[#486174]">
+                {t(lang, 'Compare two measures', 'Comparer deux mesures')}
+              </div>
+              <h2 id="matrix-selected-pair-title" className="mt-0.5 break-words font-display text-base font-bold leading-snug text-[#153b59]">
+                {lang === 'fr'
+                  ? `${xMetric.labelFr} c. ${yMetric.labelFr}`
+                  : `${xMetric.label} vs. ${yMetric.label}`}
+              </h2>
+            </div>
+
+            <div className="flex w-full min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono tabular-nums text-[#35536b] xl:w-auto xl:max-w-[48%] xl:justify-end">
+              <div>
+                <span className="font-sans text-[#486174]">{t(lang, 'Correlation:', 'Corrélation :')} </span>
+                <span className="font-semibold text-[#153b59]">
+                  {!isSelf && activeCell.r !== null
+                    ? `${activeCell.r > 0 ? '+' : ''}${activeCell.r.toFixed(2)}`
+                    : '—'}
+                </span>
+              </div>
+              <div>
+                <span className="font-sans text-[#486174]">{t(lang, 'Organizations:', 'Organismes :')} </span>
+                <span className="font-semibold text-[#153b59]">{activeCell.n}</span>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-xs text-[#173044] bg-white border border-[#c6deee] rounded-md px-3 py-2">
+            {plainSummary}
+          </p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="min-w-0">
+              <label htmlFor="matrix-x-measure" className="block text-xs font-semibold text-[#173044]">
+                {t(lang, 'Measure along the bottom', 'Mesure sur l’axe horizontal')}
+              </label>
+              <select id="matrix-x-measure" value={xMetric.id} onChange={(event) => { setHoveredPoint(null); onSelectPair(event.target.value, yMetric.id); }}
+                className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-[#829ab0] bg-white px-2 text-sm text-[#173044]">
+                {metrics.map((metric) => <option key={metric.id} value={metric.id}>{lang === 'fr' ? metric.labelFr : metric.label}</option>)}
+              </select>
+            </div>
+            <div className="min-w-0">
+              <label htmlFor="matrix-y-measure" className="block text-xs font-semibold text-[#173044]">
+                {t(lang, 'Measure along the side', 'Mesure sur l’axe vertical')}
+              </label>
+              <select id="matrix-y-measure" value={yMetric.id} onChange={(event) => { setHoveredPoint(null); onSelectPair(xMetric.id, event.target.value); }}
+                className="mt-1 min-h-11 w-full min-w-0 rounded-md border border-[#829ab0] bg-white px-2 text-sm text-[#173044]">
+                {metrics.map((metric) => <option key={metric.id} value={metric.id}>{lang === 'fr' ? metric.labelFr : metric.label}</option>)}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div className="p-4 sm:p-5">
+          {pts.length < 4 ? (
+            <div className="py-12 text-center text-sm text-slate-500">
+              {t(
+                lang,
+                'Fewer than 4 departments have published data for both selected metrics under the current filters. Try switching Identity Group or widening Sector.',
+                'Moins de 4 ministères disposent de données publiées pour ces deux indicateurs avec les filtres actifs.'
+              )}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="relative">
+                <svg
+                  viewBox={`0 0 ${svgW} ${svgH}`}
+                  className="w-full h-auto max-h-[380px] select-none"
+                  role="img"
+                  aria-label={t(
+                    lang,
+                    `Scatter plot of ${xMetric.shortLabel} versus ${yMetric.shortLabel} across ${pts.length} departments`,
+                    `Nuage de points de ${xMetric.shortLabelFr} contre ${yMetric.shortLabelFr} pour ${pts.length} ministères`
+                  )}
+                >
+                  {xTicks.map((tv, idx) => {
+                    const cx = scaleX(tv);
+                    return (
+                      <g key={`xt-${idx}`}>
+                        <line
+                          x1={cx}
+                          y1={pad.top}
+                          x2={cx}
+                          y2={pad.top + plotH}
+                          stroke="#E2E8F0"
+                          strokeWidth="1"
+                        />
+                        <text
+                          x={cx}
+                          y={pad.top + plotH + 16}
+                          textAnchor="middle"
+                          className="fill-slate-500 text-[10px] font-mono"
+                        >
+                          {tv.toFixed(1)}
+                          {xMetric.unit === '%' ? '%' : ''}
+                        </text>
+                      </g>
+                    );
+                  })}
+
+                  {yTicks.map((tv, idx) => {
+                    const cy = scaleY(tv);
+                    return (
+                      <g key={`yt-${idx}`}>
+                        <line
+                          x1={pad.left}
+                          y1={cy}
+                          x2={pad.left + plotW}
+                          y2={cy}
+                          stroke="#E2E8F0"
+                          strokeWidth="1"
+                        />
+                        <text
+                          x={pad.left - 8}
+                          y={cy + 3.5}
+                          textAnchor="end"
+                          className="fill-slate-500 text-[10px] font-mono"
+                        >
+                          {tv.toFixed(1)}
+                          {yMetric.unit === '%' ? '%' : ''}
+                        </text>
+                      </g>
+                    );
+                  })}
+
+                  {meanX !== null && (
+                    <line
+                      x1={scaleX(meanX)}
+                      y1={pad.top}
+                      x2={scaleX(meanX)}
+                      y2={pad.top + plotH}
+                      stroke="#94A3B8"
+                      strokeDasharray="3 3"
+                      strokeWidth="1"
+                    />
+                  )}
+                  {meanY !== null && (
+                    <line
+                      x1={pad.left}
+                      y1={scaleY(meanY)}
+                      x2={pad.left + plotW}
+                      y2={scaleY(meanY)}
+                      stroke="#94A3B8"
+                      strokeDasharray="3 3"
+                      strokeWidth="1"
+                    />
+                  )}
+
+                  {regLine && (
+                    <line
+                      x1={regLine.x1}
+                      y1={regLine.y1}
+                      x2={regLine.x2}
+                      y2={regLine.y2}
+                      stroke="#0F2942"
+                      strokeWidth="2"
+                      strokeDasharray="6 3"
+                      opacity="0.8"
+                    />
+                  )}
+
+                  <text
+                    x={pad.left + plotW / 2}
+                    y={svgH - 6}
+                    textAnchor="middle"
+                    className="fill-slate-700 text-[11px] font-medium"
+                  >
+                    {lang === 'fr' ? xMetric.shortLabelFr : xMetric.shortLabel}
+                    {xMetric.unit !== 'count' ? ` (${xMetric.unit})` : ''}
+                  </text>
+                  <text
+                    x={14}
+                    y={pad.top + plotH / 2}
+                    textAnchor="middle"
+                    transform={`rotate(-90 14 ${pad.top + plotH / 2})`}
+                    className="fill-slate-700 text-[11px] font-medium"
+                  >
+                    {lang === 'fr' ? yMetric.shortLabelFr : yMetric.shortLabel}
+                    {yMetric.unit !== 'count' ? ` (${yMetric.unit})` : ''}
+                  </text>
+
+                  {pts.map((pt) => {
+                    const cx = scaleX(pt.x);
+                    const cy = scaleY(pt.y);
+                    const radius = pt.employees
+                      ? Math.max(4.5, Math.min(10, 4 + Math.sqrt(pt.employees) / 36))
+                      : 5.5;
+                    const color = SECTOR_COLORS[pt.sector] || '#334155';
+                    const isHover = hoveredPoint?.deptId === pt.deptId;
+                    return (
+                      <g
+                        key={pt.deptId}
+                        className="cursor-pointer"
+                        onMouseEnter={() => setHoveredPoint(pt)}
+                        onMouseLeave={() => setHoveredPoint(null)}
+                        onClick={() => onOpenDepartment(pt.deptId)}
+                      >
+                        {pt.isOutlier && (
+                          <circle
+                            cx={cx}
+                            cy={cy}
+                            r={radius + 3.5}
+                            fill="none"
+                            stroke="#B91C1C"
+                            strokeWidth="1.5"
+                            strokeDasharray="2 2"
+                          />
+                        )}
+                        <circle
+                          cx={cx}
+                          cy={cy}
+                          r={isHover ? radius + 2 : radius}
+                          fill={color}
+                          fillOpacity={isHover ? 0.95 : 0.78}
+                          stroke="#FFFFFF"
+                          strokeWidth="1.2"
+                        />
+                        {(pt.isOutlier || isHover) && (() => {
+                          const flipLeft = cx > pad.left + plotW * 0.76;
+                          return (
+                            <text
+                              x={flipLeft ? cx - radius - 5 : cx + radius + 5}
+                              y={cy + 3.5}
+                              textAnchor={flipLeft ? 'end' : 'start'}
+                              className="fill-[#0F1D2E] text-[10px] font-semibold pointer-events-none"
+                            >
+                              {shortDeptLabel(pt.name, pt.acronym)}
+                            </text>
+                          );
+                        })()}
+                      </g>
+                    );
+                  })}
+                </svg>
+
+                <div className="mt-2 min-h-[36px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-md flex flex-wrap items-center justify-between gap-2 text-xs">
+                  {hoveredPoint ? (
+                    <>
+                      <div className="font-semibold text-[#0F1D2E]">
+                        {lang === 'fr' ? hoveredPoint.nameFr : hoveredPoint.name}{' '}
+                        <span className="font-normal text-slate-500">
+                          · {hoveredPoint.sector}
+                          {hoveredPoint.employees
+                            ? ` · ${hoveredPoint.employees.toLocaleString()} ${t(lang, 'staff', 'empl.')}`
+                            : ''}
+                        </span>
+                      </div>
+                      <div className="font-mono text-slate-700 tabular-nums">
+                        {t(lang, xMetric.shortLabel, xMetric.shortLabelFr)}: <strong>{hoveredPoint.x}{unitSuffix(xMetric.unit)}</strong> ·{' '}
+                        {t(lang, yMetric.shortLabel, yMetric.shortLabelFr)}: <strong>{hoveredPoint.y}{unitSuffix(yMetric.unit)}</strong>
+                      </div>
+                    </>
+                  ) : (
+                    <span className="text-slate-500">
+                      {t(
+                        lang,
+                        'Hover any circle for exact department numbers; click a circle to open its full dossier. Dashed red rings mark standout departments far from the average.',
+                        'Survolez un point pour les chiffres exacts ou cliquez pour ouvrir le dossier complet. Les anneaux rouges marquent les ministères les plus éloignés de la moyenne.'
+                      )}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <details className="rounded-md border border-[#b9cad8] p-3 text-sm">
+                <summary className="cursor-pointer font-semibold text-[#245E94]">
+                  {t(lang, 'View the numbers in this chart', 'Voir les chiffres du graphique')}
+                </summary>
+                <table className="mt-2 w-full table-fixed text-sm">
+                  <caption className="sr-only">{t(lang, 'Organization results for the selected measures', 'Résultats par organisation pour les mesures sélectionnées')}</caption>
+                  <thead className="bg-[#eaf3fb]">
+                    <tr>
+                      <th scope="col" className="p-2 text-start w-1/2">{t(lang, 'Organization', 'Organisation')}</th>
+                      <th scope="col" className="p-2 text-end break-words">{t(lang, xMetric.shortLabel, xMetric.shortLabelFr)}</th>
+                      <th scope="col" className="p-2 text-end break-words">{t(lang, yMetric.shortLabel, yMetric.shortLabelFr)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pts.map((point) => <tr key={point.deptId} className="border-b border-[#d8e6f1]">
+                      <th scope="row" className="p-2 text-start font-normal break-words">
+                        <button type="button" className="underline text-[#245E94] text-start min-h-9" onClick={() => onOpenDepartment(point.deptId)}>{lang === 'fr' ? point.nameFr : point.name}</button>
+                      </th>
+                      <td className="p-2 text-end tabular-nums">{point.x}{unitSuffix(xMetric.unit)}</td>
+                      <td className="p-2 text-end tabular-nums">{point.y}{unitSuffix(yMetric.unit)}</td>
+                    </tr>)}
+                  </tbody>
+                </table>
+              </details>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600 pt-1">
+                {activeSectors.map((sec) => (
+                  <span key={sec} className="inline-flex items-center gap-1.5">
+                    <span
+                      className="w-2.5 h-2.5 rounded-full inline-block"
+                      style={{ backgroundColor: SECTOR_COLORS[sec] || '#334155' }}
+                      aria-hidden="true"
+                    />
+                    <span>{sec}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* Interactive Matrix / Barrier Network Container */}
-      <section className="gc-card-accent overflow-hidden">
+      <details className="gc-card-accent overflow-hidden">
+        <summary className="cursor-pointer min-h-11 px-4 py-3 font-semibold text-[#245E94] sm:px-5">
+          {t(lang, 'More ways to compare', 'Autres façons de comparer')}
+        </summary>
         <div className="p-4 sm:p-5 border-b border-[#d8e6f1] space-y-3 bg-[#f7fafd]/70">
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
             <div className="min-w-0">
@@ -287,19 +598,19 @@ export function CorrelationMatrixView({
                   : displayMode === 'network'
                   ? t(
                       lang,
-                      'Interactive Barrier Network Web (Connected Datasets)',
-                      'Réseau interactif des obstacles liés'
+                      'Map of links between measures',
+                      'Carte des liens entre les mesures'
                     )
                   : displayMode === 'parallel'
                   ? t(
                       lang,
-                      'Multi-Layer Parallel Explorer',
-                      'Explorateur parallèle multi-couches'
+                      'Organizations across several measures',
+                      'Les organisations selon plusieurs mesures'
                     )
                   : t(
                       lang,
-                      'Head-to-Head Multi-Layer Organization Comparator',
-                      'Comparateur multi-couches d’organisations'
+                      'Compare selected organizations',
+                      'Comparer les organisations sélectionnées'
                     )}
               </h2>
               <p className="mt-0.5 text-xs text-slate-600">
@@ -312,8 +623,8 @@ export function CorrelationMatrixView({
                   : displayMode === 'network'
                   ? t(
                       lang,
-                      `Curved arcs connect metrics that move together (blue) or in opposite directions (crimson) with |r| ≥ 0.30. Hover any node to trace its connections or click a link to plot it below.`,
-                      `Les arcs relient les indicateurs qui évoluent ensemble (bleu) ou en sens inverse (rouge) dès |r| ≥ 0,30. Survolez un nœud ou cliquez sur un lien.`
+                      `Curved arcs connect metrics that move together (blue) or in opposite directions (crimson) with |r| ≥ 0.30. Select a link to plot those two measures above.`,
+                      `Les arcs relient les indicateurs qui évoluent ensemble (bleu) ou en sens inverse (rouge) dès |r| ≥ 0,30. Sélectionnez un lien pour afficher les deux mesures dans le graphique ci-dessus.`
                     )
                   : displayMode === 'parallel'
                   ? t(
@@ -354,16 +665,17 @@ export function CorrelationMatrixView({
             <div className="flex flex-wrap items-center gap-1 p-1 bg-[#eaf3fb] border border-[#b9cad8] rounded-md w-full lg:w-auto lg:shrink-0">
               {(
                 [
-                  { id: 'matrix', en: 'Matrix Grid', fr: 'Matrice' },
-                  { id: 'network', en: 'Barrier Web', fr: 'Réseau' },
-                  { id: 'parallel', en: 'Parallel Layers', fr: 'Couches parallèles' },
-                  { id: 'compare', en: 'Comparator', fr: 'Comparateur' },
+                  { id: 'matrix', en: 'Table of links', fr: 'Tableau des liens' },
+                  { id: 'network', en: 'Map of links', fr: 'Carte des liens' },
+                  { id: 'parallel', en: 'Several measures', fr: 'Plusieurs mesures' },
+                  { id: 'compare', en: 'Select organizations', fr: 'Choisir des organisations' },
                 ] as const
               ).map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setDisplayMode(tab.id)}
+                  aria-pressed={displayMode === tab.id}
                   className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer transition-colors whitespace-nowrap ${
                     displayMode === tab.id
                       ? 'bg-[#2D6099] text-white font-semibold'
@@ -380,7 +692,7 @@ export function CorrelationMatrixView({
           {(displayMode === 'matrix' || displayMode === 'network') && (
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-[#486174] mr-1">
-                {t(lang, 'Explore key links:', 'Liens clés :')}
+                {t(lang, 'Suggested comparisons:', 'Comparaisons suggérées :')}
               </span>
               {PRESET_PAIRS.map((preset) => {
                 const isSelected =
@@ -681,296 +993,7 @@ export function CorrelationMatrixView({
             </div>
           </div>
         )}
-      </section>
-
-      {/* Synchronized Scatter & Plain-Language Drill-Down */}
-      <section className="gc-card overflow-hidden" aria-labelledby="matrix-selected-pair-title">
-        <div className="p-4 sm:p-5 border-b border-[#d8e6f1] space-y-2.5 bg-[#f7fafd]/70">
-          <div className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between xl:gap-4">
-            <div className="w-full min-w-0 xl:w-auto xl:flex-1">
-              <div className="text-xs font-medium text-[#486174]">
-                {t(lang, 'Selected Pair Drill-Down', 'Analyse détaillée de la paire sélectionnée')} ·{' '}
-                {FAMILY_LABELS[xMetric.family][lang]} × {FAMILY_LABELS[yMetric.family][lang]}
-              </div>
-              <h3 id="matrix-selected-pair-title" className="mt-0.5 break-words font-display text-base font-bold leading-snug text-[#153b59]">
-                {lang === 'fr'
-                  ? `${xMetric.labelFr} c. ${yMetric.labelFr}`
-                  : `${xMetric.label} vs. ${yMetric.label}`}
-              </h3>
-            </div>
-
-            <div className="flex w-full min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono tabular-nums text-[#35536b] xl:w-auto xl:max-w-[48%] xl:justify-end">
-              <div>
-                <span className="font-sans text-[#486174]">{t(lang, 'Link strength:', 'Lien :')} </span>
-                <span className="font-semibold text-[#153b59]">
-                  {!isSelf && activeCell.r !== null
-                    ? `${activeCell.r > 0 ? '+' : ''}${activeCell.r.toFixed(2)}`
-                    : '—'}
-                </span>
-              </div>
-              <div>
-                <span className="font-sans text-[#486174]">{t(lang, 'Organizations:', 'Organismes :')} </span>
-                <span className="font-semibold text-[#153b59]">{activeCell.n}</span>
-              </div>
-            </div>
-          </div>
-
-          <p className="text-xs text-[#173044] bg-white border border-[#c6deee] rounded-md px-3 py-2">
-            {plainSummary}
-          </p>
-        </div>
-
-        <div className="p-4 sm:p-5">
-          {pts.length < 4 ? (
-            <div className="py-12 text-center text-sm text-slate-500">
-              {t(
-                lang,
-                'Fewer than 4 departments have published data for both selected metrics under the current filters. Try switching Identity Group or widening Sector.',
-                'Moins de 4 ministères disposent de données publiées pour ces deux indicateurs avec les filtres actifs.'
-              )}
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="relative">
-                <svg
-                  viewBox={`0 0 ${svgW} ${svgH}`}
-                  className="w-full h-auto max-h-[380px] select-none"
-                  role="img"
-                  aria-label={t(
-                    lang,
-                    `Scatter plot of ${xMetric.shortLabel} versus ${yMetric.shortLabel} across ${pts.length} departments`,
-                    `Nuage de points de ${xMetric.shortLabelFr} contre ${yMetric.shortLabelFr} pour ${pts.length} ministères`
-                  )}
-                >
-                  {xTicks.map((tv, idx) => {
-                    const cx = scaleX(tv);
-                    return (
-                      <g key={`xt-${idx}`}>
-                        <line
-                          x1={cx}
-                          y1={pad.top}
-                          x2={cx}
-                          y2={pad.top + plotH}
-                          stroke="#E2E8F0"
-                          strokeWidth="1"
-                        />
-                        <text
-                          x={cx}
-                          y={pad.top + plotH + 16}
-                          textAnchor="middle"
-                          className="fill-slate-500 text-[10px] font-mono"
-                        >
-                          {tv.toFixed(1)}
-                          {xMetric.unit === '%' ? '%' : ''}
-                        </text>
-                      </g>
-                    );
-                  })}
-
-                  {yTicks.map((tv, idx) => {
-                    const cy = scaleY(tv);
-                    return (
-                      <g key={`yt-${idx}`}>
-                        <line
-                          x1={pad.left}
-                          y1={cy}
-                          x2={pad.left + plotW}
-                          y2={cy}
-                          stroke="#E2E8F0"
-                          strokeWidth="1"
-                        />
-                        <text
-                          x={pad.left - 8}
-                          y={cy + 3.5}
-                          textAnchor="end"
-                          className="fill-slate-500 text-[10px] font-mono"
-                        >
-                          {tv.toFixed(1)}
-                          {yMetric.unit === '%' ? '%' : ''}
-                        </text>
-                      </g>
-                    );
-                  })}
-
-                  {meanX !== null && (
-                    <line
-                      x1={scaleX(meanX)}
-                      y1={pad.top}
-                      x2={scaleX(meanX)}
-                      y2={pad.top + plotH}
-                      stroke="#94A3B8"
-                      strokeDasharray="3 3"
-                      strokeWidth="1"
-                    />
-                  )}
-                  {meanY !== null && (
-                    <line
-                      x1={pad.left}
-                      y1={scaleY(meanY)}
-                      x2={pad.left + plotW}
-                      y2={scaleY(meanY)}
-                      stroke="#94A3B8"
-                      strokeDasharray="3 3"
-                      strokeWidth="1"
-                    />
-                  )}
-
-                  {regLine && (
-                    <line
-                      x1={regLine.x1}
-                      y1={regLine.y1}
-                      x2={regLine.x2}
-                      y2={regLine.y2}
-                      stroke="#0F2942"
-                      strokeWidth="2"
-                      strokeDasharray="6 3"
-                      opacity="0.8"
-                    />
-                  )}
-
-                  <text
-                    x={pad.left + plotW / 2}
-                    y={svgH - 6}
-                    textAnchor="middle"
-                    className="fill-slate-700 text-[11px] font-medium"
-                  >
-                    {lang === 'fr' ? xMetric.shortLabelFr : xMetric.shortLabel}
-                    {xMetric.unit !== 'count' ? ` (${xMetric.unit})` : ''}
-                  </text>
-                  <text
-                    x={14}
-                    y={pad.top + plotH / 2}
-                    textAnchor="middle"
-                    transform={`rotate(-90 14 ${pad.top + plotH / 2})`}
-                    className="fill-slate-700 text-[11px] font-medium"
-                  >
-                    {lang === 'fr' ? yMetric.shortLabelFr : yMetric.shortLabel}
-                    {yMetric.unit !== 'count' ? ` (${yMetric.unit})` : ''}
-                  </text>
-
-                  {pts.map((pt) => {
-                    const cx = scaleX(pt.x);
-                    const cy = scaleY(pt.y);
-                    const radius = pt.employees
-                      ? Math.max(4.5, Math.min(10, 4 + Math.sqrt(pt.employees) / 36))
-                      : 5.5;
-                    const color = SECTOR_COLORS[pt.sector] || '#334155';
-                    const isHover = hoveredPoint?.deptId === pt.deptId;
-                    return (
-                      <g
-                        key={pt.deptId}
-                        className="cursor-pointer"
-                        onMouseEnter={() => setHoveredPoint(pt)}
-                        onMouseLeave={() => setHoveredPoint(null)}
-                        onClick={() => onOpenDepartment(pt.deptId)}
-                      >
-                        {pt.isOutlier && (
-                          <circle
-                            cx={cx}
-                            cy={cy}
-                            r={radius + 3.5}
-                            fill="none"
-                            stroke="#B91C1C"
-                            strokeWidth="1.5"
-                            strokeDasharray="2 2"
-                          />
-                        )}
-                        <circle
-                          cx={cx}
-                          cy={cy}
-                          r={isHover ? radius + 2 : radius}
-                          fill={color}
-                          fillOpacity={isHover ? 0.95 : 0.78}
-                          stroke="#FFFFFF"
-                          strokeWidth="1.2"
-                        />
-                        {(pt.isOutlier || isHover) && (() => {
-                          const flipLeft = cx > pad.left + plotW * 0.76;
-                          return (
-                            <text
-                              x={flipLeft ? cx - radius - 5 : cx + radius + 5}
-                              y={cy + 3.5}
-                              textAnchor={flipLeft ? 'end' : 'start'}
-                              className="fill-[#0F1D2E] text-[10px] font-semibold pointer-events-none"
-                            >
-                              {shortDeptLabel(pt.name, pt.acronym)}
-                            </text>
-                          );
-                        })()}
-                      </g>
-                    );
-                  })}
-                </svg>
-
-                <div className="mt-2 min-h-[36px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-md flex flex-wrap items-center justify-between gap-2 text-xs">
-                  {hoveredPoint ? (
-                    <>
-                      <div className="font-semibold text-[#0F1D2E]">
-                        {lang === 'fr' ? hoveredPoint.nameFr : hoveredPoint.name}{' '}
-                        <span className="font-normal text-slate-500">
-                          · {hoveredPoint.sector}
-                          {hoveredPoint.employees
-                            ? ` · ${hoveredPoint.employees.toLocaleString()} ${t(lang, 'staff', 'empl.')}`
-                            : ''}
-                        </span>
-                      </div>
-                      <div className="font-mono text-slate-700 tabular-nums">
-                        {t(lang, xMetric.shortLabel, xMetric.shortLabelFr)}: <strong>{hoveredPoint.x}{unitSuffix(xMetric.unit)}</strong> ·{' '}
-                        {t(lang, yMetric.shortLabel, yMetric.shortLabelFr)}: <strong>{hoveredPoint.y}{unitSuffix(yMetric.unit)}</strong>
-                      </div>
-                    </>
-                  ) : (
-                    <span className="text-slate-500">
-                      {t(
-                        lang,
-                        'Hover any circle for exact department numbers; click a circle to open its full dossier. Dashed red rings mark standout departments far from the average.',
-                        'Survolez un point pour les chiffres exacts ou cliquez pour ouvrir le dossier complet. Les anneaux rouges marquent les ministères les plus éloignés de la moyenne.'
-                      )}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <details className="rounded-md border border-[#b9cad8] p-3 text-sm">
-                <summary className="cursor-pointer font-semibold text-[#245E94]">
-                  {t(lang, 'View the numbers in this chart', 'Voir les chiffres du graphique')}
-                </summary>
-                <table className="mt-2 w-full table-fixed text-sm">
-                  <caption className="sr-only">{t(lang, 'Organization results for the selected measures', 'Résultats par organisation pour les mesures sélectionnées')}</caption>
-                  <thead className="bg-[#eaf3fb]">
-                    <tr>
-                      <th scope="col" className="p-2 text-start w-1/2">{t(lang, 'Organization', 'Organisation')}</th>
-                      <th scope="col" className="p-2 text-end break-words">{t(lang, xMetric.shortLabel, xMetric.shortLabelFr)}</th>
-                      <th scope="col" className="p-2 text-end break-words">{t(lang, yMetric.shortLabel, yMetric.shortLabelFr)}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {pts.map((point) => <tr key={point.deptId} className="border-b border-[#d8e6f1]">
-                      <th scope="row" className="p-2 text-start font-normal break-words">
-                        <button type="button" className="underline text-[#245E94] text-start min-h-9" onClick={() => onOpenDepartment(point.deptId)}>{lang === 'fr' ? point.nameFr : point.name}</button>
-                      </th>
-                      <td className="p-2 text-end tabular-nums">{point.x}{unitSuffix(xMetric.unit)}</td>
-                      <td className="p-2 text-end tabular-nums">{point.y}{unitSuffix(yMetric.unit)}</td>
-                    </tr>)}
-                  </tbody>
-                </table>
-              </details>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600 pt-1">
-                {activeSectors.map((sec) => (
-                  <span key={sec} className="inline-flex items-center gap-1.5">
-                    <span
-                      className="w-2.5 h-2.5 rounded-full inline-block"
-                      style={{ backgroundColor: SECTOR_COLORS[sec] || '#334155' }}
-                      aria-hidden="true"
-                    />
-                    <span>{sec}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+      </details>
     </div>
   );
 }

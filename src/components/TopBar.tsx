@@ -17,15 +17,15 @@ interface TopBarProps {
 }
 
 const NAV_ITEMS: Array<{ id: ViewTab; en: string; fr: string; matchTabs?: ViewTab[] }> = [
-  { id: 'conclusions', en: 'Conclusions & Atlas', fr: 'Conclusions et atlas' },
-  { id: 'bias', en: 'Hidden Bias & Drivers', fr: 'Biais cachés et facteurs' },
-  { id: 'spatial', en: '3D / 4D Studio', fr: 'Studio 3D / 4D' },
-  { id: 'predictive', en: 'Predictive Lab', fr: 'Labo prédictif' },
-  { id: 'matrix', en: 'Correlations & Layers', fr: 'Corrélations et couches' },
+  { id: 'matrix', en: 'Compare organizations', fr: 'Comparer les organisations' },
+  { id: 'conclusions', en: 'Findings and sources', fr: 'Constats et sources' },
+  { id: 'bias', en: 'Patterns across measures', fr: 'Liens entre les mesures' },
+  { id: 'spatial', en: 'Compare in 3D', fr: 'Comparer en 3D' },
+  { id: 'predictive', en: 'Try scenarios', fr: 'Essayer des scénarios' },
   {
     id: 'branches',
-    en: 'Deep Dives',
-    fr: 'Analyses détaillées',
+    en: 'Groups, branches and trends',
+    fr: 'Groupes, directions et tendances',
     matchTabs: ['branches', 'barriers', 'timelines'],
   },
 ];
@@ -52,9 +52,9 @@ export function TopBar({
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium tracking-wide">
             <a
               href={`https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=${lang}`}
-              className="underline decoration-white/70 hover:decoration-white underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-11 items-center rounded-md bg-white px-3 py-2 text-sm font-bold text-[#173044] hover:bg-[#eaf3fb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              {t(lang, 'GC Equity home', 'Accueil d’Équité-GC')}
+              {t(lang, 'Back to GC Equity', 'Retour à Équité-GC')}
             </a>
             <span aria-hidden="true" className="opacity-65">
               ·
@@ -75,7 +75,7 @@ export function TopBar({
               onClick={onOpenGuide}
               className="underline decoration-white/70 hover:decoration-white underline-offset-2 cursor-pointer whitespace-nowrap"
             >
-              {t(lang, 'Plain-Language Guide', 'Guide clair')}
+              {t(lang, 'How to use this site', 'Comment utiliser ce site')}
             </button>
 
 
@@ -190,7 +190,7 @@ export function TopBar({
         </a>
 
         <nav
-          aria-label={t(lang, 'Primary views', 'Vues principales')}
+          aria-label={t(lang, 'Explore the data', 'Explorer les données')}
           className="hidden md:flex items-center gap-5 overflow-x-auto"
         >
           {NAV_ITEMS.map((item) => {
@@ -228,14 +228,14 @@ export function TopBar({
             className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-[#0a5795] bg-white hover:bg-[#eaf3fb] border border-[#2D6099] rounded-[0.48rem] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{t(lang, 'Export CSV', 'Exporter CSV')}</span>
+            <span>{t(lang, 'Download data (CSV)', 'Télécharger les données (CSV)')}</span>
           </button>
         </div>
       </div>
 
       {/* Mobile navigation rail */}
       <nav
-        aria-label={t(lang, 'Mobile views', 'Vues mobiles')}
+        aria-label={t(lang, 'Explore the data', 'Explorer les données')}
         className="md:hidden border-t border-[#d3e1ed] bg-white px-3 overflow-x-auto flex items-center gap-4"
       >
         {NAV_ITEMS.map((item) => {
