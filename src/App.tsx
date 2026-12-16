@@ -26,6 +26,7 @@ import { PredictiveLabView } from './components/PredictiveLabView';
 import { WorkplaceAccommodationReader } from './components/WorkplaceAccommodationReader';
 import { ThemeOverview } from './components/ThemeOverview';
 import { CorrelationMatrixView } from './components/CorrelationMatrixView';
+import { CreateChart } from './components/CreateChart';
 import { IdentityBarriersView } from './components/IdentityBarriersView';
 import { TimelinesView } from './components/TimelinesView';
 import { BranchesSectorsView } from './components/BranchesSectorsView';
@@ -86,7 +87,7 @@ function getInitialLang(): Language {
 
 export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLang);
-  const [matrixMode, setMatrixMode] = useState<'theme' | 'advanced' | 'accommodation'>(() => {
+  const [matrixMode, setMatrixMode] = useState<'theme' | 'advanced' | 'accommodation' | 'chart'>(() => {
     const view = new URLSearchParams(window.location.search).get('view');
     return view === 'matrix' ? 'advanced' : view === 'accommodation' ? 'accommodation' : 'theme';
   });
@@ -303,6 +304,10 @@ export default function App() {
               className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
               {t(lang, 'Advanced matrix', 'Matrice avancée')}
             </button>
+            <button type="button" aria-pressed={matrixMode === 'chart'} onClick={() => setMatrixMode('chart')}
+              className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
+              {t(lang, 'Create a chart', 'Créer un graphique')}
+            </button>
           </div>
         )}
         {activeView === 'matrix' && matrixMode === 'theme' && (
@@ -310,6 +315,9 @@ export default function App() {
         )}
         {activeView === 'matrix' && matrixMode === 'accommodation' && (
           <WorkplaceAccommodationReader lang={lang} organizations={filteredDepartments} onOpenDepartment={setActiveDeptId} />
+        )}
+        {activeView === 'matrix' && matrixMode === 'chart' && (
+          <CreateChart departments={snapshot.departments} lang={lang} initialGroup={filters.identityGroup} />
         )}
         {!(activeView === 'matrix' && matrixMode !== 'advanced') && <>
         <p className="border-s-[3px] border-[#B23844] ps-3 text-sm leading-relaxed text-[#486174]">
