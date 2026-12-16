@@ -201,7 +201,7 @@ export function ConclusionsAtlasView({
       ? t(lang, 'Actual 2021–2025 Workforce Share Change (pts)', 'Variation réelle de représentation 2021–2025 (pts)')
       : yMode === 'pses_q65'
       ? t(lang, '2024 Workplace Discrimination Rate (%)', 'Taux de discrimination au travail 2024 (%)')
-      : t(lang, '2022–2024 Change in Trust Call to Action Works (pts)', 'Évolution 2022–2024 : l’Appel à l’action fonctionne (pts)');
+      : t(lang, 'Change in positive responses on the Call to Action, 2022 to 2024 (pts)', 'Variation des réponses positives sur l’Appel à l’action, de 2022 à 2024 (pts)');
 
   const xAxisTitle =
     xMode === 'cta_actions'
@@ -223,8 +223,8 @@ export function ConclusionsAtlasView({
     : yMode === 'pses_q65'
     ? t(lang, 'The discrimination result is for all survey respondents, regardless of the group filter.',
       'Le résultat sur la discrimination porte sur l’ensemble des répondants, quel que soit le groupe sélectionné.')
-    : t(lang, 'The chart shows the published change in trust in the Call to Action, from the 2022 survey to the 2024 survey.',
-      'Le graphique présente la variation publiée de la confiance envers l’Appel à l’action, du sondage de 2022 à celui de 2024.');
+    : t(lang, 'The chart shows how positive responses to the question about the impact of the Call to Action changed from 2022 to 2024.',
+      'Le graphique montre l’évolution, de 2022 à 2024, des réponses positives à la question sur l’incidence de l’Appel à l’action.');
 
   return (
     <div className="space-y-6">
@@ -281,7 +281,7 @@ export function ConclusionsAtlasView({
                   {t(lang, '2024 Workplace Discrimination (%)', 'Discrimination au travail 2024 (%)')}
                 </option>
                 <option value="yoy_q52">
-                  {t(lang, '2022–2024 Trust Call to Action Works (pts)', 'Confiance envers l’Appel à l’action (pts)')}
+                  {t(lang, 'Positive responses on the Call to Action, 2022 to 2024 (pts)', 'Réponses positives sur l’Appel à l’action (pts)')}
                 </option>
               </select>
             </label>
