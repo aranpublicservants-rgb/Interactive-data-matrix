@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { BookOpen, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { BookOpen, Search, X } from 'lucide-react';
 import { Language } from '../types/equity';
 import { t } from '../utils/i18n';
 
@@ -127,9 +127,71 @@ const KEY_TERMS: Array<{
     meaningFr:
       'Teste plusieurs facteurs en même temps (taille, biais à l’embauche, sécurité des plaintes et représentation) afin d’isoler quel levier explique encore les résultats une fois les autres contrôlés.',
   },
+  {
+    termEn: 'Headcount vs. Full-Time Equivalents (FTEs)',
+    termFr: 'Effectif (personnes) c. équivalents temps plein (ETP)',
+    meaningEn:
+      'Headcount counts actual people employed (used by the PBO Quarterly Tracker). Full-Time Equivalents (FTEs, used in GC InfoBase Departmental Plans) measure total full-time work years. Neither metric in this Hub includes dollar spending.',
+    meaningFr:
+      'L’effectif compte les personnes employées (Suivi du DPB). Les ETP (InfoBase du GC) mesurent l’équivalent d’emplois à temps plein. Aucun tableau ici n’inclut de dépenses en dollars.',
+  },
+  {
+    termEn: 'Indeterminate (Permanent) vs. Term & Casual Staff',
+    termFr: 'Postes permanents (indéterminés) c. déterminés et occasionnels',
+    meaningEn:
+      'Indeterminate employees hold permanent positions. Term employees are hired for a fixed end date and are often the first affected when federal workforce reductions occur.',
+    meaningFr:
+      'Les employés nommés pour une période indéterminée occupent des postes permanents. Les employés déterminés ont une date de fin fixe et absorbent souvent une part importante des compressions.',
+  },
+  {
+    termEn: 'Suppressed / Withheld Cells ("—")',
+    termFr: 'Données supprimées par confidentialité (« — »)',
+    meaningEn:
+      'When fewer than the minimum number of employees respond in a subgroup (usually under 10), Statistics Canada or Treasury Board suppresses the percentage to protect privacy. This Hub never converts suppressed cells into 0%.',
+    meaningFr:
+      'Lorsqu’un sous-groupe compte trop peu de répondants, le résultat est supprimé pour protéger la vie privée. Ce carrefour ne transforme jamais une donnée supprimée en 0 %.',
+  },
+  {
+    termEn: 'Separate Employer Regimes (CAF, DND Civilian, Agencies)',
+    termFr: 'Régimes d’employeurs distincts (FAC, MDN civil, agences)',
+    meaningEn:
+      'Canadian Armed Forces (military members), DND civilian staff, Separate Agencies (like CSE, CSIS, NRC), and the Core Public Administration follow different laws and reporting systems—so this Hub keeps them strictly separated.',
+    meaningFr:
+      'Les Forces armées canadiennes (militaires), le personnel civil du MDN, les organismes distincts (CST, SCRS, CNRC) et l’administration publique centrale suivent des règles différentes et sont donc séparés.',
+  },
+  {
+    termEn: 'Held Sources vs. Verified Datasets',
+    termFr: 'Sources en attente c. jeux de données vérifiés',
+    meaningEn:
+      'When GC Equity flags a publisher error or missing table in an official source (such as CSIS age-range formatting or an index-only page), the Hub excludes those flawed figures from numeric charts and lists the hold transparently.',
+    meaningFr:
+      'Lorsqu’Équité-GC relève une erreur de publication ou un tableau absent dans une source officielle, le carrefour exclut ces chiffres des graphiques et l’indique clairement.',
+  },
+  {
+    termEn: 'Employee Network Funding vs. Consultation',
+    termFr: 'Financement c. consultation des réseaux d’employés',
+    meaningEn:
+      'The 100-organization Network Tracker records whether public documents verify dedicated funding or formal consultation for equity-seeking employee networks—purely factual status, never an invented rating score.',
+    meaningFr:
+      'Le suivi des réseaux (100 organisations) indique simplement si des documents publics attestent un financement ou une consultation officielle, sans aucune note inventée.',
+  },
 ];
 
 export function PlainLanguageGuide({ open, lang, onClose }: PlainLanguageGuideProps) {
+  const [search, setSearch] = useState('');
+
+  const filteredTerms = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return KEY_TERMS;
+    return KEY_TERMS.filter(
+      (item) =>
+        item.termEn.toLowerCase().includes(q) ||
+        item.termFr.toLowerCase().includes(q) ||
+        item.meaningEn.toLowerCase().includes(q) ||
+        item.meaningFr.toLowerCase().includes(q)
+    );
+  }, [search]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -177,25 +239,80 @@ export function PlainLanguageGuide({ open, lang, onClose }: PlainLanguageGuidePr
         </div>
 
         <div className="p-5 space-y-5 text-xs">
-          <p className="text-[#2d4d65] leading-relaxed bg-[#eaf3fb]/65 border border-[#d3e1ed] rounded-md p-3.5">
-            {t(
-              lang,
-              'Every chart and table in the Interactive Data Visualisation Hub is written in everyday language—no unexplained survey question numbers or technical acronyms. Use this quick reference whenever you want to verify how an indicator is measured.',
-              'Chaque graphique et tableau du Carrefour interactif de visualisation des données est rédigé en langage courant, sans codes de sondage ni sigles inexpliqués. Utilisez ce guide pour vérifier la définition de chaque indicateur.'
-            )}
-          </p>
+          {/* 4 Golden Rules for Reading Data Safely */}
+          <div className="bg-[#eaf3fb]/75 border border-[#b9cad8] rounded-md p-3.5 space-y-2">
+            <div className="font-bold text-[#083c6b] text-[13px]">
+              {t(lang, '4 Quick Rules for Reading These Charts Safely', '4 règles simples pour bien lire ces données')}
+            </div>
+            <ul className="list-disc pl-4 space-y-1 text-[#2d4d65] leading-relaxed">
+              <li>
+                {t(
+                  lang,
+                  'Look at "Bottom line" boxes first — every chart summarizes the key takeaway in one plain sentence.',
+                  'Lisez d’abord les encadrés « En bref » — chaque graphique résume l’essentiel en une phrase simple.'
+                )}
+              </li>
+              <li>
+                {t(
+                  lang,
+                  'Blue means a typical or higher positive score; crimson highlights a higher barrier, shortfall, or drop.',
+                  'Le bleu indique une valeur normale ou favorable; le cramoisi signale un obstacle, un écart ou une baisse.'
+                )}
+              </li>
+              <li>
+                {t(
+                  lang,
+                  'A dash ("—") means the official source suppressed or did not publish that figure — it never means 0%.',
+                  'Un tiret (« — ») signifie que la donnée est supprimée ou non publiée — jamais 0 %.'
+                )}
+              </li>
+              <li>
+                {t(
+                  lang,
+                  'Patterns across departments show real relationships, not automatic cause and effect.',
+                  'Les liens entre ministères montrent des tendances réelles, sans prouver automatiquement une cause unique.'
+                )}
+              </li>
+            </ul>
+          </div>
+
+          {/* Search box inside glossary */}
+          <div className="relative">
+            <Search
+              className="w-4 h-4 text-[#486174] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t(
+                lang,
+                'Filter terms (e.g., "FTE", "suppression", "branch", "correlation")...',
+                'Filtrer les termes (ex. « ETP », « suppression », « direction »)...'
+              )}
+              aria-label={t(lang, 'Filter glossary terms', 'Filtrer les termes du guide')}
+              className="w-full pl-9 pr-3 py-2 text-xs text-[#173044] bg-[#f1f6f9] border border-[#b9cad8] rounded-[0.48rem] focus:bg-white focus:border-[#0a5795]"
+            />
+          </div>
 
           <dl className="divide-y divide-[#d3e1ed] border border-[#b9cad8] rounded-md overflow-hidden">
-            {KEY_TERMS.map((item) => (
-              <div key={item.termEn} className="p-3.5 bg-white">
-                <dt className="font-display text-[13px] font-bold text-[#173044]">
-                  {lang === 'fr' ? item.termFr : item.termEn}
-                </dt>
-                <dd className="mt-1 text-xs text-[#2d4d65] leading-relaxed">
-                  {lang === 'fr' ? item.meaningFr : item.meaningEn}
-                </dd>
+            {filteredTerms.length === 0 ? (
+              <div className="p-4 text-center text-[#486174] bg-white">
+                {t(lang, 'No matching terms found.', 'Aucun terme correspondant.')}
               </div>
-            ))}
+            ) : (
+              filteredTerms.map((item) => (
+                <div key={item.termEn} className="p-3.5 bg-white">
+                  <dt className="font-display text-[13px] font-bold text-[#173044]">
+                    {lang === 'fr' ? item.termFr : item.termEn}
+                  </dt>
+                  <dd className="mt-1 text-xs text-[#2d4d65] leading-relaxed">
+                    {lang === 'fr' ? item.meaningFr : item.meaningEn}
+                  </dd>
+                </div>
+              ))
+            )}
           </dl>
 
           <div className="pt-2 flex justify-end">

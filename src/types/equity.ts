@@ -10,6 +10,9 @@ export type IdentityGroupKey =
   | 'lgbt';
 
 export type ViewTab =
+  | 'overview'
+  | 'datasets'
+  | 'builder'
   | 'conclusions'
   | 'bias'
   | 'spatial'
