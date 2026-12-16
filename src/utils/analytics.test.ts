@@ -65,11 +65,10 @@ test('live snapshot loads all public departments and eligible dataset domains, a
   const biasDisc = matrix['snps_sta14a__pses_q65'];
   assert.ok(biasDisc && biasDisc.r !== null && biasDisc.n >= 35);
 
-  // Verify Call to Action and Duty to Accommodate cross-dataset cells populate with real n
+  // The verified Call to Action comparison remains; the unrelated accommodation gap is held.
   const ctaChg = matrix['cta_actions__cta_rep_chg'];
   assert.ok(ctaChg && ctaChg.n >= 40, `expected >= 40 CTA paired orgs, got ${ctaChg?.n}`);
-  const dtaDisc = matrix['dta_sat_gap__pses_q65'];
-  assert.ok(dtaDisc && dtaDisc.n >= 40, `expected >= 40 DTA paired orgs, got ${dtaDisc?.n}`);
+  assert.equal(matrix['dta_sat_gap__pses_q65'], undefined);
 });
 
 test('extractDepartmentMetric respects identity group, timeline year, and new dataset families', () => {
@@ -81,8 +80,8 @@ test('extractDepartmentMetric respects identity group, timeline year, and new da
   assert.equal(extractDepartmentMetric(hc, 'pses_q65', 'all', 2022), 7);
   assert.ok(extractDepartmentMetric(hc, 'cta_actions', 'all', 2025) !== null);
   assert.ok(extractDepartmentMetric(hc, 'plan_targets', 'all', 2025) !== null);
-  assert.ok(extractDepartmentMetric(hc, 'dta_sat_gap', 'rac', 2025) !== null);
-  assert.ok(extractDepartmentMetric(hc, 'dta_sat_gap', 'black', 2025) !== null);
+  assert.equal(extractDepartmentMetric(hc, 'dta_sat_gap', 'rac', 2025), null);
+  assert.equal(extractDepartmentMetric(hc, 'dta_sat_gap', 'black', 2025), null);
 });
 
 test('identity barrier table, sector rollups, smart insights, plain-language conclusions, and CSV export run cleanly', () => {

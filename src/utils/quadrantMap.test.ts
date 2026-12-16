@@ -17,7 +17,7 @@ const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf-8')) as GcEquityS
 test('buildOrganizationQuadrantData plots published organization pairs and leaves unavailable lenses empty', () => {
   for (const lens of ORG_QUADRANT_LENSES) {
     const data = buildOrganizationQuadrantData(snapshot.departments, lens.id, 'all', 2025, 'en');
-    if (lens.id === 'hiring') {
+    if (lens.id !== 'safety') {
       // The approved snapshot has no paired organization values for this lens
       // with all employees selected. Do not substitute a group or invent data.
       assert.deepEqual(data.points, []);

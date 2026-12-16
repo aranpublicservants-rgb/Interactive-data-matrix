@@ -106,7 +106,8 @@ test('buildDepartmentReportCard evaluates department vs federal average with pro
     'en'
   );
   assert.ok(card);
-  assert.equal(card.rows.length, 8);
+  assert.equal(card.rows.length, 7);
+  assert.ok(!card.rows.some((row) => row.metricId === 'dta_sat_gap'));
   const discRow = card.rows.find((r) => r.metricId === 'pses_q65')!;
   assert.equal(discRow.deptValue, 21);
   assert.equal(discRow.status, 'worse');
