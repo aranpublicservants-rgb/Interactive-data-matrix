@@ -62,8 +62,8 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
     id: 'highest-disc',
     questionEn: 'Which departments have the highest discrimination?',
     questionFr: 'Quels ministères ont le plus haut taux de discrimination ?',
-    hintEn: 'Ranked horizontal bars with federal average line',
-    hintFr: 'Barres classées avec ligne de moyenne fédérale',
+    hintEn: 'Ranked horizontal bars with a mean of reporting organizations',
+    hintFr: 'Barres classées avec la moyenne des organismes déclarants',
     patch: {
       chartType: 'bar',
       metricId: 'pses_q65',
@@ -97,10 +97,10 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
   },
   {
     id: 'hiring-vs-disc',
-    questionEn: 'Does hiring bias rise with workplace discrimination?',
-    questionFr: 'Les préjugés en dotation vont-ils avec la discrimination ?',
-    hintEn: 'Two-measure bubble chart with plain-language quadrants',
-    hintFr: 'Nuage de bulles à deux mesures avec quadrants clairs',
+    questionEn: 'How do reported staffing bias and workplace discrimination compare?',
+    questionFr: 'Comment se comparent les préjugés signalés en dotation et la discrimination au travail ?',
+    hintEn: '2025 Staffing Survey and 2024 Employee Survey. These are separate surveys.',
+    hintFr: 'Sondage de 2025 sur la dotation et sondage de 2024 auprès des fonctionnaires. Il s’agit de deux sondages distincts.',
     patch: {
       chartType: 'scatter',
       metricId: 'snps_sta14a',
@@ -131,18 +131,19 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
     },
   },
   {
-    id: 'timeline-2017-2025',
-    questionEn: 'How has workforce share changed from 2017 to 2025?',
-    questionFr: 'Comment la représentation a-t-elle évolué de 2017 à 2025 ?',
-    hintEn: 'Multi-year trend line vs. Canadian labour market',
-    hintFr: 'Courbe pluriannuelle comparée au marché du travail',
+    id: 'representation-2025',
+    questionEn: 'Where do racialized employees make up a larger share of the workforce?',
+    questionFr: 'Dans quels organismes le personnel racisé représente-t-il une plus grande part de l’effectif ?',
+    hintEn: 'Compare published workforce shares for March 2025.',
+    hintFr: 'Comparez les parts publiées de l’effectif en mars 2025.',
     patch: {
-      chartType: 'timeline',
+      chartType: 'bar',
       metricId: 'rep',
       identityGroup: 'rac',
-      selectionMode: 'largest',
-      topN: 5,
-      showAverageLine: true,
+      year: 2025,
+      selectionMode: 'top_highest',
+      topN: 12,
+      showAverageLine: false,
       showValueLabels: true,
       highlightStandouts: false,
       customTitle: '',
@@ -151,10 +152,10 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
   },
   {
     id: 'all-groups-compare',
-    questionEn: 'How do all 7 identity groups compare side by side?',
-    questionFr: 'Comment les 7 groupes d’identité se comparent-ils ?',
-    hintEn: 'Compare every identity group on any survey or hiring measure',
-    hintFr: 'Compare chaque groupe sur n’importe quel indicateur',
+    questionEn: 'What did different employee groups report about discrimination?',
+    questionFr: 'Qu’ont déclaré les différents groupes de personnel au sujet de la discrimination ?',
+    hintEn: 'See the unweighted mean for each group and how many organizations reported results.',
+    hintFr: 'Consultez la moyenne non pondérée de chaque groupe et le nombre d’organismes déclarants.',
     patch: {
       chartType: 'groups',
       metricId: 'pses_q65',
@@ -166,14 +167,14 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
     },
   },
   {
-    id: 'psych-safety-lowest',
-    questionEn: 'Where is psychological health & well-being lowest?',
-    questionFr: 'Où la santé psychologique au travail est-elle la plus faible ?',
-    hintEn: '2024 Employee Survey well-being scores across departments',
-    hintFr: 'Notes de santé psychologique 2024 par ministère',
+    id: 'formal-recourse-confidence-lowest',
+    questionEn: 'Where were employees least confident they could start formal recourse without reprisal?',
+    questionFr: 'Où le personnel avait-il le moins confiance de pouvoir entamer un recours officiel sans crainte de représailles ?',
+    hintEn: '2024 Employee Survey responses, not counts of complaints filed.',
+    hintFr: 'Réponses au sondage de 2024 auprès des fonctionnaires, pas le nombre de plaintes déposées.',
     patch: {
       chartType: 'bar',
-      metricId: 'pses_q81',
+      metricId: 'pses_q42',
       identityGroup: 'all',
       selectionMode: 'top_lowest',
       topN: 12,
@@ -400,6 +401,13 @@ export function buildCustomChartPayload(
   const grpShort = getGroupLabel(config.identityGroup, lang, true);
   const pLabel = lang === 'fr' ? primary.shortLabelFr : primary.shortLabel;
   const sLabel = lang === 'fr' ? secondary.shortLabelFr : secondary.shortLabel;
+  const publishedYear = (id: string) => id.startsWith('pses_') ? 2024
+    : id.startsWith('snps_') ? 2025 : config.year;
+  // The snapshot keeps its 2024 PSES wave in the current-period bucket.
+  // Read that bucket even when the workforce year control points to an older year.
+  const snapshotYear = (id: string) => id.startsWith('pses_') ? 2025 : publishedYear(id);
+  const primaryYear = publishedYear(primary.id);
+  const secondaryYear = publishedYear(secondary.id);
   const uSuf = unitSuffix(primary.unit);
   const sSuf = unitSuffix(secondary.unit);
 
@@ -435,13 +443,13 @@ export function buildCustomChartPayload(
 
   if (config.chartType === 'bar') {
     const allWithVal = departments
-      .map((d) => ({ dept: d, val: extractDepartmentMetric(d, primary.id, config.identityGroup, config.year) }))
+      .map((d) => ({ dept: d, val: extractDepartmentMetric(d, primary.id, config.identityGroup, snapshotYear(primary.id)) }))
       .filter((x): x is { dept: DepartmentRecord; val: number } => x.val !== null);
     const avg = mean(allWithVal.map((x) => x.val));
     averageValue = avg !== null ? Number(avg.toFixed(1)) : null;
 
     let pool = effectiveDepts
-      .map((d) => ({ dept: d, val: extractDepartmentMetric(d, primary.id, config.identityGroup, config.year) }))
+      .map((d) => ({ dept: d, val: extractDepartmentMetric(d, primary.id, config.identityGroup, snapshotYear(primary.id)) }))
       .filter((x): x is { dept: DepartmentRecord; val: number } => x.val !== null);
 
     if (config.selectionMode === 'top_highest') {
@@ -474,12 +482,12 @@ export function buildCustomChartPayload(
 
     autoTitle =
       lang === 'fr'
-        ? `${pLabel} par ministère (${grpShort}, ${config.year})`
-        : `${pLabel} Across Federal Departments (${grpShort}, ${config.year})`;
+        ? `${pLabel} par ministère (${grpShort}, ${primaryYear})`
+        : `${pLabel} Across Federal Departments (${grpShort}, ${primaryYear})`;
     autoSubtitle =
       lang === 'fr'
-        ? `Comparaison de ${barRows.length} organisations fédérales · Moyenne fédérale : ${averageValue ?? '—'}${uSuf}`
-        : `Comparing ${barRows.length} federal organizations · Federal average: ${averageValue ?? '—'}${uSuf}`;
+        ? `Comparaison de ${barRows.length} organisations fédérales · Moyenne non pondérée des organismes déclarants : ${averageValue ?? '—'}${uSuf}`
+        : `Comparing ${barRows.length} federal organizations · Unweighted mean of reporting organizations: ${averageValue ?? '—'}${uSuf}`;
 
     if (barRows.length > 0) {
       const highest = [...barRows].sort((a, b) => b.value - a.value)[0];
@@ -496,8 +504,8 @@ export function buildCustomChartPayload(
         ).length;
         takeaways.push(
           lang === 'fr'
-            ? `La moyenne de l’ensemble des ministères mesurés est de ${averageValue}${uSuf}; ${aboveAvg} des ${barRows.length} ministères affichés sont du côté le plus préoccupant.`
-            : `The average across all measured organizations is ${averageValue}${uSuf}; ${aboveAvg} of the ${barRows.length} departments shown fall on the steeper-barrier side.`
+            ? `La moyenne non pondérée des organismes déclarants est de ${averageValue}${uSuf}; ${aboveAvg} des ${barRows.length} ministères affichés sont du côté le plus préoccupant.`
+            : `The unweighted mean across reporting organizations is ${averageValue}${uSuf}; ${aboveAvg} of the ${barRows.length} departments shown fall on the steeper-barrier side.`
         );
       }
       takeaways.push(
@@ -507,7 +515,7 @@ export function buildCustomChartPayload(
       );
     }
 
-    csvHeaders = ['Department', 'Sector', 'Employees', `${pLabel} (${primary.unit})`, 'Federal_Average'];
+    csvHeaders = ['Department', 'Sector', 'Employees', `${pLabel} (${primaryYear}, ${primary.unit})`, 'Unweighted_Reporting_Organization_Mean'];
     csvRows = barRows.map((r) => [r.fullName, r.sector, r.employees, r.value, averageValue]);
   } else if (config.chartType === 'dumbbell') {
     const activeGroup: IdentityGroupKey =
@@ -524,8 +532,8 @@ export function buildCustomChartPayload(
 
     let pool = effectiveDepts
       .map((dept) => {
-        const gVal = extractDepartmentMetric(dept, primary.id, activeGroup, config.year);
-        const pVal = extractPeerComparisonValue(dept, primary.id, activeGroup, config.year);
+        const gVal = extractDepartmentMetric(dept, primary.id, activeGroup, snapshotYear(primary.id));
+        const pVal = extractPeerComparisonValue(dept, primary.id, activeGroup, snapshotYear(primary.id));
         if (gVal === null || pVal === null) return null;
         const gap = Number((gVal - pVal).toFixed(1));
         const severity = primary.higherIsBarrier ? gap : -gap;
@@ -568,8 +576,8 @@ export function buildCustomChartPayload(
 
     autoTitle =
       lang === 'fr'
-        ? `Écart d’équité sur « ${pLabel} » : ${dumbbellGroupLabel} c. ${dumbbellPeerLabel}`
-        : `${pLabel} Gap: ${dumbbellGroupLabel} vs. ${dumbbellPeerLabel}`;
+        ? `Écart d’équité sur « ${pLabel} » : ${dumbbellGroupLabel} c. ${dumbbellPeerLabel} (${primaryYear})`
+        : `${pLabel} Gap: ${dumbbellGroupLabel} vs. ${dumbbellPeerLabel} (${primaryYear})`;
     autoSubtitle =
       lang === 'fr'
         ? `Compare les collègues (point clair) à « ${dumbbellGroupLabel} » (rouge = écart défavorable, bleu = favorable).`
@@ -597,13 +605,13 @@ export function buildCustomChartPayload(
       }
     }
 
-    csvHeaders = ['Department', 'Sector', dumbbellGroupLabel, dumbbellPeerLabel, 'Gap_Points'];
-    csvRows = dumbbellRows.map((r) => [r.fullName, r.sector, r.groupVal, r.peerVal, r.gap]);
+    csvHeaders = ['Department', 'Sector', dumbbellGroupLabel, dumbbellPeerLabel, 'Gap_Points', 'Source_Year'];
+    csvRows = dumbbellRows.map((r) => [r.fullName, r.sector, r.groupVal, r.peerVal, r.gap, primaryYear]);
   } else if (config.chartType === 'scatter') {
     const paired = effectiveDepts
       .map((dept) => {
-        const xv = extractDepartmentMetric(dept, primary.id, config.identityGroup, config.year);
-        const yv = extractDepartmentMetric(dept, secondary.id, config.identityGroup, config.year);
+        const xv = extractDepartmentMetric(dept, primary.id, config.identityGroup, snapshotYear(primary.id));
+        const yv = extractDepartmentMetric(dept, secondary.id, config.identityGroup, snapshotYear(secondary.id));
         if (xv === null || yv === null) return null;
         return { dept, x: xv, y: yv };
       })
@@ -636,12 +644,12 @@ export function buildCustomChartPayload(
       };
     });
 
-    xLabel = pLabel;
-    yLabel = sLabel;
+    xLabel = `${pLabel} (${primaryYear})`;
+    yLabel = `${sLabel} (${secondaryYear})`;
     autoTitle =
       lang === 'fr'
-        ? `${pLabel} comparé à ${sLabel} (${grpShort})`
-        : `${pLabel} Compared With ${sLabel} (${grpShort})`;
+        ? `${xLabel} comparé à ${yLabel} (${grpShort})`
+        : `${xLabel} Compared With ${yLabel} (${grpShort})`;
     autoSubtitle =
       lang === 'fr'
         ? `Chaque bulle représente un ministère fédéral (${scatterRows.length} organismes) · Taille = effectif`
@@ -669,8 +677,8 @@ export function buildCustomChartPayload(
       if (averageValue !== null && secondaryAverageValue !== null) {
         takeaways.push(
           lang === 'fr'
-            ? `Les lignes pointillées marquent les moyennes fédérales : ${averageValue}${uSuf} pour « ${pLabel} » et ${secondaryAverageValue}${sSuf} pour « ${sLabel} ».`
-            : `The dashed crosshairs mark the federal averages: ${averageValue}${uSuf} for ${pLabel} and ${secondaryAverageValue}${sSuf} for ${sLabel}.`
+            ? `Les lignes pointillées marquent les moyennes non pondérées des organismes présentant les deux résultats : ${averageValue}${uSuf} pour « ${pLabel} » et ${secondaryAverageValue}${sSuf} pour « ${sLabel} ».`
+            : `The dashed crosshairs mark unweighted means of the organizations with both results: ${averageValue}${uSuf} for ${pLabel} and ${secondaryAverageValue}${sSuf} for ${sLabel}.`
         );
       }
       const standouts = scatterRows.filter((r) => r.isStandout).slice(0, 3);
@@ -683,12 +691,12 @@ export function buildCustomChartPayload(
       }
     }
 
-    csvHeaders = ['Department', 'Sector', 'Employees', `${pLabel} (${primary.unit})`, `${sLabel} (${secondary.unit})`];
+    csvHeaders = ['Department', 'Sector', 'Employees', `${xLabel} (${primary.unit})`, `${yLabel} (${secondary.unit})`];
     csvRows = scatterRows.map((r) => [r.fullName, r.sector, r.employees, r.x, r.y]);
   } else if (config.chartType === 'sector') {
     const bySector = new Map<string, { vals: number[]; depts: number; emp: number }>();
     for (const d of departments) {
-      const v = extractDepartmentMetric(d, primary.id, config.identityGroup, config.year);
+      const v = extractDepartmentMetric(d, primary.id, config.identityGroup, snapshotYear(primary.id));
       if (v === null) continue;
       const cur = bySector.get(d.sector) || { vals: [], depts: 0, emp: 0 };
       cur.vals.push(v);
@@ -726,8 +734,8 @@ export function buildCustomChartPayload(
 
     autoTitle =
       lang === 'fr'
-        ? `${pLabel} par secteur fédéral (${grpShort}, ${config.year})`
-        : `${pLabel} by Federal Government Sector (${grpShort}, ${config.year})`;
+        ? `${pLabel} par secteur fédéral (${grpShort}, ${primaryYear})`
+        : `${pLabel} by Federal Government Sector (${grpShort}, ${primaryYear})`;
     autoSubtitle =
       lang === 'fr'
         ? `Moyenne de chaque portefeuille gouvernemental (${sectorRows.length} secteurs)`
@@ -754,7 +762,7 @@ export function buildCustomChartPayload(
       );
     }
 
-    csvHeaders = ['Sector', 'Departments', 'Employees', `${pLabel} (${primary.unit})`];
+    csvHeaders = ['Sector', 'Departments', 'Employees', `${pLabel} (${primaryYear}, ${primary.unit})`];
     csvRows = sectorRows.map((r) => [r.label, r.deptCount, r.totalEmployees, r.value]);
   } else if (config.chartType === 'timeline') {
     // TIMELINE TREND (2017 - 2025)
@@ -878,50 +886,31 @@ export function buildCustomChartPayload(
       return [s.label, ...AVAILABLE_YEARS.map((yr) => byYr.get(yr) ?? null)];
     });
   } else if (config.chartType === 'groups') {
-    const bench = snapshot.publicServiceBenchmark;
-    const isPses = primary.id.startsWith('pses_');
-    const psesQ = isPses ? primary.id.replace('pses_', '').toUpperCase() : '';
-
+    // Use one method for every group. Published federal figures and averages
+    // of reporting organizations are distinct and must not share this comparison.
     const rawGroups: GroupCompareDatum[] = [];
+    const reportingScopes = new Set<string>();
     for (const g of IDENTITY_GROUPS) {
-      let val: number | null = null;
-      let orgCount = 0;
-
-      // Use official public-service-wide PSES benchmark when available and all departments are in scope
-      if (isPses && departments.length >= 60) {
-        const src = g.key === 'all' ? bench.psesAll : bench.psesGroups?.[g.key];
-        if (src && src[psesQ] != null) {
-          val = src[psesQ];
-          orgCount = departments.length;
-        }
-      }
-
-      if (val === null) {
-        const vals = departments
-          .map((d) => extractDepartmentMetric(d, primary.id, g.key, config.year))
-          .filter((v): v is number => v !== null);
-        const m = mean(vals);
-        if (m !== null) {
-          val = Number(m.toFixed(1));
-          orgCount = vals.length;
-        }
-      }
-
-      if (val !== null) {
-        rawGroups.push({
-          group: g.key,
-          label: lang === 'fr' ? g.shortFr : g.shortEn,
-          value: val,
-          orgCount,
-          isBaseline: g.key === 'all',
-          isStandout: false,
-        });
-      }
+      const measured = effectiveDepts.flatMap((d) => {
+        const value = extractDepartmentMetric(d, primary.id, g.key, snapshotYear(primary.id));
+        return value !== null && Number.isFinite(value) ? [{ id: d.id, value }] : [];
+      });
+      const val = mean(measured.map((item) => item.value));
+      if (val === null) continue;
+      reportingScopes.add(JSON.stringify(measured.map((item) => item.id).sort()));
+      rawGroups.push({
+        group: g.key,
+        label: lang === 'fr' ? g.shortFr : g.shortEn,
+        value: Number(val.toFixed(1)),
+        orgCount: measured.length,
+        isBaseline: g.key === 'all',
+        isStandout: false,
+      });
     }
 
-    const baseVal = rawGroups.find((r) => r.isBaseline)?.value ?? mean(rawGroups.map((r) => r.value));
-    averageValue = baseVal !== null ? Number(baseVal.toFixed(1)) : null;
-
+    // Do not imply a group gap when the sets of reporting organizations differ.
+    const matchedReportingScope = reportingScopes.size === 1;
+    averageValue = matchedReportingScope ? rawGroups.find((r) => r.isBaseline)?.value ?? null : null;
     groupRows = rawGroups
       .map((r) => ({
         ...r,
@@ -932,47 +921,26 @@ export function buildCustomChartPayload(
       }))
       .sort((a, b) => (primary.higherIsBarrier ? b.value - a.value : a.value - b.value));
 
-    autoTitle =
-      lang === 'fr'
-        ? `${pLabel} par groupe d’identité (${config.year})`
-        : `${pLabel} Across All Identity Groups (${config.year})`;
-    autoSubtitle =
-      isPses && departments.length >= 60
-        ? lang === 'fr'
-          ? 'Totaux officiels de la fonction publique fédérale (SAFF 2024)'
-          : 'Official federal public service totals (2024 Public Service Employee Survey)'
-        : lang === 'fr'
-        ? `Moyenne des organismes fédéraux publiant des données pour chaque groupe (${config.year})`
-        : `Average across federal organizations publishing data for each identity group (${config.year})`;
+    autoTitle = lang === 'fr'
+      ? `${pLabel} par groupe d’identité (${primaryYear})`
+      : `${pLabel} by identity group (${primaryYear})`;
+    autoSubtitle = lang === 'fr'
+      ? 'Moyenne non pondérée des organismes déclarants pour chaque groupe. Il ne s’agit pas d’un résultat pour l’ensemble de la fonction publique fédérale.'
+      : 'Unweighted mean of reporting organizations for each group. This is not a federal public service result.';
 
-    if (groupRows.length >= 2) {
-      const top = groupRows[0];
-      const low = groupRows[groupRows.length - 1];
-      const spread = Number(Math.abs(top.value - low.value).toFixed(1));
+    if (groupRows.length > 0) {
       takeaways.push(
         lang === 'fr'
-          ? `Le résultat le plus préoccupant touche « ${top.label} » (${top.value}${uSuf}), contre ${low.value}${uSuf} pour « ${low.label} ».`
-          : `Steepest barrier shown: ${top.label} at ${top.value}${uSuf}, compared with ${low.label} at ${low.value}${uSuf}.`
+          ? 'Chaque organisme déclarant compte également. Les résultats non publiés ne sont pas inclus.'
+          : 'Each reporting organization counts equally. Unpublished results are not included.'
       );
-      if (averageValue !== null) {
-        takeaways.push(
-          lang === 'fr'
-            ? `Le repère général (« Tous ») s’établit à ${averageValue}${uSuf}, avec un écart total de ${spread}${uSuf} entre les groupes.`
-            : `The overall baseline sits at ${averageValue}${uSuf}, with a ${spread}${uSuf} spread from highest to lowest group.`
-        );
-      }
-      const flagged = groupRows.filter((r) => r.isStandout);
-      if (flagged.length > 0) {
-        takeaways.push(
-          lang === 'fr'
-            ? `Les groupes mis en rouge (${flagged.map((f) => f.label).join(', ')}) font face aux écarts les plus marqués par rapport au repère.`
-            : `Groups highlighted in crimson (${flagged.map((f) => f.label).join(', ')}) face the sharpest gap relative to the federal baseline.`
-        );
-      }
+      takeaways.push(matchedReportingScope
+        ? (lang === 'fr' ? 'Les organismes déclarants sont les mêmes pour tous les groupes affichés.' : 'The same organizations supplied results for all groups shown.')
+        : (lang === 'fr' ? 'Les organismes déclarants varient selon le groupe. Les moyennes ne permettent pas de mesurer un écart entre groupes.' : 'Reporting organizations differ by group. These means do not measure a gap between groups.'));
     }
 
-    csvHeaders = ['Identity_Group', 'Value', 'Unit', 'Organizations_Measured'];
-    csvRows = groupRows.map((r) => [r.label, r.value, primary.unit, r.orgCount]);
+    csvHeaders = ['Identity_Group', 'Unweighted_Reporting_Organization_Mean', 'Unit', 'Reporting_Organizations', 'Source_Year'];
+    csvRows = groupRows.map((r) => [r.label, r.value, primary.unit, r.orgCount, primaryYear]);
   } else if (config.chartType === 'profile') {
     const targetDept =
       (config.profileDeptId && departments.find((d) => d.id === config.profileDeptId)) ||
@@ -996,20 +964,20 @@ export function buildCustomChartPayload(
       for (const mId of profileMetricIds) {
         const mDef = metricById.get(mId);
         if (!mDef) continue;
-        const dv = extractDepartmentMetric(targetDept, mId, config.identityGroup, config.year);
+        const dv = extractDepartmentMetric(targetDept, mId, config.identityGroup, snapshotYear(mId));
         if (dv === null) continue;
         const allVals = departments
-          .map((d) => extractDepartmentMetric(d, mId, config.identityGroup, config.year))
+          .map((d) => extractDepartmentMetric(d, mId, config.identityGroup, snapshotYear(mId)))
           .filter((v): v is number => v !== null);
         const avg = mean(allVals);
         if (avg === null) continue;
-        const fedAvg = Number(avg.toFixed(1));
-        const isWorse = mDef.higherIsBarrier ? dv > fedAvg + 1 : dv < fedAvg - 1;
+        const reportingMean = Number(avg.toFixed(1));
+        const isWorse = mDef.higherIsBarrier ? dv > reportingMean + 1 : dv < reportingMean - 1;
         profileRows.push({
           metricId: mId,
-          label: lang === 'fr' ? mDef.shortLabelFr : mDef.shortLabel,
+          label: `${lang === 'fr' ? mDef.shortLabelFr : mDef.shortLabel}${mId.startsWith('pses_') || mId.startsWith('snps_') ? ` (${publishedYear(mId)})` : ''}`,
           deptVal: dv,
-          federalAvg: fedAvg,
+          federalAvg: reportingMean,
           unit: mDef.unit,
           higherIsBarrier: mDef.higherIsBarrier,
           isWorse,
@@ -1022,28 +990,28 @@ export function buildCustomChartPayload(
           : `All-Dataset Report Card: ${profileDeptName}`;
       autoSubtitle =
         lang === 'fr'
-          ? `Compare ce ministère (point plein) à la moyenne fédérale (trait pointillé) — ${grpShort}, ${config.year}`
-          : `Compares this department (dot) against the federal average (dashed mark) — ${grpShort}, ${config.year}`;
+          ? `Compare ce ministère (point plein) à la moyenne non pondérée des organismes déclarants (trait pointillé), ${grpShort}`
+          : `Compares this department (dot) with the unweighted mean of reporting organizations (dashed mark), ${grpShort}`;
 
       const worseRows = profileRows.filter((r) => r.isWorse);
       const betterRows = profileRows.filter((r) => !r.isWorse);
       if (profileRows.length > 0) {
         takeaways.push(
           lang === 'fr'
-            ? `Sur ${profileRows.length} jeux de données mesurés, ${profileDeptName} affiche des obstacles plus marqués que la moyenne fédérale sur ${worseRows.length} indicateur(s).`
-            : `Across ${profileRows.length} measured datasets, ${profileDeptName} shows steeper barriers than the federal average on ${worseRows.length} indicator(s) and meets or beats average on ${betterRows.length}.`
+            ? `Sur ${profileRows.length} jeux de données mesurés, ${profileDeptName} affiche des obstacles plus marqués que la moyenne non pondérée des organismes déclarants sur ${worseRows.length} indicateur(s).`
+            : `Across ${profileRows.length} measured datasets, ${profileDeptName} shows steeper barriers than the unweighted mean of reporting organizations on ${worseRows.length} indicator(s) and meets or beats average on ${betterRows.length}.`
         );
         if (worseRows.length > 0) {
           const w0 = worseRows[0];
           takeaways.push(
             lang === 'fr'
-              ? `Point d’attention principal : « ${w0.label} » à ${w0.deptVal}${unitSuffix(w0.unit)} contre une moyenne fédérale de ${w0.federalAvg}${unitSuffix(w0.unit)}.`
-              : `Key watch area: ${w0.label} stands at ${w0.deptVal}${unitSuffix(w0.unit)} versus the federal average of ${w0.federalAvg}${unitSuffix(w0.unit)}.`
+              ? `Point d’attention principal : « ${w0.label} » à ${w0.deptVal}${unitSuffix(w0.unit)} contre une moyenne non pondérée des organismes déclarants de ${w0.federalAvg}${unitSuffix(w0.unit)}.`
+              : `Key watch area: ${w0.label} stands at ${w0.deptVal}${unitSuffix(w0.unit)} versus the unweighted mean of reporting organizations of ${w0.federalAvg}${unitSuffix(w0.unit)}.`
           );
         }
       }
 
-      csvHeaders = ['Indicator', profileDeptName, 'Federal_Average', 'Unit', 'Status'];
+      csvHeaders = ['Indicator', profileDeptName, 'Unweighted_Reporting_Organization_Mean', 'Unit', 'Status'];
       csvRows = profileRows.map((r) => [
         r.label,
         r.deptVal,

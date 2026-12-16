@@ -994,17 +994,17 @@ export function D3CorrelationMatrix({
             z === null
               ? t(lang, 'No published value for this department under active filters.', 'Aucune valeur publiée pour ce ministère.')
               : z >= 0.6
-              ? t(lang, 'Steeper barrier than federal average. Click to open full department dossier.', 'Obstacle plus marqué que la moyenne fédérale. Cliquez pour ouvrir le dossier.')
+              ? t(lang, 'Less favourable than the average of reporting organizations. Open the department profile for details.', 'Résultat moins favorable que la moyenne des organismes déclarants. Consultez le profil du ministère.')
               : z <= -0.6
-              ? t(lang, 'Stronger outcome than federal average. Click to open full department dossier.', 'Meilleur résultat que la moyenne fédérale. Cliquez pour ouvrir le dossier.')
-              : t(lang, 'Near the federal average. Click to open full department dossier.', 'Proche de la moyenne fédérale. Cliquez pour ouvrir le dossier.');
+              ? t(lang, 'More favourable than the average of reporting organizations. Open the department profile for details.', 'Résultat plus favorable que la moyenne des organismes déclarants. Consultez le profil du ministère.')
+              : t(lang, 'Close to the average of reporting organizations. Open the department profile for details.', 'Près de la moyenne des organismes déclarants. Consultez le profil du ministère.');
 
           positionTooltip(event, {
             title: lang === 'fr' ? d.row.dept.nameFr : d.row.dept.name,
             subtitle: `${d.row.dept.sector} · ${lang === 'fr' ? d.metric.shortLabelFr : d.metric.shortLabel}`,
             primaryStat:
               c?.rawValue !== null && c?.rawValue !== undefined
-                ? `${c.rawValue}${unitStr}  (avg ${c.metricMean}${unitStr})`
+                ? `${c.rawValue}${unitStr}  (${t(lang, 'reporting organization average', 'moyenne des organismes déclarants')} ${c.metricMean}${unitStr})`
                 : t(lang, 'Not reported', 'Non publié'),
             secondaryStat:
               z !== null
@@ -1470,13 +1470,13 @@ export function D3CorrelationMatrix({
           {perspective === 'departments'
             ? t(
                 lang,
-                'Crimson = steeper barrier than federal average · Blue = stronger outcome than federal average · Click any department to open its full dossier.',
-                'Rouge = obstacle plus élevé que la moyenne · Bleu = meilleur résultat · Cliquez sur un ministère pour ouvrir son dossier.'
+                'Red and blue show less and more favourable results relative to the unweighted average of reporting organizations. Select a department to see its profile.',
+                'Le rouge et le bleu indiquent des résultats moins ou plus favorables que la moyenne non pondérée des organismes déclarants. Sélectionnez un ministère pour consulter son profil.'
               )
             : t(
                 lang,
-                'Blue = rise together (+1.0) · Crimson = move oppositely (−1.0) · Corner dot = statistically reliable (p < 0.01) · Click any cell to plot departments below.',
-                'Bleu = évoluent ensemble (+1,0) · Rouge = sens opposé (−1,0) · Point en coin = fiable (p < 0,01) · Cliquez sur une cellule pour tracer les ministères.'
+                'Blue = rise together (+1.0) · Crimson = move oppositely (−1.0) · Corner dot = p < 0.01 before adjusting for multiple comparisons · Click any cell to plot departments below.',
+                'Bleu = évoluent ensemble (+1,0) · Rouge = sens opposé (−1,0) · Point en coin = p < 0,01 avant correction pour comparaisons multiples · Cliquez sur une cellule pour tracer les ministères.'
               )}
         </span>
 

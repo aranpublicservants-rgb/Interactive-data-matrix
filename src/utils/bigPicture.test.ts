@@ -80,6 +80,12 @@ test('buildSilenceAndHarm matches exact 2024 PSES non-filing reasons and group c
   assert.equal(res.topReasons[0].code, 'Q69n');
   assert.equal(res.topReasons[0].pct, 75);
   assert.equal(res.overallSafeComplainPct, 51);
+  const { Q42: _q42, ...withoutQ42 } = snapshot.publicServiceBenchmark.psesAll ?? {};
+  const missing = buildSilenceAndHarm({
+    ...snapshot,
+    publicServiceBenchmark: { ...snapshot.publicServiceBenchmark, psesAll: withoutQ42 },
+  }, 'trans', 'en');
+  assert.equal(missing.overallSafeComplainPct, null);
   assert.equal(res.complaintSafetyByGroup.length, 6);
   assert.equal(res.complaintSafetyByGroup[0].id, 'pwd');
   assert.equal(res.complaintSafetyByGroup[0].safeComplainPct, 41);

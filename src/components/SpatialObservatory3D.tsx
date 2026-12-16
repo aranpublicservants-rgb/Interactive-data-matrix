@@ -1217,7 +1217,6 @@ export function SpatialObservatory3D({
                 { id: 'topography', en: '4D Topography', fr: 'Topographie 4D' },
                 { id: 'cube', en: '3D Cube', fr: 'Cube 3D' },
                 { id: 'layers', en: '5 Layers', fr: '5 Couches' },
-                { id: 'futures', en: '4D Futures', fr: 'Futurs 4D' },
               ] as Array<{ id: SpatialMode; en: string; fr: string }>
             ).map((tab) => {
               const active = mode === tab.id;

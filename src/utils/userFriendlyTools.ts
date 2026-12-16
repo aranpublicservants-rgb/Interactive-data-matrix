@@ -7,7 +7,7 @@ import {
   ViewTab,
 } from '../types/equity';
 import { extractDepartmentMetric, mean } from './analytics';
-import { buildCsvFromRows } from './partitionLoader';
+import { buildCsvFromRows } from './csvDownload';
 
 export type EvidenceTabId =
   | 'canada'

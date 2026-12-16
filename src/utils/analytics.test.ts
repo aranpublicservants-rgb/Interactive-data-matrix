@@ -10,6 +10,7 @@ import {
   computePearson,
   computeZScores,
   extractDepartmentMetric,
+  PSES_2024_Q45_ADDITIONS,
   filterDepartments,
   generatePlainLanguageConclusions,
   generateSmartInsights,
@@ -129,4 +130,21 @@ test('identity barrier table, sector rollups, smart insights, plain-language con
   const csv = buildFilteredCsv(filtered.slice(0, 5), 'pwd', 2025);
   assert.equal(csv.split('\n').length, 6);
   assert.ok(csv.includes('CTA_Actions_Count'));
+});
+
+test('Q45 adds only the two named 2024 organization results and uses a corrected scoped export', () => {
+  const records = Object.entries(PSES_2024_Q45_ADDITIONS);
+  assert.deepEqual(records.map(([, r]) => [r.sourceId, r.positive, r.responses]), [[16, 54, 4455], [44, 48, 140]]);
+  for (const [id, row] of records) {
+    const d = snapshot.departments.find((d) => d.id === id);
+    assert.ok(d);
+    assert.equal(extractDepartmentMetric(d, 'pses_q45', 'all', 2025), row.positive);
+    assert.equal(extractDepartmentMetric(d, 'pses_q45', 'all', 2022), null);
+    assert.equal(extractDepartmentMetric(d, 'pses_q45', 'black', 2025), null);
+    const [header, data] = buildFilteredCsv([d], 'all', 2025).split('\n');
+    assert.match(header, /Representation_racialized_2025_pct/);
+    assert.match(header, /Mean_Available_WFA_Gaps_Indigenous_Disability_Racialized_2025_pp/);
+    assert.match(header, /DTA_Satisfaction_Gap_Under_Review/);
+    assert.match(data, new RegExp(',,' + row.positive + ','));
+  }
 });

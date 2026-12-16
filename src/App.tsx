@@ -14,20 +14,16 @@ import {
   buildCorrelationMatrix,
   buildFilteredCsv,
   filterDepartments,
-  generatePlainLanguageConclusions,
   generateSmartInsights,
   getMetricCatalog,
 } from './utils/analytics';
 import { TopBar } from './components/TopBar';
 import { FilterToolbar } from './components/FilterToolbar';
 import { KpiStrip } from './components/KpiStrip';
-import { ConclusionsAtlasView } from './components/ConclusionsAtlasView';
 import { HiddenBiasExplorerView } from './components/HiddenBiasExplorerView';
 import { SpatialObservatory3D } from './components/SpatialObservatory3D';
-import { PredictiveLabView } from './components/PredictiveLabView';
 import { CorrelationMatrixView } from './components/CorrelationMatrixView';
 import { BigPictureView } from './components/BigPictureView';
-import { EvidenceExplorerView } from './components/EvidenceExplorerView';
 import { CreateVisualisationView } from './components/CreateVisualisationView';
 import { IdentityBarriersView } from './components/IdentityBarriersView';
 import { TimelinesView } from './components/TimelinesView';
@@ -276,17 +272,6 @@ export default function App() {
     [filteredDepartments, filters, matrix, metrics]
   );
 
-  const conclusions = useMemo(
-    () =>
-      generatePlainLanguageConclusions(
-        snapshot,
-        filteredDepartments,
-        filters,
-        matrix
-      ),
-    [filteredDepartments, filters, matrix]
-  );
-
   const activeDepartment = useMemo(
     () => snapshot.departments.find((d) => d.id === activeDeptId) || null,
     [activeDeptId]
@@ -413,7 +398,6 @@ export default function App() {
     const grpEn = getGroupLabel(filters.identityGroup, 'en', true);
     const grpFr = getGroupLabel(filters.identityGroup, 'fr', true);
     const id = `snap-${activeView}-${filters.identityGroup}-${filters.year}-${Date.now()}`;
-    const topConclusion = conclusions[0];
     setPins((prev) => [
       {
         id,
@@ -421,10 +405,8 @@ export default function App() {
         titleEn: `Saved View (${activeView}) · ${grpEn} (${filters.year})`,
         titleFr: `Vue enregistrée (${activeView}) · ${grpFr} (${filters.year})`,
         summaryEn:
-          topConclusion?.title ||
           `${filteredDepartments.length} organizations in scope for ${grpEn} (${filters.year}).`,
         summaryFr:
-          topConclusion?.titleFr ||
           `${filteredDepartments.length} organisations analysées pour ${grpFr} (${filters.year}).`,
         view: activeView,
         pinnedAt: new Date().toISOString(),
@@ -554,7 +536,7 @@ export default function App() {
             {(
               [
                 { id: 'spatial', en: 'Interactive 3D view & 2017–2025 trails', fr: 'Vue 3D interactive et trajectoires 2017–2025' },
-                { id: 'predictive', en: 'Try future workplace scenarios (2025–2035)', fr: 'Tester des scénarios futurs (2025–2035)' },
+                { id: 'predictive', en: 'Forecast availability', fr: 'Disponibilité des prévisions' },
               ] as Array<{ id: ViewTab; en: string; fr: string }>
             ).map((sub) => {
               const active = activeView === sub.id;
@@ -670,45 +652,42 @@ export default function App() {
             )}
 
             {activeView === 'predictive' && (
-              <PredictiveLabView
-                snapshot={snapshot}
-                departments={filteredDepartments}
-                identityGroup={filters.identityGroup}
-                year={filters.year}
-                lang={lang}
-                onOpenDepartment={setActiveDeptId}
-              />
+              <section className="gc-card p-5 space-y-3" aria-labelledby="forecast-status">
+                <h2 id="forecast-status" className="text-xl font-bold">{t(lang, 'Forecasts are not available in this release', 'Les prévisions ne sont pas disponibles dans cette version')}</h2>
+                <p>{t(lang, 'Use published results to compare reporting years. The chart builder shows observed values, not forecasts.', 'Comparez les années de référence à partir des résultats publiés. Le créateur de graphiques présente des valeurs observées, et non des prévisions.')}</p>
+                <button className="underline" onClick={() => setActiveView('timelines')}>{t(lang, 'View published results over time', 'Voir les résultats publiés au fil du temps')}</button>
+              </section>
             )}
 
             {activeView === 'overview' && (
               <BigPictureView
                 snapshot={snapshot}
-                departments={filteredDepartments}
                 allDepartments={snapshot.departments}
-                sectors={sectors}
-                metrics={metrics}
                 filters={filters}
                 lang={lang}
                 onChangeFilters={handleChangeFilters}
-                onSelectView={(view, evTab) => {
-                  if (evTab) setEvidenceTab(evTab);
-                  setActiveView(view);
-                }}
+                onSelectView={setActiveView}
                 onOpenDepartment={setActiveDeptId}
                 onOpenCompare={(deptAId) => {
                   setCompareInitialDeptId(deptAId || null);
                   setCompareModalOpen(true);
                 }}
-                onOpenBriefing={() => setBriefingOpen(true)}
               />
             )}
 
             {activeView === 'datasets' && (
-              <EvidenceExplorerView
-                lang={lang}
-                requestedTab={evidenceTab}
-                onTabChange={setEvidenceTab}
-              />
+              <section className="gc-card p-5 space-y-4" aria-labelledby="verified-sources">
+                <h2 id="verified-sources" className="text-xl font-bold">{t(lang, 'Data sources for this release', 'Sources de données de cette version')}</h2>
+                <p>{t(lang, 'These are the sources used in this version of the hub. Additional datasets are not available here while their figures and limits are checked.', 'Voici les sources utilisées dans cette version du carrefour. Les autres jeux de données ne sont pas disponibles ici pendant la vérification de leurs chiffres et de leurs limites.')}</p>
+                <ul className="space-y-3">
+                  {snapshot.datasetCatalogue.map(source => (
+                    <li key={source.id} className="border-t border-current/20 pt-2">
+                      <a className="font-semibold underline" href={source.url}>{lang === 'fr' ? source.titleFr : source.titleEn}</a>
+                      <span className="block text-sm">{source.period}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             )}
 
             {activeView === 'builder' && (
@@ -741,15 +720,14 @@ export default function App() {
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             <div className="xl:col-span-8 min-w-0">
               {activeView === 'conclusions' && (
-                <ConclusionsAtlasView
-                  snapshot={snapshot}
-                  departments={filteredDepartments}
-                  conclusions={conclusions}
-                  identityGroup={filters.identityGroup}
-                  lang={lang}
-                  onAction={handleInsightAction}
-                  onOpenDepartment={setActiveDeptId}
-                />
+                <section className="gc-card p-5 space-y-4" aria-labelledby="evidence-summary">
+                  <h2 id="evidence-summary" className="text-xl font-bold">{t(lang, 'Read the published evidence', 'Consulter les données publiées')}</h2>
+                  <p>{t(lang, 'Start with recorded results. Differences between groups or organizations do not establish a cause. Check the population, question and year before comparing them.', 'Commencez par les résultats publiés. Les écarts entre groupes ou organisations ne permettent pas d’établir une cause. Vérifiez la population, la question et l’année avant de les comparer.')}</p>
+                  <div className="flex flex-wrap gap-4">
+                    <button type="button" className="underline" onClick={() => setActiveView('overview')}>{t(lang, 'Explore published results', 'Explorer les résultats publiés')}</button>
+                    <button type="button" className="underline" onClick={() => setActiveView('datasets')}>{t(lang, 'Read sources and methods', 'Consulter les sources et méthodes')}</button>
+                  </div>
+                </section>
               )}
 
               {activeView === 'barriers' && (

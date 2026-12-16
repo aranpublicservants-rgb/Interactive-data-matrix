@@ -13,7 +13,7 @@ import {
 import { DepartmentRecord, Language } from '../types/equity';
 import { extractDepartmentMetric } from '../utils/analytics';
 import { t } from '../utils/i18n';
-import { triggerCsvDownload } from '../utils/partitionLoader';
+import { triggerCsvDownload } from '../utils/csvDownload';
 import {
   buildBriefingCsv,
   buildBriefingPlainText,

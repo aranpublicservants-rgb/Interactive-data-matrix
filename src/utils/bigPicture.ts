@@ -98,7 +98,7 @@ export interface SilenceAndHarmData {
   groupLabel: string;
   topReasons: SilenceReasonRow[];
   complaintSafetyByGroup: ComplaintSafetyBar[];
-  overallSafeComplainPct: number;
+  overallSafeComplainPct: number | null;
   plainSummary: string;
 }
 
@@ -693,7 +693,7 @@ export function buildSilenceAndHarm(
 
   const psesAll = snapshot.publicServiceBenchmark.psesAll;
   const psesGroups = snapshot.publicServiceBenchmark.psesGroups || {};
-  const overallSafeComplainPct = psesAll?.Q42 ?? 51;
+  const overallSafeComplainPct = psesAll?.Q42 ?? null;
 
   const groupMeta: Array<{ key: string; en: string; fr: string }> = [
     { key: 'pwd', en: 'Employees with disabilities', fr: 'Personnes en situation de handicap' },
@@ -720,15 +720,11 @@ export function buildSilenceAndHarm(
     .sort((a, b) => a.safeComplainPct - b.safeComplainPct);
 
   const topReason = topReasons[0];
-  const reprisal = topReasons.find((r) => r.code === 'Q69l');
-  const lowestSafety = complaintSafetyByGroup[0];
-
-  const plainSummary =
-    topReason
-      ? lang === 'fr'
-        ? `Parmi les « ${groupLabels[group].fr} » qui n’ont pas porté plainte, ${topReason.pct} % ne croyaient pas que cela changerait quoi que ce soit${reprisal ? ` et ${reprisal.pct} % craignaient des représailles` : ''}.${lowestSafety ? ` Parallèlement, seuls ${lowestSafety.safeComplainPct} % des ${lowestSafety.labelFr.toLowerCase()} se sentent en sécurité pour déposer une plainte officielle (contre ${overallSafeComplainPct} % dans l’ensemble).` : ''}`
-        : `Among ${groupLabels[group].en} who did not file a formal complaint, ${topReason.pct}% didn't believe it would make a difference${reprisal ? ` and ${reprisal.pct}% feared retaliation` : ''}.${lowestSafety ? ` Across the public service, only ${lowestSafety.safeComplainPct}% of ${lowestSafety.labelEn.toLowerCase()} feel safe filing a formal complaint, compared with ${overallSafeComplainPct}% overall.` : ''}`
-      : '';
+  const plainSummary = topReason
+    ? lang === 'fr'
+      ? `Raison la plus souvent citée par les répondants du groupe « ${groupLabels[group].fr} » : ${topReason.labelFr} (${topReason.pct} %).`
+      : `Reason cited most often by ${groupLabels[group].en} who did not file: ${topReason.labelEn} (${topReason.pct}%).`
+    : '';
 
   return {
     group,

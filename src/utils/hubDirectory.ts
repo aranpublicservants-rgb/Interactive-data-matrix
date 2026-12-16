@@ -11,7 +11,7 @@
  */
 import { DepartmentRecord, Language, ViewTab } from '../types/equity';
 import { extractDepartmentMetric } from './analytics';
-import { buildCsvFromRows } from './partitionLoader';
+import { buildCsvFromRows } from './csvDownload';
 import { EvidenceTabId } from './userFriendlyTools';
 
 export interface HubToolCard {

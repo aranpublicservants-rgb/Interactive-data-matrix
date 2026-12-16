@@ -264,7 +264,7 @@ export function D3CustomChart({
           .text((d) => `${d.value}${suf}`);
       }
 
-      // Federal average line
+      // Unweighted reporting organization average line
       if (config.showAverageLine && payload.averageValue !== null) {
         const ax = x(payload.averageValue);
         g.append('line')
@@ -917,7 +917,7 @@ export function D3CustomChart({
       // Inline key
       const leg = svg.append('g').attr('transform', `translate(${margin.left}, ${headerH + 14})`);
       leg.append('line').attr('x1', 0).attr('x2', 0).attr('y1', -5).attr('y2', 5).attr('stroke', '#083c6b').attr('stroke-width', 2).attr('stroke-dasharray', '3,2');
-      leg.append('text').attr('x', 7).attr('y', 3).attr('fill', '#083c6b').attr('font-size', '10.5px').attr('font-weight', '700').text(t(lang, 'Federal Avg', 'Moy. fédérale'));
+      leg.append('text').attr('x', 7).attr('y', 3).attr('fill', '#083c6b').attr('font-size', '10.5px').attr('font-weight', '700').text(t(lang, 'Org. average', 'Moy. des org.'));
 
       leg.append('circle').attr('cx', 110).attr('cy', 0).attr('r', 5).attr('fill', '#B23844');
       leg.append('text').attr('x', 120).attr('y', 3).attr('fill', '#9c3442').attr('font-size', '10.5px').attr('font-weight', '600').text(t(lang, 'Steeper barrier', 'Obstacle plus marqué'));
@@ -992,7 +992,7 @@ export function D3CustomChart({
             showTip(event, {
               title: r.label,
               line1: `${payload.profileDeptName}: ${r.deptVal}${rSuf}`,
-              line2: `${t(lang, 'Federal avg', 'Moy. fédérale')}: ${r.federalAvg}${rSuf}`,
+              line2: `${t(lang, 'Reporting organization average', 'Moyenne des organismes déclarants')}: ${r.federalAvg}${rSuf}`,
             });
           })
           .on('mouseleave', () => setTip(null));

@@ -16,7 +16,9 @@ const snapshot: GcEquitySnapshot = JSON.parse(
   fs.readFileSync(path.resolve(process.cwd(), 'src/data/gcEquitySnapshot.json'), 'utf8')
 );
 
-test('all 5 starter templates produce valid, non-empty chart payloads and plain-language takeaways', () => {
+test('all 7 starter templates produce valid, non-empty chart payloads and plain-language takeaways', () => {
+  assert.equal(STARTER_TEMPLATES.length, 7);
+  assert.ok(STARTER_TEMPLATES.every((tpl) => tpl.patch.chartType !== 'timeline'));
   for (const tpl of STARTER_TEMPLATES) {
     const cfg = { ...DEFAULT_CHART_CONFIG, ...tpl.patch };
     const metrics = getMetricCatalog(cfg.identityGroup, cfg.year);
@@ -45,8 +47,9 @@ test('All 7 Groups and Department Report Card chart styles build accurate multi-
     'en'
   );
   assert.equal(groupsPayload.groupRows.length, 7);
-  assert.equal(groupsPayload.groupRows[0].group, 'pwd');
-  assert.equal(groupsPayload.groupRows[0].value, 21);
+  assert.ok(groupsPayload.groupRows.every((row) => row.orgCount > 0));
+  assert.match(groupsPayload.subtitle, /unweighted mean of reporting organizations/i);
+  assert.equal(groupsPayload.csvHeaders[1], 'Unweighted_Reporting_Organization_Mean');
 
   const csc = snapshot.departments.find((d) => d.name.includes('Correctional Service'))!;
   const profilePayload = buildCustomChartPayload(
@@ -103,4 +106,35 @@ test('French language output, CSV serialization, and plain-word correlation labe
   assert.equal(describeCorrelationPlain(0.08, 'en'), 'Weak');
   assert.equal(describeCorrelationPlain(0.75, 'fr'), 'Très fort +');
   assert.equal(describeCorrelationPlain(null, 'en'), '—');
+});
+
+test('group charts never mix federal benchmarks with organization means or compare unmatched reporting scopes', () => {
+  const reporting = Array.from({ length: 60 }, (_, i) => ({
+    id: 'test-' + i, name: 'Example ' + i, nameFr: 'Exemple ' + i,
+    psesAll: { Q65: i % 2 ? 10 : 30 },
+    psesGroups: i === 0 ? { pwd: { Q65: 40 } } : {},
+  })) as unknown as GcEquitySnapshot['departments'];
+  const input = {
+    publicServiceBenchmark: { psesAll: { Q65: 99 }, psesGroups: { pwd: { Q65: 98 } } },
+  } as unknown as GcEquitySnapshot;
+  const config = { ...DEFAULT_CHART_CONFIG, chartType: 'groups' as const, metricId: 'pses_q65', year: 2024 };
+  const result = buildCustomChartPayload(input, reporting, getMetricCatalog('all', 2024), config, 'en');
+  const baseline = result.groupRows.find((row) => row.group === 'all');
+  const disability = result.groupRows.find((row) => row.group === 'pwd');
+  assert.deepEqual([baseline?.value, baseline?.orgCount], [20, 60]);
+  assert.deepEqual([disability?.value, disability?.orgCount], [40, 1]);
+  assert.ok(result.groupRows.every((row) => !row.isStandout));
+  assert.equal(result.averageValue, null);
+  assert.match(result.takeaways.join(' '), /reporting organizations differ by group/i);
+});
+
+test('fixed survey waves retain their source years when the workforce year changes', () => {
+  const config = { ...DEFAULT_CHART_CONFIG, chartType: 'scatter' as const,
+    metricId: 'snps_sta14a', secondaryMetricId: 'pses_q65', year: 2020 };
+  const output = buildCustomChartPayload(snapshot, snapshot.departments, getMetricCatalog('all', 2020), config, 'en');
+  assert.match(output.xLabel, /2025/);
+  assert.match(output.yLabel, /2024/);
+  assert.match(output.csvHeaders[3], /2025/);
+  assert.match(output.csvHeaders[4], /2024/);
+  assert.ok(output.scatterRows.length > 0);
 });

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowDown, ExternalLink, Search } from 'lucide-react';
+import { ExternalLink, Search } from 'lucide-react';
 import { DepartmentRecord, IdentityGroupKey, Language } from '../types/equity';
 import {
   buildOrganizationQuadrantData,
@@ -16,7 +16,6 @@ interface PublicServiceQuadrantMapProps {
   year: number;
   lang: Language;
   onChangeIdentityGroup: (group: IdentityGroupKey) => void;
-  onInspectBranches: (deptId: string) => void;
   onOpenDepartment: (deptId: string) => void;
 }
 
@@ -36,7 +35,6 @@ export function PublicServiceQuadrantMap({
   year,
   lang,
   onChangeIdentityGroup,
-  onInspectBranches,
   onOpenDepartment,
 }: PublicServiceQuadrantMapProps) {
   const [lensId, setLensId] = useState<OrgQuadrantLensId>('safety');
@@ -155,8 +153,8 @@ export function PublicServiceQuadrantMap({
         <p className="text-xs sm:text-sm text-[#2d4d65] max-w-4xl leading-relaxed">
           {t(
             lang,
-            'Each circle is one federal organization, and the dashed lines mark the federal average. Circles toward the bottom-right show higher rates of negative experiences alongside lower comfort or support, while those toward the top-left show stronger everyday results.',
-            'Chaque cercle représente une organisation fédérale et les lignes pointillées indiquent la moyenne fédérale. Les cercles en bas à droite affichent des taux plus élevés d’expériences négatives et un soutien moindre, tandis que ceux en haut à gauche présentent des résultats plus favorables.'
+            'Each circle represents an organization with both measures published. The dashed lines show the simple average of the organizations plotted, not a published public service result. The chart shows how the two measures vary, not why.',
+            'Chaque cercle représente une organisation qui publie les deux indicateurs. Les lignes pointillées montrent la moyenne simple des organisations affichées, et non un résultat publié pour la fonction publique. Le graphique montre comment les mesures varient, et non pourquoi.'
           )}
         </p>
       </div>
@@ -251,8 +249,8 @@ export function PublicServiceQuadrantMap({
         <div className="bg-[#f7fafd] border border-[#d3e1ed] rounded-xl p-6 text-center text-sm text-[#486174]">
           {t(
             lang,
-            'Published organization-level data are not available for both measures under this employee group. Try choosing another group or comparison view above.',
-            'Les données publiées par organisation ne sont pas disponibles pour ces deux mesures avec ce groupe. Essayez un autre groupe ou une autre vue ci-dessus.'
+            'No organizations have published results for both measures with these selections. Choose another employee group or comparison.',
+            'Aucune organisation n’a publié de résultats pour les deux indicateurs selon ces choix. Sélectionnez un autre groupe ou une autre comparaison.'
           )}
         </div>
       ) : (
@@ -377,7 +375,7 @@ export function PublicServiceQuadrantMap({
                     fontSize="10.5"
                     fontWeight="700"
                   >
-                    {`${t(lang, 'Fed avg', 'Moy. féd.')}: ${data.xAvg}%`}
+                    {`${t(lang, 'Avg.', 'Moy.')}: ${data.xAvg}%`}
                   </text>
                 )}
                 {data.yAvg !== null && (
@@ -743,7 +741,7 @@ export function PublicServiceQuadrantMap({
                   {data.xAvg !== null && data.yAvg !== null ? (
                     lang === 'fr' ? (
                       <>
-                        Par rapport à la moyenne fédérale, cette organisation se situe{' '}
+                        Par rapport à la moyenne des organisations affichées, cette organisation se situe{' '}
                         <strong>
                           {activePoint.x >= data.xAvg
                             ? `${(activePoint.x - data.xAvg).toFixed(1)} pts au-dessus`
@@ -759,7 +757,7 @@ export function PublicServiceQuadrantMap({
                       </>
                     ) : (
                       <>
-                        Compared with the federal average, this organization is{' '}
+                        Compared with the average of the organizations plotted, this organization is{' '}
                         <strong>
                           {activePoint.x >= data.xAvg
                             ? `${(activePoint.x - data.xAvg).toFixed(1)} pts above`
@@ -779,22 +777,6 @@ export function PublicServiceQuadrantMap({
 
                 {/* Primary Actions: Look Inside Branches + Full Profile */}
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  {activePoint.hasBranchData && (
-                    <button
-                      type="button"
-                      onClick={() => onInspectBranches(activePoint.deptId)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#083c6b] hover:bg-[#0a5795] rounded-md transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>
-                        {t(
-                          lang,
-                          `Look inside its ${activePoint.branchCount} branches`,
-                          `Voir ses ${activePoint.branchCount} directions`
-                        )}
-                      </span>
-                    </button>
-                  )}
                   <button
                     type="button"
                     onClick={() => onOpenDepartment(activePoint.deptId)}
