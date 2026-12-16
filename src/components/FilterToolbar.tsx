@@ -13,6 +13,7 @@ import { AVAILABLE_YEARS } from '../utils/analytics';
 import { IDENTITY_GROUPS, getGroupLabel, getSectorLabel, t } from '../utils/i18n';
 
 interface FilterToolbarProps {
+  controlsOnly?: boolean;
   filters: DashboardFilters;
   sectors: string[];
   lang: Language;
@@ -32,6 +33,7 @@ const SIZE_BANDS: Array<{ value: SizeBand; en: string; fr: string }> = [
 ];
 
 export function FilterToolbar({
+  controlsOnly = false,
   filters,
   sectors,
   lang,
@@ -60,7 +62,7 @@ export function FilterToolbar({
     >
       <div className="max-w-[1260px] mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-3 sm:space-y-4">
         {/* Authentic ARAN / GC Equity Hero Editorial Block */}
-        <div className="max-w-3xl space-y-1.5">
+        {!controlsOnly && <div className="max-w-3xl space-y-1.5">
           <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] text-[#9c3442]">
             {t(lang, 'GC Equity · ARAN / RAAR', 'Équité-GC · RAAR / ARAN')}
           </div>
@@ -85,10 +87,10 @@ export function FilterToolbar({
               'Ressource indépendante fondée sur des données fédérales publiées. Ce site n’est pas un site officiel du gouvernement du Canada.'
             )}
           </p>
-        </div>
+        </div>}
 
         {/* Compact mobile filter bar toggle so phone users see page content right away */}
-        <div className="md:hidden flex items-center justify-between gap-2 pt-0.5">
+        {!controlsOnly && <div className="md:hidden flex items-center justify-between gap-2 pt-0.5">
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((v) => !v)}
@@ -120,10 +122,10 @@ export function FilterToolbar({
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           )}
-        </div>
+        </div>}
 
         {/* Filter Controls Drawer (collapsible on phone, always visible on tablet/desktop) */}
-        <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} md:block space-y-2.5 sm:space-y-3 pt-1`}>
+        <div className={`${controlsOnly || mobileFiltersOpen ? 'block' : 'hidden'} md:block space-y-2.5 sm:space-y-3 pt-1`}>
           {/* Identity Group segmented selector */}
           <div className="flex flex-col lg:flex-row lg:items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-2 overflow-x-auto pb-0.5 max-w-full">

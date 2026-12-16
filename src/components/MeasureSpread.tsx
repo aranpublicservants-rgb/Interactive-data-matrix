@@ -43,7 +43,8 @@ export function MeasureSpread({ rows, lang, format, signed, defaultExamples, onO
   });
   const markers = [{ row: a, label: 'A' }, { row: b, label: 'B' }];
   const bounds = format(minimum) + ' ' + t(lang,'to','à') + ' ' + format(maximum);
-  const signedFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 1, signDisplay: 'exceptZero' });
+  const gap = a && b ? Math.round((b.value-a.value)*10)/10 : null;
+  const amount = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(Math.abs(gap ?? 0));
   const range = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(results.length);
   const prompt = t(lang, 'Choose an organization', 'Choisir une organisation');
   return (
@@ -68,9 +69,12 @@ export function MeasureSpread({ rows, lang, format, signed, defaultExamples, onO
       {(a || b) && <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-live="polite">
         {markers.map(({row,label}) => row && <span key={label}><strong>{label} · {format(row.value)}</strong>{' '}
           <button type="button" className="text-left text-[#245E94] underline" onClick={() => onOpenDepartment(row.id)}>{row.name}</button></span>)}
-        {a && b && <span><strong>{signedFormat.format(Math.round((b.value-a.value)*10)/10)} {t(lang,'percentage points','points de pourcentage')}</strong>{' '}{t(lang,'(B minus A)','(B moins A)')}</span>}
+        {gap != null && <span className="font-semibold">{gap === 0
+          ? t(lang, 'Both results are equal.', 'Les deux résultats sont égaux.')
+          : gap > 0 ? t(lang, 'B is '+amount+' percentage points higher than A.', 'B dépasse A de '+amount+' points de pourcentage.')
+          : t(lang, 'B is '+amount+' percentage points lower than A.', 'B est inférieur à A de '+amount+' points de pourcentage.')}</span>}
       </p>}
-      <p className="mt-2 text-xs text-[#486174]">{t(lang, 'Choose two organizations to compare their results. A gap does not show what caused it.', 'Choisissez deux organisations pour comparer leurs résultats. L’écart n’indique pas sa cause.')}</p>
+      <p className="mt-2 text-xs text-[#486174]">{t(lang, 'Choose two organizations to compare their results. A gap alone does not tell you whether it is statistically significant or what caused it.', 'Choisissez deux organisations pour comparer leurs résultats. L’écart seul ne permet pas d’établir sa signification statistique ni sa cause.')}</p>
       <div className="mt-1 grid gap-2 sm:grid-cols-2">
         {[{ label:'A', row:a, set:setFirst, other:b?.id }, { label:'B', row:b, set:setSecond, other:a?.id }].map((item) => (
           <label key={item.label} className="min-w-0 text-xs font-semibold" htmlFor={'spread-select-'+item.label}>

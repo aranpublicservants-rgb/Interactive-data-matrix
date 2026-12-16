@@ -222,6 +222,7 @@ export default function App() {
   const themeOpening = activeView === 'matrix' && matrixMode === 'theme';
   const scopeFilters = (
     <FilterToolbar
+      controlsOnly={themeOpening}
       filters={filters}
       sectors={sectors}
       lang={lang}

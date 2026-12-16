@@ -3,7 +3,7 @@ import { MeasureSpread } from './MeasureSpread';
 import { WorkloadComparison } from './WorkloadComparison';
 import type { DashboardFilters, DepartmentRecord, Language } from '../types/equity';
 import { extractDepartmentMetric, getMetricCatalog } from '../utils/analytics';
-import { getGroupLabel, t } from '../utils/i18n';
+import { getGroupLabel, getSectorLabel, t } from '../utils/i18n';
 
 const THEMES = [
   {
@@ -105,6 +105,8 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment, sc
   return (
     <section aria-labelledby="overview-title" className="gc-card-accent bg-white p-3 sm:p-5 space-y-4">
       <div className="space-y-1">
+        <h1 className="font-display font-bold text-xl sm:text-2xl text-[#173044]">{t(lang, 'Interactive Data Visualisation Hub', 'Carrefour interactif de visualisation des données')}</h1>
+        <p className="text-xs text-[#486174]">{t(lang, 'Independent resource using published data about federal organizations. Not an official Government of Canada site.', 'Ressource indépendante fondée sur les données publiées sur les organisations fédérales. Ce site n’est pas un site officiel du gouvernement du Canada.')}</p>
         <h2 id="overview-title" className="font-display font-bold text-lg text-[#173044]">
           {t(lang, 'Compare federal organizations', 'Comparer les organisations fédérales')}
         </h2>
@@ -114,6 +116,15 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment, sc
             ? (measure.id === 'rep' ? t(lang, 'Racialized employees', 'Personnel racisé') : t(lang, 'Mean of available group gaps', 'Moyenne des écarts disponibles'))
             : isSurvey && selectedGroup === 'all' ? t(lang, 'All survey respondents', 'Ensemble des répondants') : getGroupLabel(selectedGroup, lang)}
         </p>
+        {(filters.sector !== 'All' || filters.sizeBand !== 'All' || filters.search.trim()) && (
+          <p className="text-xs text-[#486174] break-words">
+            {[
+              filters.sector !== 'All' ? getSectorLabel(filters.sector, lang) : '',
+              filters.sizeBand !== 'All' ? t(lang, 'Organization size filter on', 'Filtre de taille actif') : '',
+              filters.search.trim() ? t(lang, 'Search: ', 'Recherche : ') + filters.search.trim() : '',
+            ].filter(Boolean).join(' · ')}
+          </p>
+        )}
       </div>
       {measure.id === 'wfa_gap' && selectedGroup === 'all' ? (
         <p className="rounded-md bg-[#eaf3fb] p-3 text-sm">{t(lang,
