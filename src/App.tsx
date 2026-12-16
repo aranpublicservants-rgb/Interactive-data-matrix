@@ -219,6 +219,21 @@ export default function App() {
   const isDeepDiveView =
     activeView === 'barriers' || activeView === 'timelines' || activeView === 'branches';
 
+  const themeOpening = activeView === 'matrix' && matrixMode === 'theme';
+  const scopeFilters = (
+    <FilterToolbar
+      filters={filters}
+      sectors={sectors}
+      lang={lang}
+      filteredCount={filteredDepartments.length}
+      totalCount={snapshot.departments.length}
+      isPlayingTimeline={isPlayingTimeline}
+      onTogglePlayTimeline={() => setIsPlayingTimeline((p) => !p)}
+      onChangeFilters={handleChangeFilters}
+      onResetFilters={handleResetFilters}
+    />
+  );
+
   return (
     <div
       id="workspace-top"
@@ -237,17 +252,7 @@ export default function App() {
         lang={lang}
       />
 
-      <FilterToolbar
-        filters={filters}
-        sectors={sectors}
-        lang={lang}
-        filteredCount={filteredDepartments.length}
-        totalCount={snapshot.departments.length}
-        isPlayingTimeline={isPlayingTimeline}
-        onTogglePlayTimeline={() => setIsPlayingTimeline((p) => !p)}
-        onChangeFilters={handleChangeFilters}
-        onResetFilters={handleResetFilters}
-      />
+      {!themeOpening && scopeFilters}
 
       <main className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
         {activeView === 'matrix' && (
@@ -267,7 +272,7 @@ export default function App() {
           </div>
         )}
         {activeView === 'matrix' && matrixMode === 'theme' && (
-          <ThemeOverview departments={filteredDepartments} filters={filters} lang={lang} onOpenDepartment={setActiveDeptId} />
+          <ThemeOverview departments={filteredDepartments} filters={filters} lang={lang} onOpenDepartment={setActiveDeptId} scopeFilters={scopeFilters} />
         )}
         {activeView === 'matrix' && matrixMode === 'accommodation' && (
           <WorkplaceAccommodationReader lang={lang} organizations={filteredDepartments} onOpenDepartment={setActiveDeptId} />

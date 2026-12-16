@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { MeasureSpread } from './MeasureSpread';
 import { WorkloadComparison } from './WorkloadComparison';
 import type { DashboardFilters, DepartmentRecord, Language } from '../types/equity';
 import { extractDepartmentMetric, getMetricCatalog } from '../utils/analytics';
@@ -29,11 +30,12 @@ const THEMES = [
   },
 ] as const;
 
-export function ThemeOverview({ departments, filters, lang, onOpenDepartment }: {
+export function ThemeOverview({ departments, filters, lang, onOpenDepartment, scopeFilters }: {
   departments: DepartmentRecord[];
   filters: DashboardFilters;
   lang: Language;
   onOpenDepartment: (id: string) => void;
+  scopeFilters: ReactNode;
 }) {
   const [themeId, setThemeId] = useState<string>('workplace');
   const [measureId, setMeasureId] = useState<string>('pses_q65');
@@ -107,9 +109,13 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment }: 
           {t(lang, 'Compare federal organizations', 'Comparer les organisations fédérales')}
         </h2>
         <p className="text-sm text-[#486174]">
-          {t(lang, 'Choose a theme and a measure. Use the filters above to narrow the list, or select an organization to open its profile.', 'Choisissez un thème et une mesure. Utilisez les filtres ci-dessus pour réduire la liste ou sélectionnez une organisation pour ouvrir son profil.')}
+          <strong>{measure[lang]} · {year}</strong>{' · '}
+          {!isSurvey && selectedGroup === 'all'
+            ? (measure.id === 'rep' ? t(lang, 'Racialized employees', 'Personnel racisé') : t(lang, 'Mean of available group gaps', 'Moyenne des écarts disponibles'))
+            : isSurvey && selectedGroup === 'all' ? t(lang, 'All survey respondents', 'Ensemble des répondants') : getGroupLabel(selectedGroup, lang)}
         </p>
       </div>
+      <MeasureSpread rows={rows} lang={lang} format={format} signed={measure.id === 'wfa_gap'} onOpenDepartment={onOpenDepartment} />
       <fieldset className="space-y-2">
         <legend className="font-semibold text-sm">{t(lang, 'Theme', 'Thème')}</legend>
         <div className="grid gap-2 sm:grid-cols-3">
@@ -122,7 +128,7 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment }: 
           ))}
         </div>
       </fieldset>
-      <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
+      <div className="grid gap-3 sm:max-w-lg">
         <label className="text-sm font-semibold min-w-0">
           {t(lang, 'Measure', 'Mesure')}
           <select value={measure.id} onChange={(e) => { setMeasureId(e.target.value); setShowAll(false); }}
@@ -130,16 +136,13 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment }: 
             {theme.measures.map((option) => <option key={option.id} value={option.id}>{option[lang]}</option>)}
           </select>
         </label>
-        <label className="text-sm font-semibold">
-          {t(lang, 'Sort organizations', 'Trier les organisations')}
-          <select value={order} onChange={(e) => { setOrder(e.target.value); setShowAll(false); }}
-            className="mt-1 w-full min-h-11 rounded-md border border-[#b9cad8] bg-white px-2">
-            <option value="name">{t(lang, 'Name', 'Nom')}</option>
-            <option value="high">{t(lang, 'Highest value first', 'Valeur la plus élevée en premier')}</option>
-            <option value="low">{t(lang, 'Lowest value first', 'Valeur la plus faible en premier')}</option>
-          </select>
-        </label>
       </div>
+      <details className="rounded-md border border-[#b9cad8]">
+        <summary className="cursor-pointer min-h-11 px-3 py-2 text-sm font-semibold text-[#245E94]">
+          {t(lang, 'Filter by organization, group or year', 'Filtrer par organisation, groupe ou année')}
+        </summary>
+        {scopeFilters}
+      </details>
       <div className="border-t-2 border-[#B23844] pt-3 space-y-1 text-sm">
         <h3 className="font-display font-bold">{measure[lang]} · {year}</h3>
         <p className="text-[#486174]">
@@ -157,6 +160,17 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment }: 
         <a className="underline text-[#245E94]" href={source}>{t(lang, 'Source and details', 'Source et détails')}</a>
       </div>
       {theme.id === 'workplace' && <WorkloadComparison lang={lang} />}
+      <div className="sm:max-w-xs">
+        <label className="text-sm font-semibold">
+          {t(lang, 'Sort organizations', 'Trier les organisations')}
+          <select value={order} onChange={(e) => { setOrder(e.target.value); setShowAll(false); }}
+            className="mt-1 w-full min-h-11 rounded-md border border-[#b9cad8] bg-white px-2">
+            <option value="name">{t(lang, 'Name', 'Nom')}</option>
+            <option value="high">{t(lang, 'Highest value first', 'Valeur la plus élevée en premier')}</option>
+            <option value="low">{t(lang, 'Lowest value first', 'Valeur la plus faible en premier')}</option>
+          </select>
+        </label>
+      </div>
       <table className="w-full table-fixed text-sm text-[#173044]">
         <caption className="sr-only">{measure[lang]} · {year}</caption>
         <thead className="bg-[#eaf3fb]">
