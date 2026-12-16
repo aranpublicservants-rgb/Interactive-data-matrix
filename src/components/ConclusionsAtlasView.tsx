@@ -115,6 +115,7 @@ export function ConclusionsAtlasView({
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
     'conc-1-linked-barriers': true,
   });
+  const [selectedDeptId, setSelectedDeptId] = useState<string | null>(null);
   const [xMode, setXMode] = useState<WordsAxisX>('cta_actions');
   const [yMode, setYMode] = useState<WordsAxisY>('cta_rep_chg');
   const [hoveredDeptId, setHoveredDeptId] = useState<string | null>(null);
@@ -193,14 +194,14 @@ export function ConclusionsAtlasView({
   const sx = (v: number) => pad.left + ((v - minX) / Math.max(1, maxX - minX)) * plotW;
   const sy = (v: number) => pad.top + plotH - ((v - minY) / Math.max(1, maxY - minY)) * plotH;
 
-  const hoveredPoint = quadrantPoints.find((p) => p.dept.id === hoveredDeptId) || null;
+  const hoveredPoint = quadrantPoints.find((p) => p.dept.id === (hoveredDeptId ?? selectedDeptId)) || null;
 
   const yAxisTitle =
     yMode === 'cta_rep_chg'
       ? t(lang, 'Actual 2021–2025 Workforce Share Change (pts)', 'Variation réelle de représentation 2021–2025 (pts)')
       : yMode === 'pses_q65'
       ? t(lang, '2024 Workplace Discrimination Rate (%)', 'Taux de discrimination au travail 2024 (%)')
-      : t(lang, '2022–2024 Change in Trust Call to Action Works (pts)', 'Évolution 2022–2024 : l’Appel à l’action fonctionne (pts)');
+      : t(lang, 'Change in positive responses on the Call to Action, 2022 to 2024 (pts)', 'Variation des réponses positives sur l’Appel à l’action, de 2022 à 2024 (pts)');
 
   const xAxisTitle =
     xMode === 'cta_actions'
@@ -209,106 +210,300 @@ export function ConclusionsAtlasView({
 
   const higherYIsGood = yMode !== 'pses_q65';
 
+  const representationGroup = identityGroup === 'ind'
+    ? t(lang, 'Indigenous employees', 'personnel autochtone')
+    : identityGroup === 'pwd'
+    ? t(lang, 'employees with disabilities', 'personnel en situation de handicap')
+    : identityGroup === 'black'
+    ? t(lang, 'Black employees', 'personnel noir')
+    : t(lang, 'racialized employees', 'personnel racisé');
+  const comparisonScope = yMode === 'cta_rep_chg'
+    ? t(lang, `The representation figures shown are for ${representationGroup}. Only Indigenous, disability and Black selections change this chart to that group; other selections show racialized employees.`,
+      `Les chiffres de représentation affichés portent sur le ${representationGroup}. Seules les sélections du personnel autochtone, en situation de handicap ou noir changent le groupe affiché. Les autres sélections affichent le personnel racisé.`)
+    : yMode === 'pses_q65'
+    ? t(lang, 'The discrimination result is for all survey respondents, regardless of the group filter.',
+      'Le résultat sur la discrimination porte sur l’ensemble des répondants, quel que soit le groupe sélectionné.')
+    : t(lang, 'The chart shows how positive responses to the question about the impact of the Call to Action changed from 2022 to 2024.',
+      'Le graphique montre l’évolution, de 2022 à 2024, des réponses positives à la question sur l’incidence de l’Appel à l’action.');
+
   return (
     <div className="space-y-6">
-      {/* Spotlight Areas Jump Bar */}
-      <section
-        aria-label={t(lang, 'Key exploration areas', 'Zones d’exploration prioritaires')}
-        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
-      >
-        <button
-          type="button"
-          onClick={() => onAction({ type: 'switch_view', label: '', labelFr: '', view: 'bias' })}
-          className="gc-card-accent p-3.5 text-left hover:bg-[#f1f6f9] transition-colors cursor-pointer group"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wide text-[#0a5795]">
-              {t(lang, '8 Risk Indexes · Driver Model', '8 indices · Modèle de facteurs')}
-            </span>
-            <ArrowUpRight className="w-4 h-4 text-[#0a5795] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+      {/* Section 2: Words vs. Results Interactive Quadrant Bubble Map */}
+      <section className="gc-card overflow-hidden">
+        <div className="p-4 sm:p-5 border-b border-[#d3e1ed] space-y-3 bg-[#f1f6f9]/70">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="font-display text-base font-bold text-[#173044]">
+                {t(
+                  lang,
+                  'Compare equity commitments and results',
+                  'Comparer les engagements en matière d’équité et les résultats'
+                )}
+              </h2>
+              <p className="mt-0.5 text-xs text-[#486174]">
+                {t(
+                  lang,
+                  'Each dot is a federal organization. Dot size reflects workforce size. The chart puts reported commitments and results side by side. It cannot show whether the commitments caused the results.',
+                  'Chaque point représente une organisation fédérale. Sa taille reflète celle de l’effectif. Le graphique présente les engagements déclarés et les résultats côte à côte, sans établir de lien de cause à effet.'
+                )}
+              </p>
+            </div>
           </div>
-          <div className="mt-1 font-display text-sm font-bold text-[#173044]">
-            {t(lang, 'Hidden Bias & Drivers Explorer', 'Biais cachés et facteurs explicatifs')}
-          </div>
-          <p className="mt-0.5 text-xs text-[#486174] leading-snug">
-            {t(
-              lang,
-              'Spot representation illusions, size-adjusted gaps, silencing pressure, and 4-tier action triage.',
-              'Repérez l’illusion de représentation, le silence forcé, les écarts ajustés et les 4 niveaux d’action.'
-            )}
-          </p>
-        </button>
 
-        <button
-          type="button"
-          onClick={() => onAction({ type: 'switch_view', label: '', labelFr: '', view: 'branches' })}
-          className="gc-card-alert p-3.5 text-left hover:bg-[#fbf2f3]/60 transition-colors cursor-pointer group"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wide text-[#9c3442]">
-              {t(lang, '51 Organizations · 1,297 Rows', '51 organismes · 1 297 lignes')}
-            </span>
-            <ArrowUpRight className="w-4 h-4 text-[#9c3442] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-          </div>
-          <div className="mt-1 font-display text-sm font-bold text-[#173044]">
-            {t(lang, 'Branches to Watch Out For', 'Directions à surveiller')}
-          </div>
-          <p className="mt-0.5 text-xs text-[#486174] leading-snug">
-            {t(
-              lang,
-              'Search all 1,297 branch alerts where discrimination spikes far above department averages.',
-              'Explorez les 1 297 alertes par direction où la discrimination dépasse la moyenne.'
-            )}
-          </p>
-        </button>
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <label className="flex items-center gap-1.5 text-[#2d4d65]">
+              <span>{t(lang, 'Written pledges (horizontal):', 'Engagements (horizontal) :')}</span>
+              <select
+                value={xMode}
+                onChange={(e) => setXMode(e.target.value as WordsAxisX)}
+                className="bg-white border border-[#b9cad8] rounded px-2 py-1 text-xs font-medium text-[#173044] cursor-pointer"
+              >
+                <option value="cta_actions">
+                  {t(lang, 'Call to Action Initiatives (2021–24)', 'Mesures Appel à l’action (2021–24)')}
+                </option>
+                <option value="plan_targets">
+                  {t(lang, '2026–27 Plan Measurable Targets', 'Cibles du plan 2026–2027')}
+                </option>
+              </select>
+            </label>
 
-        <button
-          type="button"
-          onClick={() => onAction({ type: 'switch_view', label: '', labelFr: '', view: 'barriers' })}
-          className="gc-card-accent p-3.5 text-left hover:bg-[#f1f6f9] transition-colors cursor-pointer group"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wide text-[#0a5795]">
-              {t(lang, '68+ Intersectional Profiles', '68+ profils intersectionnels')}
-            </span>
-            <ArrowUpRight className="w-4 h-4 text-[#0a5795] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+            <label className="flex items-center gap-1.5 text-[#2d4d65]">
+              <span>{t(lang, 'Measured result (vertical):', 'Résultat mesuré (vertical) :')}</span>
+              <select
+                value={yMode}
+                onChange={(e) => setYMode(e.target.value as WordsAxisY)}
+                className="bg-white border border-[#b9cad8] rounded px-2 py-1 text-xs font-medium text-[#173044] cursor-pointer"
+              >
+                <option value="cta_rep_chg">
+                  {t(lang, '2021–2025 Workforce Share Growth (pts)', 'Croissance de représentation 2021–25 (pts)')}
+                </option>
+                <option value="pses_q65">
+                  {t(lang, '2024 Workplace Discrimination (%)', 'Discrimination au travail 2024 (%)')}
+                </option>
+                <option value="yoy_q52">
+                  {t(lang, 'Positive responses on the Call to Action, 2022 to 2024 (pts)', 'Réponses positives sur l’Appel à l’action (pts)')}
+                </option>
+              </select>
+            </label>
           </div>
-          <div className="mt-1 font-display text-sm font-bold text-[#173044]">
-            {t(lang, 'Identity & Subgroup Deep Dives', 'Identités et sous-groupes')}
-          </div>
-          <p className="mt-0.5 text-xs text-[#486174] leading-snug">
-            {t(
-              lang,
-              'Explore 68 intersectional groups, 15 disability types, 10 racialized and 12 2SLGBTQIA+ groups.',
-              'Explorez 68 groupes intersectionnels, 15 types de handicap et sous-groupes.'
-            )}
-          </p>
-        </button>
+          <p className="text-xs text-[#486174]" aria-live="polite">{comparisonScope}</p>
+        </div>
 
-        <button
-          type="button"
-          onClick={() => onAction({ type: 'switch_view', label: '', labelFr: '', view: 'predictive' })}
-          className="gc-card-accent p-3.5 text-left hover:bg-[#f1f6f9] transition-colors cursor-pointer group"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wide text-[#0a5795]">
-              {t(lang, '6 Scenarios · 2017 to 2035', '6 scénarios · 2017 à 2035')}
-            </span>
-            <ArrowUpRight className="w-4 h-4 text-[#0a5795] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-          </div>
-          <div className="mt-1 font-display text-sm font-bold text-[#173044]">
-            {t(lang, 'Predictive Scenario Simulator', 'Simulateur de scénarios prédictifs')}
-          </div>
-          <p className="mt-0.5 text-xs text-[#486174] leading-snug">
-            {t(
-              lang,
-              'Test budget cuts against barrier reforms across any identity group or federal department.',
-              'Comparez coupes budgétaires et réformes pour tout groupe ou ministère.'
-            )}
-          </p>
-        </button>
+        <div className="p-4 sm:p-5 space-y-3">
+          {quadrantPoints.length < 4 ? (
+            <p className="py-10 text-center text-xs text-[#486174]">
+              {t(
+                lang,
+                'Broaden the sector or search filter to compare at least 4 departments in this quadrant map.',
+                'Élargissez les filtres pour comparer au moins 4 ministères.'
+              )}
+            </p>
+          ) : (
+            <>
+              <svg
+                viewBox={`0 0 ${svgW} ${svgH}`}
+                className="w-full h-auto max-h-[340px] select-none"
+                role="img"
+                aria-label={t(lang, 'Equity commitments and results by organization', 'Engagements en matière d’équité et résultats par organisation')}
+              >
+                {/* Quadrant shading — ARAN soft blue for stronger outcomes, soft crimson for weaker */}
+                <rect
+                  x={sx(midX)}
+                  y={pad.top}
+                  width={Math.max(0, pad.left + plotW - sx(midX))}
+                  height={Math.max(0, sy(midY) - pad.top)}
+                  fill={higherYIsGood ? '#eaf3fb' : '#fbf2f3'}
+                />
+                <rect
+                  x={pad.left}
+                  y={sy(midY)}
+                  width={Math.max(0, sx(midX) - pad.left)}
+                  height={Math.max(0, pad.top + plotH - sy(midY))}
+                  fill={higherYIsGood ? '#fbf2f3' : '#eaf3fb'}
+                />
+
+                {/* Plot border */}
+                <rect
+                  x={pad.left}
+                  y={pad.top}
+                  width={plotW}
+                  height={plotH}
+                  fill="none"
+                  stroke="#b9cad8"
+                  strokeWidth="1"
+                />
+
+                {/* Average quadrant dividers */}
+                <line
+                  x1={sx(midX)}
+                  y1={pad.top}
+                  x2={sx(midX)}
+                  y2={pad.top + plotH}
+                  stroke="#7a91a3"
+                  strokeDasharray="4 3"
+                  strokeWidth="1"
+                />
+                <line
+                  x1={pad.left}
+                  y1={sy(midY)}
+                  x2={pad.left + plotW}
+                  y2={sy(midY)}
+                  stroke="#7a91a3"
+                  strokeDasharray="4 3"
+                  strokeWidth="1"
+                />
+
+                {/* Plain-language quadrant labels */}
+                <text x={pad.left + 8} y={pad.top + 14} className="fill-[#486174] text-[10px] font-medium">
+                  {higherYIsGood
+                    ? t(lang, 'Fewer pledges, stronger gains', 'Moins de promesses, bons gains')
+                    : t(lang, 'Fewer pledges, higher discrimination', 'Moins de promesses, forte discrimination')}
+                </text>
+                <text
+                  x={pad.left + plotW - 8}
+                  y={pad.top + 14}
+                  textAnchor="end"
+                  className={`text-[10px] font-semibold ${higherYIsGood ? 'fill-[#0a5795]' : 'fill-[#9c3442]'}`}
+                >
+                  {higherYIsGood
+                    ? t(lang, 'High pledges & stronger gains', 'Forts engagements et bons gains')
+                    : t(lang, 'High pledges, yet high discrimination', 'Forts engagements, mais forte discrimination')}
+                </text>
+                <text
+                  x={pad.left + 8}
+                  y={pad.top + plotH - 8}
+                  className={`text-[10px] font-medium ${higherYIsGood ? 'fill-[#9c3442]' : 'fill-[#0a5795]'}`}
+                >
+                  {higherYIsGood
+                    ? t(lang, 'Fewer pledges & slower gains', 'Moins de promesses, gains lents')
+                    : t(lang, 'Fewer pledges & lower discrimination', 'Moins de promesses, faible discrimination')}
+                </text>
+                <text
+                  x={pad.left + plotW - 8}
+                  y={pad.top + plotH - 8}
+                  textAnchor="end"
+                  className="fill-[#486174] text-[10px] font-medium"
+                >
+                  {higherYIsGood
+                    ? t(lang, 'High pledges, slower gains', 'Forts engagements, gains lents')
+                    : t(lang, 'High pledges & lower discrimination', 'Forts engagements, faible discrimination')}
+                </text>
+
+                {/* Axis labels */}
+                <text
+                  x={pad.left + plotW / 2}
+                  y={svgH - 8}
+                  textAnchor="middle"
+                  className="fill-[#173044] text-[11px] font-medium"
+                >
+                  {xAxisTitle}
+                </text>
+                <text
+                  x={14}
+                  y={pad.top + plotH / 2}
+                  textAnchor="middle"
+                  transform={`rotate(-90 14 ${pad.top + plotH / 2})`}
+                  className="fill-[#173044] text-[11px] font-medium"
+                >
+                  {yAxisTitle}
+                </text>
+
+                {/* Bubbles */}
+                {quadrantPoints.map((pt) => {
+                  const cx = sx(pt.x);
+                  const cy = sy(pt.y);
+                  const r = pt.dept.employees
+                    ? Math.max(4.5, Math.min(11, 4 + Math.sqrt(pt.dept.employees) / 34))
+                    : 5;
+                  const isGoodQuadrant = higherYIsGood ? pt.y >= midY : pt.y <= midY;
+                  const isHover = hoveredDeptId === pt.dept.id;
+                  const isLargeOrExtreme =
+                    (pt.dept.employees ?? 0) >= 16000 ||
+                    Math.abs(pt.y - midY) > (maxY - minY) * 0.34;
+                  const flipLeft = cx > pad.left + plotW * 0.78;
+                  return (
+                    <g
+                      key={pt.dept.id}
+                      className="cursor-pointer"
+                      onMouseEnter={() => setHoveredDeptId(pt.dept.id)}
+                      onMouseLeave={() => setHoveredDeptId(null)}
+                      onClick={() => onOpenDepartment(pt.dept.id)}
+                    >
+                      <circle
+                        cx={cx}
+                        cy={cy}
+                        r={isHover ? r + 2 : r}
+                        fill={isGoodQuadrant ? '#2D6099' : '#B23844'}
+                        fillOpacity={isHover ? 0.95 : 0.72}
+                        stroke="#FFFFFF"
+                        strokeWidth="1.2"
+                      />
+                      {(isHover || isLargeOrExtreme) && (
+                        <text
+                          x={flipLeft ? cx - r - 4 : cx + r + 4}
+                          y={cy + 3.5}
+                          textAnchor={flipLeft ? 'end' : 'start'}
+                          className="fill-[#173044] text-[10px] font-semibold pointer-events-none"
+                        >
+                          {shortName(pt.dept)}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+              </svg>
+
+              <div className="flex flex-wrap items-end gap-2">
+                <label className="min-w-0 flex-1 text-sm font-semibold">
+                  {t(lang, 'Choose an organization', 'Choisir une organisation')}
+                  <select value={quadrantPoints.some((p) => p.dept.id === selectedDeptId) ? selectedDeptId ?? '' : ''}
+                    onChange={(e) => setSelectedDeptId(e.target.value || null)}
+                    className="mt-1 block min-h-11 w-full rounded-md border border-[#829ab0] bg-white px-2 text-sm font-normal">
+                    <option value="">{t(lang, 'Select an organization', 'Sélectionner une organisation')}</option>
+                    {quadrantPoints.map(({ dept }) => <option key={dept.id} value={dept.id}>{lang === 'fr' ? dept.nameFr : dept.name}</option>)}
+                  </select>
+                </label>
+                {hoveredPoint && <button type="button" onClick={() => onOpenDepartment(hoveredPoint.dept.id)}
+                  className="min-h-11 rounded-md border border-[#829ab0] bg-white px-2 text-sm font-semibold text-[#0A5795]">
+                  {t(lang, 'Open organization profile', 'Ouvrir le profil de l’organisation')}
+                </button>}
+              </div>
+              <div aria-live="polite" className="px-3 py-2 bg-[#f1f6f9] border border-[#d3e1ed] rounded-md flex flex-wrap items-center justify-between gap-2 text-xs">
+                {hoveredPoint ? (
+                  <>
+                    <span className="font-semibold text-[#173044]">
+                      {lang === 'fr' ? hoveredPoint.dept.nameFr : hoveredPoint.dept.name}
+                      {hoveredPoint.dept.employees
+                        ? ` · ${hoveredPoint.dept.employees.toLocaleString()} ${t(lang, 'staff', 'empl.')}`
+                        : ''}
+                    </span>
+                    <span className="font-mono text-[#173044] tabular-nums">
+                      {t(lang, 'Written pledges:', 'Engagements :')} <strong>{hoveredPoint.x}</strong> ·{' '}
+                      {t(lang, 'Measured outcome:', 'Résultat :')}{' '}
+                      <strong>
+                        {hoveredPoint.y > 0 && yMode !== 'pses_q65' ? '+' : ''}
+                        {hoveredPoint.y}
+                        {yMode === 'pses_q65' ? '%' : ` ${t(lang, 'pts', 'pts')}`}
+                      </strong>
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-[#486174]">
+                    {t(
+                      lang,
+                      `Showing ${quadrantPoints.length} organizations. Choose an organization for its exact values. The dashed lines show the average of the displayed organizations.`,
+                      `${quadrantPoints.length} organisations affichées. Choisissez une organisation pour voir ses valeurs. Les lignes pointillées indiquent les moyennes des organisations affichées.`
+                    )}
+                  </span>
+                )}
+              </div>
+            </>
+          )}
+        </div>
       </section>
 
+      <details className="gc-card overflow-hidden">
+        <summary className="min-h-11 cursor-pointer px-4 py-3 font-semibold text-[#0A5795]">{t(lang, 'Read the findings', 'Lire les constats')}</summary>
       {/* Section 1: Plain-Language Conclusions */}
       <section className="gc-card-accent overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-[#d3e1ed] flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 bg-[#f1f6f9]/70">
@@ -316,15 +511,15 @@ export function ConclusionsAtlasView({
             <h2 className="font-display text-base sm:text-lg font-bold text-[#173044]">
               {t(
                 lang,
-                'Plain-Language Conclusions Across All 20 Federal Datasets',
-                'Conclusions en langage clair sur les jeux de données fédéraux'
+                'Findings from the selected data',
+                'Constats tirés des données sélectionnées'
               )}
             </h2>
             <p className="mt-1 text-xs text-[#486174] max-w-2xl">
               {t(
                 lang,
-                'What the combined Government of Canada equity data actually shows—written in everyday language without undefined codes, updating automatically as you change the filters above.',
-                'Ce que révèlent réellement les données fédérales combinées sur l’équité, expliqué simplement et mis à jour selon vos filtres.'
+                'These findings update when you change the filters. Open a finding to see which source it uses.',
+                'Les constats changent selon les filtres. Ouvrez un constat pour voir sa source.'
               )}
             </p>
           </div>
@@ -515,264 +710,10 @@ export function ConclusionsAtlasView({
         </ol>
       </section>
 
-      {/* Section 2: Words vs. Results Interactive Quadrant Bubble Map */}
-      <section className="gc-card overflow-hidden">
-        <div className="p-4 sm:p-5 border-b border-[#d3e1ed] space-y-3 bg-[#f1f6f9]/70">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h2 className="font-display text-base font-bold text-[#173044]">
-                {t(
-                  lang,
-                  'Words vs. Results: Do Equity Pledges Match Real Outcomes?',
-                  'Promesses c. résultats : les engagements produisent-ils des gains réels ?'
-                )}
-              </h2>
-              <p className="mt-0.5 text-xs text-[#486174]">
-                {t(
-                  lang,
-                  'Each bubble is a federal organization (sized by workforce). Compare written commitments on the horizontal axis against real employee and representation outcomes on the vertical axis.',
-                  'Chaque bulle représente une organisation fédérale (taille selon l’effectif). Comparez les engagements écrits aux résultats réels.'
-                )}
-              </p>
-            </div>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <label className="flex items-center gap-1.5 text-[#2d4d65]">
-              <span>{t(lang, 'Written pledges (horizontal):', 'Engagements (horizontal) :')}</span>
-              <select
-                value={xMode}
-                onChange={(e) => setXMode(e.target.value as WordsAxisX)}
-                className="bg-white border border-[#b9cad8] rounded px-2 py-1 text-xs font-medium text-[#173044] cursor-pointer"
-              >
-                <option value="cta_actions">
-                  {t(lang, 'Call to Action Initiatives (2021–24)', 'Mesures Appel à l’action (2021–24)')}
-                </option>
-                <option value="plan_targets">
-                  {t(lang, '2026–27 Plan Measurable Targets', 'Cibles du plan 2026–2027')}
-                </option>
-              </select>
-            </label>
-
-            <label className="flex items-center gap-1.5 text-[#2d4d65]">
-              <span>{t(lang, 'Measured result (vertical):', 'Résultat mesuré (vertical) :')}</span>
-              <select
-                value={yMode}
-                onChange={(e) => setYMode(e.target.value as WordsAxisY)}
-                className="bg-white border border-[#b9cad8] rounded px-2 py-1 text-xs font-medium text-[#173044] cursor-pointer"
-              >
-                <option value="cta_rep_chg">
-                  {t(lang, '2021–2025 Workforce Share Growth (pts)', 'Croissance de représentation 2021–25 (pts)')}
-                </option>
-                <option value="pses_q65">
-                  {t(lang, '2024 Workplace Discrimination (%)', 'Discrimination au travail 2024 (%)')}
-                </option>
-                <option value="yoy_q52">
-                  {t(lang, '2022–2024 Trust Call to Action Works (pts)', 'Confiance envers l’Appel à l’action (pts)')}
-                </option>
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <div className="p-4 sm:p-5 space-y-3">
-          {quadrantPoints.length < 4 ? (
-            <p className="py-10 text-center text-xs text-[#486174]">
-              {t(
-                lang,
-                'Broaden the sector or search filter to compare at least 4 departments in this quadrant map.',
-                'Élargissez les filtres pour comparer au moins 4 ministères.'
-              )}
-            </p>
-          ) : (
-            <>
-              <svg
-                viewBox={`0 0 ${svgW} ${svgH}`}
-                className="w-full h-auto max-h-[340px] select-none"
-                role="img"
-                aria-label={t(lang, 'Words versus results quadrant bubble chart', 'Graphique quadrants promesses contre résultats')}
-              >
-                {/* Quadrant shading — ARAN soft blue for stronger outcomes, soft crimson for weaker */}
-                <rect
-                  x={sx(midX)}
-                  y={pad.top}
-                  width={Math.max(0, pad.left + plotW - sx(midX))}
-                  height={Math.max(0, sy(midY) - pad.top)}
-                  fill={higherYIsGood ? '#eaf3fb' : '#fbf2f3'}
-                />
-                <rect
-                  x={pad.left}
-                  y={sy(midY)}
-                  width={Math.max(0, sx(midX) - pad.left)}
-                  height={Math.max(0, pad.top + plotH - sy(midY))}
-                  fill={higherYIsGood ? '#fbf2f3' : '#eaf3fb'}
-                />
-
-                {/* Plot border */}
-                <rect
-                  x={pad.left}
-                  y={pad.top}
-                  width={plotW}
-                  height={plotH}
-                  fill="none"
-                  stroke="#b9cad8"
-                  strokeWidth="1"
-                />
-
-                {/* Average quadrant dividers */}
-                <line
-                  x1={sx(midX)}
-                  y1={pad.top}
-                  x2={sx(midX)}
-                  y2={pad.top + plotH}
-                  stroke="#7a91a3"
-                  strokeDasharray="4 3"
-                  strokeWidth="1"
-                />
-                <line
-                  x1={pad.left}
-                  y1={sy(midY)}
-                  x2={pad.left + plotW}
-                  y2={sy(midY)}
-                  stroke="#7a91a3"
-                  strokeDasharray="4 3"
-                  strokeWidth="1"
-                />
-
-                {/* Plain-language quadrant labels */}
-                <text x={pad.left + 8} y={pad.top + 14} className="fill-[#486174] text-[10px] font-medium">
-                  {higherYIsGood
-                    ? t(lang, 'Fewer pledges, stronger gains', 'Moins de promesses, bons gains')
-                    : t(lang, 'Fewer pledges, higher discrimination', 'Moins de promesses, forte discrimination')}
-                </text>
-                <text
-                  x={pad.left + plotW - 8}
-                  y={pad.top + 14}
-                  textAnchor="end"
-                  className={`text-[10px] font-semibold ${higherYIsGood ? 'fill-[#0a5795]' : 'fill-[#9c3442]'}`}
-                >
-                  {higherYIsGood
-                    ? t(lang, 'High pledges & stronger gains', 'Forts engagements et bons gains')
-                    : t(lang, 'High pledges, yet high discrimination', 'Forts engagements, mais forte discrimination')}
-                </text>
-                <text
-                  x={pad.left + 8}
-                  y={pad.top + plotH - 8}
-                  className={`text-[10px] font-medium ${higherYIsGood ? 'fill-[#9c3442]' : 'fill-[#0a5795]'}`}
-                >
-                  {higherYIsGood
-                    ? t(lang, 'Fewer pledges & slower gains', 'Moins de promesses, gains lents')
-                    : t(lang, 'Fewer pledges & lower discrimination', 'Moins de promesses, faible discrimination')}
-                </text>
-                <text
-                  x={pad.left + plotW - 8}
-                  y={pad.top + plotH - 8}
-                  textAnchor="end"
-                  className="fill-[#486174] text-[10px] font-medium"
-                >
-                  {higherYIsGood
-                    ? t(lang, 'High pledges, slower gains', 'Forts engagements, gains lents')
-                    : t(lang, 'High pledges & lower discrimination', 'Forts engagements, faible discrimination')}
-                </text>
-
-                {/* Axis labels */}
-                <text
-                  x={pad.left + plotW / 2}
-                  y={svgH - 8}
-                  textAnchor="middle"
-                  className="fill-[#173044] text-[11px] font-medium"
-                >
-                  {xAxisTitle}
-                </text>
-                <text
-                  x={14}
-                  y={pad.top + plotH / 2}
-                  textAnchor="middle"
-                  transform={`rotate(-90 14 ${pad.top + plotH / 2})`}
-                  className="fill-[#173044] text-[11px] font-medium"
-                >
-                  {yAxisTitle}
-                </text>
-
-                {/* Bubbles */}
-                {quadrantPoints.map((pt) => {
-                  const cx = sx(pt.x);
-                  const cy = sy(pt.y);
-                  const r = pt.dept.employees
-                    ? Math.max(4.5, Math.min(11, 4 + Math.sqrt(pt.dept.employees) / 34))
-                    : 5;
-                  const isGoodQuadrant = higherYIsGood ? pt.y >= midY : pt.y <= midY;
-                  const isHover = hoveredDeptId === pt.dept.id;
-                  const isLargeOrExtreme =
-                    (pt.dept.employees ?? 0) >= 16000 ||
-                    Math.abs(pt.y - midY) > (maxY - minY) * 0.34;
-                  const flipLeft = cx > pad.left + plotW * 0.78;
-                  return (
-                    <g
-                      key={pt.dept.id}
-                      className="cursor-pointer"
-                      onMouseEnter={() => setHoveredDeptId(pt.dept.id)}
-                      onMouseLeave={() => setHoveredDeptId(null)}
-                      onClick={() => onOpenDepartment(pt.dept.id)}
-                    >
-                      <circle
-                        cx={cx}
-                        cy={cy}
-                        r={isHover ? r + 2 : r}
-                        fill={isGoodQuadrant ? '#2D6099' : '#B23844'}
-                        fillOpacity={isHover ? 0.95 : 0.72}
-                        stroke="#FFFFFF"
-                        strokeWidth="1.2"
-                      />
-                      {(isHover || isLargeOrExtreme) && (
-                        <text
-                          x={flipLeft ? cx - r - 4 : cx + r + 4}
-                          y={cy + 3.5}
-                          textAnchor={flipLeft ? 'end' : 'start'}
-                          className="fill-[#173044] text-[10px] font-semibold pointer-events-none"
-                        >
-                          {shortName(pt.dept)}
-                        </text>
-                      )}
-                    </g>
-                  );
-                })}
-              </svg>
-
-              <div className="px-3 py-2 bg-[#f1f6f9] border border-[#d3e1ed] rounded-md flex flex-wrap items-center justify-between gap-2 text-xs">
-                {hoveredPoint ? (
-                  <>
-                    <span className="font-semibold text-[#173044]">
-                      {lang === 'fr' ? hoveredPoint.dept.nameFr : hoveredPoint.dept.name}
-                      {hoveredPoint.dept.employees
-                        ? ` · ${hoveredPoint.dept.employees.toLocaleString()} ${t(lang, 'staff', 'empl.')}`
-                        : ''}
-                    </span>
-                    <span className="font-mono text-[#173044] tabular-nums">
-                      {t(lang, 'Written pledges:', 'Engagements :')} <strong>{hoveredPoint.x}</strong> ·{' '}
-                      {t(lang, 'Measured outcome:', 'Résultat :')}{' '}
-                      <strong>
-                        {hoveredPoint.y > 0 && yMode !== 'pses_q65' ? '+' : ''}
-                        {hoveredPoint.y}
-                        {yMode === 'pses_q65' ? '%' : ` ${t(lang, 'pts', 'pts')}`}
-                      </strong>
-                    </span>
-                  </>
-                ) : (
-                  <span className="text-[#486174]">
-                    {t(
-                      lang,
-                      `Showing ${quadrantPoints.length} departments. Hover any bubble for exact counts; click to inspect its complete profile. Dashed lines mark the group average.`,
-                      `${quadrantPoints.length} ministères affichés. Survolez une bulle pour les valeurs exactes ou cliquez pour ouvrir le profil complet.`
-                    )}
-                  </span>
-                )}
-              </div>
-            </>
-          )}
-        </div>
-      </section>
-
+      </details>
+      <details className="gc-card overflow-hidden">
+        <summary className="min-h-11 cursor-pointer px-4 py-3 font-semibold text-[#0A5795]">{t(lang, 'Browse the data sources', 'Consulter les sources de données')}</summary>
       {/* Section 3: Complete 20-Dataset GC Equity Atlas Directory */}
       <section className="gc-card overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-[#d3e1ed] space-y-3 bg-[#f1f6f9]/70">
@@ -781,15 +722,15 @@ export function ConclusionsAtlasView({
               <h2 className="font-display text-base font-bold text-[#173044]">
                 {t(
                   lang,
-                  `Complete GC Equity Dataset Directory (${catalogue.length} Integrated Datasets)`,
-                  `Répertoire complet des jeux de données Équité-GC (${catalogue.length} intégrés)`
+                  `Data sources used here (${catalogue.length} Integrated Datasets)`,
+                  `Sources de données utilisées ici (${catalogue.length} intégrés)`
                 )}
               </h2>
               <p className="mt-0.5 text-xs text-[#486174]">
                 {t(
                   lang,
-                  'Every major public dataset published on GC Equity is indexed here—from workforce representation and employee surveys to accommodations, official languages, youth hiring, and formal complaints.',
-                  'Tous les grands jeux de données publiés sur Équité-GC sont intégrés ici, de la représentation aux mesures d’adaptation, langues officielles, relève étudiante et recours.'
+                  'Search the sources listed in this Matrix.',
+                  'Recherchez une source dans ce Carrefour.'
                 )}
               </p>
             </div>
@@ -884,6 +825,110 @@ export function ConclusionsAtlasView({
           </table>
         </div>
       </section>
+      </details>
+      <details className="gc-card overflow-hidden">
+        <summary className="min-h-11 cursor-pointer px-4 py-3 font-semibold text-[#0A5795]">{t(lang, 'Explore related tools', 'Explorer les outils connexes')}</summary>
+      {/* Spotlight Areas Jump Bar */}
+      <section
+        aria-label={t(lang, 'Key exploration areas', 'Zones d’exploration prioritaires')}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+      >
+        <button
+          type="button"
+          onClick={() => onAction({ type: 'switch_view', label: '', labelFr: '', view: 'bias' })}
+          className="gc-card-accent p-3.5 text-left hover:bg-[#f1f6f9] transition-colors cursor-pointer group"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wide text-[#0a5795]">
+              {t(lang, '8 Risk Indexes · Driver Model', '8 indices · Modèle de facteurs')}
+            </span>
+            <ArrowUpRight className="w-4 h-4 text-[#0a5795] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+          </div>
+          <div className="mt-1 font-display text-sm font-bold text-[#173044]">
+            {t(lang, 'Patterns across measures', 'Tendances dans les données')}
+          </div>
+          <p className="mt-0.5 text-xs text-[#486174] leading-snug">
+            {t(
+              lang,
+              'Spot representation illusions, size-adjusted gaps, silencing pressure, and 4-tier action triage.',
+              'Repérez l’illusion de représentation, le silence forcé, les écarts ajustés et les 4 niveaux d’action.'
+            )}
+          </p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onAction({ type: 'switch_view', label: '', labelFr: '', view: 'branches' })}
+          className="gc-card-alert p-3.5 text-left hover:bg-[#fbf2f3]/60 transition-colors cursor-pointer group"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wide text-[#9c3442]">
+              {t(lang, '51 Organizations · 1,297 Rows', '51 organismes · 1 297 lignes')}
+            </span>
+            <ArrowUpRight className="w-4 h-4 text-[#9c3442] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+          </div>
+          <div className="mt-1 font-display text-sm font-bold text-[#173044]">
+            {t(lang, 'Compare branches', 'Comparer les directions')}
+          </div>
+          <p className="mt-0.5 text-xs text-[#486174] leading-snug">
+            {t(
+              lang,
+              'Search all 1,297 branch alerts where discrimination spikes far above department averages.',
+              'Explorez les 1 297 alertes par direction où la discrimination dépasse la moyenne.'
+            )}
+          </p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onAction({ type: 'switch_view', label: '', labelFr: '', view: 'barriers' })}
+          className="gc-card-accent p-3.5 text-left hover:bg-[#f1f6f9] transition-colors cursor-pointer group"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wide text-[#0a5795]">
+              {t(lang, '68+ Intersectional Profiles', '68+ profils intersectionnels')}
+            </span>
+            <ArrowUpRight className="w-4 h-4 text-[#0a5795] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+          </div>
+          <div className="mt-1 font-display text-sm font-bold text-[#173044]">
+            {t(lang, 'Identity & Subgroup Deep Dives', 'Identités et sous-groupes')}
+          </div>
+          <p className="mt-0.5 text-xs text-[#486174] leading-snug">
+            {t(
+              lang,
+              'Explore 68 intersectional groups, 15 disability types, 10 racialized and 12 2SLGBTQIA+ groups.',
+              'Explorez 68 groupes intersectionnels, 15 types de handicap et sous-groupes.'
+            )}
+          </p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onAction({ type: 'switch_view', label: '', labelFr: '', view: 'predictive' })}
+          className="gc-card-accent p-3.5 text-left hover:bg-[#f1f6f9] transition-colors cursor-pointer group"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wide text-[#0a5795]">
+              {t(lang, '6 Scenarios · 2017 to 2035', '6 scénarios · 2017 à 2035')}
+            </span>
+            <ArrowUpRight className="w-4 h-4 text-[#0a5795] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+          </div>
+          <div className="mt-1 font-display text-sm font-bold text-[#173044]">
+            {t(lang, 'Try scenarios', 'Essayer des scénarios')}
+          </div>
+          <p className="mt-0.5 text-xs text-[#486174] leading-snug">
+            {t(
+              lang,
+              'Test budget cuts against barrier reforms across any identity group or federal department.',
+              'Comparez coupes budgétaires et réformes pour tout groupe ou ministère.'
+            )}
+          </p>
+        </button>
+      </section>
+
+
+      </details>
+
     </div>
   );
 }
