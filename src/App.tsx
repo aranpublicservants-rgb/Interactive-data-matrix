@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import rawSnapshot from './data/gcEquitySnapshot.json';
 import {
   DashboardFilters,
@@ -91,6 +91,7 @@ export default function App() {
     const view = new URLSearchParams(window.location.search).get('view');
     return view === 'matrix' ? 'advanced' : view === 'accommodation' ? 'accommodation' : 'theme';
   });
+  const mainRef = useRef<HTMLElement>(null);
   const [activeView, setActiveView] = useState<ViewTab>('matrix');
   const [filters, setFilters] = useState<DashboardFilters>(getInitialFilters);
   const [isPlayingTimeline, setIsPlayingTimeline] = useState<boolean>(false);
@@ -279,7 +280,7 @@ export default function App() {
       <TopBar
         activeView={activeView}
         onSelectView={setActiveView}
-        onExportCsv={handleExportCsv}
+        onExportCsv={chartOpening ? undefined : handleExportCsv}
         onToggleLang={() => setLang((prev) => (prev === 'en' ? 'fr' : 'en'))}
         onOpenGuide={() => setGuideOpen(true)}
         textSize={textSize}
@@ -291,7 +292,7 @@ export default function App() {
 
       {!themeOpening && !chartOpening && scopeFilters}
 
-      <main className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
+      <main ref={mainRef} tabIndex={-1} className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
         {activeView === 'matrix' && (
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t(lang, 'Comparison view', 'Vue de comparaison')}>
             <button type="button" aria-pressed={matrixMode === 'theme'} onClick={() => setMatrixMode('theme')}
@@ -302,6 +303,7 @@ export default function App() {
               className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
               {t(lang, 'Workplace accommodation', 'Adaptation au travail')}
             </button>
+            {!themeOpening && <>
             <button type="button" aria-pressed={matrixMode === 'advanced'} onClick={() => setMatrixMode('advanced')}
               className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
               {t(lang, 'Advanced matrix', 'Matrice avancée')}
@@ -310,10 +312,22 @@ export default function App() {
               className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
               {t(lang, 'Create a chart', 'Créer un graphique')}
             </button>
+            </>}
           </div>
         )}
         {activeView === 'matrix' && matrixMode === 'theme' && (
-          <ThemeOverview departments={filteredDepartments} filters={filters} lang={lang} onOpenDepartment={setActiveDeptId} scopeFilters={scopeFilters} />
+          <ThemeOverview departments={filteredDepartments} filters={filters} lang={lang} onOpenDepartment={setActiveDeptId} scopeFilters={scopeFilters} overviewActions={
+            <div className="flex flex-wrap gap-2 py-2" role="group" aria-label={t(lang, 'Interactive visualisation tools', 'Outils interactifs de visualisation')}>
+              <button type="button" className="min-h-11 rounded-md bg-[#245E94] px-4 py-2 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#245E94]"
+                onClick={() => { setMatrixMode('chart'); mainRef.current?.focus(); }}>
+                {t(lang, 'Build Your Own Chart', 'Créer votre graphique')}
+              </button>
+              <button type="button" className="min-h-11 rounded-md border border-[#245E94] bg-white px-4 py-2 font-semibold text-[#173044] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#245E94]"
+                onClick={() => { setMatrixMode('advanced'); mainRef.current?.focus(); }}>
+                {t(lang, 'Explore Full Matrix', 'Explorer la matrice complète')}
+              </button>
+            </div>
+          } />
         )}
         {activeView === 'matrix' && matrixMode === 'accommodation' && (
           <WorkplaceAccommodationReader lang={lang} organizations={filteredDepartments} onOpenDepartment={setActiveDeptId} />
