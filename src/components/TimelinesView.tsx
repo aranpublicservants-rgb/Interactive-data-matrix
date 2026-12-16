@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { HistoricalEquity2013 } from './HistoricalEquity2013';
 import {
   DepartmentRecord,
   GcEquitySnapshot,
@@ -843,6 +844,7 @@ export function TimelinesView({
           </div>
         </section>
       </div>
+      <HistoricalEquity2013 lang={lang} />
     </div>
   );
 }
