@@ -49,8 +49,13 @@ export function TopBar({
       {/* Authentic ARAN / GC Equity Identity Bar: 5px #B23844 stripe + #2D6099 bar */}
       <div className="bg-[#2D6099] border-t-[5px] border-t-[#B23844] text-white">
         <div className="max-w-[1260px] mx-auto px-3 sm:px-6 min-h-9 py-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
-          <div className="flex items-center gap-2 font-medium tracking-wide">
-            <span>GC Equity / Équité-GC</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium tracking-wide">
+            <a
+              href={`https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=${lang}`}
+              className="underline decoration-white/70 hover:decoration-white underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              {t(lang, 'GC Equity home', 'Accueil d’Équité-GC')}
+            </a>
             <span aria-hidden="true" className="opacity-65">
               ·
             </span>
@@ -73,14 +78,6 @@ export function TopBar({
               {t(lang, 'Plain-Language Guide', 'Guide clair')}
             </button>
 
-            <a
-              href={`https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html?lang=${lang}`}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:inline underline decoration-white/70 hover:decoration-white underline-offset-2 whitespace-nowrap"
-            >
-              {t(lang, 'GC Equity Portal', 'Portail Équité-GC')}
-            </a>
 
             <button
               type="button"
