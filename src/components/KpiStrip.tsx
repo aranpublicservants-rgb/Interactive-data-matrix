@@ -7,7 +7,6 @@ import {
   SmartInsight,
 } from '../types/equity';
 import { extractDepartmentMetric, isTautologicalPair, mean } from '../utils/analytics';
-import { describeCorrelationPlain } from '../utils/chartBuilder';
 import { getGroupLabel, t } from '../utils/i18n';
 
 interface KpiStripProps {
@@ -83,25 +82,25 @@ export function KpiStrip({
           </span>
         </div>
         <div className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-[#486174] truncate">
-          {t(lang, 'GC Equity · ', 'Équité-GC · ')}{filters.year} · {grpShort}
+          {t(lang, 'published datasets · ', 'Données publiées · ')}{filters.year} · {grpShort}
         </div>
       </div>
 
       <div className="p-3 sm:p-4 border-b lg:border-b-0 lg:border-r border-[#d3e1ed] min-w-0">
         <div className="text-[11px] sm:text-xs font-semibold text-[#486174] leading-snug">
-          {t(lang, 'Strongest pattern across datasets', 'Lien le plus fort entre jeux')}
+          {t(lang, 'Strongest cross-dataset link', 'Lien inter-jeux le plus fort')}
         </div>
         <div className="mt-1 flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
           <span
-            className={`text-lg sm:text-xl font-bold ${
+            className={`text-xl sm:text-2xl font-bold tabular-nums ${
               peakPair && Math.abs(peakPair.r) >= 0.45 ? 'text-[#0a5795]' : 'text-[#173044]'
             }`}
           >
-            {peakPair ? describeCorrelationPlain(peakPair.r, lang) : '—'}
+            {peakPair ? `${peakPair.r > 0 ? '+' : ''}${peakPair.r.toFixed(2)}` : '—'}
           </span>
           <span className="text-[11px] sm:text-xs text-[#486174] tabular-nums">
             {peakPair
-              ? `r = ${peakPair.r > 0 ? '+' : ''}${peakPair.r.toFixed(2)} · ${peakPair.n} ${t(lang, 'orgs', 'org.')}`
+              ? `${peakPair.n} ${t(lang, 'orgs', 'org.')}`
               : t(lang, '8+ orgs needed', '8+ org. requis')}
           </span>
         </div>
@@ -112,7 +111,7 @@ export function KpiStrip({
 
       <div className="p-3 sm:p-4 border-r border-[#d3e1ed] min-w-0">
         <div className="text-[11px] sm:text-xs font-semibold text-[#486174] leading-snug">
-          {t(lang, 'Dept avg: discrimination & hiring bias', 'Moy. min. : discrimination et dotation')}
+          {t(lang, 'Discrimination and hiring bias', 'Discrimination et biais en dotation')}
         </div>
         <div className="mt-1 flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
           <span className="text-xl sm:text-2xl font-bold text-[#9c3442] tabular-nums">
@@ -120,15 +119,15 @@ export function KpiStrip({
           </span>
           <span className="text-[11px] sm:text-xs text-[#486174] tabular-nums">
             {avgSta14a !== null
-              ? `${avgSta14a.toFixed(1)}% ${t(lang, 'hiring bias', 'biais dotation')}`
+              ? `${avgSta14a.toFixed(1)}% ${t(lang, 'hiring', 'dotation')}`
               : t(lang, 'n/a', 's.o.')}
           </span>
         </div>
         <div className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-[#486174] truncate">
           {t(
             lang,
-            `Avg of ${q65Vals.length} orgs (2024) · ${sta14aVals.length} orgs (2025)`,
-            `Moy. sur ${q65Vals.length} org. (2024) · ${sta14aVals.length} org. (2025)`
+            `2024 Survey (${q65Vals.length}) · 2025 Hiring (${sta14aVals.length})`,
+            `Sondage 2024 (${q65Vals.length}) · Dotation (${sta14aVals.length})`
           )}
         </div>
       </div>

@@ -1,16 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Bookmark, Check, Copy, ExternalLink, Printer, Scale, X } from 'lucide-react';
+import { useEffect } from 'react';
+import { ExternalLink, X } from 'lucide-react';
 import { DepartmentRecord, Language } from '../types/equity';
-import { extractDepartmentMetric } from '../utils/analytics';
 import { t } from '../utils/i18n';
-import { buildDepartmentPlainSummary } from '../utils/userFriendlyTools';
 
 interface DepartmentDossierModalProps {
   department: DepartmentRecord | null;
-  allDepartments: DepartmentRecord[];
-  isPinned: boolean;
-  onTogglePin: (dept: DepartmentRecord, summaryEn: string, summaryFr: string) => void;
-  onCompareDepartment?: (deptId: string) => void;
   lang: Language;
   onClose: () => void;
 }
@@ -18,9 +12,6 @@ interface DepartmentDossierModalProps {
 const KEY_SURVEY_QUESTIONS: Array<{ code: string; en: string; fr: string; higherIsBad: boolean }> = [
   { code: 'Q65', en: 'Experienced workplace discrimination (past 12 months)', fr: 'Discrimination au travail (12 derniers mois)', higherIsBad: true },
   { code: 'Q58', en: 'Experienced workplace harassment (past 12 months)', fr: 'Harcèlement au travail (12 derniers mois)', higherIsBad: true },
-  { code: 'Q81', en: 'Psychologically healthy workplace', fr: 'Milieu de travail psychologiquement sain', higherIsBad: false },
-  { code: 'Q77', en: 'Mental health is well supported at work', fr: 'Soutien à la santé mentale au travail', higherIsBad: false },
-  { code: 'Q53', en: 'Treated with respect in the workplace', fr: 'Traitement respectueux au travail', higherIsBad: false },
   { code: 'Q42', en: 'Feel safe filing a formal complaint without reprisal', fr: 'Confiance pour déposer un recours sans représailles', higherIsBad: false },
   { code: 'Q24', en: 'Feel safe speaking openly about racism', fr: 'Parler ouvertement de racisme sans crainte', higherIsBad: false },
   { code: 'Q45', en: 'Believe they have fair opportunities for promotion', fr: 'Possibilités équitables de promotion', higherIsBad: false },
@@ -29,19 +20,9 @@ const KEY_SURVEY_QUESTIONS: Array<{ code: string; en: string; fr: string; higher
 
 export function DepartmentDossierModal({
   department,
-  allDepartments,
-  isPinned,
-  onTogglePin,
-  onCompareDepartment,
   lang,
   onClose,
 }: DepartmentDossierModalProps) {
-  const [copiedSummary, setCopiedSummary] = useState(false);
-
-  const plainSummary = useMemo(
-    () => (department ? buildDepartmentPlainSummary(department, allDepartments) : null),
-    [department, allDepartments]
-  );
   useEffect(() => {
     if (!department) return;
     const onKey = (e: KeyboardEvent) => {
@@ -95,113 +76,6 @@ export function DepartmentDossierModal({
         </div>
 
         <div className="p-5 space-y-6 text-xs">
-          {/* Quick User Action Toolbar */}
-          {plainSummary && (
-            <div className="flex flex-wrap items-center gap-2 no-print">
-              <button
-                type="button"
-                onClick={() =>
-                  onTogglePin(
-                    department,
-                    `${plainSummary.headlineEn} ${plainSummary.bulletsEn[0] || ''}`.trim(),
-                    `${plainSummary.headlineFr} ${plainSummary.bulletsFr[0] || ''}`.trim()
-                  )
-                }
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-[0.48rem] border cursor-pointer transition-colors ${
-                  isPinned
-                    ? 'bg-[#2D6099] text-white border-[#2D6099]'
-                    : 'bg-white text-[#0a5795] border-[#2D6099] hover:bg-[#eaf3fb]'
-                }`}
-              >
-                <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>
-                  {isPinned
-                    ? t(lang, 'Pinned in My Briefing', 'Épinglé dans Mon dossier')
-                    : t(lang, 'Pin to My Briefing', 'Épingler dans Mon dossier')}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={async () => {
-                  const bullets = lang === 'fr' ? plainSummary.bulletsFr : plainSummary.bulletsEn;
-                  const head = lang === 'fr' ? plainSummary.headlineFr : plainSummary.headlineEn;
-                  const txt = `${lang === 'fr' ? department.nameFr : department.name}\n${head}\n${bullets
-                    .map((b) => `- ${b}`)
-                    .join('\n')}\nSource: GC Equity (https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/)`;
-                  try {
-                    await navigator.clipboard.writeText(txt);
-                  } catch {
-                    const ta = document.createElement('textarea');
-                    ta.value = txt;
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
-                  }
-                  setCopiedSummary(true);
-                  window.setTimeout(() => setCopiedSummary(false), 2200);
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#173044] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded-[0.48rem] cursor-pointer"
-              >
-                {copiedSummary ? (
-                  <Check className="w-3.5 h-3.5 text-[#0a5795]" aria-hidden="true" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                )}
-                <span>
-                  {copiedSummary
-                    ? t(lang, 'Summary copied!', 'Résumé copié!')
-                    : t(lang, 'Copy Summary', 'Copier le résumé')}
-                </span>
-              </button>
-
-              {onCompareDepartment && (
-                <button
-                  type="button"
-                  onClick={() => onCompareDepartment(department.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#9c3442] bg-[#fbf2f3] hover:bg-[#f4dfe2] border border-[#d89aa1] rounded-[0.48rem] cursor-pointer"
-                >
-                  <Scale className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{t(lang, 'Compare with Another Dept', 'Comparer à un autre ministère')}</span>
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#173044] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded-[0.48rem] cursor-pointer"
-              >
-                <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{t(lang, 'Print / PDF', 'Imprimer / PDF')}</span>
-              </button>
-            </div>
-          )}
-
-          {/* Plain-Language At-a-Glance Summary Card */}
-          {plainSummary && (
-            <section
-              aria-label={t(lang, 'Plain-language summary', 'Résumé en langage clair')}
-              className={`rounded-lg border p-3.5 space-y-2 ${
-                plainSummary.standoutLevel === 'attention'
-                  ? 'bg-[#f1f6f9] border-[#b9cad8] border-l-4 border-l-[#B23844]'
-                  : 'bg-[#eaf3fb]/60 border-[#b9cad8] border-l-4 border-l-[#2D6099]'
-              }`}
-            >
-              <div className="text-[11px] font-bold uppercase tracking-wide text-[#0a5795]">
-                {t(lang, 'At-a-Glance Plain-Language Summary', 'Résumé rapide en langage clair')}
-              </div>
-              <p className="text-xs sm:text-[13px] font-bold text-[#173044]">
-                {lang === 'fr' ? plainSummary.headlineFr : plainSummary.headlineEn}
-              </p>
-              <ul className="space-y-1 text-xs text-[#2d4d65] list-disc pl-4 leading-relaxed">
-                {(lang === 'fr' ? plainSummary.bulletsFr : plainSummary.bulletsEn).map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-
           {department.note && (
             <p className="text-[#2d4d65] bg-[#f1f6f9] border border-[#d3e1ed] rounded-md p-3">
               {department.note}
@@ -284,19 +158,7 @@ export function DepartmentDossierModal({
                   </thead>
                   <tbody className="divide-y divide-[#eaf3fb] font-mono tabular-nums">
                     {KEY_SURVEY_QUESTIONS.map((q) => {
-                      const metricFallbackId =
-                        q.code === 'Q81'
-                          ? 'pses_q81'
-                          : q.code === 'Q77'
-                          ? 'pses_q77'
-                          : q.code === 'Q53'
-                          ? 'pses_q53'
-                          : null;
-                      const allV =
-                        department.psesAll?.[q.code] ??
-                        (metricFallbackId
-                          ? extractDepartmentMetric(department, metricFallbackId, 'all', 2025) ?? undefined
-                          : undefined);
+                      const allV = department.psesAll?.[q.code];
                       const yoy = department.psesYoy?.[q.code];
                       const delta =
                         yoy?.a != null && yoy?.b != null ? yoy.b - yoy.a : null;
@@ -313,7 +175,7 @@ export function DepartmentDossierModal({
                             )}
                           </td>
                           <td className="py-2 px-2 text-right font-semibold text-[#173044]">
-                            {allV !== undefined ? `${allV}%` : '—'}
+                            {allV ?? '—'}%
                           </td>
                           {(['pwd', 'ind', 'rac', 'black', 'lgbt'] as const).map((gk) => {
                             const gv = department.psesGroups?.[gk]?.[q.code];

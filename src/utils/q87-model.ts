@@ -1,8 +1,8 @@
 import raw from '../data/q87-matrix-compact.json';
 
 export type Language = 'en' | 'fr';
-export type Pair = 'racialized' | 'black';
-type Group = 'racialized' | 'nonRacialized' | 'black' | 'notBlack';
+export type Pair = 'racialized' | 'black' | 'disability';
+type Group = 'racialized' | 'nonRacialized' | 'black' | 'notBlack' | 'withDisability' | 'withoutDisability';
 type Cell = readonly [number | null, number | null];
 type SourceOrganization = {publisherOrganizationCode: string} & Record<Group, Cell>;
 export type MatrixOrganization = {id: string; name: string; nameFr: string};
@@ -17,8 +17,14 @@ const rows = raw.organizations as unknown as Readonly<Record<string, SourceOrgan
 const pairs: Readonly<Record<Pair, readonly [Group, Group]>> = {
   racialized: ['racialized', 'nonRacialized'],
   black: ['black', 'notBlack'],
+  disability: ['withDisability', 'withoutDisability'],
 };
 export const data = raw;
+export const federalDisability = () => {
+  const first: Cell = raw.federalDisability.withDisability as unknown as Cell;
+  const second: Cell = raw.federalDisability.withoutDisability as unknown as Cell;
+  return {first, second, gap: first[0] === null || second[0] === null ? null : first[0] - second[0]};
+};
 export const pairLabels = (pair: Pair, lang: Language) =>
   pairs[pair].map(group => raw.groups[group][lang]) as [string, string];
 export const presentInSource = (id: string): boolean => Object.hasOwn(rows, id);

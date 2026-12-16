@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import snapshot from '../data/gcEquitySnapshot.json';
-import { activeStatus, data, getCsv, getRows } from './q87-model';
+import { activeStatus, data, federalDisability, getCsv, getRows } from './q87-model';
 
-test('Q87 uses only the two exact matched group pairs and keeps missing results missing', () => {
+test('Q87 uses the existing exact racialized and Black group pairs and keeps missing results missing', () => {
   const organizations = snapshot.departments;
   const racialized = getRows(organizations, 'racialized', 'en');
   const black = getRows(organizations, 'black', 'fr');
@@ -21,4 +21,23 @@ test('Q87 uses only the two exact matched group pairs and keeps missing results 
   assert.match(getCsv([missing], 'black', 'fr'), /"","","Non publié"/u);
   assert.equal(activeStatus('royal-canadian-mounted-police'), 'unmatched');
   assert.equal(data.questionCode, 'Q87');
+});
+
+test('Q87 disability matches existing organization codes and keeps the federal comparator separate', () => {
+  const organizations = snapshot.departments;
+  const rows = getRows(organizations, 'disability', 'en');
+  assert.equal(rows.length, 53);
+  assert.equal(rows.filter(row => row.gap !== null).length, 48);
+  assert.ok(rows.every(row => row.publisherCode !== '00' && row.publisherCode !== '95'));
+  const isc = rows.find(row => row.id === 'indigenous-services-canada');
+  const dfo = rows.find(row => row.id === 'fisheries-and-oceans-canada');
+  assert.deepEqual(isc && [isc.first, isc.second, isc.gap], [[64, 285], [81, 270], -17]);
+  assert.deepEqual(dfo && [dfo.first, dfo.second, dfo.gap], [[73, 365], [86, 280], -13]);
+  const missing = rows.find(row => row.first[0] === null || row.second[0] === null);
+  assert.ok(missing);
+  assert.equal(missing.gap, null);
+  assert.match(getCsv([missing], 'disability', 'fr'), /"","","Non publié"/u);
+  assert.deepEqual(federalDisability(), {first:[72,11770],second:[82,11955],gap:-10});
+  assert.equal(getRows(organizations, 'disability', 'en', 'not a matching organization').length, 0);
+  assert.deepEqual(federalDisability(), {first:[72,11770],second:[82,11955],gap:-10});
 });

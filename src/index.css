@@ -149,17 +149,6 @@ html[data-contrast="on"] a {
   }
 }
 
-html[data-reduced-motion="on"] {
-  scroll-behavior: auto !important;
-}
-
-html[data-reduced-motion="on"] *,
-html[data-reduced-motion="on"] *::before,
-html[data-reduced-motion="on"] *::after {
-  transition-duration: 0.01ms !important;
-  animation-duration: 0.01ms !important;
-}
-
 @media print {
   header,
   .no-print {

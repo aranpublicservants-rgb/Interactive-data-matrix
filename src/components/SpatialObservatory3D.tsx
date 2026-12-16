@@ -48,116 +48,36 @@ const SECTOR_HEX: Record<string, number> = {
   'Defence & Foreign Affairs': 0x7a91a3,
 };
 
-type LayerKey = 'workforce' | 'hiring' | 'workplace' | 'accommodations' | 'branchSpike';
-
-const LAYER_META: Array<{
-  key: LayerKey;
-  num: number;
-  en: string;
-  fr: string;
-  shortEn: string;
-  shortFr: string;
-  meaningEn: string;
-  meaningFr: string;
-  color: number;
-  hex: string;
-}> = [
+const LAYER_META = [
   {
-    key: 'workforce',
-    num: 1,
-    en: 'Layer 1 · Workforce Representation',
-    fr: 'Couche 1 · Représentation de l’effectif',
-    shortEn: 'Workforce',
-    shortFr: 'Effectif',
-    meaningEn: 'Department share sits below the Canadian workforce benchmark.',
-    meaningFr: 'La part du groupe est sous le repère du marché du travail.',
+    key: 'workforce' as const,
+    en: 'Layer 1 · Workforce & Availability',
+    fr: 'Couche 1 · Effectif et disponibilité',
     color: 0x8db1d6,
     hex: '#8db1d6',
   },
   {
-    key: 'hiring',
-    num: 2,
+    key: 'hiring' as const,
     en: 'Layer 2 · Hiring Bias',
-    fr: 'Couche 2 · Préjugés en dotation',
-    shortEn: 'Hiring',
-    shortFr: 'Dotation',
-    meaningEn: 'Higher share of applicants reporting bias or barriers in hiring.',
-    meaningFr: 'Part plus élevée de candidats signalant des préjugés en dotation.',
+    fr: 'Couche 2 · Préjugés d’embauche',
     color: 0x5584b5,
     hex: '#5584b5',
   },
   {
-    key: 'workplace',
-    num: 3,
+    key: 'workplace' as const,
     en: 'Layer 3 · Workplace Discrimination',
     fr: 'Couche 3 · Discrimination au travail',
-    shortEn: 'Workplace',
-    shortFr: 'Milieu',
-    meaningEn: 'Elevated workplace discrimination or harassment in the Employee Survey.',
-    meaningFr: 'Taux plus élevé de discrimination ou de harcèlement au travail.',
     color: 0xc96872,
     hex: '#c96872',
   },
   {
-    key: 'accommodations',
-    num: 4,
-    en: 'Layer 4 · Accommodations & Languages',
-    fr: 'Couche 4 · Adaptation et langues',
-    shortEn: 'Accomm.',
-    shortFr: 'Adapt.',
-    meaningEn: 'Lower comfort requesting workplace accommodations or using official language.',
-    meaningFr: 'Moins d’aisance à demander une adaptation ou à utiliser sa langue.',
-    color: 0x7a91a3,
-    hex: '#7a91a3',
-  },
-  {
-    key: 'branchSpike',
-    num: 5,
-    en: 'Layer 5 · Internal Branch Hotspots',
-    fr: 'Couche 5 · Foyers par direction',
-    shortEn: 'Branches',
-    shortFr: 'Directions',
-    meaningEn: 'Specific branches inside the department show much steeper gaps than average.',
-    meaningFr: 'Certaines directions internes présentent des écarts bien plus marqués.',
+    key: 'branchSpike' as const,
+    en: 'Layer 4 · Branch Hotspots',
+    fr: 'Couche 4 · Pics par direction',
     color: 0xb23844,
     hex: '#B23844',
   },
 ];
-
-function countHotLayers(node: SpatialNode4D): number {
-  return LAYER_META.reduce((acc, l) => acc + (node.layers[l.key] >= 0.62 ? 1 : 0), 0);
-}
-
-function createLayerPlaqueTexture(
-  label: string,
-  accentHex: string,
-  isFocused: boolean
-): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 96;
-  const ctx = canvas.getContext('2d')!;
-
-  ctx.fillStyle = isFocused ? '#083c6b' : '#173044';
-  ctx.fillRect(0, 0, 512, 96);
-
-  ctx.fillStyle = accentHex;
-  ctx.fillRect(0, 0, 18, 96);
-
-  ctx.strokeStyle = isFocused ? '#ffffff' : accentHex;
-  ctx.lineWidth = isFocused ? 5 : 3;
-  ctx.strokeRect(2, 2, 508, 92);
-
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '700 28px system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(label, 34, 49, 462);
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.needsUpdate = true;
-  return tex;
-}
 
 function createStudioGridTexture(maxAnisotropy: number): THREE.CanvasTexture {
   const size = 1024;
@@ -229,20 +149,17 @@ function severityColor(intensity: number): THREE.Color {
 function disposeObjectTree(root: THREE.Object3D): void {
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
-  const textures = new Set<THREE.Texture>();
   root.traverse((obj) => {
     const mesh = obj as THREE.Mesh;
     if (mesh.geometry) geometries.add(mesh.geometry);
     if (mesh.material) {
-      const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      list.forEach((m) => {
-        materials.add(m);
-        const std = m as THREE.MeshStandardMaterial;
-        if (std.map) textures.add(std.map);
-      });
+      if (Array.isArray(mesh.material)) {
+        mesh.material.forEach((m) => materials.add(m));
+      } else {
+        materials.add(mesh.material);
+      }
     }
   });
-  textures.forEach((tx) => tx.dispose());
   geometries.forEach((g) => g.dispose());
   materials.forEach((m) => m.dispose());
 }
@@ -261,9 +178,7 @@ export function SpatialObservatory3D({
   const [xMetricId, setXMetricId] = useState<string>('snps_sta14a');
   const [yMetricId, setYMetricId] = useState<string>('pses_q65');
   const [zMetricId, setZMetricId] = useState<string>('pses_q42');
-  const [layerExplosion, setLayerExplosion] = useState<number>(72);
-  const [focusedLayer, setFocusedLayer] = useState<LayerKey | null>(null);
-  const [spotlightDeptId, setSpotlightDeptId] = useState<string>('');
+  const [layerExplosion, setLayerExplosion] = useState<number>(68);
   const [dockOpen, setDockOpen] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 640 : true
   );
@@ -690,8 +605,7 @@ export function SpatialObservatory3D({
         const h = 0.75 + node.barrierIntensity * 6.2 + repFactor * 1.45;
         const radius = Math.max(0.22, Math.min(0.42, 0.19 + Math.log10(Math.max(100, node.employees)) * 0.048));
 
-        const isSpotlight = spotlightDeptId === node.deptId;
-        const colColor = isSpotlight ? new THREE.Color(0xffffff) : severityColor(node.barrierIntensity);
+        const colColor = severityColor(node.barrierIntensity);
         const towerGroup = new THREE.Group();
         towerGroup.position.set(px, 0, pz);
 
@@ -706,8 +620,6 @@ export function SpatialObservatory3D({
         const shaftGeo = new THREE.CylinderGeometry(radius * 0.88, radius, h, 10);
         const shaftMat = new THREE.MeshStandardMaterial({
           color: colColor,
-          emissive: isSpotlight ? 0x8db1d6 : 0x000000,
-          emissiveIntensity: isSpotlight ? 0.45 : 0,
           roughness: 0.34,
           metalness: 0.28,
         });
@@ -720,17 +632,16 @@ export function SpatialObservatory3D({
         handle.pickables.push(shaft);
 
         // 3. Crown beacon (ARAN crimson ring for multi-layer compound hotspots)
-        const hotCount = countHotLayers(node);
         const crownMat = new THREE.MeshStandardMaterial({
-          color: isSpotlight ? 0xffffff : hotCount >= 3 ? 0xe3bdc2 : 0xeaf3fb,
-          emissive: isSpotlight ? 0xffffff : hotCount >= 3 ? 0xb23844 : colColor,
-          emissiveIntensity: isSpotlight ? 0.72 : hotCount >= 3 ? 0.52 : 0.18,
+          color: node.activeBarrierLayers >= 3 ? 0xe3bdc2 : 0xeaf3fb,
+          emissive: node.activeBarrierLayers >= 3 ? 0xb23844 : colColor,
+          emissiveIntensity: node.activeBarrierLayers >= 3 ? 0.52 : 0.18,
           roughness: 0.25,
           metalness: 0.65,
         });
         const crown = new THREE.Mesh(capGeo, crownMat);
         crown.position.y = 0.18 + h + 0.07;
-        crown.scale.setScalar((radius / 0.3) * (isSpotlight ? 1.3 : 1));
+        crown.scale.setScalar(radius / 0.3);
         crown.userData = { deptId: node.deptId };
         towerGroup.add(crown);
         handle.pickables.push(crown);
@@ -858,30 +769,20 @@ export function SpatialObservatory3D({
         dataGroup.add(new THREE.Mesh(surfGeo, surfMat));
       }
     } else if (mode === 'layers') {
-      // Exploded 5-Layer Equity Stack with Procedural 3D Layer Plaques + Focus Support
-      const sep = 0.65 + (layerExplosion / 100) * 1.9; // vertical gap between strata
-      const baseTop = [...nodes]
-        .sort((a, b) => countHotLayers(b) - countHotLayers(a) || b.employees - a.employees)
-        .slice(0, 24);
-      const spotlightObj = spotlightDeptId
-        ? nodes.find((n) => n.deptId === spotlightDeptId)
-        : undefined;
-      const topDepts =
-        spotlightObj && !baseTop.some((n) => n.deptId === spotlightObj.deptId)
-          ? [...baseTop.slice(0, 23), spotlightObj]
-          : baseTop;
+      // Exploded 4-Layer Equity Stack!
+      const sep = 0.55 + (layerExplosion / 100) * 1.95; // vertical gap between strata
+      const topDepts = [...nodes]
+        .sort((a, b) => b.activeBarrierLayers - a.activeBarrierLayers || b.employees - a.employees)
+        .slice(0, 26);
 
-      // 5 Translucent glass strata planes + procedural 3D label plaques right beside each plane
+      // 5 Translucent glass strata planes
       LAYER_META.forEach((layer, lIdx) => {
         const y = 0.6 + lIdx * sep;
-        const isFocused = focusedLayer === layer.key;
-        const isDimmed = focusedLayer !== null && !isFocused;
-
-        const plateGeo = new THREE.BoxGeometry(16.4, 0.08, 16.4);
+        const plateGeo = new THREE.BoxGeometry(17.2, 0.08, 17.2);
         const plateMat = new THREE.MeshStandardMaterial({
           color: layer.color,
           transparent: true,
-          opacity: isFocused ? 0.28 : isDimmed ? 0.04 : 0.14,
+          opacity: 0.13,
           roughness: 0.25,
           metalness: 0.1,
           depthWrite: false,
@@ -892,68 +793,37 @@ export function SpatialObservatory3D({
 
         const edgeGeo = new THREE.EdgesGeometry(plateGeo);
         const edgeMat = new THREE.LineBasicMaterial({
-          color: isFocused ? 0xffffff : layer.color,
+          color: layer.color,
           transparent: true,
-          opacity: isFocused ? 0.95 : isDimmed ? 0.16 : 0.62,
+          opacity: 0.55,
         });
         const edge = new THREE.LineSegments(edgeGeo, edgeMat);
         edge.position.y = y;
         dataGroup.add(edge);
-
-        // Procedural 3D upright label plaque floating on the front-left corner of each layer
-        const plaqueText = lang === 'fr' ? `C${layer.num} · ${layer.shortFr}` : `L${layer.num} · ${layer.shortEn}`;
-        const plaqueTex = createLayerPlaqueTexture(plaqueText, layer.hex, isFocused);
-        const plaqueMat = new THREE.MeshBasicMaterial({
-          map: plaqueTex,
-          transparent: true,
-          opacity: isDimmed ? 0.35 : 0.96,
-          side: THREE.DoubleSide,
-        });
-        const plaqueGeo = new THREE.PlaneGeometry(4.2, 0.78);
-        const plaque = new THREE.Mesh(plaqueGeo, plaqueMat);
-        plaque.position.set(-10.5, y + 0.06, 6.4);
-        plaque.rotation.y = Math.PI * 0.22;
-        dataGroup.add(plaque);
       });
 
       // Vertical department conduits connecting each org across all 5 barrier strata
       const conduitPts: THREE.Vector3[] = [];
       topDepts.forEach((node, idx) => {
         const angle = (idx / topDepts.length) * Math.PI * 2;
-        const ringR = idx < 10 ? 4.3 : 6.9;
+        const ringR = idx < 10 ? 4.4 : 7.3;
         const px = Math.cos(angle) * ringR;
         const pz = Math.sin(angle) * ringR;
-        const isSpotlight = spotlightDeptId === node.deptId;
 
         const baseY = 0.6;
         const topY = 0.6 + (LAYER_META.length - 1) * sep;
-        if (isSpotlight) {
-          const spotGeo = new THREE.CylinderGeometry(0.08, 0.08, topY - baseY + 0.4, 8);
-          const spotMat = new THREE.MeshStandardMaterial({
-            color: 0xffffff,
-            emissive: 0x8db1d6,
-            emissiveIntensity: 0.75,
-          });
-          const spotLine = new THREE.Mesh(spotGeo, spotMat);
-          spotLine.position.set(px, (baseY + topY) / 2, pz);
-          dataGroup.add(spotLine);
-        } else {
-          conduitPts.push(new THREE.Vector3(px, baseY, pz));
-          conduitPts.push(new THREE.Vector3(px, topY, pz));
-        }
+        conduitPts.push(new THREE.Vector3(px, baseY, pz));
+        conduitPts.push(new THREE.Vector3(px, topY, pz));
 
         LAYER_META.forEach((layer, lIdx) => {
           const val = node.layers[layer.key];
           const y = 0.6 + lIdx * sep;
           const isHot = val >= 0.62;
-          const isDimmed = focusedLayer !== null && focusedLayer !== layer.key;
-          const nodeScale = (0.68 + val * 1.45) * (isSpotlight ? 1.35 : isDimmed ? 0.65 : 1);
+          const nodeScale = 0.65 + val * 1.45;
           const mat = new THREE.MeshStandardMaterial({
-            color: isSpotlight ? 0xffffff : isHot ? 0xc96872 : layer.color,
-            emissive: isSpotlight ? 0x8db1d6 : isHot ? 0xb23844 : layer.color,
-            emissiveIntensity: isDimmed ? 0.05 : isSpotlight ? 0.7 : isHot ? 0.56 : 0.18,
-            transparent: isDimmed,
-            opacity: isDimmed ? 0.28 : 1,
+            color: isHot ? 0xc96872 : layer.color,
+            emissive: isHot ? 0xb23844 : layer.color,
+            emissiveIntensity: isHot ? 0.52 : 0.16,
             roughness: 0.28,
             metalness: 0.35,
           });
@@ -1094,54 +964,15 @@ export function SpatialObservatory3D({
     smallSphereGeo.dispose();
 
     requestRender();
-  }, [
-    mode,
-    nodes,
-    filters.year,
-    layerExplosion,
-    focusedLayer,
-    spotlightDeptId,
-    lang,
-    baselineFutures,
-    reformFutures,
-  ]);
+  }, [mode, nodes, filters.year, layerExplosion, baselineFutures, reformFutures]);
 
-  // Count how many departments trigger each of the 5 layers (for interactive legend cards)
-  const layerCounts = useMemo(() => {
-    const out: Record<LayerKey, number> = {
-      workforce: 0,
-      hiring: 0,
-      workplace: 0,
-      accommodations: 0,
-      branchSpike: 0,
-    };
-    for (const n of nodes) {
-      for (const l of LAYER_META) {
-        if (n.layers[l.key] >= 0.62) out[l.key] += 1;
-      }
-    }
-    return out;
-  }, [nodes]);
-
-  const sortedSpotlightOptions = useMemo(
-    () =>
-      [...nodes].sort((a, b) =>
-        (lang === 'fr' ? a.nameFr : a.name).localeCompare(lang === 'fr' ? b.nameFr : b.name)
-      ),
-    [nodes, lang]
-  );
-
-  const activeReadoutNode =
-    hoveredNode ||
-    (spotlightDeptId ? nodes.find((n) => n.deptId === spotlightDeptId) || null : null);
-
-  // Top 5 multi-layer barrier departments for plain-language insights strip below canvas
+  // Top 4 multi-layer barrier departments for plain-language insights strip below canvas
   const topSpatialHotspots = useMemo(
     () =>
       [...nodes]
         .sort(
           (a, b) =>
-            countHotLayers(b) - countHotLayers(a) ||
+            b.activeBarrierLayers - a.activeBarrierLayers ||
             b.barrierIntensity - a.barrierIntensity
         )
         .slice(0, 5),
@@ -1168,8 +999,8 @@ export function SpatialObservatory3D({
       : mode === 'layers'
       ? t(
           lang,
-          'Exploded 5-Layer Equity Stack revealing how organizations experience simultaneous barriers across Workforce, Hiring, Workplace Discrimination, Accommodations, and Branch Hotspots. Drag the separation slider to inspect inside.',
-          'Pile éclatée à 5 couches montrant comment les obstacles s’accumulent entre effectif, embauche, discrimination, adaptation et directions.'
+          'Inspect four layers: workforce, hiring, workplace discrimination and branch gaps. Use the slider to separate the layers.',
+          'Explorez quatre couches : effectif, dotation, discrimination et écarts par direction. Le curseur sépare les couches.'
         )
       : t(
           lang,
@@ -1201,7 +1032,7 @@ export function SpatialObservatory3D({
                 : mode === 'cube'
                 ? t(lang, '3D Multi-Axis Correlation Cube', 'Cube 3D de corrélation multiaxe')
                 : mode === 'layers'
-                ? t(lang, 'Exploded 5-Layer Systemic Barrier Stack', 'Pile éclatée des 5 couches d’obstacles')
+                ? t(lang, 'Exploded 4-Layer Systemic Barrier Stack', 'Pile éclatée des 4 couches d’obstacles')
                 : t(lang, '4D Predictive Futures Tunnel (2017 → 2035)', 'Tunnel prédictif 4D (2017 → 2035)')}
             </h2>
           </div>
@@ -1216,7 +1047,7 @@ export function SpatialObservatory3D({
               [
                 { id: 'topography', en: '4D Topography', fr: 'Topographie 4D' },
                 { id: 'cube', en: '3D Cube', fr: 'Cube 3D' },
-                { id: 'layers', en: '5 Layers', fr: '5 Couches' },
+                { id: 'layers', en: '4 Layers', fr: '4 couches' },
                 { id: 'futures', en: '4D Futures', fr: 'Futurs 4D' },
               ] as Array<{ id: SpatialMode; en: string; fr: string }>
             ).map((tab) => {
@@ -1252,48 +1083,36 @@ export function SpatialObservatory3D({
             </div>
           )}
 
-          {/* Minimal top-left live department readout (hover OR spotlighted org, solid dark surface, NO backdrop-blur) */}
+          {/* Minimal top-left live department hover readout (solid dark surface, NO backdrop-blur) */}
           <div className="absolute top-3 left-3 max-w-xs sm:max-w-sm pointer-events-none">
-            {activeReadoutNode ? (
-              <div className="px-3.5 py-2.5 rounded-md bg-[#173044] border border-[#5584b5] text-white shadow-md space-y-1.5">
+            {hoveredNode ? (
+              <div className="px-3.5 py-2.5 rounded-md bg-[#173044] border border-[#5584b5] text-white shadow-md space-y-1">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-display text-xs font-bold text-white truncate">
-                    {lang === 'fr' ? activeReadoutNode.nameFr : activeReadoutNode.name}
+                    {lang === 'fr' ? hoveredNode.nameFr : hoveredNode.name}
                   </span>
                   <span className="font-mono text-[10px] font-semibold text-[#e3bdc2] shrink-0">
-                    {countHotLayers(activeReadoutNode)}/5 {t(lang, 'layers elevated', 'couches élevées')}
+                    {hoveredNode.activeBarrierLayers}/6 {t(lang, 'layers', 'couches')}
                   </span>
                 </div>
                 <div className="text-[11px] text-[#b9cad8] font-mono tabular-nums">
-                  {activeReadoutNode.employees.toLocaleString()} {t(lang, 'staff', 'empl.')} · {activeReadoutNode.sector}
+                  {hoveredNode.employees.toLocaleString()} {t(lang, 'staff', 'empl.')} · {hoveredNode.sector}
                 </div>
-                {/* Mini 5-layer indicator inside HUD so users immediately see WHICH layers are hot */}
-                <div className="grid grid-cols-5 gap-1 pt-0.5">
-                  {LAYER_META.map((l) => {
-                    const hot = activeReadoutNode.layers[l.key] >= 0.62;
-                    return (
-                      <div key={l.key} className="text-center">
-                        <div
-                          className="h-1.5 rounded-xs"
-                          style={{ backgroundColor: hot ? '#B23844' : '#3d74b0' }}
-                        />
-                        <div className="text-[9px] text-[#d3e1ed] truncate mt-0.5">
-                          {lang === 'fr' ? l.shortFr : l.shortEn}
-                        </div>
-                      </div>
-                    );
-                  })}
+                <div className="text-[11px] text-[#eaf3fb] font-mono tabular-nums pt-0.5">
+                  {mode === 'cube'
+                    ? `X: ${hoveredNode.xVal} · Y: ${hoveredNode.yVal} · Z: ${hoveredNode.zVal}`
+                    : `${t(lang, 'Barrier index', 'Intensité')}: ${Math.round(hoveredNode.barrierIntensity * 100)}% · ${t(lang, '2030 Est. Discrimination', 'Est. 2030 discrimination')}: ${hoveredNode.projected2030Disc ?? '—'}%`}
                 </div>
                 <div className="text-[10px] text-[#8db1d6]">
-                  {t(lang, 'Click structure or card below to open full profile', 'Cliquez pour ouvrir le profil complet')}
+                  {t(lang, 'Click to open full department dossier', 'Cliquez pour ouvrir le dossier complet')}
                 </div>
               </div>
             ) : (
               <div className="hidden sm:block px-3 py-2 rounded-md bg-[#173044]/95 border border-[#2d4d65] text-[11px] text-[#d3e1ed]">
                 {t(
                   lang,
-                  'Pick a department below to spotlight it, or drag to orbit and click any 3D shape',
-                  'Choisissez un ministère ci-dessous pour le cibler, ou cliquez une forme 3D'
+                  'Drag to orbit · Scroll to zoom · Hover or click any 3D structure to inspect its dossier',
+                  'Glissez pour pivoter · Zoomez · Survolez ou cliquez sur une structure 3D'
                 )}
               </div>
             )}
@@ -1375,24 +1194,6 @@ export function SpatialObservatory3D({
                         : t(lang, 'Play 4D Timeline (2017–2025)', 'Animer 4D (2017–2025)')}
                     </span>
                   </button>
-
-                  <label className="flex items-center gap-1.5 text-xs">
-                    <span className="text-[#b9cad8] whitespace-nowrap">
-                      {t(lang, 'Spotlight org:', 'Cibler :')}
-                    </span>
-                    <select
-                      value={spotlightDeptId}
-                      onChange={(e) => setSpotlightDeptId(e.target.value)}
-                      className="bg-[#122638] border border-[#2d4d65] rounded px-2 py-1 text-xs text-white max-w-[180px]"
-                    >
-                      <option value="">{t(lang, 'All organizations', 'Toutes les org.')}</option>
-                      {sortedSpotlightOptions.map((o) => (
-                        <option key={o.deptId} value={o.deptId}>
-                          {lang === 'fr' ? o.nameFr : o.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
 
                   <div className="flex items-center gap-1 text-[11px]">
                     {(
@@ -1489,12 +1290,12 @@ export function SpatialObservatory3D({
                       </label>
                     </div>
                   ) : mode === 'layers' ? (
-                    <div className="flex flex-wrap items-center gap-3 w-full">
+                    <div className="flex items-center gap-3 w-full">
                       <label
                         htmlFor="layer-explosion-slider"
                         className="text-[#d3e1ed] whitespace-nowrap font-medium"
                       >
-                        {t(lang, 'Spread the 5 layers apart:', 'Écarter les 5 couches :')}
+                        {t(lang, 'Exploded Layer Separation:', 'Écartement des 4 couches :')}
                       </label>
                       <input
                         id="layer-explosion-slider"
@@ -1504,20 +1305,11 @@ export function SpatialObservatory3D({
                         step={2}
                         value={layerExplosion}
                         onChange={(e) => setLayerExplosion(Number(e.target.value))}
-                        className="flex-1 min-w-[140px] accent-[#8db1d6] cursor-pointer"
+                        className="flex-1 accent-[#8db1d6] cursor-pointer"
                       />
                       <span className="font-mono text-[#eaf3fb] tabular-nums w-10 text-right">
                         {layerExplosion}%
                       </span>
-                      {focusedLayer && (
-                        <button
-                          type="button"
-                          onClick={() => setFocusedLayer(null)}
-                          className="px-2.5 py-1 text-[11px] font-semibold bg-[#2D6099] text-white rounded cursor-pointer"
-                        >
-                          {t(lang, 'Show all 5 layers', 'Voir les 5 couches')}
-                        </button>
-                      )}
                     </div>
                   ) : (
                     <p className="text-[#d3e1ed] leading-relaxed">{modeDescription}</p>
@@ -1529,155 +1321,62 @@ export function SpatialObservatory3D({
         </div>
       </section>
 
-      {/* ALWAYS-VISIBLE INTERACTIVE "WHAT EACH OF THE 5 LAYERS MEANS" GUIDE */}
-      <section className="gc-card p-4 sm:p-5 space-y-4" data-testid="spatial-layers-guide">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="space-y-1">
+      {/* Plain-Language Spatial Findings Strip beneath the 3D Stage */}
+      <section className="gc-card p-4 sm:p-5 space-y-3">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
             <h3 className="font-display text-sm sm:text-base font-bold text-[#173044]">
               {t(
                 lang,
-                'What the 5 Barrier Layers Mean (Click any layer to highlight it in 3D)',
-                'Ce que signifient les 5 couches d’obstacles (cliquez une couche pour l’isoler en 3D)'
+                `Plain-Language 3D / 4D Takeaway (${getGroupLabel(filters.identityGroup, 'en')} · ${filters.year})`,
+                `Ce que révèle la vue 3D / 4D (${getGroupLabel(filters.identityGroup, 'fr')} · ${filters.year})`
               )}
             </h3>
-            <p className="text-xs text-[#486174] max-w-4xl">
-              {t(
-                lang,
-                'Each horizontal floor represents one independent area of federal data. Vertical lines connect the same organization through all 5 floors — large crimson beads show where a barrier is steeper than the federal norm.',
-                'Chaque étage représente un domaine indépendant de données fédérales. Les lignes verticales relient une même organisation à travers les 5 étages — les points rouges signalent un obstacle plus élevé que la norme.'
-              )}
+            <p className="mt-1 text-xs text-[#486174] leading-relaxed max-w-4xl">
+              {mode === 'futures'
+                ? lang === 'fr'
+                  ? reformFutures.verdictFr
+                  : reformFutures.verdictEn
+                : modeDescription}
             </p>
           </div>
-          {focusedLayer && (
-            <button
-              type="button"
-              onClick={() => setFocusedLayer(null)}
-              className="px-3 py-1.5 text-xs font-semibold text-[#0a5795] bg-[#eaf3fb] border border-[#2D6099] rounded-md cursor-pointer"
-            >
-              {t(lang, 'Reset layer focus', 'Afficher toutes les couches')}
-            </button>
-          )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-          {LAYER_META.map((layer) => {
-            const isFocused = focusedLayer === layer.key;
-            const elevatedOrgs = layerCounts[layer.key];
-            return (
+        <div className="pt-2 border-t border-[#d3e1ed]">
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#486174] mb-2">
+            {t(
+              lang,
+              'Tallest Multi-Layer Barrier Structures in View (Click to open full dossier)',
+              'Organisations présentant le plus d’obstacles empilés (cliquez pour le dossier)'
+            )}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            {topSpatialHotspots.map((node) => (
               <button
-                key={layer.key}
+                key={node.deptId}
                 type="button"
-                aria-pressed={isFocused}
-                onClick={() => {
-                  setMode('layers');
-                  setFocusedLayer((prev) => (prev === layer.key ? null : layer.key));
-                }}
-                className={`text-left p-3 rounded-lg border transition-colors cursor-pointer space-y-1.5 ${
-                  isFocused
-                    ? 'bg-[#eaf3fb] border-[#083c6b] ring-1 ring-[#083c6b]'
-                    : 'bg-[#f7fafd] border-[#d3e1ed] hover:border-[#2D6099] hover:bg-[#eaf3fb]/60'
-                }`}
+                onClick={() => onOpenDepartment(node.deptId)}
+                className="text-left p-2.5 rounded-md border border-[#d3e1ed] bg-[#f1f6f9] hover:border-[#2D6099] hover:bg-[#eaf3fb] transition-colors cursor-pointer space-y-1"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#173044]">
-                    <span
-                      className="w-3 h-3 rounded-xs shrink-0"
-                      style={{ backgroundColor: layer.hex }}
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {lang === 'fr' ? `Couche ${layer.num}` : `Layer ${layer.num}`}
-                    </span>
+                  <span className="font-display text-xs font-bold text-[#173044] truncate">
+                    {node.shortLabel}
                   </span>
-                  <span className="text-[11px] font-bold text-[#9c3442] tabular-nums">
-                    {elevatedOrgs} {t(lang, 'orgs', 'org.')}
+                  <span className="font-mono text-[11px] font-bold text-[#9c3442] tabular-nums shrink-0">
+                    {node.activeBarrierLayers}/6 {t(lang, 'layers', 'couches')}
                   </span>
                 </div>
-                <div className="text-xs font-bold text-[#173044]">
-                  {lang === 'fr' ? layer.fr.replace(/^Couche \d+ · /, '') : layer.en.replace(/^Layer \d+ · /, '')}
+                <div className="text-[11px] text-[#486174] truncate">
+                  {lang === 'fr' ? node.nameFr : node.name}
                 </div>
-                <p className="text-[11px] text-[#486174] leading-snug">
-                  {lang === 'fr' ? layer.meaningFr : layer.meaningEn}
-                </p>
+                <div className="text-[10px] font-mono text-[#486174] tabular-nums">
+                  {t(lang, 'Est. 2030 Discrimination:', 'Est. 2030 discrimination :')}{' '}
+                  <strong className="text-[#173044]">
+                    {node.projected2030Disc !== null ? `${node.projected2030Disc}%` : '—'}
+                  </strong>
+                </div>
               </button>
-            );
-          })}
-        </div>
-
-        {/* Visual Top-5 Organizations Breakdown (shows WHICH of the 5 layers are elevated) */}
-        <div className="pt-3 border-t border-[#d3e1ed] space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="text-xs font-bold text-[#173044]">
-              {t(
-                lang,
-                `Organizations with the Most Overlapping Layers (${getGroupLabel(filters.identityGroup, 'en')} · ${filters.year})`,
-                `Organisations cumulant le plus de couches d’obstacles (${getGroupLabel(filters.identityGroup, 'fr')} · ${filters.year})`
-              )}
-            </div>
-            <div className="flex items-center gap-3 text-[11px] text-[#486174]">
-              <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-xs bg-[#B23844] inline-block" aria-hidden="true" />
-                <span>{t(lang, 'Elevated layer', 'Couche élevée')}</span>
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-xs bg-[#8db1d6] inline-block" aria-hidden="true" />
-                <span>{t(lang, 'Lower / baseline', 'Plus bas / repère')}</span>
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            {topSpatialHotspots.map((node) => {
-              const hot = countHotLayers(node);
-              return (
-                <button
-                  key={node.deptId}
-                  type="button"
-                  onClick={() => onOpenDepartment(node.deptId)}
-                  className="text-left p-3 rounded-lg border border-[#d3e1ed] bg-white hover:border-[#2D6099] hover:bg-[#f7fafd] transition-colors cursor-pointer space-y-2"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-xs font-bold text-[#0a5795] underline truncate">
-                      {lang === 'fr' ? node.nameFr : node.name}
-                    </span>
-                    <span className="text-[11px] font-bold text-[#9c3442] tabular-nums shrink-0">
-                      {hot}/5
-                    </span>
-                  </div>
-
-                  {/* Visual 5-layer bar fingerprint */}
-                  <div className="space-y-1">
-                    {LAYER_META.map((l) => {
-                      const val = node.layers[l.key];
-                      const isHot = val >= 0.62;
-                      return (
-                        <div key={l.key} className="grid grid-cols-[64px_1fr] items-center gap-1.5 text-[10px]">
-                          <span className="text-[#486174] truncate">
-                            {lang === 'fr' ? l.shortFr : l.shortEn}
-                          </span>
-                          <div className="h-2 bg-[#f1f6f9] rounded-full overflow-hidden">
-                            <div
-                              className="h-full rounded-full"
-                              style={{
-                                width: `${Math.max(10, Math.round(val * 100))}%`,
-                                backgroundColor: isHot ? '#B23844' : '#8db1d6',
-                              }}
-                            />
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  <div className="text-[10px] text-[#486174] tabular-nums pt-0.5 border-t border-[#eaf3fb]">
-                    {t(lang, 'Est. 2030 discrimination:', 'Est. 2030 discrimination :')}{' '}
-                    <strong className="text-[#173044]">
-                      {node.projected2030Disc !== null ? `${node.projected2030Disc}%` : '—'}
-                    </strong>
-                  </div>
-                </button>
-              );
-            })}
+            ))}
           </div>
         </div>
       </section>
