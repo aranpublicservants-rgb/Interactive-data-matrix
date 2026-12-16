@@ -6,7 +6,7 @@ import {
   buildHeadToHeadComparison,
   buildHeadToHeadCsv,
 } from '../utils/hubDirectory';
-import { triggerCsvDownload } from '../utils/partitionLoader';
+import { triggerCsvDownload } from '../utils/csvDownload';
 import { buildDepartmentPlainSummary } from '../utils/userFriendlyTools';
 
 interface DepartmentCompareModalProps {

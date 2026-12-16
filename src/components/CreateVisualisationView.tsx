@@ -277,7 +277,15 @@ export function CreateVisualisationView({
     }
   };
 
+  const canOpenSaved = (item: SavedCustomChart) => item.config.chartType !== 'timeline' && (
+    item.config.chartType === 'profile' || (
+      metrics.some((metric) => metric.id === item.config.metricId) &&
+      (item.config.chartType !== 'scatter' || metrics.some((metric) => metric.id === item.config.secondaryMetricId))
+    )
+  );
+
   const handleLoadSaved = (item: SavedCustomChart) => {
+    if (!canOpenSaved(item)) return;
     setActiveTemplateId('');
     setConfig(item.config);
     onChangeFilters({
@@ -415,7 +423,7 @@ export function CreateVisualisationView({
               {t(lang, '1. Choose a chart style', '1. Choisir un style de graphique')}
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-1.5">
-              {CHART_TYPE_OPTIONS.map((opt) => {
+              {CHART_TYPE_OPTIONS.filter((opt) => opt.id !== 'timeline').map((opt) => {
                 const Icon = opt.icon;
                 const active = config.chartType === opt.id;
                 return (
@@ -722,7 +730,7 @@ export function CreateVisualisationView({
                   onChange={(e) => updateConfig({ showAverageLine: e.target.checked })}
                   className="accent-[#2D6099]"
                 />
-                <span>{t(lang, 'Show federal average / benchmark line', 'Afficher la ligne de moyenne fédérale')}</span>
+                <span>{t(lang, 'Show reporting organization average', 'Afficher la moyenne des organismes déclarants')}</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -852,7 +860,8 @@ export function CreateVisualisationView({
                     <button
                       type="button"
                       onClick={() => handleLoadSaved(item)}
-                      className="text-left min-w-0 flex-1 cursor-pointer group"
+                      disabled={!canOpenSaved(item)}
+                      className="text-left min-w-0 flex-1 cursor-pointer group disabled:cursor-not-allowed disabled:opacity-75"
                     >
                       <div className="text-xs font-semibold text-[#0a5795] group-hover:underline truncate">
                         {item.title}
@@ -863,6 +872,7 @@ export function CreateVisualisationView({
                           return opt ? (lang === 'fr' ? opt.fr : opt.en) : item.config.chartType;
                         })()}{' '}
                         · {item.savedAt}
+                        {!canOpenSaved(item) && <span className="block">{t(lang, 'Not available in this release', 'Non disponible dans cette version')}</span>}
                       </div>
                     </button>
                     <button

@@ -16,7 +16,7 @@ import {
   StarterThemeId,
 } from '../utils/dotPlot';
 import { getGroupLabel, t } from '../utils/i18n';
-import { buildCsvFromRows, triggerCsvDownload } from '../utils/partitionLoader';
+import { buildCsvFromRows, triggerCsvDownload } from '../utils/csvDownload';
 
 interface OrganizationDotPlotCardProps {
   departments: DepartmentRecord[];

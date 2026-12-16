@@ -10,6 +10,7 @@ import {
   computePearson,
   computeZScores,
   extractDepartmentMetric,
+  PSES_2024_Q45_ADDITIONS,
   filterDepartments,
   generatePlainLanguageConclusions,
   generateSmartInsights,
@@ -64,11 +65,10 @@ test('live snapshot loads all public departments and eligible dataset domains, a
   const biasDisc = matrix['snps_sta14a__pses_q65'];
   assert.ok(biasDisc && biasDisc.r !== null && biasDisc.n >= 35);
 
-  // Verify Call to Action and Duty to Accommodate cross-dataset cells populate with real n
+  // The verified Call to Action comparison remains; the unrelated accommodation gap is held.
   const ctaChg = matrix['cta_actions__cta_rep_chg'];
   assert.ok(ctaChg && ctaChg.n >= 40, `expected >= 40 CTA paired orgs, got ${ctaChg?.n}`);
-  const dtaDisc = matrix['dta_sat_gap__pses_q65'];
-  assert.ok(dtaDisc && dtaDisc.n >= 40, `expected >= 40 DTA paired orgs, got ${dtaDisc?.n}`);
+  assert.equal(matrix['dta_sat_gap__pses_q65'], undefined);
 });
 
 test('extractDepartmentMetric respects identity group, timeline year, and new dataset families', () => {
@@ -80,8 +80,8 @@ test('extractDepartmentMetric respects identity group, timeline year, and new da
   assert.equal(extractDepartmentMetric(hc, 'pses_q65', 'all', 2022), 7);
   assert.ok(extractDepartmentMetric(hc, 'cta_actions', 'all', 2025) !== null);
   assert.ok(extractDepartmentMetric(hc, 'plan_targets', 'all', 2025) !== null);
-  assert.ok(extractDepartmentMetric(hc, 'dta_sat_gap', 'rac', 2025) !== null);
-  assert.ok(extractDepartmentMetric(hc, 'dta_sat_gap', 'black', 2025) !== null);
+  assert.equal(extractDepartmentMetric(hc, 'dta_sat_gap', 'rac', 2025), null);
+  assert.equal(extractDepartmentMetric(hc, 'dta_sat_gap', 'black', 2025), null);
 });
 
 test('identity barrier table, sector rollups, smart insights, plain-language conclusions, and CSV export run cleanly', () => {
@@ -129,4 +129,21 @@ test('identity barrier table, sector rollups, smart insights, plain-language con
   const csv = buildFilteredCsv(filtered.slice(0, 5), 'pwd', 2025);
   assert.equal(csv.split('\n').length, 6);
   assert.ok(csv.includes('CTA_Actions_Count'));
+});
+
+test('Q45 adds only the two named 2024 organization results and uses a corrected scoped export', () => {
+  const records = Object.entries(PSES_2024_Q45_ADDITIONS);
+  assert.deepEqual(records.map(([, r]) => [r.sourceId, r.positive, r.responses]), [[16, 54, 4455], [44, 48, 140]]);
+  for (const [id, row] of records) {
+    const d = snapshot.departments.find((d) => d.id === id);
+    assert.ok(d);
+    assert.equal(extractDepartmentMetric(d, 'pses_q45', 'all', 2025), row.positive);
+    assert.equal(extractDepartmentMetric(d, 'pses_q45', 'all', 2022), null);
+    assert.equal(extractDepartmentMetric(d, 'pses_q45', 'black', 2025), null);
+    const [header, data] = buildFilteredCsv([d], 'all', 2025).split('\n');
+    assert.match(header, /Representation_racialized_2025_pct/);
+    assert.match(header, /Mean_Available_WFA_Gaps_Indigenous_Disability_Racialized_2025_pp/);
+    assert.match(header, /DTA_Satisfaction_Gap_Under_Review/);
+    assert.match(data, new RegExp(',,' + row.positive + ','));
+  }
 });

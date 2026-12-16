@@ -14,9 +14,18 @@ import {
 const snapshotPath = path.resolve(process.cwd(), 'src/data/gcEquitySnapshot.json');
 const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf-8')) as GcEquitySnapshot;
 
-test('buildOrganizationQuadrantData plots real federal organizations across all 3 lenses without fabricating nulls', () => {
+test('buildOrganizationQuadrantData plots published organization pairs and leaves unavailable lenses empty', () => {
   for (const lens of ORG_QUADRANT_LENSES) {
     const data = buildOrganizationQuadrantData(snapshot.departments, lens.id, 'all', 2025, 'en');
+    if (lens.id !== 'safety') {
+      // The approved snapshot has no paired organization values for this lens
+      // with all employees selected. Do not substitute a group or invent data.
+      assert.deepEqual(data.points, []);
+      assert.equal(data.xAvg, null);
+      assert.equal(data.yAvg, null);
+      assert.deepEqual(Object.values(data.counts), [0, 0, 0, 0]);
+      continue;
+    }
     assert.ok(data.points.length >= 45, `Expected >= 45 published orgs for ${lens.id}, got ${data.points.length}`);
     assert.ok(data.xAvg !== null && data.yAvg !== null);
     assert.ok(data.xMax > data.xMin && data.yMax > data.yMin);

@@ -12,7 +12,6 @@ import {
   SmartInsight,
 } from '../types/equity';
 import { IDENTITY_GROUPS, getGroupLabel } from './i18n';
-import { getDeptClimateExtra } from './expandedAnalytics';
 
 export const AVAILABLE_YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] as const;
 
@@ -165,8 +164,8 @@ export function filterDepartments(
 export function getMetricCatalog(group: IdentityGroupKey, year: number): MetricDefinition[] {
   const grpEn = group === 'all' ? 'Racialized' : getGroupLabel(group, 'en', true);
   const grpFr = group === 'all' ? 'Racisés' : getGroupLabel(group, 'fr', true);
-  const wfaLabelEn = group === 'all' ? 'Avg Labour Market Gap' : `${grpEn} Labour Market Gap`;
-  const wfaLabelFr = group === 'all' ? 'Écart moyen au marché' : `Écart au marché (${grpFr})`;
+  const wfaLabelEn = group === 'all' ? 'Average of Three Availability Gaps' : `${grpEn} Labour Market Gap`;
+  const wfaLabelFr = group === 'all' ? 'Moyenne de trois écarts de disponibilité' : `Écart au marché (${grpFr})`;
 
   return [
     {
@@ -193,17 +192,21 @@ export function getMetricCatalog(group: IdentityGroupKey, year: number): MetricD
       shortLabelFr: `${wfaLabelFr} (${year})`,
       label:
         group === 'all'
-          ? `Average Gap vs. Canadian Labour Market (${year})`
+          ? `Average of Available Gaps for Three Equity Groups (${year})`
           : `${getGroupLabel(group, 'en')} Gap vs. Canadian Labour Market (${year})`,
       labelFr:
         group === 'all'
-          ? `Écart moyen au marché du travail canadien (${year})`
+          ? `Moyenne des écarts disponibles pour trois groupes visés par l’équité en matière d’emploi (${year})`
           : `Écart au marché du travail : ${getGroupLabel(group, 'fr')} (${year})`,
       family: 'tbs',
       unit: 'pp',
       higherIsBarrier: false,
-      description: 'Negative numbers mean the department employs fewer people from this group than are available in Canada.',
-      descriptionFr: 'Un nombre négatif indique une sous-représentation par rapport au marché du travail.',
+      description: group === 'all'
+        ? 'Unweighted average of available workforce availability gaps for Indigenous, disability and racialized groups. It excludes women and is not a published overall benchmark.'
+        : 'Negative values indicate a workforce share below the published workforce availability benchmark.',
+      descriptionFr: group === 'all'
+        ? 'Moyenne non pondérée des écarts disponibles pour les Autochtones, les personnes en situation de handicap et les personnes racisées. Elle exclut les femmes et ne constitue pas un repère global publié.'
+        : 'Une valeur négative indique une part de l’effectif inférieure à la disponibilité publiée.'
     },
     {
       id: 'pses_q65',
@@ -233,8 +236,8 @@ export function getMetricCatalog(group: IdentityGroupKey, year: number): MetricD
       id: 'pses_q42',
       shortLabel: 'Safe to Complain',
       shortLabelFr: 'Recours sans crainte',
-      label: 'Feel Safe Filing a Formal Complaint (2024 Survey)',
-      labelFr: 'Se sentent en sécurité pour déposer une plainte (Sondage 2024)',
+      label: 'Feel Able to Start Formal Recourse Without Fear of Reprisal (2024 Survey)',
+      labelFr: 'Estiment pouvoir entamer un recours officiel sans crainte de représailles (sondage de 2024)',
       family: 'pses',
       unit: '%',
       higherIsBarrier: false,
@@ -257,13 +260,13 @@ export function getMetricCatalog(group: IdentityGroupKey, year: number): MetricD
       id: 'pses_q45',
       shortLabel: 'Fair Promotion Access',
       shortLabelFr: 'Accès aux promotions',
-      label: 'See Fair Promotion Opportunities (2024 Survey)',
-      labelFr: 'Voient des possibilités équitables de promotion (Sondage 2024)',
+      label: 'Report Opportunities for Promotion (2024 Survey, Q45)',
+      labelFr: 'Déclarent avoir des possibilités de promotion (sondage de 2024, Q45)',
       family: 'pses',
       unit: '%',
       higherIsBarrier: false,
-      description: 'Share of staff who believe they have real opportunities to move up in their department.',
-      descriptionFr: 'Part du personnel croyant avoir des possibilités d’avancement dans le ministère.',
+      description: 'Share of survey respondents who agree they have opportunities for promotion given their education, skills and experience. It does not measure actual promotions.',
+      descriptionFr: 'Part des répondants qui estiment avoir des possibilités de promotion compte tenu de leurs études, de leurs compétences et de leur expérience. Ce résultat ne mesure pas les promotions obtenues.',
     },
     {
       id: 'snps_sta14a',
@@ -300,18 +303,6 @@ export function getMetricCatalog(group: IdentityGroupKey, year: number): MetricD
       higherIsBarrier: true,
       description: 'Worst discrimination gap inside a specific branch, often hidden by the overall department average.',
       descriptionFr: 'Plus grand écart interne au niveau d’une direction, souvent masqué par la moyenne.',
-    },
-    {
-      id: 'dta_sat_gap',
-      shortLabel: 'Accommodation Gap',
-      shortLabelFr: 'Écart d’adaptation',
-      label: 'Workplace Accommodation Satisfaction Gap (Racialized vs. Coworkers)',
-      labelFr: 'Écart de satisfaction envers les mesures d’adaptation (Racisés c. collègues)',
-      family: 'dta',
-      unit: 'pp',
-      higherIsBarrier: false,
-      description: 'Difference in satisfaction with workplace accommodations (negative = lower satisfaction for racialized and Black staff).',
-      descriptionFr: 'Différence de satisfaction envers les mesures d’adaptation (négatif = satisfaction plus faible).',
     },
     {
       id: 'cta_actions',
@@ -361,78 +352,6 @@ export function getMetricCatalog(group: IdentityGroupKey, year: number): MetricD
       description: 'Francophone minus Anglophone workplace discrimination rate in bilingual regions.',
       descriptionFr: 'Taux de discrimination des francophones moins celui des anglophones en région bilingue.',
     },
-    {
-      id: 'pses_q81',
-      shortLabel: 'Psychologically Healthy',
-      shortLabelFr: 'Santé psychologique',
-      label: 'Psychologically Healthy Workplace (2024 Survey)',
-      labelFr: 'Milieu de travail psychologiquement sain (Sondage 2024)',
-      family: 'pses',
-      unit: '%',
-      higherIsBarrier: false,
-      description: 'Share of staff who describe their workplace as psychologically healthy (lower signals widespread burnout or stress).',
-      descriptionFr: 'Part du personnel décrivant son milieu de travail comme sain sur le plan psychologique.',
-    },
-    {
-      id: 'pses_q77',
-      shortLabel: 'Strong Mental Health',
-      shortLabelFr: 'Bonne santé mentale',
-      label: 'Very Good or Excellent Mental Health (2024 Survey)',
-      labelFr: 'Très bonne ou excellente santé mentale (Sondage 2024)',
-      family: 'pses',
-      unit: '%',
-      higherIsBarrier: false,
-      description: 'Share of employees rating their own mental health as very good or excellent (federal average fell to 35% in 2024).',
-      descriptionFr: 'Part des employés évaluant leur propre santé mentale comme très bonne ou excellente.',
-    },
-    {
-      id: 'pses_q78',
-      shortLabel: 'Supervisor MH Support',
-      shortLabelFr: 'Soutien du superviseur',
-      label: 'Supervisor Supports Mental Health & Well-Being (2024 Survey)',
-      labelFr: 'Le superviseur soutient la santé mentale (Sondage 2024)',
-      family: 'pses',
-      unit: '%',
-      higherIsBarrier: false,
-      description: 'Share of staff who agree their immediate supervisor supports their mental health and well-being.',
-      descriptionFr: 'Part du personnel estimant que son superviseur immédiat soutient sa santé mentale.',
-    },
-    {
-      id: 'pses_q53',
-      shortLabel: 'Treated With Respect',
-      shortLabelFr: 'Traité avec respect',
-      label: 'Overall Treated With Respect by Department (2024 Survey)',
-      labelFr: 'Traité avec respect par le ministère (Sondage 2024)',
-      family: 'pses',
-      unit: '%',
-      higherIsBarrier: false,
-      description: 'Share of employees who feel their department or agency treats them with respect overall.',
-      descriptionFr: 'Part des employés estimant être traités avec respect par leur ministère.',
-    },
-    {
-      id: 'pses_q88',
-      shortLabel: 'Ask for Accommodation',
-      shortLabelFr: 'Demander une adaptation',
-      label: 'Comfortable Requesting Workplace Accommodations (2024 Survey)',
-      labelFr: 'À l’aise de demander des mesures d’adaptation (Sondage 2024)',
-      family: 'dta',
-      unit: '%',
-      higherIsBarrier: false,
-      description: 'Share of staff who feel comfortable asking their immediate supervisor for workplace accommodations.',
-      descriptionFr: 'Part du personnel à l’aise de demander des mesures d’adaptation à son superviseur.',
-    },
-    {
-      id: 'exec_gap_q81',
-      shortLabel: 'Exec vs. Staff Blind Spot',
-      shortLabelFr: 'Écart cadres c. employés',
-      label: 'Executive vs. Employee Psychological Health Gap (pts)',
-      labelFr: 'Écart cadres c. employés sur la santé psychologique (pts)',
-      family: 'pses',
-      unit: 'pp',
-      higherIsBarrier: true,
-      description: 'Senior executive score minus regular employee score on psychological health — higher means a wider leadership blind spot.',
-      descriptionFr: 'Note des cadres supérieurs moins celle des employés sur la santé psychologique.',
-    },
   ];
 }
 
@@ -449,6 +368,12 @@ const SNPS_METRIC_TO_CODE: Record<string, string> = {
 export function resolveSnpsCode(metricId: string): string {
   return SNPS_METRIC_TO_CODE[metricId] || metricId.replace('snps_', '').toUpperCase();
 }
+
+// 2024 PSES Subset 1, Q45, POSITIVE. Published organization totals only.
+export const PSES_2024_Q45_ADDITIONS: Readonly<Record<string, { sourceId: number; positive: number; responses: number }>> = Object.freeze({
+  'royal-canadian-mounted-police': { sourceId: 16, positive: 54, responses: 4455 },
+  'registrar-of-the-supreme-court-of-canada': { sourceId: 44, positive: 48, responses: 140 },
+});
 
 export function extractDepartmentMetric(
   dept: DepartmentRecord,
@@ -505,24 +430,16 @@ export function extractDepartmentMetric(
     return null;
   }
 
-  if (metricId === 'exec_gap_q81') {
-    const extra = getDeptClimateExtra(dept.id);
-    return extra?.execGap_Q81 ?? null;
-  }
-
   if (metricId.startsWith('pses_')) {
     const qCode = metricId.replace('pses_', '').toUpperCase();
-    // Newly ingested 2024 workplace well-being questions (overall department level from GC-0080 / wave16p24)
-    if (['Q81', 'Q77', 'Q78', 'Q76', 'Q88', 'Q22'].includes(qCode)) {
-      const extra = getDeptClimateExtra(dept.id);
-      const val = extra?.[qCode as keyof typeof extra];
-      if (typeof val === 'number') return val;
-    }
     if (group === 'all' && year <= 2022 && dept.psesYoy?.[qCode]?.a != null) {
       return dept.psesYoy[qCode].a!;
     }
     if (group === 'all') {
-      return dept.psesAll?.[qCode] ?? (getDeptClimateExtra(dept.id)?.[qCode as keyof ReturnType<typeof getDeptClimateExtra>] as number | undefined) ?? null;
+      const addition = year === 2025 && qCode === 'Q45' && Object.hasOwn(PSES_2024_Q45_ADDITIONS, dept.id)
+        ? PSES_2024_Q45_ADDITIONS[dept.id].positive
+        : null;
+      return dept.psesAll?.[qCode] ?? addition;
     }
     // Use Pride dataset fallback if lgbt is missing in psesGroups
     if (group === 'lgbt' && dept.pride2024) {
@@ -554,11 +471,8 @@ export function extractDepartmentMetric(
     return Math.max(...matching.map((m) => m.gapPP));
   }
 
-  if (metricId === 'dta_sat_gap') {
-    if (!dept.dta2024) return null;
-    if (group === 'black') return dept.dta2024.blackSatGapPP ?? dept.dta2024.racSatGapPP;
-    return dept.dta2024.racSatGapPP;
-  }
+  // The archived gap uses PSES Q85, which does not measure satisfaction.
+  if (metricId === 'dta_sat_gap') return null;
 
   if (metricId === 'cta_actions') {
     return dept.cta?.totalActions ?? null;
@@ -1734,8 +1648,8 @@ export function buildFilteredCsv(
     'Acronym',
     'Sector',
     'Employees_2025',
-    `Representation_${group}_${year}_pct`,
-    `WFA_Gap_${group}_${year}_pp`,
+    `Representation_${group === 'all' ? 'racialized' : group}_${year}_pct`,
+    group === 'all' ? `Mean_Available_WFA_Gaps_Indigenous_Disability_Racialized_${year}_pp` : `WFA_Gap_${group}_${year}_pp`,
     `PSES_Discrimination_Q65_${group}_pct`,
     `PSES_Harassment_Q58_${group}_pct`,
     `PSES_Recourse_Safety_Q42_${group}_pct`,
@@ -1743,9 +1657,9 @@ export function buildFilteredCsv(
     `SNPS_Staffing_Bias_STA14A_${group}_pct`,
     `SNPS_Bias_Reduction_STA13_${group}_pct`,
     'Branch_Peak_Q65_Gap_pp',
-    'DTA_Satisfaction_Gap_pp',
+    'DTA_Satisfaction_Gap_Under_Review',
     'CTA_Actions_Count',
-    'CTA_Rep_Change_21_25_pp',
+    `CTA_Rep_Change_${['ind', 'pwd', 'black'].includes(group) ? group : 'racialized'}_21_25_pp`,
     'Plan_2026_Targets',
     'FOL_Q65_Gap_pp',
   ];
