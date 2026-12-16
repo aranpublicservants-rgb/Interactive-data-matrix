@@ -52,9 +52,9 @@ export function TopBar({
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium tracking-wide">
             <a
               href={`https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=${lang}`}
-              className="underline decoration-white/70 hover:decoration-white underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-11 items-center rounded-md bg-white px-3 py-2 text-sm font-bold text-[#173044] hover:bg-[#eaf3fb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              {t(lang, 'GC Equity home', 'Accueil d’Équité-GC')}
+              {t(lang, 'Back to GC Equity', 'Retour à Équité-GC')}
             </a>
             <span aria-hidden="true" className="opacity-65">
               ·
