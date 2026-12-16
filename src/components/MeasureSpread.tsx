@@ -4,11 +4,12 @@ import { t } from '../utils/i18n';
 
 type Result = { id: string; name: string; value: number | null };
 
-export function MeasureSpread({ rows, lang, format, signed, onOpenDepartment }: {
+export function MeasureSpread({ rows, lang, format, signed, defaultExamples, onOpenDepartment }: {
   rows: Result[];
   lang: Language;
   format: (value: number | null) => string;
   signed: boolean;
+  defaultExamples?: [string, string];
   onOpenDepartment: (id: string) => void;
 }) {
   const [first, setFirst] = useState<string | null>(null);
@@ -17,8 +18,8 @@ export function MeasureSpread({ rows, lang, format, signed, onOpenDepartment }: 
   const results = rows.filter((row): row is Result & { value: number } => row.value != null && Number.isFinite(row.value))
     .sort((a,b) => a.value - b.value || a.id.localeCompare(b.id));
   const names = [...results].sort((a,b) => a.name.localeCompare(b.name, locale));
-  const initialA = results[Math.floor((results.length - 1) / 4)];
-  const initialB = results.length > 1 ? results[Math.ceil((results.length - 1) * 3 / 4)] : undefined;
+  const initialA = defaultExamples ? results.find((row) => row.id === defaultExamples[0]) : undefined;
+  const initialB = defaultExamples ? results.find((row) => row.id === defaultExamples[1]) : undefined;
   const a = results.find((row) => row.id === (first ?? initialA?.id));
   const b = results.find((row) => row.id === (second ?? initialB?.id) && row.id !== a?.id);
   const minimum = results[0]?.value;
@@ -57,6 +58,7 @@ export function MeasureSpread({ rows, lang, format, signed, onOpenDepartment }: 
         {dots.map((row) => <span key={row.id} data-spread-dot="" title={row.name + ': ' + format(row.value)}
           style={{ left: row.at+'%', bottom: 5 + row.lane * 7 }}
           className="absolute -translate-x-1/2 size-[7px] rounded-full bg-[#2D6099]" />)}
+        {markers.map(({ row, label }) => row && <span aria-hidden="true" key={'line-'+label} style={{ left:x(row.value)+'%', top:label === 'A' ? 8 : 24 }} className={'absolute bottom-0 border-l border-dotted ' + (label === 'A' ? 'border-[#173044]' : 'border-[#B23844]')} />)}
         {markers.map(({ row, label }) => row && <span key={label} style={{ left: x(row.value)+'%', top: label === 'A' ? 0 : 16 }}
           className={'absolute z-10 -translate-x-1/2 grid size-4 place-items-center rounded-sm border border-white text-[10px] font-bold text-white ' + (label === 'A' ? 'bg-[#173044]' : 'bg-[#B23844]')}>{label}</span>)}
       </div>
@@ -68,7 +70,8 @@ export function MeasureSpread({ rows, lang, format, signed, onOpenDepartment }: 
           <button type="button" className="text-left text-[#245E94] underline" onClick={() => onOpenDepartment(row.id)}>{row.name}</button></span>)}
         {a && b && <span><strong>{signedFormat.format(Math.round((b.value-a.value)*10)/10)} {t(lang,'percentage points','points de pourcentage')}</strong>{' '}{t(lang,'(B minus A)','(B moins A)')}</span>}
       </p>}
-      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+      <p className="mt-2 text-xs text-[#486174]">{t(lang, 'Choose two organizations to compare their results. A gap does not show what caused it.', 'Choisissez deux organisations pour comparer leurs résultats. L’écart n’indique pas sa cause.')}</p>
+      <div className="mt-1 grid gap-2 sm:grid-cols-2">
         {[{ label:'A', row:a, set:setFirst, other:b?.id }, { label:'B', row:b, set:setSecond, other:a?.id }].map((item) => (
           <label key={item.label} className="min-w-0 text-xs font-semibold" htmlFor={'spread-select-'+item.label}>
             {t(lang, 'Organization', 'Organisation')} {item.label}

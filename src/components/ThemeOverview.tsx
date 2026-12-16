@@ -115,7 +115,13 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment, sc
             : isSurvey && selectedGroup === 'all' ? t(lang, 'All survey respondents', 'Ensemble des répondants') : getGroupLabel(selectedGroup, lang)}
         </p>
       </div>
-      <MeasureSpread rows={rows} lang={lang} format={format} signed={measure.id === 'wfa_gap'} onOpenDepartment={onOpenDepartment} />
+      {measure.id === 'wfa_gap' && selectedGroup === 'all' ? (
+        <p className="rounded-md bg-[#eaf3fb] p-3 text-sm">{t(lang,
+          'Choose one equity group under Filters to compare gaps. The groups included in the averages below can differ by organization.',
+          'Choisissez un groupe visé par l’équité dans les filtres pour comparer les écarts. Les groupes inclus dans les moyennes ci-dessous peuvent varier selon l’organisation.')}</p>
+      ) : <MeasureSpread key={measure.id} rows={rows} lang={lang} format={format} signed={measure.id === 'wfa_gap'}
+        defaultExamples={measure.id === 'pses_q65' && selectedGroup === 'all' ? ['canada-revenue-agency', 'indigenous-services-canada'] : undefined}
+        onOpenDepartment={onOpenDepartment} />}
       <fieldset className="space-y-2">
         <legend className="font-semibold text-sm">{t(lang, 'Theme', 'Thème')}</legend>
         <div className="grid gap-2 sm:grid-cols-3">
