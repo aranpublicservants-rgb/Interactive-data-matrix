@@ -2,9 +2,9 @@ import { extractDepartmentMetric } from './analytics';
 import type { DepartmentRecord, IdentityGroupKey, Language } from '../types/equity';
 
 export const chartMeasures = [
-  { id: 'pses_q65', en: 'Workplace discrimination (Q65)', fr: 'Discrimination au travail (Q65)' },
-  { id: 'pses_q58', en: 'Workplace harassment (Q58)', fr: 'Harcèlement au travail (Q58)' },
-  { id: 'pses_q42', en: 'Perceived ability to use recourse without reprisal (Q42)', fr: 'Capacité perçue à exercer un recours sans crainte de représailles (Q42)' },
+  { id: 'pses_q65', en: 'Workplace discrimination (Q65)', fr: 'Discrimination au travail (Q65)', enNote: 'Percentage who answered Yes when asked whether they experienced discrimination at work in the past 12 months.', frNote: 'Pourcentage de personnes ayant répondu oui à la question sur la discrimination vécue au travail au cours des 12 derniers mois.' },
+  { id: 'pses_q58', en: 'Workplace harassment (Q58)', fr: 'Harcèlement au travail (Q58)', enNote: 'Percentage who answered Yes when asked whether they experienced harassment at work in the past 12 months.', frNote: 'Pourcentage de personnes ayant répondu oui à la question sur le harcèlement vécu au travail au cours des 12 derniers mois.' },
+  { id: 'pses_q42', en: 'Perceived ability to use recourse without reprisal (Q42)', fr: 'Capacité perçue à exercer un recours sans crainte de représailles (Q42)', enNote: 'Percentage who agreed they could start a formal recourse process without fear of reprisal. This measures what respondents felt they could do, not whether a complaint was filed or how it ended.', frNote: 'Pourcentage de personnes qui estimaient pouvoir amorcer un recours officiel sans crainte de représailles. Cette mesure porte sur leur perception, pas sur le dépôt ni sur l’issue d’une plainte.' },
 ] as const;
 export type ChartMeasure = typeof chartMeasures[number]['id'];
 export type ChartRow = { id: string; label: string; value: number | null };
@@ -22,11 +22,18 @@ export function chartRows(departments: DepartmentRecord[], ids: string[], measur
   });
 }
 
-const csvCell = (v: string | number | null) => v === null ? '' : '"' + String(v).replace(/"/g, '""') + '"';
+const csvCell = (v: string | number | null) => {
+  if (v === null) return '';
+  const s = String(v);
+  const safe = typeof v === 'string' && /^[\s\uFEFF]*[=+\-@\t\r\n]/u.test(s) ? "'" + s : s;
+  return '"' + safe.replaceAll('"', '""') + '"';
+};
+
+export const hasPublishedChartRows = (rows: ChartRow[]) => rows.some(r => r.value !== null);
 export function chartCsv(rows: ChartRow[], measure: ChartMeasure, group: IdentityGroupKey, source: string) {
   return [
     ['organization_id','organization','question','survey_year','group','value_percent','status','source'],
-    ...rows.map(r => [r.id,r.label,measure.replace('pses_','').toUpperCase(),2024,group,r.value,r.value === null ? 'not_published' : 'published',source]),
+    ...rows.map(r => [r.id,r.label,measure.replace('pses_','').toUpperCase(),2024,group,r.value,r.value === null ? 'unavailable_in_view' : 'published',source]),
   ].map(r => r.map(csvCell).join(',')).join('\n') + '\n';
 }
 
