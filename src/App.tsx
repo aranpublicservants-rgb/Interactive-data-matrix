@@ -72,7 +72,7 @@ export default function App() {
     const view = new URLSearchParams(window.location.search).get('view');
     return view === 'matrix' ? 'advanced' : view === 'accommodation' ? 'accommodation' : 'theme';
   });
-  const [activeView, setActiveView] = useState<ViewTab>('matrix');
+  const [activeView, setActiveView] = useState<ViewTab>(() => new URLSearchParams(window.location.search).get('view') === 'timelines' ? 'timelines' : 'matrix');
   const [filters, setFilters] = useState<DashboardFilters>(INITIAL_FILTERS);
   const [isPlayingTimeline, setIsPlayingTimeline] = useState<boolean>(false);
   const [selectedPair, setSelectedPair] = useState<{ xId: string; yId: string }>({

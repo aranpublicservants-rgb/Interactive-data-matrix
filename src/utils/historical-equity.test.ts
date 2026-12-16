@@ -18,3 +18,27 @@ test('2013 historical rows retain scope, hierarchy and suppression',()=>{
  assert.equal(data.tables[0].rows.slice(0,-1).flat().filter(x=>x===null).length,196);
  assert.deepEqual(data.tables[4].rows[2],['Separations',16955,9542,56.3,901,5.3,1383,8.2,1509,8.9]);
 });
+
+test('all published percentages preserve distinct denominators',()=>{
+ const groups=['women','indigenous','disability','visible_minority'];
+ const national=[102124,9491,10871,23812];
+ let checked=0;
+ for(const table of data.tables){
+   for(const row of table.rows){
+     const get=(key:string)=>row[table.columns.indexOf(key)];
+     const verify=(count:unknown,pct:unknown,denom:number)=>{
+       if(count===null&&pct===null)return;
+       assert.equal(typeof count,'number');
+       assert.equal(typeof pct,'number');
+       assert.ok(Math.abs(Number(count)*100/denom-Number(pct))<=0.05000001);
+       checked++;
+     };
+     if(table.columns.includes('all_pct_of_population'))verify(get('all_count'),get('all_pct_of_population'),188342);
+     for(const [i,g] of groups.entries()){
+       verify(get(g+'_count'),get(g+'_pct_of_row'),Number(get('all_count')));
+       if(table.columns.includes(g+'_pct_of_group'))verify(get(g+'_count'),get(g+'_pct_of_group'),national[i]);
+     }
+   }
+ }
+ assert.equal(checked,581);
+});

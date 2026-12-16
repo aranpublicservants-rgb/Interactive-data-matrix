@@ -5,7 +5,7 @@
     "title_fr": "L’équité en matière d’emploi dans la fonction publique du Canada 2012-2013",
     "url_en": "https://publications.gc.ca/collections/collection_2014/sct-tbs/BT1-28-2013-eng.pdf",
     "url_fr": "https://publications.gc.ca/collections/collection_2014/sct-tbs/BT1-28-2013-fra.pdf",
-    "french_verification": "Recovered 2026-12-16; all six tables visually inspected on printed pages 6–16, PDF pages 10–20. Original French organization/category labels transcribed. Visual inspection is not an independently automated cell-by-cell equality check.",
+    "french_verification": "Both publisher editions reviewed visually on 2026-12-16, printed pages 6–16. Original historical numeric cells and suppression retained; independent automated PDF extraction not performed.",
     "snapshot": "2013-03-31",
     "flows_start": "2012-04-01",
     "flows_end": "2013-03-31",
@@ -25,7 +25,8 @@
       "Membres des minorités visibles"
     ],
     "staging_pr": "https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/pull/1309",
-    "staging_blob": "85e2db6bef6b1d726ce95b6fd530c7b716d1561a"
+    "staging_blob": "85e2db6bef6b1d726ce95b6fd530c7b716d1561a",
+    "historical_population_policy": "Historical organization labels, not present-day population identities. DND civilian only, DFO includes Canadian Coast Guard, AAFC includes Prairie Farm Rehabilitation Administration. Combined offices stay combined. No historical WFA or modern subgroup inference."
   },
   "tables": [
     {
