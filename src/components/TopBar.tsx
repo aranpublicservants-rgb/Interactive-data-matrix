@@ -6,7 +6,7 @@ import { t } from '../utils/i18n';
 interface TopBarProps {
   activeView: ViewTab;
   onSelectView: (view: ViewTab) => void;
-  onExportCsv: () => void;
+  onExportCsv?: () => void;
   onToggleLang: () => void;
   onOpenGuide: () => void;
   textSize: 'standard' | 'large';
@@ -222,14 +222,14 @@ export function TopBar({
         </nav>
 
         <div className="flex items-center shrink-0">
-          <button
+          {onExportCsv && <button
             type="button"
             onClick={onExportCsv}
             className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-[#0a5795] bg-white hover:bg-[#eaf3fb] border border-[#2D6099] rounded-[0.48rem] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{t(lang, 'Download data (CSV)', 'Télécharger les données (CSV)')}</span>
-          </button>
+          </button>}
         </div>
       </div>
 

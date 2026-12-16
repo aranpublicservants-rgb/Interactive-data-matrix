@@ -26,6 +26,7 @@ import { PredictiveLabView } from './components/PredictiveLabView';
 import { WorkplaceAccommodationReader } from './components/WorkplaceAccommodationReader';
 import { ThemeOverview } from './components/ThemeOverview';
 import { CorrelationMatrixView } from './components/CorrelationMatrixView';
+import { CreateChart } from './components/CreateChart';
 import { IdentityBarriersView } from './components/IdentityBarriersView';
 import { TimelinesView } from './components/TimelinesView';
 import { BranchesSectorsView } from './components/BranchesSectorsView';
@@ -86,7 +87,7 @@ function getInitialLang(): Language {
 
 export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLang);
-  const [matrixMode, setMatrixMode] = useState<'theme' | 'advanced' | 'accommodation'>(() => {
+  const [matrixMode, setMatrixMode] = useState<'theme' | 'advanced' | 'accommodation' | 'chart'>(() => {
     const view = new URLSearchParams(window.location.search).get('view');
     return view === 'matrix' ? 'advanced' : view === 'accommodation' ? 'accommodation' : 'theme';
   });
@@ -136,9 +137,11 @@ export default function App() {
     }
   }, [lang]);
 
+  const chartOpening = activeView === 'matrix' && matrixMode === 'chart';
+
   // 4D Timeline playback (cycles smoothly 2017 -> 2025)
   useEffect(() => {
-    if (!isPlayingTimeline) return;
+    if (!isPlayingTimeline || chartOpening) return;
     const id = window.setInterval(() => {
       setFilters((prev) => {
         const idx = (AVAILABLE_YEARS as readonly number[]).indexOf(prev.year);
@@ -150,7 +153,7 @@ export default function App() {
       });
     }, 1150);
     return () => window.clearInterval(id);
-  }, [isPlayingTimeline]);
+  }, [isPlayingTimeline, chartOpening]);
 
   const sectors = useMemo(
     () => [...new Set(snapshot.departments.map((d) => d.sector))].sort(),
@@ -276,7 +279,7 @@ export default function App() {
       <TopBar
         activeView={activeView}
         onSelectView={setActiveView}
-        onExportCsv={handleExportCsv}
+        onExportCsv={chartOpening ? undefined : handleExportCsv}
         onToggleLang={() => setLang((prev) => (prev === 'en' ? 'fr' : 'en'))}
         onOpenGuide={() => setGuideOpen(true)}
         textSize={textSize}
@@ -286,7 +289,7 @@ export default function App() {
         lang={lang}
       />
 
-      {!themeOpening && scopeFilters}
+      {!themeOpening && !chartOpening && scopeFilters}
 
       <main className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
         {activeView === 'matrix' && (
@@ -303,6 +306,10 @@ export default function App() {
               className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
               {t(lang, 'Advanced matrix', 'Matrice avancée')}
             </button>
+            <button type="button" aria-pressed={matrixMode === 'chart'} onClick={() => setMatrixMode('chart')}
+              className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
+              {t(lang, 'Build Your Own Chart', 'Créer votre graphique')}
+            </button>
           </div>
         )}
         {activeView === 'matrix' && matrixMode === 'theme' && (
@@ -310,6 +317,9 @@ export default function App() {
         )}
         {activeView === 'matrix' && matrixMode === 'accommodation' && (
           <WorkplaceAccommodationReader lang={lang} organizations={filteredDepartments} onOpenDepartment={setActiveDeptId} />
+        )}
+        {chartOpening && (
+          <CreateChart departments={snapshot.departments} lang={lang} initialGroup={filters.identityGroup} />
         )}
         {!(activeView === 'matrix' && matrixMode !== 'advanced') && <>
         <p className="border-s-[3px] border-[#B23844] ps-3 text-sm leading-relaxed text-[#486174]">
