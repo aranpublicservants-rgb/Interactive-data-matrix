@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { MeasureSpread } from './MeasureSpread';
+import { GuidedWorkplacePair } from './GuidedWorkplacePair';
 import { WorkloadComparison } from './WorkloadComparison';
 import type { DashboardFilters, DepartmentRecord, Language } from '../types/equity';
 import { extractDepartmentMetric, getMetricCatalog } from '../utils/analytics';
@@ -41,6 +42,7 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment, sc
   const [measureId, setMeasureId] = useState<string>('pses_q65');
   const [order, setOrder] = useState('name');
   const [showAll, setShowAll] = useState(false);
+  const [hasOpenedPair, setHasOpenedPair] = useState(false);
   const theme = THEMES.find((item) => item.id === themeId) ?? THEMES[0];
   const measure = theme.measures.find((item) => item.id === measureId) ?? theme.measures[0];
   const isSurvey = measure.year !== 0;
@@ -176,7 +178,15 @@ export function ThemeOverview({ departments, filters, lang, onOpenDepartment, sc
         <p aria-live="polite">{t(lang, `${published} of ${rows.length} listed organizations have a result in this view.`, `${published} organisations sur ${rows.length} ont un résultat dans cette vue.`)}</p>
         <a className="underline text-[#245E94]" href={source}>{t(lang, 'Source and details', 'Source et détails')}</a>
       </div>
-      {theme.id === 'workplace' && <WorkloadComparison lang={lang} />}
+      {theme.id === 'workplace' && <>
+        <details onToggle={(event) => { if (event.currentTarget.open) setHasOpenedPair(true); }}>
+          <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-[#0A5795]">
+            {t(lang, 'Discrimination and confidence in formal recourse', 'Discrimination et confiance dans les recours officiels')}
+          </summary>
+          {hasOpenedPair && <GuidedWorkplacePair organizations={departments} lang={lang} />}
+        </details>
+        <WorkloadComparison lang={lang} />
+      </>}
       <div className="sm:max-w-xs">
         <label className="text-sm font-semibold">
           {t(lang, 'Sort organizations', 'Trier les organisations')}
