@@ -33,7 +33,7 @@ import { SmartInsightsPanel } from './components/SmartInsightsPanel';
 import { DepartmentDossierModal } from './components/DepartmentDossierModal';
 import { PlainLanguageGuide } from './components/PlainLanguageGuide';
 import { SourcesFooter } from './components/SourcesFooter';
-import { t } from './utils/i18n';
+import { IDENTITY_GROUPS, t } from './utils/i18n';
 
 const originalSnapshot = rawSnapshot as unknown as GcEquitySnapshot;
 // The source uses English for these four nameFr fields. Keep the original
@@ -60,6 +60,24 @@ const INITIAL_FILTERS: DashboardFilters = {
   search: '',
 };
 
+function getInitialFilters(): DashboardFilters {
+  if (typeof window === 'undefined') return INITIAL_FILTERS;
+  const params = new URLSearchParams(window.location.search);
+  const groups = params.getAll('group');
+  const years = params.getAll('year');
+  const group = groups.length === 1
+    ? IDENTITY_GROUPS.find(({ key }) => key === groups[0])
+    : undefined;
+  const year = years.length === 1
+    ? AVAILABLE_YEARS.find((candidate) => String(candidate) === years[0])
+    : undefined;
+  return {
+    ...INITIAL_FILTERS,
+    identityGroup: group?.key ?? INITIAL_FILTERS.identityGroup,
+    year: year ?? INITIAL_FILTERS.year,
+  };
+}
+
 function getInitialLang(): Language {
   if (typeof window === 'undefined') return 'en';
   const params = new URLSearchParams(window.location.search);
@@ -73,7 +91,7 @@ export default function App() {
     return view === 'matrix' ? 'advanced' : view === 'accommodation' ? 'accommodation' : 'theme';
   });
   const [activeView, setActiveView] = useState<ViewTab>('matrix');
-  const [filters, setFilters] = useState<DashboardFilters>(INITIAL_FILTERS);
+  const [filters, setFilters] = useState<DashboardFilters>(getInitialFilters);
   const [isPlayingTimeline, setIsPlayingTimeline] = useState<boolean>(false);
   const [selectedPair, setSelectedPair] = useState<{ xId: string; yId: string }>({
     xId: 'snps_sta14a',
