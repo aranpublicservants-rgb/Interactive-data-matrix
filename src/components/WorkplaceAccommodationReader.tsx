@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'react';
-import { activeStatus, data, getCsv, getRows, pairLabels } from '../utils/q87-model';
+import { activeStatus, data, federalDisability, getCsv, getRows, pairLabels } from '../utils/q87-model';
 import type { Language, MatrixOrganization, Pair } from '../utils/q87-model';
 
 type Props = {
@@ -16,6 +16,9 @@ const copy = {
     pair: 'Compare employee groups',
     group1: 'Racialized and non-racialized employees',
     group2: 'Black and not-Black employees',
+    group3: 'Employees with and without disabilities',
+    federal: 'Federal public service result',
+    federalNote: 'This is the separately published federal result. It is not an average of the organizations below. Organization filters change only the table and its CSV.',
     find: 'Filter by organization name',
     count: (n: number, total: number) => `${n} of ${total} verified organizations match the filters.`,
     noMatch: 'No organization in this view matches your search.',
@@ -37,6 +40,9 @@ const copy = {
     pair: 'Comparer les groupes de personnel',
     group1: 'Personnel racisé et non racisé',
     group2: 'Personnel noir et non noir',
+    group3: 'Personnel avec et sans handicap',
+    federal: 'Résultat pour la fonction publique fédérale',
+    federalNote: 'Ce résultat est publié séparément pour la fonction publique fédérale. Il ne s’agit pas d’une moyenne des organismes ci-dessous. Les filtres d’organisme modifient uniquement le tableau et son fichier CSV.',
     find: 'Filtrer par nom d’organisme',
     count: (n: number, total: number) => `${n} organismes sur ${total} correspondent aux filtres.`,
     noMatch: 'Aucun organisme dans cette vue ne correspond à votre recherche.',
@@ -72,6 +78,7 @@ export function WorkplaceAccommodationReader({ lang, organizations, activeOrgani
   const [a,b] = pairLabels(pair, lang);
   const percent = (v: number | null) => v === null ? t.notPublished
     : new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }).format(v / 100);
+  const federal = pair === 'disability' ? federalDisability() : null;
   function download() {
     if (!selected.length) return;
     const url = URL.createObjectURL(new Blob([getCsv(ordered, pair, lang)], {type:'text/csv;charset=utf-8'}));
@@ -91,9 +98,10 @@ export function WorkplaceAccommodationReader({ lang, organizations, activeOrgani
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         <label htmlFor={id+'-pair'} className="text-sm font-semibold">{t.pair}
-          <select className="mt-1 min-h-11 w-full rounded-md px-2 border border-[#b9cad8]" id={id+'-pair'} value={pair} onChange={e => {setPair(e.target.value === 'black' ? 'black' : 'racialized'); setShowAll(false);}}>
+          <select className="mt-1 min-h-11 w-full rounded-md px-2 border border-[#b9cad8]" id={id+'-pair'} value={pair} onChange={e => {setPair(e.target.value === 'disability' ? 'disability' : e.target.value === 'black' ? 'black' : 'racialized'); setShowAll(false);}}>
             <option value="racialized">{t.group1}</option>
             <option value="black">{t.group2}</option>
+            <option value="disability">{t.group3}</option>
           </select>
         </label>
         <label htmlFor={id+'-search'} className="text-sm font-semibold">{t.find}
@@ -112,6 +120,15 @@ export function WorkplaceAccommodationReader({ lang, organizations, activeOrgani
         <p>{lang === 'fr' ? 'Le nombre de réponses est arrondi et ne représente pas l’effectif.' : 'Survey response counts are rounded. They are not workforce headcounts.'}</p>
         <p role="status">{t.count(selected.length, total)}{selected.length ? '' : ' '+t.noMatch}</p>
       </div>
+      {federal && <aside className="rounded-md bg-[#f1f6f9] p-3 text-sm" aria-label={t.federal}>
+        <h3 className="font-semibold">{t.federal}</h3>
+        <dl className="mt-2 grid gap-2 sm:grid-cols-3">
+          <div><dt>{a}</dt><dd>{percent(federal.first[0])} ({federal.first[1] === null ? t.notPublished : fmt.format(federal.first[1])})</dd></div>
+          <div><dt>{b}</dt><dd>{percent(federal.second[0])} ({federal.second[1] === null ? t.notPublished : fmt.format(federal.second[1])})</dd></div>
+          <div><dt>{t.gap}</dt><dd>{federal.gap === null ? t.noGap : gapFormat.format(federal.gap)}</dd></div>
+        </dl>
+        <p className="mt-2">{t.federalNote}</p>
+      </aside>}
       <table className="w-full table-fixed text-xs sm:text-sm text-[#173044]">
         <caption className="sr-only">{a} / {b}: {data.questionCode} ({data.surveyYear})</caption>
         <thead className="bg-[#eaf3fb]">
