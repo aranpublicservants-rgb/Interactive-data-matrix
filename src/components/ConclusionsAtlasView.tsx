@@ -210,6 +210,22 @@ export function ConclusionsAtlasView({
 
   const higherYIsGood = yMode !== 'pses_q65';
 
+  const representationGroup = identityGroup === 'ind'
+    ? t(lang, 'Indigenous employees', 'personnel autochtone')
+    : identityGroup === 'pwd'
+    ? t(lang, 'employees with disabilities', 'personnel en situation de handicap')
+    : identityGroup === 'black'
+    ? t(lang, 'Black employees', 'personnel noir')
+    : t(lang, 'racialized employees', 'personnel racisé');
+  const comparisonScope = yMode === 'cta_rep_chg'
+    ? t(lang, `The representation figures shown are for ${representationGroup}. Only Indigenous, disability and Black selections change this chart to that group; other selections show racialized employees.`,
+      `Les chiffres de représentation affichés portent sur le ${representationGroup}. Seules les sélections du personnel autochtone, en situation de handicap ou noir changent le groupe affiché. Les autres sélections affichent le personnel racisé.`)
+    : yMode === 'pses_q65'
+    ? t(lang, 'The discrimination result is for all survey respondents, regardless of the group filter.',
+      'Le résultat sur la discrimination porte sur l’ensemble des répondants, quel que soit le groupe sélectionné.')
+    : t(lang, 'The chart shows the published change in trust in the Call to Action, from the 2022 survey to the 2024 survey.',
+      'Le graphique présente la variation publiée de la confiance envers l’Appel à l’action, du sondage de 2022 à celui de 2024.');
+
   return (
     <div className="space-y-6">
       {/* Section 2: Words vs. Results Interactive Quadrant Bubble Map */}
@@ -270,6 +286,7 @@ export function ConclusionsAtlasView({
               </select>
             </label>
           </div>
+          <p className="text-xs text-[#486174]" aria-live="polite">{comparisonScope}</p>
         </div>
 
         <div className="p-4 sm:p-5 space-y-3">
@@ -474,8 +491,8 @@ export function ConclusionsAtlasView({
                   <span className="text-[#486174]">
                     {t(
                       lang,
-                      `Showing ${quadrantPoints.length} organizations. Choose one below for its exact values. The dashed lines show the average of the displayed organizations.`,
-                      `${quadrantPoints.length} organisations affichées. Choisissez-en une ci-dessous pour voir ses valeurs. Les lignes pointillées indiquent les moyennes des organisations affichées.`
+                      `Showing ${quadrantPoints.length} organizations. Choose an organization for its exact values. The dashed lines show the average of the displayed organizations.`,
+                      `${quadrantPoints.length} organisations affichées. Choisissez une organisation pour voir ses valeurs. Les lignes pointillées indiquent les moyennes des organisations affichées.`
                     )}
                   </span>
                 )}
