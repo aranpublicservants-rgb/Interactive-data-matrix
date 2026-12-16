@@ -4,11 +4,35 @@ import { IDENTITY_GROUPS, getGroupLabel, t } from '../utils/i18n';
 import { chartCsv, chartMeasures, chartRows, chartSvg, hasPublishedChartRows, maxChartOrganizations, starterIds } from '../utils/chartBuilder';
 import type { ChartMeasure } from '../utils/chartBuilder';
 
-function download(text: string, type: string, filename: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
+function download(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url; link.download = filename; document.body.append(link); link.click(); link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function pngFromSvg(svg: string): Promise<Blob> {
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  try {
+    const image = new Image();
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error('SVG decode failed'));
+      image.src = url;
+    });
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth * 2;
+    canvas.height = image.naturalHeight * 2;
+    const context = canvas.getContext('2d');
+    if (!context || !canvas.width || !canvas.height) throw new Error('Canvas unavailable');
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(blob => blob && blob.type === 'image/png'
+        ? resolve(blob) : reject(new Error('PNG encoding failed')), 'image/png');
+    });
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 
 export function CreateChart({ departments, lang, initialGroup }: { departments: DepartmentRecord[]; lang: Language; initialGroup: IdentityGroupKey }) {
@@ -21,6 +45,7 @@ export function CreateChart({ departments, lang, initialGroup }: { departments: 
   const [ids, setIds] = useState(starterIds);
   const [selectedOnly, setSelectedOnly] = useState(false);
   const [query,setQuery] = useState('');
+  const [pngState, setPngState] = useState<'idle' | 'saving' | 'error'>('idle');
   const selected = chartMeasures.find(x => x.id === measure)!;
   const title = label(selected.en,selected.fr);
   const missing = label('Not available in this view','Non disponible dans cette vue');
@@ -31,6 +56,16 @@ export function CreateChart({ departments, lang, initialGroup }: { departments: 
   const fmt = new Intl.NumberFormat(locale);
   const rows = chartRows(departments,ids,measure,group,lang);
   const hasPublishedRows = hasPublishedChartRows(rows);
+  const makeSvg = () => chartSvg(rows, title, context + ' · ' + label('Source: GC Equity Survey Explorer','Source : Explorateur du sondage Équité-GC'), missing, dots, locale);
+  const savePng = async () => {
+    setPngState('saving');
+    try {
+      download(await pngFromSvg(makeSvg()), 'gc-equity-chart-2024.png');
+      setPngState('idle');
+    } catch {
+      setPngState('error');
+    }
+  };
   const names = departments.filter(d => (!selectedOnly || ids.includes(d.id)) &&
     [d.name,d.nameFr,d.acronym].some(s=>s?.toLocaleLowerCase(locale).includes(query.trim().toLocaleLowerCase(locale))));
   const toggle = (id: string) => setIds(prev => prev.includes(id) ? prev.filter(x=>x!==id) : prev.length < maxChartOrganizations ? [...prev,id] : prev);
@@ -83,9 +118,11 @@ export function CreateChart({ departments, lang, initialGroup }: { departments: 
         <tbody>{rows.map(r=><tr key={r.id} className="border-b border-[#b9cad8]"><th scope="row" className="break-words py-2 text-start">{r.label}</th><td className="break-words">{r.value===null?missing:fmt.format(r.value)+' %'}</td></tr>)}</tbody>
       </table>
       <div className="flex flex-wrap gap-2">
-        <button className={button} type="button" onClick={()=>download(chartCsv(rows,measure,group,source),'text/csv;charset=utf-8','gc-equity-chart-2024.csv')}>{label('Download chart data (CSV)','Télécharger les données (CSV)')}</button>
-        <button className={button} type="button" disabled={!hasPublishedRows} onClick={()=>download(chartSvg(rows,title,context+' · '+label('Source: GC Equity Survey Explorer','Source : Explorateur du sondage Équité-GC'),missing,dots,locale),'image/svg+xml','gc-equity-chart-2024.svg')}>{label('Download chart (SVG)','Télécharger le graphique (SVG)')}</button>
+        <button className={button} type="button" onClick={()=>download(new Blob([chartCsv(rows,measure,group,source)], { type: 'text/csv;charset=utf-8' }), 'gc-equity-chart-2024.csv')}>{label('Download chart data (CSV)','Télécharger les données (CSV)')}</button>
+        <button className={button} type="button" disabled={!hasPublishedRows} onClick={()=>download(new Blob([makeSvg()], { type: 'image/svg+xml' }), 'gc-equity-chart-2024.svg')}>{label('Download chart (SVG)','Télécharger le graphique (SVG)')}</button>
+        <button className={button} type="button" disabled={!hasPublishedRows || pngState === 'saving'} onClick={savePng}>{label('Download chart (PNG)','Télécharger le graphique (PNG)')}</button>
       </div>
+      {pngState === 'error' && <p role="status">{label('The PNG could not be saved. Try again or download the SVG.','Le fichier PNG n’a pas pu être enregistré. Réessayez ou téléchargez le fichier SVG.')}</p>}
     </>}
   </section>;
 }
