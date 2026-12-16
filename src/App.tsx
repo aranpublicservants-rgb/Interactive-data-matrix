@@ -668,8 +668,8 @@ export default function App() {
                 onChangeFilters={handleChangeFilters}
                 onSelectView={setActiveView}
                 onOpenDepartment={setActiveDeptId}
-                onOpenCompare={(deptAId) => {
-                  setCompareInitialDeptId(deptAId || null);
+                onOpenCompare={() => {
+                  setCompareInitialDeptId(null);
                   setCompareModalOpen(true);
                 }}
               />
@@ -680,7 +680,7 @@ export default function App() {
                 <h2 id="verified-sources" className="text-xl font-bold">{t(lang, 'Data sources for this release', 'Sources de données de cette version')}</h2>
                 <p>{t(lang, 'These are the sources used in this version of the hub. Additional datasets are not available here while their figures and limits are checked.', 'Voici les sources utilisées dans cette version du carrefour. Les autres jeux de données ne sont pas disponibles ici pendant la vérification de leurs chiffres et de leurs limites.')}</p>
                 <ul className="space-y-3">
-                  {snapshot.datasetCatalogue.map(source => (
+                  {(snapshot.datasetCatalogue ?? []).map(source => (
                     <li key={source.id} className="border-t border-current/20 pt-2">
                       <a className="font-semibold underline" href={source.url}>{lang === 'fr' ? source.titleFr : source.titleEn}</a>
                       <span className="block text-sm">{source.period}</span>
