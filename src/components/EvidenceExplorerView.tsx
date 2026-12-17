@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import { Download, ExternalLink, Search } from 'lucide-react';
-import { Language } from '../types/equity';
+import { GcEquitySnapshot, Language } from '../types/equity';
 import { t } from '../utils/i18n';
 import {
   AdditionalEvidencePartition,
@@ -14,6 +14,7 @@ import {
   GcEquityCompletePartition,
   JusticeAccountabilityPartition,
   PsesHistoryPartition,
+  RecentUpdates2026Partition,
   SnpsCompletePartition,
   SpecializedEmployersPartition,
   StaffingOutcomesPartition,
@@ -24,11 +25,15 @@ import {
 import { EvidenceTabId } from '../utils/userFriendlyTools';
 import { AdditionalEvidencePanel } from './AdditionalEvidencePanel';
 import { CanadaWorkforceInsightsPanel } from './CanadaWorkforceInsightsPanel';
+import { HistoricSurveyPanel } from './HistoricSurveyPanel';
+import { RecentUpdatesPanel } from './RecentUpdatesPanel';
 
 interface EvidenceExplorerViewProps {
+  snapshot?: GcEquitySnapshot;
   lang: Language;
   requestedTab?: EvidenceTabId;
   onTabChange?: (tab: EvidenceTabId) => void;
+  onOpenDepartment?: (deptId: string) => void;
 }
 
 const TABS: Array<{ id: EvidenceTabId; en: string; fr: string }> = [
@@ -316,9 +321,11 @@ function ReusableTimelineSvg({
 }
 
 export function EvidenceExplorerView({
+  snapshot,
   lang,
   requestedTab,
   onTabChange,
+  onOpenDepartment,
 }: EvidenceExplorerViewProps) {
   const [activeTab, setActiveTabState] = useState<EvidenceTabId>(requestedTab || 'canada');
 
@@ -345,6 +352,7 @@ export function EvidenceExplorerView({
   const [workforce, setWorkforce] = useState<WorkforceLeadershipPartition | null>(null);
   const [justice, setJustice] = useState<JusticeAccountabilityPartition | null>(null);
   const [additional, setAdditional] = useState<AdditionalEvidencePartition | null>(null);
+  const [recentUpdates, setRecentUpdates] = useState<RecentUpdates2026Partition | null>(null);
 
   // Sub-tab interactive filters
   const [pboSeries, setPboSeries] = useState<'totalHeadcount' | 'indeterminate' | 'term' | 'casual' | 'student'>('totalHeadcount');
@@ -362,16 +370,34 @@ export function EvidenceExplorerView({
     setLoading(true);
 
     const tasks: Array<Promise<void>> = [];
-    if (activeTab === 'canada' && !canadaComplete) {
-      tasks.push(
-        fetchPartition<GcEquityCompletePartition>('gc-equity-complete.json').then((d) => {
-          if (!cancelled) setCanadaComplete(d);
-        })
-      );
+    if (activeTab === 'canada') {
+      if (!canadaComplete) {
+        tasks.push(
+          fetchPartition<GcEquityCompletePartition>('gc-equity-complete.json').then((d) => {
+            if (!cancelled) setCanadaComplete(d);
+          })
+        );
+      }
+      if (!recentUpdates) {
+        tasks.push(
+          fetchPartition<RecentUpdates2026Partition>('recent-updates-2026.json').then((d) => {
+            if (!cancelled) setRecentUpdates(d);
+          })
+        );
+      }
     } else if (activeTab === 'austerity' && !austerity) {
       tasks.push(fetchPartition<AusterityFtePartition>('austerity-fte.json').then((d) => { if (!cancelled) setAusterity(d); }));
-    } else if (activeTab === 'employers' && !employers) {
-      tasks.push(fetchPartition<SpecializedEmployersPartition>('specialized-employers.json').then((d) => { if (!cancelled) setEmployers(d); }));
+    } else if (activeTab === 'employers') {
+      if (!employers) {
+        tasks.push(fetchPartition<SpecializedEmployersPartition>('specialized-employers.json').then((d) => { if (!cancelled) setEmployers(d); }));
+      }
+      if (!recentUpdates) {
+        tasks.push(
+          fetchPartition<RecentUpdates2026Partition>('recent-updates-2026.json').then((d) => {
+            if (!cancelled) setRecentUpdates(d);
+          })
+        );
+      }
     } else if (activeTab === 'staffing' && !staffing) {
       tasks.push(fetchPartition<StaffingOutcomesPartition>('staffing-outcomes.json').then((d) => { if (!cancelled) setStaffing(d); }));
     } else if (activeTab === 'surveys') {
@@ -395,7 +421,7 @@ export function EvidenceExplorerView({
     return () => {
       cancelled = true;
     };
-  }, [activeTab, canadaComplete, austerity, employers, staffing, psesHist, snpsComplete, workforce, justice, additional]);
+  }, [activeTab, canadaComplete, austerity, employers, staffing, psesHist, snpsComplete, workforce, justice, additional, recentUpdates]);
 
   const pboSummary = useMemo(
     () => (austerity ? summarizePboContraction(austerity.pboNationalTimeline) : null),
@@ -501,7 +527,10 @@ export function EvidenceExplorerView({
       {/* TAB 1: REGIONS, BILINGUALISM, AGE, ORG SIZE & COMMUNITIES         */}
       {/* ================================================================= */}
       {activeTab === 'canada' && canadaComplete && (
-        <CanadaWorkforceInsightsPanel data={canadaComplete} lang={lang} />
+        <div className="space-y-5">
+          {recentUpdates && <RecentUpdatesPanel data={recentUpdates} mode="civilian" lang={lang} />}
+          <CanadaWorkforceInsightsPanel data={canadaComplete} lang={lang} />
+        </div>
       )}
 
       {/* ================================================================= */}
@@ -850,6 +879,9 @@ export function EvidenceExplorerView({
           </div>
         </section>
       )}
+      {activeTab === 'employers' && recentUpdates && (
+        <RecentUpdatesPanel data={recentUpdates} mode="military" lang={lang} />
+      )}
 
       {/* ================================================================= */}
       {/* TAB 3: ACTUAL STAFFING OUTCOMES & MOBILITY (PSC Administrative)   */}
@@ -1145,7 +1177,7 @@ export function EvidenceExplorerView({
                 { id: 'branches', en: 'Internal Branches (66 Organizations)', fr: 'Directions internes (66 organismes)' },
                 { id: 'snps_context', en: '2025 Staffing: Language, Region & Age', fr: 'Dotation 2025 : langue, région et âge' },
                 { id: 'snps_occ', en: '2025 Staffing: Occupational Groups', fr: 'Dotation 2025 : groupes professionnels' },
-                { id: 'pses_legacy', en: 'Earlier Employee Surveys (2008–2017)', fr: 'Anciens sondages (2008–2017)' },
+                { id: 'pses_legacy', en: 'Historic Employee Survey (2011–2024)', fr: 'Historique du sondage (2011–2024)' },
               ] as const
             ).map((opt) => (
               <button
@@ -1298,25 +1330,15 @@ export function EvidenceExplorerView({
           )}
 
           {surveyLens === 'pses_legacy' && (
-            <div className="overflow-x-auto max-h-96 border border-[#d3e1ed] rounded-md">
-              <table className="w-full text-xs text-left border-collapse">
-                <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
-                  <tr>
-                    <th className="py-2 px-2.5">{t(lang, 'Year', 'Année')}</th>
-                    <th className="py-2 px-2.5">{t(lang, 'Survey Question', 'Question du sondage')}</th>
-                    <th className="py-2 px-2.5 text-right">{t(lang, 'Published %', '% publié')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
-                  {psesHist.legacyBaselines.slice(0, 80).map((r, idx) => (
-                    <tr key={idx} className="hover:bg-[#f7fafd]">
-                      <td className="py-1.5 px-2.5 font-bold text-[#083c6b]">{r.year}</td>
-                      <td className="py-1.5 px-2.5 text-[#173044]">{lang === 'fr' ? r.questionFr : r.questionEn}</td>
-                      <td className="py-1.5 px-2.5 text-right font-bold text-[#173044]">{r.value}%</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="space-y-4">
+              {snapshot && (
+                <HistoricSurveyPanel
+                  snapshot={snapshot}
+                  lang={lang}
+                  onOpenDepartment={onOpenDepartment}
+                  compact
+                />
+              )}
             </div>
           )}
         </section>

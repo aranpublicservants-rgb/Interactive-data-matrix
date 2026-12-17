@@ -25,7 +25,7 @@ interface FilterToolbarProps {
 }
 
 const SIZE_BANDS: Array<{ value: SizeBand; en: string; fr: string }> = [
-  { value: 'All', en: 'All organization sizes', fr: 'Toutes tailles d’organisation' },
+  { value: 'All', en: 'All organization sizes', fr: 'Toutes les tailles' },
   { value: 'Large (10,000+)', en: 'Large (10,000+ staff)', fr: 'Grandes (10 000+ employés)' },
   { value: 'Medium (2,000–9,999)', en: 'Medium (2,000–9,999 staff)', fr: 'Moyennes (2 000–9 999)' },
   { value: 'Small (<2,000)', en: 'Small (under 2,000 staff)', fr: 'Petites (moins de 2 000)' },
@@ -98,8 +98,8 @@ export function FilterToolbar({
             <span className="inline-flex items-center gap-1.5 min-w-0 truncate">
               <SlidersHorizontal className="w-3.5 h-3.5 text-[#0a5795] shrink-0" aria-hidden="true" />
               <span className="truncate">
-                {t(lang, 'Filters:', 'Filtres :')} {activeGroupShort} · {filters.year} ·{' '}
-                {filteredCount}/{totalCount}
+                {t(lang, 'Filters:', 'Filtres :')} {activeGroupShort} ·{' '}
+                {t(lang, `EE ${filters.year}`, `Effectif ${filters.year}`)} · {filteredCount}/{totalCount}
               </span>
             </span>
             {mobileFiltersOpen ? (
@@ -115,9 +115,10 @@ export function FilterToolbar({
               onClick={onResetFilters}
               title={t(lang, 'Reset all filters', 'Réinitialiser tous les filtres')}
               aria-label={t(lang, 'Reset all filters', 'Réinitialiser tous les filtres')}
-              className="inline-flex items-center justify-center w-9 h-9 text-[#173044] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded-[0.48rem] transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1 px-2.5 h-9 text-xs font-semibold text-[#173044] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded-[0.48rem] transition-colors cursor-pointer shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{t(lang, 'Reset', 'Réinit.')}</span>
             </button>
           )}
         </div>
@@ -224,9 +225,14 @@ export function FilterToolbar({
               </button>
               <label
                 htmlFor="filter-year"
+                title={t(
+                  lang,
+                  'Employment Equity workforce year (2017–2025). PSES survey stays 2024 and SNPS hiring survey stays 2025.',
+                  'Année de l’effectif ÉE (2017–2025). Le SAFF reste 2024 et le SDNP reste 2025.'
+                )}
                 className="text-xs font-medium text-[#486174] whitespace-nowrap shrink-0"
               >
-                {t(lang, 'Year:', 'An :')}
+                {t(lang, 'EE Year:', 'Effectif :')}
               </label>
               <input
                 id="filter-year"

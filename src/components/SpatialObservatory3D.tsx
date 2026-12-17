@@ -24,7 +24,7 @@ import {
   buildSpatial4DNodes,
   simulateEquityScenario,
 } from '../utils/predictive';
-import { getGroupLabel, t } from '../utils/i18n';
+import { formatInt, formatPct, getDeptAcronym, getGroupLabel, t } from '../utils/i18n';
 
 interface SpatialObservatory3DProps {
   snapshot: GcEquitySnapshot;
@@ -1669,15 +1669,98 @@ export function SpatialObservatory3D({
                   </div>
 
                   <div className="text-[10px] text-[#486174] tabular-nums pt-0.5 border-t border-[#eaf3fb]">
-                    {t(lang, 'Est. 2030 discrimination:', 'Est. 2030 discrimination :')}{' '}
+                    {t(lang, 'Illustrative 2030 disc.:', 'Scénario 2030 discr. :')}{' '}
                     <strong className="text-[#173044]">
-                      {node.projected2030Disc !== null ? `${node.projected2030Disc}%` : '—'}
+                      {node.projected2030Disc !== null ? `~${formatPct(node.projected2030Disc, lang, 1)} (±1.5)` : '—'}
                     </strong>
                   </div>
                 </button>
               );
             })}
           </div>
+
+          {/* WCAG Accessible Table Alternative for the 3D WebGL View */}
+          <details className="pt-3 border-t border-[#d3e1ed]">
+            <summary className="cursor-pointer text-xs font-bold text-[#083c6b] hover:underline select-none">
+              {t(
+                lang,
+                `Accessible 3D Data Table — All ${formatInt(nodes.length, 'en')} Plotted Organizations (Keyboard & Screen-Reader Alternative)`,
+                `Tableau accessible des données 3D — ${formatInt(nodes.length, 'fr')} organisations affichées (alternative clavier et lecteur d’écran)`
+              )}
+            </summary>
+            <div className="mt-3 overflow-x-auto border border-[#d3e1ed] rounded-lg">
+              <table className="w-full text-xs border-collapse">
+                <thead>
+                  <tr className="bg-[#eaf3fb] border-b border-[#b9cad8] text-[#173044]">
+                    <th scope="col" className="text-left py-2 px-3 font-bold">
+                      {t(lang, 'Organization', 'Organisation')}
+                    </th>
+                    <th scope="col" className="text-right py-2 px-3 font-bold whitespace-nowrap">
+                      {t(lang, 'CPA Staff (2025)', 'Effectif APC (2025)')}
+                    </th>
+                    <th scope="col" className="text-center py-2 px-3 font-bold whitespace-nowrap">
+                      {t(lang, 'Elevated Layers', 'Couches élevées')}
+                    </th>
+                    <th scope="col" className="text-left py-2 px-3 font-bold">
+                      {t(lang, 'Non-Colour Layer Summary', 'Résumé textuel des couches')}
+                    </th>
+                    <th scope="col" className="text-right py-2 px-3 font-bold whitespace-nowrap">
+                      {t(lang, 'Illustrative 2030 Disc.', 'Scénario 2030 discr.')}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#d3e1ed]">
+                  {[...nodes]
+                    .sort(
+                      (a, b) =>
+                        countHotLayers(b) - countHotLayers(a) ||
+                        (b.employees ?? 0) - (a.employees ?? 0)
+                    )
+                    .map((node) => {
+                      const hot = countHotLayers(node);
+                      const elevatedNames = LAYER_META.filter((l) => node.layers[l.key] >= 0.62).map((l) =>
+                        lang === 'fr' ? l.shortFr : l.shortEn
+                      );
+                      const deptRec = departments.find((d) => d.id === node.deptId);
+                      const acro = getDeptAcronym(deptRec?.acronym, lang);
+                      return (
+                        <tr key={`tbl-${node.deptId}`} className="hover:bg-[#f7fafd]">
+                          <td className="py-2 px-3">
+                            <button
+                              type="button"
+                              onClick={() => onOpenDepartment(node.deptId)}
+                              className="text-left font-semibold text-[#083c6b] hover:underline cursor-pointer"
+                            >
+                              {lang === 'fr' ? node.nameFr : node.name}
+                              {acro ? ` (${acro})` : ''}
+                            </button>
+                          </td>
+                          <td className="py-2 px-3 text-right font-mono tabular-nums text-[#2d4d65]">
+                            {node.employees !== null ? formatInt(node.employees, lang) : t(lang, 'Not in CPA', 'Hors APC')}
+                          </td>
+                          <td className="py-2 px-3 text-center font-mono font-bold tabular-nums">
+                            <span className={hot >= 3 ? 'text-[#9c3442]' : 'text-[#083c6b]'}>
+                              {hot >= 3 ? '▲ ' : hot >= 1 ? '◆ ' : '○ '}
+                              {hot}/5
+                            </span>
+                          </td>
+                          <td className="py-2 px-3 text-[#2d4d65]">
+                            {elevatedNames.length > 0
+                              ? elevatedNames.join(' · ')
+                              : t(lang, 'None elevated above threshold', 'Aucune couche au-dessus du seuil')}
+                          </td>
+                          <td className="py-2 px-3 text-right font-mono tabular-nums text-[#173044]">
+                            {node.projected2030Disc !== null
+                              ? `~${formatPct(node.projected2030Disc, lang, 1)} (±1.5)`
+                              : '—'}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
+            </div>
+          </details>
         </div>
       </section>
     </div>

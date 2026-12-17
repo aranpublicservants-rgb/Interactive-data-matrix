@@ -133,3 +133,138 @@ export function getSectorLabel(sector: string, lang: Language): string {
   if (lang === 'en') return sector === 'All' ? 'All Sectors' : sector;
   return SECTOR_LABELS_FR[sector] || sector;
 }
+
+/** Complete English-to-Canadian-French federal department, survey & regime acronym map */
+export const FEDERAL_ACRONYM_FR: Record<string, string> = {
+  ESDC: 'EDSC',
+  PSPC: 'SPAC',
+  CBSA: 'ASFC',
+  CSC: 'SCC',
+  DND: 'MDN',
+  RCMP: 'GRC',
+  PSC: 'CFP',
+  TBS: 'SCT',
+  CRA: 'ARC',
+  GAC: 'AMC',
+  DFO: 'MPO',
+  ISED: 'ISDE',
+  CIRNAC: 'RCAANC',
+  ISC: 'SAC',
+  NRCan: 'RNCan',
+  CFIA: 'ACIA',
+  PHAC: 'ASPC',
+  HC: 'SC',
+  AAFC: 'AAC',
+  PS: 'SP',
+  VAC: 'ACC',
+  WAGE: 'FEGC',
+  PCO: 'BCP',
+  CSPS: 'EFPC',
+  SSC: 'SPC',
+  CSA: 'ASC',
+  LAC: 'BAC',
+  NRC: 'CNRC',
+  INFC: 'INFC',
+  HICC: 'LICC',
+  PSES: 'SAFF',
+  SNPS: 'SDNP',
+  ARAN: 'RAAR',
+  CPA: 'APC',
+  PSEA: 'LEFP',
+  CAF: 'FAC',
+  PBO: 'DPB',
+};
+
+export function getDeptAcronym(acronym: string | null | undefined, lang: Language): string {
+  if (!acronym) return '';
+  if (lang === 'fr') return FEDERAL_ACRONYM_FR[acronym] || acronym;
+  return acronym;
+}
+
+export const VIEW_PAGE_TITLES: Record<string, { en: string; fr: string }> = {
+  overview: {
+    en: 'Compare Organizations — GC Equity Data Hub',
+    fr: 'Comparer les organisations — Carrefour Équité-GC',
+  },
+  stories: {
+    en: 'Guided Stories — GC Equity Data Hub',
+    fr: 'Parcours narratifs — Carrefour Équité-GC',
+  },
+  datasets: {
+    en: 'Canada, Staffing & Pay — GC Equity Data Hub',
+    fr: 'Canada, dotation et salaires — Carrefour Équité-GC',
+  },
+  builder: {
+    en: 'Build a Chart — GC Equity Data Hub',
+    fr: 'Créer un graphique — Carrefour Équité-GC',
+  },
+  matrix: {
+    en: 'Explore Patterns & Correlations — GC Equity Data Hub',
+    fr: 'Explorer les liens et corrélations — Carrefour Équité-GC',
+  },
+  bias: {
+    en: 'Hidden Bias Signals — GC Equity Data Hub',
+    fr: 'Signaux de préjugés cachés — Carrefour Équité-GC',
+  },
+  conclusions: {
+    en: 'Key Conclusions Atlas — GC Equity Data Hub',
+    fr: 'Atlas des conclusions — Carrefour Équité-GC',
+  },
+  spatial: {
+    en: '3D Spatial Observatory — GC Equity Data Hub',
+    fr: 'Observatoire spatial 3D — Carrefour Équité-GC',
+  },
+  predictive: {
+    en: 'Policy Sensitivity Scenarios (2030) — GC Equity Data Hub',
+    fr: 'Scénarios de sensibilité (2030) — Carrefour Équité-GC',
+  },
+  timelines: {
+    en: 'Historical Trends (2017–2025) — GC Equity Data Hub',
+    fr: 'Tendances historiques (2017–2025) — Carrefour Équité-GC',
+  },
+  branches: {
+    en: 'Branch Watchlist & Sectors — GC Equity Data Hub',
+    fr: 'Directions et secteurs — Carrefour Équité-GC',
+  },
+  barriers: {
+    en: 'Equity Group Comparisons — GC Equity Data Hub',
+    fr: 'Comparaisons par groupe d’équité — Carrefour Équité-GC',
+  },
+};
+
+/** Canadian English / Canadian French integer formatting (266,935 vs 266 935) */
+export function formatInt(value: number | null | undefined, lang: Language): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) return '—';
+  return Math.round(value).toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA');
+}
+
+/** Canadian English / Canadian French decimal formatting (52.1 vs 52,1) */
+export function formatDec(value: number | null | undefined, lang: Language, decimals = 1): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) return '—';
+  return value.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+}
+
+/** Canadian English / Canadian French percentage formatting (52.1% vs 52,1 %) */
+export function formatPct(value: number | null | undefined, lang: Language, decimals = 1): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) return '—';
+  const num = formatDec(value, lang, decimals);
+  return lang === 'fr' ? `${num}\u00A0%` : `${num}%`;
+}
+
+/** Percentage-point signed delta (+4.2 pts vs +4,2 pts) */
+export function formatPP(value: number | null | undefined, lang: Language, decimals = 1): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) return '—';
+  const sign = value > 0 ? '+' : '';
+  return `${sign}${formatDec(value, lang, decimals)} pts`;
+}
+
+/** Correlation coefficient formatted in locale (+0.59 vs +0,59) */
+export function formatCorr(value: number | null | undefined, lang: Language): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) return '—';
+  const sign = value > 0 ? '+' : '';
+  return `${sign}${formatDec(value, lang, 2)}`;
+}
+

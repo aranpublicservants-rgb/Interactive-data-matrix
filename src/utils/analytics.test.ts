@@ -127,7 +127,12 @@ test('identity barrier table, sector rollups, smart insights, plain-language con
   assert.ok(rollups.length >= 6);
 
   const csv = buildFilteredCsv(filtered.slice(0, 5), 'pwd', 2025);
-  assert.equal(csv.split('\n').length, 6);
+  const allLines = csv.split('\n');
+  const metaLines = allLines.filter((l) => l.startsWith('# '));
+  const dataLines = allLines.filter((l) => !l.startsWith('# '));
+  assert.ok(metaLines.length >= 5, `expected >= 5 provenance lines, got ${metaLines.length}`);
+  assert.ok(csv.includes('# Verified_SHA256:'));
+  assert.equal(dataLines.length, 6);
   assert.ok(csv.includes('CTA_Actions_Count'));
 });
 
@@ -140,7 +145,9 @@ test('Q45 adds only the two named 2024 organization results and uses a corrected
     assert.equal(extractDepartmentMetric(d, 'pses_q45', 'all', 2025), row.positive);
     assert.equal(extractDepartmentMetric(d, 'pses_q45', 'all', 2022), null);
     assert.equal(extractDepartmentMetric(d, 'pses_q45', 'black', 2025), null);
-    const [header, data] = buildFilteredCsv([d], 'all', 2025).split('\n');
+    const [header, data] = buildFilteredCsv([d], 'all', 2025)
+      .split('\n')
+      .filter((line) => !line.startsWith('# '));
     assert.match(header, /Representation_racialized_2025_pct/);
     assert.match(header, /Mean_Available_WFA_Gaps_Indigenous_Disability_Racialized_2025_pp/);
     assert.match(header, /DTA_Satisfaction_Gap_Under_Review/);

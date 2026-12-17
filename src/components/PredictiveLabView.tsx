@@ -13,7 +13,7 @@ import {
   computeDepartmentBarrierProfiles,
   simulateEquityScenario,
 } from '../utils/predictive';
-import { IDENTITY_GROUPS, getGroupLabel, t } from '../utils/i18n';
+import { IDENTITY_GROUPS, formatPct, formatPP, getGroupLabel, t } from '../utils/i18n';
 
 interface PredictiveLabViewProps {
   snapshot: GcEquitySnapshot;
@@ -268,7 +268,11 @@ export function PredictiveLabView({
               <div className="flex items-center gap-2 text-xs font-semibold text-[#245E94]">
                 <Sliders className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  {t(lang, 'Interactive Predictive Policy Simulator (2017–2035)', 'Simulateur prédictif de scénarios (2017–2035)')}
+                  {t(
+                    lang,
+                    'Illustrative Policy Sensitivity Simulator (2017–2035 · Not an Official Forecast)',
+                    'Simulateur de sensibilité indicatif (2017–2035 · Non une prévision officielle)'
+                  )}
                 </span>
               </div>
               <h2 className="mt-0.5 font-display text-base sm:text-lg font-bold text-[#173044]">
@@ -278,8 +282,8 @@ export function PredictiveLabView({
               <p className="mt-1 text-xs text-[#486174] max-w-3xl leading-relaxed">
                 {t(
                   lang,
-                  'Choose any scenario button or drag the five sliders below to see how hiring freezes, structured interviews, faster workplace accommodations, safe complaint offices, and leadership sponsorship change 2026–2035 outcomes right away.',
-                  'Choisissez un scénario ou déplacez les cinq curseurs ci-dessous pour voir immédiatement l’effet des compressions, des entrevues structurées, de l’adaptation et des recours sûrs sur 2026–2035.'
+                  'Illustrative what-if sensitivity model anchored to 2017–2025 TBS EE slopes, 2024 PSES baselines, and 2025 SNPS baselines. Every 2030 figure shows an uncertainty band reflecting model assumptions—not a deterministic official forecast.',
+                  'Modèle de sensibilité indicatif ancré aux tendances SCT 2017–2025, au SAFF 2024 et au SDNP 2025. Chaque valeur 2030 affiche une fourchette d’incertitude liée aux hypothèses — et non une prévision officielle.'
                 )}
               </p>
             </div>
@@ -569,12 +573,12 @@ export function PredictiveLabView({
                 <div className="text-xs font-bold text-[#153b59]">
                   {t(
                     lang,
-                    'Live 2030 Forecast Across All 4 Outcomes (Click Any Card to Graph It Below)',
-                    'Prévisions 2030 en direct sur les 4 indicateurs (cliquez une carte pour tracer la courbe)'
+                    'Illustrative 2030 Sensitivity Estimates & Uncertainty Ranges (Click Any Card to Graph Below)',
+                    'Estimations indicatives 2030 et fourchettes d’incertitude (cliquez une carte pour tracer la courbe)'
                   )}
                 </div>
                 <span className="text-[11px] text-[#486174]">
-                  {t(lang, 'Comparing 2030 Your Scenario vs. 2030 Status Quo', 'Votre scénario 2030 c. statu quo 2030')}
+                  {t(lang, 'Comparing 2030 Scenario vs. 2030 Status Quo', 'Scénario 2030 c. statu quo 2030')}
                 </span>
               </div>
 
@@ -589,6 +593,16 @@ export function PredictiveLabView({
                     ? 'text-[#9c3442]'
                     : 'text-[#486174]';
                   const barColor = improved ? '#2D6099' : worsened ? '#B23844' : '#486174';
+                  const halfBand =
+                    tile.id === 'rep'
+                      ? Math.max(0.8, Number(((p2030.upper95 - p2030.lower95) / 2).toFixed(1)))
+                      : tile.id === 'disc'
+                      ? 1.5
+                      : tile.id === 'bias'
+                      ? 2.0
+                      : 2.5;
+                  const bandLow = Math.max(0, Number((tile.scen2030 - halfBand).toFixed(1)));
+                  const bandHigh = Math.min(100, Number((tile.scen2030 + halfBand).toFixed(1)));
                   return (
                     <button
                       key={tile.id}
@@ -606,7 +620,7 @@ export function PredictiveLabView({
                       </div>
                       <div className="flex items-baseline justify-between gap-1">
                         <span className="font-mono text-lg font-bold text-[#173044] tabular-nums">
-                          {tile.scen2030.toFixed(1)}%
+                          {formatPct(tile.scen2030, lang, 1)}
                         </span>
                         <span className={`font-mono text-xs font-bold tabular-nums inline-flex items-center gap-0.5 ${deltaColor}`}>
                           {tile.delta < 0 ? (
@@ -614,9 +628,12 @@ export function PredictiveLabView({
                           ) : tile.delta > 0 ? (
                             <TrendingUp className="w-3 h-3" aria-hidden="true" />
                           ) : null}
-                          {tile.delta > 0 ? '+' : ''}
-                          {tile.delta.toFixed(1)} {t(lang, 'pts', 'pts')}
+                          {formatPP(tile.delta, lang, 1)}
                         </span>
+                      </div>
+
+                      <div className="text-[10px] font-mono text-[#486174] tabular-nums">
+                        {t(lang, 'Sensitivity range:', 'Fourchette :')} [{formatPct(bandLow, lang, 1)}–{formatPct(bandHigh, lang, 1)}]
                       </div>
 
                       {/* Dual comparison bar: Status Quo vs Your Scenario */}
@@ -629,7 +646,7 @@ export function PredictiveLabView({
                               style={{ width: `${Math.min(100, (tile.base2030 / tile.maxScale) * 100)}%` }}
                             />
                           </div>
-                          <span className="font-mono tabular-nums w-9 text-right">{tile.base2030}%</span>
+                          <span className="font-mono tabular-nums w-11 text-right">{formatPct(tile.base2030, lang, 1)}</span>
                         </div>
                         <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#173044]">
                           <span className="w-14 shrink-0">{t(lang, 'Scenario', 'Scénario')}</span>
@@ -642,7 +659,7 @@ export function PredictiveLabView({
                               }}
                             />
                           </div>
-                          <span className="font-mono tabular-nums w-9 text-right">{tile.scen2030}%</span>
+                          <span className="font-mono tabular-nums w-11 text-right">{formatPct(tile.scen2030, lang, 1)}</span>
                         </div>
                       </div>
                     </button>

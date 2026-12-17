@@ -1,0 +1,5732 @@
+{
+  "partitionId": "historic-pses-bundle",
+  "version": "2026.12.16",
+  "generatedAt": "2026-12-16",
+  "yearsCovered": [
+    2011,
+    2017,
+    2019,
+    2020,
+    2022,
+    2024
+  ],
+  "orgCount": 70,
+  "federalLongSpan": [
+    {
+      "id": "discrimination",
+      "code": "Q65",
+      "category": "safety",
+      "direction": "lower_better",
+      "labelEn": "Experienced discrimination at work",
+      "labelFr": "A subi de la discrimination au travail",
+      "shortEn": "Discrimination",
+      "shortFr": "Discrimination",
+      "noteEn": "Past 12 months (2019–2024). Earlier 2011 and 2017 surveys used a 2-year recall window.",
+      "noteFr": "12 derniers mois (2019–2024). Les sondages de 2011 et 2017 utilisaient une période de 2 ans.",
+      "values": {
+        "2019": 7.7,
+        "2020": 6.9,
+        "2022": 8.0,
+        "2024": 9.0
+      },
+      "earlierBaseline": {
+        "year": 2011,
+        "value": 14.0,
+        "windowEn": "2-year recall window in 2011",
+        "windowFr": "Période de 2 ans en 2011"
+      }
+    },
+    {
+      "id": "harassment",
+      "code": "Q58",
+      "category": "safety",
+      "direction": "lower_better",
+      "labelEn": "Experienced harassment at work",
+      "labelFr": "A subi du harcèlement au travail",
+      "shortEn": "Harassment",
+      "shortFr": "Harcèlement",
+      "noteEn": "Past 12 months (2019–2024). Earlier 2011 and 2017 surveys used a 2-year recall window.",
+      "noteFr": "12 derniers mois (2019–2024). Les sondages de 2011 et 2017 utilisaient une période de 2 ans.",
+      "values": {
+        "2019": 13.5,
+        "2020": 10.7,
+        "2022": 11.0,
+        "2024": 12.0
+      },
+      "earlierBaseline": {
+        "year": 2011,
+        "value": 29.0,
+        "windowEn": "2-year recall window in 2011",
+        "windowFr": "Période de 2 ans en 2011"
+      }
+    },
+    {
+      "id": "safeComplain",
+      "code": "Q42",
+      "category": "trust",
+      "direction": "higher_better",
+      "labelEn": "Feel safe filing a formal complaint without fear of reprisal",
+      "labelFr": "À l’aise de déposer une plainte officielle sans crainte de représailles",
+      "shortEn": "Safe to complain",
+      "shortFr": "Sécurité des plaintes",
+      "noteEn": "Identical core question asked from 2011 through 2024.",
+      "noteFr": "Question fondamentale comparable de 2011 à 2024.",
+      "values": {
+        "2011": 44.0,
+        "2019": 50.3,
+        "2020": 55.5,
+        "2022": 56.0,
+        "2024": 51.0
+      }
+    },
+    {
+      "id": "speakRacismSafe",
+      "code": "Q24",
+      "category": "trust",
+      "direction": "higher_better",
+      "labelEn": "Feel safe speaking about racism in work unit",
+      "labelFr": "À l’aise de parler de racisme dans son unité",
+      "shortEn": "Safe speaking on racism",
+      "shortFr": "Parler de racisme",
+      "noteEn": "Added in 2020 and tracked through 2024.",
+      "noteFr": "Ajoutée en 2020 et suivie jusqu’en 2024.",
+      "values": {
+        "2022": 77.0,
+        "2024": 72.0
+      }
+    },
+    {
+      "id": "callToActionImpact",
+      "code": "Q52",
+      "category": "trust",
+      "direction": "higher_better",
+      "labelEn": "Call to Action on Anti-Racism had a positive impact",
+      "labelFr": "L’Appel à l’action a eu un impact positif",
+      "shortEn": "Call to Action impact",
+      "shortFr": "Impact Appel à l’action",
+      "noteEn": "Introduced in 2022–23 and repeated in 2024.",
+      "noteFr": "Introduite en 2022–2023 et répétée en 2024.",
+      "values": {
+        "2022": 49.0,
+        "2024": 43.0
+      }
+    },
+    {
+      "id": "fairPromotion",
+      "code": "Q45",
+      "category": "career",
+      "direction": "higher_better",
+      "labelEn": "Believe I have fair opportunities for promotion",
+      "labelFr": "Crois avoir des possibilités équitables de promotion",
+      "shortEn": "Promotion opportunities",
+      "shortFr": "Possibilités de promotion",
+      "noteEn": "Comparable from 2011 through 2024; rose during 2020–2022 hiring growth then fell 9 points in 2024.",
+      "noteFr": "Comparable de 2011 à 2024; en hausse lors de la croissance 2020–2022, puis en baisse de 9 points en 2024.",
+      "values": {
+        "2011": 44.0,
+        "2019": 52.0,
+        "2020": 55.0,
+        "2022": 60.0,
+        "2024": 51.0
+      }
+    },
+    {
+      "id": "respectDifferences",
+      "code": "Q47",
+      "category": "culture",
+      "direction": "higher_better",
+      "labelEn": "Organization respects individual differences",
+      "labelFr": "L’organisation respecte les différences individuelles",
+      "shortEn": "Respects differences",
+      "shortFr": "Respect des différences",
+      "noteEn": "Comparable from 2011 through 2024; dropped to 69% in 2024, below its 2011 baseline (72%).",
+      "noteFr": "Comparable de 2011 à 2024; tombé à 69 % en 2024, sous le niveau de 2011 (72 %).",
+      "values": {
+        "2011": 72.0,
+        "2019": 75.0,
+        "2020": 77.0,
+        "2022": 75.0,
+        "2024": 69.0
+      }
+    },
+    {
+      "id": "treatedWithRespect",
+      "code": "Q53",
+      "category": "culture",
+      "direction": "higher_better",
+      "labelEn": "Overall, organization treats me with respect",
+      "labelFr": "Dans l’ensemble, l’organisation me traite avec respect",
+      "shortEn": "Treated with respect",
+      "shortFr": "Traité avec respect",
+      "noteEn": "Comparable from 2011 through 2024.",
+      "noteFr": "Comparable de 2011 à 2024.",
+      "values": {
+        "2011": 76.0,
+        "2019": 82.0,
+        "2020": 85.0,
+        "2022": 84.0,
+        "2024": 78.0
+      }
+    },
+    {
+      "id": "feelingValued",
+      "code": "Q12",
+      "category": "culture",
+      "direction": "higher_better",
+      "labelEn": "Overall, feel valued at work",
+      "labelFr": "Dans l’ensemble, se sent valorisé au travail",
+      "shortEn": "Feel valued",
+      "shortFr": "Se sent valorisé",
+      "noteEn": "Tracked across 2019, 2020, 2022, and 2024.",
+      "noteFr": "Suivi en 2019, 2020, 2022 et 2024.",
+      "values": {
+        "2019": 68.3,
+        "2020": 71.5,
+        "2022": 72.0,
+        "2024": 67.0
+      }
+    },
+    {
+      "id": "psychHealthy",
+      "code": "Q81",
+      "category": "wellbeing",
+      "direction": "higher_better",
+      "labelEn": "Describe workplace as psychologically healthy",
+      "labelFr": "Décrit son milieu de travail comme psychologiquement sain",
+      "shortEn": "Psychologically healthy",
+      "shortFr": "Santé psychologique",
+      "noteEn": "Peaked at 68% in 2020 and 2022, then dropped 9 points to 59% in 2024.",
+      "noteFr": "Sommet de 68 % en 2020 et 2022, puis recul de 9 points à 59 % en 2024.",
+      "values": {
+        "2019": 61.0,
+        "2020": 68.0,
+        "2022": 68.0,
+        "2024": 59.0
+      }
+    },
+    {
+      "id": "accommodationsSatisfied",
+      "code": "Q87",
+      "category": "wellbeing",
+      "direction": "higher_better",
+      "labelEn": "Satisfied with implemented workplace accommodations",
+      "labelFr": "Satisfait des mesures d’adaptation mises en place",
+      "shortEn": "Accommodations satisfied",
+      "shortFr": "Satisfaction adaptations",
+      "noteEn": "Among employees whose workplace accommodation requests were implemented.",
+      "noteFr": "Parmi les employés dont la demande d’adaptation a été mise en place.",
+      "values": {
+        "2019": 80.0,
+        "2020": 82.0,
+        "2022": 80.0,
+        "2024": 77.0
+      }
+    },
+    {
+      "id": "harassmentResolution",
+      "code": "Q63",
+      "category": "safety",
+      "direction": "higher_better",
+      "labelEn": "Satisfied with how harassment matters are resolved",
+      "labelFr": "Satisfait de la résolution des cas de harcèlement",
+      "shortEn": "Harassment resolution",
+      "shortFr": "Résolution harcèlement",
+      "noteEn": "Tracked across 2019, 2020, 2022, and 2024.",
+      "noteFr": "Suivi en 2019, 2020, 2022 et 2024.",
+      "values": {
+        "2019": 51.0,
+        "2020": 56.0,
+        "2022": 54.0,
+        "2024": 50.0
+      }
+    },
+    {
+      "id": "discriminationResolution",
+      "code": "Q70",
+      "category": "safety",
+      "direction": "higher_better",
+      "labelEn": "Satisfied with how discrimination matters are resolved",
+      "labelFr": "Satisfait de la résolution des cas de discrimination",
+      "shortEn": "Discrimination resolution",
+      "shortFr": "Résolution discrimination",
+      "noteEn": "Rose to 60% in 2020, then slipped 8 points to 52% by 2024.",
+      "noteFr": "Monté à 60 % en 2020, puis reculé de 8 points à 52 % en 2024.",
+      "values": {
+        "2019": 55.0,
+        "2020": 60.0,
+        "2022": 58.0,
+        "2024": 52.0
+      }
+    },
+    {
+      "id": "mentalHealthAwareness",
+      "code": "Q76",
+      "category": "wellbeing",
+      "direction": "higher_better",
+      "labelEn": "Organization does a good job raising mental health awareness",
+      "labelFr": "L’organisation sensibilise bien à la santé mentale",
+      "shortEn": "Mental health awareness",
+      "shortFr": "Sensibilisation santé mentale",
+      "noteEn": "Peaked at 81% during 2020 pandemic focus, then declined 16 points to 65% in 2024.",
+      "noteFr": "Sommet de 81 % en 2020, puis baisse de 16 points à 65 % en 2024.",
+      "values": {
+        "2019": 73.0,
+        "2020": 81.0,
+        "2022": 72.0,
+        "2024": 65.0
+      }
+    },
+    {
+      "id": "respectfulUnit",
+      "code": "Q22",
+      "category": "culture",
+      "direction": "higher_better",
+      "labelEn": "Individuals in work unit behave respectfully",
+      "labelFr": "Les collègues de l’unité se comportent avec respect",
+      "shortEn": "Respectful unit",
+      "shortFr": "Unité respectueuse",
+      "noteEn": "Remains higher inside immediate teams (84%) than organization-wide respect (78%).",
+      "noteFr": "Demeure plus élevé dans l’équipe immédiate (84 %) qu’à l’échelle du ministère (78 %).",
+      "values": {
+        "2019": 82.0,
+        "2020": 85.0,
+        "2022": 87.0,
+        "2024": 84.0
+      }
+    },
+    {
+      "id": "comfortableAccommodations",
+      "code": "Q88",
+      "category": "wellbeing",
+      "direction": "higher_better",
+      "labelEn": "Comfortable requesting workplace accommodations",
+      "labelFr": "À l’aise de demander une mesure d’adaptation",
+      "shortEn": "Request accommodations",
+      "shortFr": "Demander une adaptation",
+      "noteEn": "Declined from 83% in 2022 to 79% in 2024.",
+      "noteFr": "A reculé de 83 % en 2022 à 79 % en 2024.",
+      "values": {
+        "2020": 82.0,
+        "2022": 83.0,
+        "2024": 79.0
+      }
+    }
+  ],
+  "equityGroupHistory": [
+    {
+      "id": "discrimination",
+      "direction": "lower_better",
+      "labelEn": "Experienced discrimination at work",
+      "labelFr": "A subi de la discrimination au travail",
+      "noteEn": "2017 used a 2-year recall window; 2019–2024 measure the past 12 months. Notice the 2020–2022 remote-work dip followed by a 2024 rebound across every equity group.",
+      "noteFr": "2017 couvrait 2 ans; 2019–2024 couvrent les 12 derniers mois. On observe un creux pendant le télétravail (2020–2022) suivi d’un rebond en 2024 dans tous les groupes.",
+      "series": [
+        {
+          "groupId": "all",
+          "labelEn": "All Public Servants",
+          "labelFr": "Tous les fonctionnaires",
+          "values": {
+            "2017": null,
+            "2019": 7.7,
+            "2020": 6.9,
+            "2022": 8.0,
+            "2024": 9.0
+          }
+        },
+        {
+          "groupId": "pwd",
+          "labelEn": "Persons with Disabilities",
+          "labelFr": "Personnes en situation de handicap",
+          "values": {
+            "2017": 25.0,
+            "2019": 23.0,
+            "2020": 19.0,
+            "2022": null,
+            "2024": 21.0
+          }
+        },
+        {
+          "groupId": "black",
+          "labelEn": "Black Employees",
+          "labelFr": "Employés noirs",
+          "values": {
+            "2017": null,
+            "2019": 15.0,
+            "2020": 17.0,
+            "2022": 11.0,
+            "2024": 15.0
+          }
+        },
+        {
+          "groupId": "ind",
+          "labelEn": "Indigenous Peoples",
+          "labelFr": "Autochtones",
+          "values": {
+            "2017": 15.0,
+            "2019": 14.0,
+            "2020": 12.0,
+            "2022": null,
+            "2024": 16.0
+          }
+        },
+        {
+          "groupId": "rac",
+          "labelEn": "Racialized Employees",
+          "labelFr": "Employés racisés",
+          "values": {
+            "2017": 13.0,
+            "2019": 12.0,
+            "2020": 11.0,
+            "2022": 9.0,
+            "2024": 11.0
+          }
+        },
+        {
+          "groupId": "woman",
+          "labelEn": "Women",
+          "labelFr": "Femmes",
+          "values": {
+            "2017": 8.0,
+            "2019": 8.0,
+            "2020": 7.0,
+            "2022": 7.0,
+            "2024": 9.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "harassment",
+      "direction": "lower_better",
+      "labelEn": "Experienced harassment at work",
+      "labelFr": "A subi du harcèlement au travail",
+      "noteEn": "2017 used a 2-year recall window; 2019–2024 measure the past 12 months. Persons with disabilities and Indigenous employees report roughly double the federal average in every cycle.",
+      "noteFr": "2017 couvrait 2 ans; 2019–2024 couvrent les 12 derniers mois. Les personnes en situation de handicap et les Autochtones signalent environ le double de la moyenne à chaque cycle.",
+      "series": [
+        {
+          "groupId": "all",
+          "labelEn": "All Public Servants",
+          "labelFr": "Tous les fonctionnaires",
+          "values": {
+            "2017": null,
+            "2019": 13.5,
+            "2020": 10.7,
+            "2022": 11.0,
+            "2024": 12.0
+          }
+        },
+        {
+          "groupId": "pwd",
+          "labelEn": "Persons with Disabilities",
+          "labelFr": "Personnes en situation de handicap",
+          "values": {
+            "2017": 37.0,
+            "2019": 29.0,
+            "2020": 23.0,
+            "2022": null,
+            "2024": 22.0
+          }
+        },
+        {
+          "groupId": "black",
+          "labelEn": "Black Employees",
+          "labelFr": "Employés noirs",
+          "values": {
+            "2017": null,
+            "2019": 15.0,
+            "2020": 14.0,
+            "2022": 11.0,
+            "2024": 12.0
+          }
+        },
+        {
+          "groupId": "ind",
+          "labelEn": "Indigenous Peoples",
+          "labelFr": "Autochtones",
+          "values": {
+            "2017": 28.0,
+            "2019": 22.0,
+            "2020": 18.0,
+            "2022": null,
+            "2024": 20.0
+          }
+        },
+        {
+          "groupId": "rac",
+          "labelEn": "Racialized Employees",
+          "labelFr": "Employés racisés",
+          "values": {
+            "2017": 18.0,
+            "2019": 14.0,
+            "2020": 12.0,
+            "2022": 9.0,
+            "2024": 11.0
+          }
+        },
+        {
+          "groupId": "woman",
+          "labelEn": "Women",
+          "labelFr": "Femmes",
+          "values": {
+            "2017": 19.0,
+            "2019": 14.0,
+            "2020": 11.0,
+            "2022": 10.0,
+            "2024": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "respectDifferences",
+      "direction": "higher_better",
+      "labelEn": "Organization respects individual differences",
+      "labelFr": "L’organisation respecte les différences individuelles",
+      "noteEn": "Declined across every single group between 2022 and 2024, reaching multi-year lows.",
+      "noteFr": "En baisse dans tous les groupes entre 2022 et 2024, atteignant un creux pluriannuel.",
+      "series": [
+        {
+          "groupId": "all",
+          "labelEn": "All Public Servants",
+          "labelFr": "Tous les fonctionnaires",
+          "values": {
+            "2017": null,
+            "2019": 75.0,
+            "2020": 77.0,
+            "2022": 75.0,
+            "2024": 69.0
+          }
+        },
+        {
+          "groupId": "pwd",
+          "labelEn": "Persons with Disabilities",
+          "labelFr": "Personnes en situation de handicap",
+          "values": {
+            "2017": 66.0,
+            "2019": 62.0,
+            "2020": null,
+            "2022": null,
+            "2024": 58.0
+          }
+        },
+        {
+          "groupId": "black",
+          "labelEn": "Black Employees",
+          "labelFr": "Employés noirs",
+          "values": {
+            "2017": null,
+            "2019": 73.0,
+            "2020": null,
+            "2022": 76.0,
+            "2024": 71.0
+          }
+        },
+        {
+          "groupId": "ind",
+          "labelEn": "Indigenous Peoples",
+          "labelFr": "Autochtones",
+          "values": {
+            "2017": 72.0,
+            "2019": 69.0,
+            "2020": null,
+            "2022": null,
+            "2024": 65.0
+          }
+        },
+        {
+          "groupId": "rac",
+          "labelEn": "Racialized Employees",
+          "labelFr": "Employés racisés",
+          "values": {
+            "2017": 77.0,
+            "2019": 75.0,
+            "2020": null,
+            "2022": 77.0,
+            "2024": 71.0
+          }
+        },
+        {
+          "groupId": "woman",
+          "labelEn": "Women",
+          "labelFr": "Femmes",
+          "values": {
+            "2017": 80.0,
+            "2019": 77.0,
+            "2020": null,
+            "2022": 78.0,
+            "2024": 71.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fairPromotion",
+      "direction": "higher_better",
+      "labelEn": "Believe I have fair opportunities for promotion",
+      "labelFr": "Crois avoir des possibilités équitables de promotion",
+      "noteEn": "Climbed during the 2020–2022 hiring surge, then dropped sharply across every group in 2024 as hiring slowed.",
+      "noteFr": "En hausse durant la vague d’embauche 2020–2022, puis en nette baisse dans tous les groupes en 2024 avec le ralentissement des embauches.",
+      "series": [
+        {
+          "groupId": "all",
+          "labelEn": "All Public Servants",
+          "labelFr": "Tous les fonctionnaires",
+          "values": {
+            "2017": null,
+            "2019": 52.0,
+            "2020": 55.0,
+            "2022": 60.0,
+            "2024": 51.0
+          }
+        },
+        {
+          "groupId": "pwd",
+          "labelEn": "Persons with Disabilities",
+          "labelFr": "Personnes en situation de handicap",
+          "values": {
+            "2017": null,
+            "2019": 37.0,
+            "2020": 42.0,
+            "2022": null,
+            "2024": 42.0
+          }
+        },
+        {
+          "groupId": "black",
+          "labelEn": "Black Employees",
+          "labelFr": "Employés noirs",
+          "values": {
+            "2017": null,
+            "2019": 52.0,
+            "2020": 52.0,
+            "2022": 63.0,
+            "2024": 53.0
+          }
+        },
+        {
+          "groupId": "ind",
+          "labelEn": "Indigenous Peoples",
+          "labelFr": "Autochtones",
+          "values": {
+            "2017": null,
+            "2019": 50.0,
+            "2020": 52.0,
+            "2022": null,
+            "2024": 48.0
+          }
+        },
+        {
+          "groupId": "rac",
+          "labelEn": "Racialized Employees",
+          "labelFr": "Employés racisés",
+          "values": {
+            "2017": null,
+            "2019": 52.0,
+            "2020": 55.0,
+            "2022": 63.0,
+            "2024": 52.0
+          }
+        },
+        {
+          "groupId": "woman",
+          "labelEn": "Women",
+          "labelFr": "Femmes",
+          "values": {
+            "2017": null,
+            "2019": 53.0,
+            "2020": 57.0,
+            "2022": 63.0,
+            "2024": 53.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "speakRacismSafe",
+      "direction": "higher_better",
+      "labelEn": "Feel safe speaking about racism without fear of reprisal",
+      "labelFr": "À l’aise de parler de racisme sans crainte de représailles",
+      "noteEn": "Black employees consistently report feeling 18 to 21 percentage points less safe speaking about racism than the public service average.",
+      "noteFr": "Les employés noirs se sentent constamment de 18 à 21 points moins en sécurité pour parler de racisme que la moyenne fédérale.",
+      "series": [
+        {
+          "groupId": "all",
+          "labelEn": "All Public Servants",
+          "labelFr": "Tous les fonctionnaires",
+          "values": {
+            "2017": null,
+            "2019": null,
+            "2020": null,
+            "2022": 77.0,
+            "2024": 72.0
+          }
+        },
+        {
+          "groupId": "pwd",
+          "labelEn": "Persons with Disabilities",
+          "labelFr": "Personnes en situation de handicap",
+          "values": {
+            "2017": null,
+            "2019": null,
+            "2020": 70.0,
+            "2022": null,
+            "2024": 68.0
+          }
+        },
+        {
+          "groupId": "black",
+          "labelEn": "Black Employees",
+          "labelFr": "Employés noirs",
+          "values": {
+            "2017": null,
+            "2019": null,
+            "2020": 53.0,
+            "2022": 56.0,
+            "2024": 51.0
+          }
+        },
+        {
+          "groupId": "ind",
+          "labelEn": "Indigenous Peoples",
+          "labelFr": "Autochtones",
+          "values": {
+            "2017": null,
+            "2019": null,
+            "2020": 73.0,
+            "2022": null,
+            "2024": 69.0
+          }
+        },
+        {
+          "groupId": "rac",
+          "labelEn": "Racialized Employees",
+          "labelFr": "Employés racisés",
+          "values": {
+            "2017": null,
+            "2019": null,
+            "2020": 67.0,
+            "2022": 68.0,
+            "2024": 62.0
+          }
+        },
+        {
+          "groupId": "woman",
+          "labelEn": "Women",
+          "labelFr": "Femmes",
+          "values": {
+            "2017": null,
+            "2019": null,
+            "2020": 79.0,
+            "2022": 79.0,
+            "2024": 73.0
+          }
+        }
+      ]
+    }
+  ],
+  "orgTrends2019to2024": [
+    {
+      "deptId": "administrative-tribunals-support-service-of-canada",
+      "orgEn": "Administrative Tribunals Support Service of Canada",
+      "orgFr": "Service canadien d'appui aux tribunaux administratifs",
+      "employees": 571,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2020": 4.0,
+          "2022": 5.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 8.0,
+          "2020": 8.0,
+          "2022": 6.0,
+          "2024": 9.0
+        },
+        "safeComplain": {
+          "2019": 55.0,
+          "2020": 69.0,
+          "2022": 69.0,
+          "2024": 52.0
+        },
+        "fairPromotion": {
+          "2019": 56.0,
+          "2020": 65.0,
+          "2022": 65.0,
+          "2024": 45.0
+        },
+        "respectDifferences": {
+          "2019": 86.0,
+          "2020": 87.0,
+          "2022": 88.0,
+          "2024": 79.0
+        },
+        "treatedWithRespect": {
+          "2019": 90.0,
+          "2020": 94.0,
+          "2022": 94.0,
+          "2024": 88.0
+        },
+        "feelingValued": {
+          "2019": 77.0,
+          "2020": 85.0,
+          "2022": 86.0,
+          "2024": 76.0
+        },
+        "psychHealthy": {
+          "2019": 74.0,
+          "2020": 82.0,
+          "2022": 83.0,
+          "2024": 73.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 74.0,
+          "2020": 83.0,
+          "2022": 97.0,
+          "2024": 92.0
+        },
+        "speakRacismSafe": {
+          "2022": 82.0,
+          "2024": 79.0
+        },
+        "callToActionImpact": {
+          "2022": 54.0,
+          "2024": 41.0
+        }
+      }
+    },
+    {
+      "deptId": "agriculture-and-agri-food-canada",
+      "orgEn": "Agriculture and Agri-Food Canada",
+      "orgFr": "Agriculture et Agroalimentaire Canada",
+      "employees": 5041,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 6.0,
+          "2022": 6.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 13.0,
+          "2020": 11.0,
+          "2022": 11.0,
+          "2024": 14.0
+        },
+        "safeComplain": {
+          "2019": 55.0,
+          "2020": 54.0,
+          "2022": 56.0,
+          "2024": 53.0
+        },
+        "fairPromotion": {
+          "2019": 48.0,
+          "2020": 49.0,
+          "2022": 53.0,
+          "2024": 44.0
+        },
+        "respectDifferences": {
+          "2019": 80.0,
+          "2020": 79.0,
+          "2022": 77.0,
+          "2024": 70.0
+        },
+        "treatedWithRespect": {
+          "2019": 85.0,
+          "2020": 86.0,
+          "2022": 85.0,
+          "2024": 80.0
+        },
+        "feelingValued": {
+          "2019": 72.0,
+          "2020": 73.0,
+          "2022": 73.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 66.0,
+          "2020": 70.0,
+          "2022": 69.0,
+          "2024": 63.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 83.0,
+          "2020": 85.0,
+          "2022": 83.0,
+          "2024": 77.0
+        },
+        "speakRacismSafe": {
+          "2022": 81.0,
+          "2024": 76.0
+        },
+        "callToActionImpact": {
+          "2022": 48.0,
+          "2024": 42.0
+        }
+      }
+    },
+    {
+      "deptId": "atlantic-canada-opportunities-agency",
+      "orgEn": "Atlantic Canada Opportunities Agency",
+      "orgFr": "Agence de promotion économique du Canada atlantique",
+      "employees": 564,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2020": 5.0,
+          "2022": 5.0,
+          "2024": 6.0
+        },
+        "harassment": {
+          "2019": 9.0,
+          "2020": 4.0,
+          "2022": 6.0,
+          "2024": 6.0
+        },
+        "safeComplain": {
+          "2019": 53.0,
+          "2020": 59.0,
+          "2022": 61.0,
+          "2024": 56.0
+        },
+        "fairPromotion": {
+          "2019": 57.0,
+          "2020": 60.0,
+          "2022": 60.0,
+          "2024": 50.0
+        },
+        "respectDifferences": {
+          "2019": 84.0,
+          "2020": 86.0,
+          "2022": 84.0,
+          "2024": 84.0
+        },
+        "treatedWithRespect": {
+          "2019": 89.0,
+          "2020": 91.0,
+          "2022": 90.0,
+          "2024": 91.0
+        },
+        "feelingValued": {
+          "2019": 80.0,
+          "2020": 83.0,
+          "2022": 84.0,
+          "2024": 80.0
+        },
+        "psychHealthy": {
+          "2019": 79.0,
+          "2020": 83.0,
+          "2022": 83.0,
+          "2024": 76.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 79.0,
+          "2020": 80.0,
+          "2022": 90.0,
+          "2024": 80.0
+        },
+        "speakRacismSafe": {
+          "2022": 87.0,
+          "2024": 84.0
+        },
+        "callToActionImpact": {
+          "2022": 69.0,
+          "2024": 53.0
+        }
+      }
+    },
+    {
+      "deptId": "canada-border-services-agency",
+      "orgEn": "Canada Border Services Agency",
+      "orgFr": "Agence des services frontaliers du Canada",
+      "employees": 16235,
+      "metrics": {
+        "discrimination": {
+          "2019": 12.0,
+          "2020": 11.0,
+          "2022": 15.0,
+          "2024": 16.0
+        },
+        "harassment": {
+          "2019": 19.0,
+          "2020": 16.0,
+          "2022": 20.0,
+          "2024": 20.0
+        },
+        "safeComplain": {
+          "2019": 41.0,
+          "2020": 44.0,
+          "2022": 42.0,
+          "2024": 39.0
+        },
+        "fairPromotion": {
+          "2019": 39.0,
+          "2020": 44.0,
+          "2022": 47.0,
+          "2024": 43.0
+        },
+        "respectDifferences": {
+          "2019": 61.0,
+          "2020": 63.0,
+          "2022": 56.0,
+          "2024": 51.0
+        },
+        "treatedWithRespect": {
+          "2019": 67.0,
+          "2020": 72.0,
+          "2022": 66.0,
+          "2024": 62.0
+        },
+        "feelingValued": {
+          "2019": 54.0,
+          "2020": 59.0,
+          "2022": 55.0,
+          "2024": 52.0
+        },
+        "psychHealthy": {
+          "2019": 46.0,
+          "2020": 55.0,
+          "2022": 49.0,
+          "2024": 43.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 75.0,
+          "2020": 77.0,
+          "2022": 68.0,
+          "2024": 70.0
+        },
+        "speakRacismSafe": {
+          "2022": 70.0,
+          "2024": 67.0
+        },
+        "callToActionImpact": {
+          "2022": 35.0,
+          "2024": 27.0
+        }
+      }
+    },
+    {
+      "deptId": "canada-economic-development-for-quebec-regions",
+      "orgEn": "Canada Economic Development for Quebec Regions",
+      "orgFr": "Développement économique Canada pour les régions du Québec",
+      "employees": 362,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2020": 6.0,
+          "2022": 6.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 10.0,
+          "2020": 8.0,
+          "2022": 8.0,
+          "2024": 11.0
+        },
+        "safeComplain": {
+          "2019": 37.0,
+          "2020": 45.0,
+          "2022": 46.0,
+          "2024": 46.0
+        },
+        "fairPromotion": {
+          "2019": 50.0,
+          "2020": 48.0,
+          "2022": 56.0,
+          "2024": 50.0
+        },
+        "respectDifferences": {
+          "2019": 73.0,
+          "2020": 77.0,
+          "2022": 82.0,
+          "2024": 78.0
+        },
+        "treatedWithRespect": {
+          "2019": 88.0,
+          "2020": 88.0,
+          "2022": 91.0,
+          "2024": 89.0
+        },
+        "feelingValued": {
+          "2019": 68.0,
+          "2020": 68.0,
+          "2022": 73.0,
+          "2024": 75.0
+        },
+        "psychHealthy": {
+          "2019": 57.0,
+          "2020": 67.0,
+          "2022": 73.0,
+          "2024": 69.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 81.0,
+          "2020": 90.0,
+          "2022": 86.0,
+          "2024": 96.0
+        },
+        "speakRacismSafe": {
+          "2022": 80.0,
+          "2024": 76.0
+        },
+        "callToActionImpact": {
+          "2022": 41.0,
+          "2024": 50.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Canada Energy Regulator",
+      "orgFr": "Canada Energy Regulator",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 9.0,
+          "2020": 13.0,
+          "2022": 13.0,
+          "2024": 15.0
+        },
+        "harassment": {
+          "2019": 20.0,
+          "2020": 15.0,
+          "2022": 17.0,
+          "2024": 14.0
+        },
+        "safeComplain": {
+          "2019": 36.0,
+          "2020": 47.0,
+          "2022": 44.0,
+          "2024": 49.0
+        },
+        "fairPromotion": {
+          "2019": 39.0,
+          "2020": 44.0,
+          "2022": 41.0,
+          "2024": 42.0
+        },
+        "respectDifferences": {
+          "2019": 68.0,
+          "2020": 72.0,
+          "2022": 66.0,
+          "2024": 69.0
+        },
+        "treatedWithRespect": {
+          "2019": 77.0,
+          "2020": 81.0,
+          "2022": 78.0,
+          "2024": 82.0
+        },
+        "feelingValued": {
+          "2019": 64.0,
+          "2020": 70.0,
+          "2022": 69.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 53.0,
+          "2020": 68.0,
+          "2022": 61.0,
+          "2024": 65.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 74.0,
+          "2020": 87.0,
+          "2022": 90.0,
+          "2024": 84.0
+        },
+        "speakRacismSafe": {
+          "2022": 68.0,
+          "2024": 69.0
+        },
+        "callToActionImpact": {
+          "2022": 40.0,
+          "2024": 54.0
+        }
+      }
+    },
+    {
+      "deptId": "canada-revenue-agency",
+      "orgEn": "Canada Revenue Agency",
+      "orgFr": "Canada Revenue Agency",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 6.0,
+          "2022": 6.0,
+          "2024": 7.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 8.0,
+          "2022": 7.0,
+          "2024": 8.0
+        },
+        "safeComplain": {
+          "2019": 56.0,
+          "2020": 62.0,
+          "2022": 66.0,
+          "2024": 54.0
+        },
+        "fairPromotion": {
+          "2019": 59.0,
+          "2020": 63.0,
+          "2022": 72.0,
+          "2024": 54.0
+        },
+        "respectDifferences": {
+          "2019": 80.0,
+          "2020": 82.0,
+          "2022": 82.0,
+          "2024": 72.0
+        },
+        "treatedWithRespect": {
+          "2019": 85.0,
+          "2020": 89.0,
+          "2022": 89.0,
+          "2024": 79.0
+        },
+        "feelingValued": {
+          "2019": 69.0,
+          "2020": 75.0,
+          "2022": 79.0,
+          "2024": 67.0
+        },
+        "psychHealthy": {
+          "2019": 66.0,
+          "2020": 75.0,
+          "2022": 78.0,
+          "2024": 61.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 79.0,
+          "2020": 84.0,
+          "2022": 85.0,
+          "2024": 75.0
+        },
+        "speakRacismSafe": {
+          "2022": 76.0,
+          "2024": 69.0
+        },
+        "callToActionImpact": {
+          "2022": 57.0,
+          "2024": 47.0
+        }
+      }
+    },
+    {
+      "deptId": "canada-school-of-public-service",
+      "orgEn": "Canada School of Public Service",
+      "orgFr": "École de la fonction publique du Canada",
+      "employees": 571,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 6.0,
+          "2022": 5.0,
+          "2024": 11.0
+        },
+        "harassment": {
+          "2019": 13.0,
+          "2020": 11.0,
+          "2022": 9.0,
+          "2024": 11.0
+        },
+        "safeComplain": {
+          "2019": 44.0,
+          "2020": 56.0,
+          "2022": 63.0,
+          "2024": 50.0
+        },
+        "fairPromotion": {
+          "2019": 41.0,
+          "2020": 53.0,
+          "2022": 62.0,
+          "2024": 48.0
+        },
+        "respectDifferences": {
+          "2019": 73.0,
+          "2020": 79.0,
+          "2022": 86.0,
+          "2024": 75.0
+        },
+        "treatedWithRespect": {
+          "2019": 80.0,
+          "2020": 83.0,
+          "2022": 91.0,
+          "2024": 81.0
+        },
+        "feelingValued": {
+          "2019": 67.0,
+          "2020": 74.0,
+          "2022": 81.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 56.0,
+          "2020": 71.0,
+          "2022": 81.0,
+          "2024": 65.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 82.0,
+          "2020": 80.0,
+          "2022": 90.0,
+          "2024": 66.0
+        },
+        "speakRacismSafe": {
+          "2022": 83.0,
+          "2024": 75.0
+        },
+        "callToActionImpact": {
+          "2022": 65.0,
+          "2024": 58.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Canada Water Agency",
+      "orgFr": "Canada Water Agency",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2024": 7.0
+        },
+        "harassment": {
+          "2024": 9.0
+        },
+        "safeComplain": {
+          "2024": 64.0
+        },
+        "fairPromotion": {
+          "2024": 59.0
+        },
+        "respectDifferences": {
+          "2024": 86.0
+        },
+        "treatedWithRespect": {
+          "2024": 83.0
+        },
+        "feelingValued": {
+          "2024": 83.0
+        },
+        "psychHealthy": {
+          "2024": 73.0
+        },
+        "accommodationsSatisfied": {
+          "2024": 80.0
+        },
+        "speakRacismSafe": {
+          "2024": 75.0
+        },
+        "callToActionImpact": {
+          "2024": 44.0
+        }
+      }
+    },
+    {
+      "deptId": "canadian-food-inspection-agency",
+      "orgEn": "Canadian Food Inspection Agency",
+      "orgFr": "Canadian Food Inspection Agency",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 7.0,
+          "2022": 7.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 12.0,
+          "2020": 9.0,
+          "2022": 11.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 50.0,
+          "2020": 56.0,
+          "2022": 55.0,
+          "2024": 50.0
+        },
+        "fairPromotion": {
+          "2019": 46.0,
+          "2020": 50.0,
+          "2022": 56.0,
+          "2024": 45.0
+        },
+        "respectDifferences": {
+          "2019": 77.0,
+          "2020": 78.0,
+          "2022": 74.0,
+          "2024": 68.0
+        },
+        "treatedWithRespect": {
+          "2019": 80.0,
+          "2020": 84.0,
+          "2022": 83.0,
+          "2024": 77.0
+        },
+        "feelingValued": {
+          "2019": 66.0,
+          "2020": 70.0,
+          "2022": 70.0,
+          "2024": 65.0
+        },
+        "psychHealthy": {
+          "2019": 60.0,
+          "2020": 69.0,
+          "2022": 68.0,
+          "2024": 60.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 81.0,
+          "2020": 82.0,
+          "2022": 82.0,
+          "2024": 76.0
+        },
+        "speakRacismSafe": {
+          "2022": 74.0,
+          "2024": 73.0
+        },
+        "callToActionImpact": {
+          "2022": 46.0,
+          "2024": 41.0
+        }
+      }
+    },
+    {
+      "deptId": "canadian-grain-commission",
+      "orgEn": "Canadian Grain Commission",
+      "orgFr": "Commission canadienne des grains",
+      "employees": 449,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2020": 3.0,
+          "2022": 7.0,
+          "2024": 5.0
+        },
+        "harassment": {
+          "2019": 15.0,
+          "2020": 11.0,
+          "2022": 13.0,
+          "2024": 10.0
+        },
+        "safeComplain": {
+          "2019": 57.0,
+          "2020": 62.0,
+          "2022": 60.0,
+          "2024": 62.0
+        },
+        "fairPromotion": {
+          "2019": 48.0,
+          "2020": 52.0,
+          "2022": 51.0,
+          "2024": 49.0
+        },
+        "respectDifferences": {
+          "2019": 77.0,
+          "2020": 78.0,
+          "2022": 79.0,
+          "2024": 76.0
+        },
+        "treatedWithRespect": {
+          "2019": 84.0,
+          "2020": 88.0,
+          "2022": 89.0,
+          "2024": 85.0
+        },
+        "feelingValued": {
+          "2019": 74.0,
+          "2020": 78.0,
+          "2022": 72.0,
+          "2024": 72.0
+        },
+        "psychHealthy": {
+          "2019": 63.0,
+          "2020": 72.0,
+          "2022": 66.0,
+          "2024": 69.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 91.0,
+          "2020": 85.0,
+          "2022": 82.0,
+          "2024": 87.0
+        },
+        "speakRacismSafe": {
+          "2022": 80.0,
+          "2024": 80.0
+        },
+        "callToActionImpact": {
+          "2022": 45.0,
+          "2024": 44.0
+        }
+      }
+    },
+    {
+      "deptId": "canadian-heritage",
+      "orgEn": "Canadian Heritage",
+      "orgFr": "Patrimoine canadien",
+      "employees": 1814,
+      "metrics": {
+        "discrimination": {
+          "2019": 6.0,
+          "2020": 6.0,
+          "2022": 8.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 9.0,
+          "2022": 9.0,
+          "2024": 10.0
+        },
+        "safeComplain": {
+          "2019": 53.0,
+          "2020": 59.0,
+          "2022": 49.0,
+          "2024": 47.0
+        },
+        "fairPromotion": {
+          "2019": 55.0,
+          "2020": 61.0,
+          "2022": 55.0,
+          "2024": 51.0
+        },
+        "respectDifferences": {
+          "2019": 85.0,
+          "2020": 86.0,
+          "2022": 76.0,
+          "2024": 73.0
+        },
+        "treatedWithRespect": {
+          "2019": 91.0,
+          "2020": 91.0,
+          "2022": 84.0,
+          "2024": 80.0
+        },
+        "feelingValued": {
+          "2019": 78.0,
+          "2020": 82.0,
+          "2022": 74.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 77.0,
+          "2020": 78.0,
+          "2022": 68.0,
+          "2024": 62.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 88.0,
+          "2020": 84.0,
+          "2022": 79.0,
+          "2024": 83.0
+        },
+        "speakRacismSafe": {
+          "2022": 82.0,
+          "2024": 75.0
+        },
+        "callToActionImpact": {
+          "2022": 57.0,
+          "2024": 53.0
+        }
+      }
+    },
+    {
+      "deptId": "canadian-human-rights-commission",
+      "orgEn": "Canadian Human Rights Commission",
+      "orgFr": "Commission canadienne des droits de la personne",
+      "employees": 264,
+      "metrics": {
+        "discrimination": {
+          "2019": 4.0,
+          "2020": 6.0,
+          "2022": 4.0,
+          "2024": 4.0
+        },
+        "harassment": {
+          "2019": 6.0,
+          "2020": 6.0,
+          "2022": 7.0,
+          "2024": 6.0
+        },
+        "safeComplain": {
+          "2019": 66.0,
+          "2020": 70.0,
+          "2022": 65.0,
+          "2024": 64.0
+        },
+        "fairPromotion": {
+          "2019": 52.0,
+          "2020": 58.0,
+          "2022": 62.0,
+          "2024": 51.0
+        },
+        "respectDifferences": {
+          "2019": 92.0,
+          "2020": 88.0,
+          "2022": 89.0,
+          "2024": 85.0
+        },
+        "treatedWithRespect": {
+          "2019": 95.0,
+          "2020": 91.0,
+          "2022": 95.0,
+          "2024": 94.0
+        },
+        "feelingValued": {
+          "2019": 84.0,
+          "2020": 79.0,
+          "2022": 83.0,
+          "2024": 81.0
+        },
+        "psychHealthy": {
+          "2019": 78.0,
+          "2020": 81.0,
+          "2022": 81.0,
+          "2024": 74.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 87.0,
+          "2020": 81.0,
+          "2022": 94.0,
+          "2024": 94.0
+        },
+        "speakRacismSafe": {
+          "2022": 89.0,
+          "2024": 84.0
+        },
+        "callToActionImpact": {
+          "2022": 76.0,
+          "2024": 75.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Canadian Institutes of Health Research",
+      "orgFr": "Canadian Institutes of Health Research",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 9.0,
+          "2020": 5.0,
+          "2022": 7.0,
+          "2024": 7.0
+        },
+        "harassment": {
+          "2019": 10.0,
+          "2020": 7.0,
+          "2022": 9.0,
+          "2024": 10.0
+        },
+        "safeComplain": {
+          "2019": 42.0,
+          "2020": 54.0,
+          "2022": 58.0,
+          "2024": 48.0
+        },
+        "fairPromotion": {
+          "2019": 52.0,
+          "2020": 60.0,
+          "2022": 66.0,
+          "2024": 39.0
+        },
+        "respectDifferences": {
+          "2019": 79.0,
+          "2020": 80.0,
+          "2022": 85.0,
+          "2024": 71.0
+        },
+        "treatedWithRespect": {
+          "2019": 84.0,
+          "2020": 91.0,
+          "2022": 92.0,
+          "2024": 82.0
+        },
+        "feelingValued": {
+          "2019": 70.0,
+          "2020": 82.0,
+          "2022": 82.0,
+          "2024": 74.0
+        },
+        "psychHealthy": {
+          "2019": 64.0,
+          "2020": 72.0,
+          "2022": 78.0,
+          "2024": 63.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 89.0,
+          "2020": 86.0,
+          "2022": 85.0,
+          "2024": 86.0
+        },
+        "speakRacismSafe": {
+          "2022": 81.0,
+          "2024": 75.0
+        },
+        "callToActionImpact": {
+          "2022": 50.0,
+          "2024": 39.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Canadian Nuclear Safety Commission",
+      "orgFr": "Canadian Nuclear Safety Commission",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 8.0,
+          "2022": 6.0,
+          "2024": 5.0
+        },
+        "harassment": {
+          "2019": 12.0,
+          "2020": 10.0,
+          "2022": 9.0,
+          "2024": 8.0
+        },
+        "safeComplain": {
+          "2019": 50.0,
+          "2020": 52.0,
+          "2022": 59.0,
+          "2024": 65.0
+        },
+        "fairPromotion": {
+          "2019": 43.0,
+          "2020": 44.0,
+          "2022": 54.0,
+          "2024": 58.0
+        },
+        "respectDifferences": {
+          "2019": 79.0,
+          "2020": 81.0,
+          "2022": 82.0,
+          "2024": 82.0
+        },
+        "treatedWithRespect": {
+          "2019": 86.0,
+          "2020": 89.0,
+          "2022": 89.0,
+          "2024": 90.0
+        },
+        "feelingValued": {
+          "2019": 72.0,
+          "2020": 77.0,
+          "2022": 76.0,
+          "2024": 82.0
+        },
+        "psychHealthy": {
+          "2019": 70.0,
+          "2020": 77.0,
+          "2022": 77.0,
+          "2024": 79.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 87.0,
+          "2020": 90.0,
+          "2022": 100.0,
+          "2024": 91.0
+        },
+        "speakRacismSafe": {
+          "2022": 81.0,
+          "2024": 79.0
+        },
+        "callToActionImpact": {
+          "2022": 59.0,
+          "2024": 52.0
+        }
+      }
+    },
+    {
+      "deptId": "canadian-radio-television-and-telecommunications-commission",
+      "orgEn": "Canadian Radio-television and Telecommunications Commission",
+      "orgFr": "Conseil de la radiodiffusion et des télécommunications canadiennes",
+      "employees": 689,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 6.0,
+          "2022": 7.0,
+          "2024": 10.0
+        },
+        "harassment": {
+          "2019": 12.0,
+          "2020": 11.0,
+          "2022": 8.0,
+          "2024": 10.0
+        },
+        "safeComplain": {
+          "2019": 46.0,
+          "2020": 56.0,
+          "2022": 59.0,
+          "2024": 45.0
+        },
+        "fairPromotion": {
+          "2019": 58.0,
+          "2020": 58.0,
+          "2022": 59.0,
+          "2024": 50.0
+        },
+        "respectDifferences": {
+          "2019": 81.0,
+          "2020": 81.0,
+          "2022": 85.0,
+          "2024": 66.0
+        },
+        "treatedWithRespect": {
+          "2019": 89.0,
+          "2020": 91.0,
+          "2022": 90.0,
+          "2024": 74.0
+        },
+        "feelingValued": {
+          "2019": 77.0,
+          "2020": 80.0,
+          "2022": 85.0,
+          "2024": 72.0
+        },
+        "psychHealthy": {
+          "2019": 76.0,
+          "2020": 77.0,
+          "2022": 82.0,
+          "2024": 53.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 88.0,
+          "2020": 88.0,
+          "2022": 92.0,
+          "2024": 82.0
+        },
+        "speakRacismSafe": {
+          "2022": 81.0,
+          "2024": 76.0
+        },
+        "callToActionImpact": {
+          "2022": 55.0,
+          "2024": 49.0
+        }
+      }
+    },
+    {
+      "deptId": "canadian-space-agency",
+      "orgEn": "Canadian Space Agency",
+      "orgFr": "Agence spatiale canadienne",
+      "employees": 900,
+      "metrics": {
+        "discrimination": {
+          "2019": 6.0,
+          "2020": 5.0,
+          "2022": 6.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 9.0,
+          "2020": 7.0,
+          "2022": 8.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 51.0,
+          "2020": 56.0,
+          "2022": 59.0,
+          "2024": 51.0
+        },
+        "fairPromotion": {
+          "2019": 41.0,
+          "2020": 46.0,
+          "2022": 56.0,
+          "2024": 51.0
+        },
+        "respectDifferences": {
+          "2019": 81.0,
+          "2020": 83.0,
+          "2022": 82.0,
+          "2024": 74.0
+        },
+        "treatedWithRespect": {
+          "2019": 87.0,
+          "2020": 91.0,
+          "2022": 92.0,
+          "2024": 83.0
+        },
+        "feelingValued": {
+          "2019": 72.0,
+          "2020": 78.0,
+          "2022": 82.0,
+          "2024": 73.0
+        },
+        "psychHealthy": {
+          "2019": 69.0,
+          "2020": 78.0,
+          "2022": 74.0,
+          "2024": 63.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 94.0,
+          "2020": 78.0,
+          "2022": 88.0,
+          "2024": 76.0
+        },
+        "speakRacismSafe": {
+          "2022": 83.0,
+          "2024": 76.0
+        },
+        "callToActionImpact": {
+          "2022": 50.0,
+          "2024": 48.0
+        }
+      }
+    },
+    {
+      "deptId": "canadian-transportation-agency",
+      "orgEn": "Canadian Transportation Agency",
+      "orgFr": "Office des transports du Canada",
+      "employees": 335,
+      "metrics": {
+        "discrimination": {
+          "2019": 8.0,
+          "2020": 3.0,
+          "2022": 5.0,
+          "2024": 6.0
+        },
+        "harassment": {
+          "2019": 12.0,
+          "2020": 9.0,
+          "2022": 7.0,
+          "2024": 6.0
+        },
+        "safeComplain": {
+          "2019": 54.0,
+          "2020": 61.0,
+          "2022": 56.0,
+          "2024": 52.0
+        },
+        "fairPromotion": {
+          "2019": 52.0,
+          "2020": 58.0,
+          "2022": 58.0,
+          "2024": 37.0
+        },
+        "respectDifferences": {
+          "2019": 83.0,
+          "2020": 84.0,
+          "2022": 88.0,
+          "2024": 79.0
+        },
+        "treatedWithRespect": {
+          "2019": 86.0,
+          "2020": 89.0,
+          "2022": 92.0,
+          "2024": 85.0
+        },
+        "feelingValued": {
+          "2019": 76.0,
+          "2020": 77.0,
+          "2022": 79.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 73.0,
+          "2020": 76.0,
+          "2022": 81.0,
+          "2024": 68.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 97.0,
+          "2020": 96.0,
+          "2022": 100.0,
+          "2024": 67.0
+        },
+        "speakRacismSafe": {
+          "2022": 81.0,
+          "2024": 74.0
+        },
+        "callToActionImpact": {
+          "2022": 54.0,
+          "2024": 36.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Communications Security Establishment Canada",
+      "orgFr": "Communications Security Establishment Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 4.0,
+          "2020": 5.0,
+          "2022": 6.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 8.0,
+          "2020": 6.0,
+          "2022": 8.0,
+          "2024": 10.0
+        },
+        "safeComplain": {
+          "2019": 60.0,
+          "2020": 66.0,
+          "2022": 67.0,
+          "2024": 64.0
+        },
+        "fairPromotion": {
+          "2019": 67.0,
+          "2020": 69.0,
+          "2022": 73.0,
+          "2024": 73.0
+        },
+        "respectDifferences": {
+          "2019": 87.0,
+          "2020": 88.0,
+          "2022": 90.0,
+          "2024": 84.0
+        },
+        "treatedWithRespect": {
+          "2019": 90.0,
+          "2020": 92.0,
+          "2022": 91.0,
+          "2024": 88.0
+        },
+        "feelingValued": {
+          "2019": 78.0,
+          "2020": 80.0,
+          "2022": 81.0,
+          "2024": 79.0
+        },
+        "psychHealthy": {
+          "2019": 77.0,
+          "2020": 79.0,
+          "2022": 80.0,
+          "2024": 75.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 85.0,
+          "2020": 87.0,
+          "2022": 87.0,
+          "2024": 80.0
+        },
+        "speakRacismSafe": {
+          "2022": 87.0,
+          "2024": 80.0
+        },
+        "callToActionImpact": {
+          "2022": 57.0,
+          "2024": 50.0
+        }
+      }
+    },
+    {
+      "deptId": "correctional-service-canada",
+      "orgEn": "Correctional Service Canada",
+      "orgFr": "Service correctionnel Canada",
+      "employees": 18660,
+      "metrics": {
+        "discrimination": {
+          "2019": 14.0,
+          "2020": 14.0,
+          "2022": 17.0,
+          "2024": 21.0
+        },
+        "harassment": {
+          "2019": 26.0,
+          "2020": 24.0,
+          "2022": 27.0,
+          "2024": 29.0
+        },
+        "safeComplain": {
+          "2019": 40.0,
+          "2020": 42.0,
+          "2022": 40.0,
+          "2024": 37.0
+        },
+        "fairPromotion": {
+          "2019": 46.0,
+          "2020": 47.0,
+          "2022": 53.0,
+          "2024": 48.0
+        },
+        "respectDifferences": {
+          "2019": 58.0,
+          "2020": 57.0,
+          "2022": 54.0,
+          "2024": 50.0
+        },
+        "treatedWithRespect": {
+          "2019": 64.0,
+          "2020": 66.0,
+          "2022": 63.0,
+          "2024": 58.0
+        },
+        "feelingValued": {
+          "2019": 49.0,
+          "2020": 50.0,
+          "2022": 49.0,
+          "2024": 45.0
+        },
+        "psychHealthy": {
+          "2019": 34.0,
+          "2020": 40.0,
+          "2022": 36.0,
+          "2024": 32.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 72.0,
+          "2020": 72.0,
+          "2022": 66.0,
+          "2024": 68.0
+        },
+        "speakRacismSafe": {
+          "2022": 65.0,
+          "2024": 60.0
+        },
+        "callToActionImpact": {
+          "2022": 31.0,
+          "2024": 28.0
+        }
+      }
+    },
+    {
+      "deptId": "courts-administration-service",
+      "orgEn": "Courts Administration Service",
+      "orgFr": "Service administratif des tribunaux judiciaires",
+      "employees": 823,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 8.0,
+          "2022": 7.0,
+          "2024": 7.0
+        },
+        "harassment": {
+          "2019": 15.0,
+          "2020": 13.0,
+          "2022": 12.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 52.0,
+          "2020": 46.0,
+          "2022": 54.0,
+          "2024": 50.0
+        },
+        "fairPromotion": {
+          "2019": 48.0,
+          "2020": 45.0,
+          "2022": 51.0,
+          "2024": 40.0
+        },
+        "respectDifferences": {
+          "2019": 78.0,
+          "2020": 70.0,
+          "2022": 74.0,
+          "2024": 66.0
+        },
+        "treatedWithRespect": {
+          "2019": 86.0,
+          "2020": 81.0,
+          "2022": 84.0,
+          "2024": 82.0
+        },
+        "feelingValued": {
+          "2019": 72.0,
+          "2020": 68.0,
+          "2022": 68.0,
+          "2024": 64.0
+        },
+        "psychHealthy": {
+          "2019": 61.0,
+          "2020": 59.0,
+          "2022": 64.0,
+          "2024": 52.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 77.0,
+          "2020": 78.0,
+          "2022": 73.0,
+          "2024": 86.0
+        },
+        "speakRacismSafe": {
+          "2022": 76.0,
+          "2024": 74.0
+        },
+        "callToActionImpact": {
+          "2022": 53.0,
+          "2024": 41.0
+        }
+      }
+    },
+    {
+      "deptId": "crown-indigenous-relations-and-northern-affairs-canada",
+      "orgEn": "Crown-Indigenous Relations and Northern Affairs Canada",
+      "orgFr": "Relations Couronne-Autochtones et Affaires du Nord Canada",
+      "employees": 1808,
+      "metrics": {
+        "discrimination": {
+          "2019": 8.0,
+          "2020": 7.0,
+          "2022": 6.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 14.0,
+          "2020": 10.0,
+          "2022": 9.0,
+          "2024": 14.0
+        },
+        "safeComplain": {
+          "2019": 43.0,
+          "2020": 50.0,
+          "2022": 51.0,
+          "2024": 45.0
+        },
+        "fairPromotion": {
+          "2019": 54.0,
+          "2020": 60.0,
+          "2022": 61.0,
+          "2024": 50.0
+        },
+        "respectDifferences": {
+          "2019": 72.0,
+          "2020": 77.0,
+          "2022": 77.0,
+          "2024": 69.0
+        },
+        "treatedWithRespect": {
+          "2019": 81.0,
+          "2020": 85.0,
+          "2022": 85.0,
+          "2024": 77.0
+        },
+        "feelingValued": {
+          "2019": 70.0,
+          "2020": 74.0,
+          "2022": 74.0,
+          "2024": 70.0
+        },
+        "psychHealthy": {
+          "2019": 53.0,
+          "2020": 67.0,
+          "2022": 64.0,
+          "2024": 57.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 83.0,
+          "2020": 83.0,
+          "2022": 82.0,
+          "2024": 75.0
+        },
+        "speakRacismSafe": {
+          "2022": 80.0,
+          "2024": 74.0
+        },
+        "callToActionImpact": {
+          "2022": 49.0,
+          "2024": 44.0
+        }
+      }
+    },
+    {
+      "deptId": "department-of-finance-canada",
+      "orgEn": "Department of Finance Canada",
+      "orgFr": "Ministère des Finances Canada",
+      "employees": 946,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2020": 5.0,
+          "2022": 4.0,
+          "2024": 6.0
+        },
+        "harassment": {
+          "2019": 6.0,
+          "2020": 6.0,
+          "2022": 5.0,
+          "2024": 6.0
+        },
+        "safeComplain": {
+          "2019": 51.0,
+          "2020": 55.0,
+          "2022": 46.0,
+          "2024": 49.0
+        },
+        "fairPromotion": {
+          "2019": 64.0,
+          "2020": 65.0,
+          "2022": 62.0,
+          "2024": 57.0
+        },
+        "respectDifferences": {
+          "2019": 78.0,
+          "2020": 73.0,
+          "2022": 72.0,
+          "2024": 70.0
+        },
+        "treatedWithRespect": {
+          "2019": 92.0,
+          "2020": 92.0,
+          "2022": 87.0,
+          "2024": 85.0
+        },
+        "feelingValued": {
+          "2019": 81.0,
+          "2020": 79.0,
+          "2022": 75.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 70.0,
+          "2020": 70.0,
+          "2022": 66.0,
+          "2024": 65.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 93.0,
+          "2020": 89.0,
+          "2022": 88.0,
+          "2024": 92.0
+        },
+        "speakRacismSafe": {
+          "2022": 75.0,
+          "2024": 75.0
+        },
+        "callToActionImpact": {
+          "2022": 41.0,
+          "2024": 40.0
+        }
+      }
+    },
+    {
+      "deptId": "department-of-justice-canada",
+      "orgEn": "Department of Justice Canada",
+      "orgFr": "Ministère de la Justice Canada",
+      "employees": 5556,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 6.0,
+          "2022": 7.0,
+          "2024": 10.0
+        },
+        "harassment": {
+          "2019": 12.0,
+          "2020": 8.0,
+          "2022": 8.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 39.0,
+          "2020": 47.0,
+          "2022": 49.0,
+          "2024": 46.0
+        },
+        "fairPromotion": {
+          "2019": 45.0,
+          "2020": 51.0,
+          "2022": 56.0,
+          "2024": 49.0
+        },
+        "respectDifferences": {
+          "2019": 70.0,
+          "2020": 74.0,
+          "2022": 76.0,
+          "2024": 68.0
+        },
+        "treatedWithRespect": {
+          "2019": 81.0,
+          "2020": 85.0,
+          "2022": 86.0,
+          "2024": 80.0
+        },
+        "feelingValued": {
+          "2019": 68.0,
+          "2020": 75.0,
+          "2022": 76.0,
+          "2024": 72.0
+        },
+        "psychHealthy": {
+          "2019": 59.0,
+          "2020": 68.0,
+          "2022": 68.0,
+          "2024": 59.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 79.0,
+          "2020": 82.0,
+          "2022": 79.0,
+          "2024": 71.0
+        },
+        "speakRacismSafe": {
+          "2022": 78.0,
+          "2024": 71.0
+        },
+        "callToActionImpact": {
+          "2022": 52.0,
+          "2024": 44.0
+        }
+      }
+    },
+    {
+      "deptId": "employment-and-social-development-canada",
+      "orgEn": "Employment and Social Development Canada",
+      "orgFr": "Emploi et Développement social Canada",
+      "employees": 38334,
+      "metrics": {
+        "discrimination": {
+          "2019": 8.0,
+          "2020": 6.0,
+          "2022": 6.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 13.0,
+          "2020": 9.0,
+          "2022": 8.0,
+          "2024": 10.0
+        },
+        "safeComplain": {
+          "2019": 51.0,
+          "2020": 59.0,
+          "2022": 60.0,
+          "2024": 54.0
+        },
+        "fairPromotion": {
+          "2019": 54.0,
+          "2020": 62.0,
+          "2022": 66.0,
+          "2024": 56.0
+        },
+        "respectDifferences": {
+          "2019": 77.0,
+          "2020": 80.0,
+          "2022": 80.0,
+          "2024": 72.0
+        },
+        "treatedWithRespect": {
+          "2019": 84.0,
+          "2020": 88.0,
+          "2022": 88.0,
+          "2024": 82.0
+        },
+        "feelingValued": {
+          "2019": 66.0,
+          "2020": 72.0,
+          "2022": 74.0,
+          "2024": 69.0
+        },
+        "psychHealthy": {
+          "2019": 61.0,
+          "2020": 71.0,
+          "2022": 71.0,
+          "2024": 61.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 81.0,
+          "2020": 84.0,
+          "2022": 82.0,
+          "2024": 77.0
+        },
+        "speakRacismSafe": {
+          "2022": 77.0,
+          "2024": 71.0
+        },
+        "callToActionImpact": {
+          "2022": 57.0,
+          "2024": 52.0
+        }
+      }
+    },
+    {
+      "deptId": "environment-and-climate-change-canada",
+      "orgEn": "Environment and Climate Change Canada",
+      "orgFr": "Environnement et Changement climatique Canada",
+      "employees": 8180,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2020": 5.0,
+          "2022": 6.0,
+          "2024": 7.0
+        },
+        "harassment": {
+          "2019": 9.0,
+          "2020": 7.0,
+          "2022": 7.0,
+          "2024": 9.0
+        },
+        "safeComplain": {
+          "2019": 57.0,
+          "2020": 62.0,
+          "2022": 60.0,
+          "2024": 55.0
+        },
+        "fairPromotion": {
+          "2019": 56.0,
+          "2020": 56.0,
+          "2022": 60.0,
+          "2024": 51.0
+        },
+        "respectDifferences": {
+          "2019": 81.0,
+          "2020": 81.0,
+          "2022": 79.0,
+          "2024": 72.0
+        },
+        "treatedWithRespect": {
+          "2019": 87.0,
+          "2020": 89.0,
+          "2022": 86.0,
+          "2024": 80.0
+        },
+        "feelingValued": {
+          "2019": 76.0,
+          "2020": 79.0,
+          "2022": 77.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 69.0,
+          "2020": 74.0,
+          "2022": 72.0,
+          "2024": 63.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 86.0,
+          "2020": 84.0,
+          "2022": 83.0,
+          "2024": 82.0
+        },
+        "speakRacismSafe": {
+          "2022": 82.0,
+          "2024": 78.0
+        },
+        "callToActionImpact": {
+          "2022": 45.0,
+          "2024": 40.0
+        }
+      }
+    },
+    {
+      "deptId": "federal-economic-development-agency-for-southern-ontario",
+      "orgEn": "Federal Economic Development Agency for Southern Ontario",
+      "orgFr": "Agence fédérale de développement économique pour le Sud de l'Ontario",
+      "employees": 237,
+      "metrics": {
+        "discrimination": {
+          "2019": 6.0,
+          "2020": 5.0,
+          "2022": 8.0,
+          "2024": 10.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 4.0,
+          "2022": 7.0,
+          "2024": 13.0
+        },
+        "safeComplain": {
+          "2019": 62.0,
+          "2020": 66.0,
+          "2022": 57.0,
+          "2024": 53.0
+        },
+        "fairPromotion": {
+          "2019": 57.0,
+          "2020": 64.0,
+          "2022": 56.0,
+          "2024": 29.0
+        },
+        "respectDifferences": {
+          "2019": 87.0,
+          "2020": 91.0,
+          "2022": 79.0,
+          "2024": 68.0
+        },
+        "treatedWithRespect": {
+          "2019": 88.0,
+          "2020": 93.0,
+          "2022": 87.0,
+          "2024": 75.0
+        },
+        "feelingValued": {
+          "2019": 76.0,
+          "2020": 80.0,
+          "2022": 73.0,
+          "2024": 68.0
+        },
+        "psychHealthy": {
+          "2019": 73.0,
+          "2020": 78.0,
+          "2022": 72.0,
+          "2024": 57.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 80.0,
+          "2020": 100.0,
+          "2022": 90.0,
+          "2024": 78.0
+        },
+        "speakRacismSafe": {
+          "2022": 86.0,
+          "2024": 70.0
+        },
+        "callToActionImpact": {
+          "2022": 55.0,
+          "2024": 49.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Financial Consumer Agency of Canada",
+      "orgFr": "Financial Consumer Agency of Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2020": 5.0,
+          "2022": 4.0,
+          "2024": 4.0
+        },
+        "harassment": {
+          "2019": 10.0,
+          "2020": 5.0,
+          "2022": 6.0,
+          "2024": 8.0
+        },
+        "safeComplain": {
+          "2019": 46.0,
+          "2020": 60.0,
+          "2022": 58.0,
+          "2024": 57.0
+        },
+        "fairPromotion": {
+          "2019": 54.0,
+          "2020": 49.0,
+          "2022": 51.0,
+          "2024": 54.0
+        },
+        "respectDifferences": {
+          "2019": 79.0,
+          "2020": 86.0,
+          "2022": 82.0,
+          "2024": 80.0
+        },
+        "treatedWithRespect": {
+          "2019": 92.0,
+          "2020": 92.0,
+          "2022": 91.0,
+          "2024": 91.0
+        },
+        "feelingValued": {
+          "2019": 76.0,
+          "2020": 75.0,
+          "2022": 85.0,
+          "2024": 75.0
+        },
+        "psychHealthy": {
+          "2019": 73.0,
+          "2020": 76.0,
+          "2022": 75.0,
+          "2024": 77.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 73.0,
+          "2020": 88.0,
+          "2022": 71.0,
+          "2024": 85.0
+        },
+        "speakRacismSafe": {
+          "2022": 84.0,
+          "2024": 81.0
+        },
+        "callToActionImpact": {
+          "2022": 62.0,
+          "2024": 51.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Financial Transactions and Reports Analysis Centre of Canada",
+      "orgFr": "Financial Transactions and Reports Analysis Centre of Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 6.0,
+          "2022": 4.0,
+          "2024": 6.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2022": 6.0,
+          "2024": 10.0
+        },
+        "safeComplain": {
+          "2019": 53.0,
+          "2022": 58.0,
+          "2024": 53.0
+        },
+        "fairPromotion": {
+          "2019": 43.0,
+          "2022": 54.0,
+          "2024": 41.0
+        },
+        "respectDifferences": {
+          "2019": 81.0,
+          "2022": 82.0,
+          "2024": 72.0
+        },
+        "treatedWithRespect": {
+          "2019": 93.0,
+          "2022": 89.0,
+          "2024": 79.0
+        },
+        "feelingValued": {
+          "2019": 77.0,
+          "2022": 80.0,
+          "2024": 64.0
+        },
+        "psychHealthy": {
+          "2019": 78.0,
+          "2022": 74.0,
+          "2024": 58.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 95.0,
+          "2022": 93.0,
+          "2024": 74.0
+        },
+        "speakRacismSafe": {
+          "2022": 83.0,
+          "2024": 79.0
+        },
+        "callToActionImpact": {
+          "2022": 45.0,
+          "2024": 48.0
+        }
+      }
+    },
+    {
+      "deptId": "fisheries-and-oceans-canada",
+      "orgEn": "Fisheries and Oceans Canada",
+      "orgFr": "Pêches et Océans Canada",
+      "employees": 13924,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 7.0,
+          "2022": 8.0,
+          "2024": 10.0
+        },
+        "harassment": {
+          "2019": 14.0,
+          "2020": 13.0,
+          "2022": 13.0,
+          "2024": 13.0
+        },
+        "safeComplain": {
+          "2019": 51.0,
+          "2020": 53.0,
+          "2022": 53.0,
+          "2024": 47.0
+        },
+        "fairPromotion": {
+          "2019": 59.0,
+          "2020": 61.0,
+          "2022": 61.0,
+          "2024": 50.0
+        },
+        "respectDifferences": {
+          "2019": 74.0,
+          "2020": 74.0,
+          "2022": 74.0,
+          "2024": 67.0
+        },
+        "treatedWithRespect": {
+          "2019": 82.0,
+          "2020": 82.0,
+          "2022": 82.0,
+          "2024": 76.0
+        },
+        "feelingValued": {
+          "2019": 69.0,
+          "2020": 69.0,
+          "2022": 69.0,
+          "2024": 65.0
+        },
+        "psychHealthy": {
+          "2019": 62.0,
+          "2020": 65.0,
+          "2022": 65.0,
+          "2024": 59.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 80.0,
+          "2020": 84.0,
+          "2022": 84.0,
+          "2024": 77.0
+        },
+        "speakRacismSafe": {
+          "2022": 83.0,
+          "2024": 76.0
+        },
+        "callToActionImpact": {
+          "2022": 41.0,
+          "2024": 35.0
+        }
+      }
+    },
+    {
+      "deptId": "global-affairs-canada",
+      "orgEn": "Global Affairs Canada",
+      "orgFr": "Affaires mondiales Canada",
+      "employees": 7210,
+      "metrics": {
+        "discrimination": {
+          "2019": 9.0,
+          "2020": 10.0,
+          "2022": 10.0,
+          "2024": 12.0
+        },
+        "harassment": {
+          "2019": 13.0,
+          "2020": 11.0,
+          "2022": 12.0,
+          "2024": 13.0
+        },
+        "safeComplain": {
+          "2019": 41.0,
+          "2020": 43.0,
+          "2022": 41.0,
+          "2024": 38.0
+        },
+        "fairPromotion": {
+          "2019": 40.0,
+          "2020": 39.0,
+          "2022": 45.0,
+          "2024": 43.0
+        },
+        "respectDifferences": {
+          "2019": 70.0,
+          "2020": 69.0,
+          "2022": 63.0,
+          "2024": 59.0
+        },
+        "treatedWithRespect": {
+          "2019": 76.0,
+          "2020": 77.0,
+          "2022": 73.0,
+          "2024": 69.0
+        },
+        "feelingValued": {
+          "2019": 70.0,
+          "2020": 71.0,
+          "2022": 73.0,
+          "2024": 67.0
+        },
+        "psychHealthy": {
+          "2019": 50.0,
+          "2020": 60.0,
+          "2022": 56.0,
+          "2024": 51.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 80.0,
+          "2020": 82.0,
+          "2022": 77.0,
+          "2024": 75.0
+        },
+        "speakRacismSafe": {
+          "2022": 75.0,
+          "2024": 71.0
+        },
+        "callToActionImpact": {
+          "2022": 52.0,
+          "2024": 49.0
+        }
+      }
+    },
+    {
+      "deptId": "health-canada",
+      "orgEn": "Health Canada",
+      "orgFr": "Santé Canada",
+      "employees": 9173,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 6.0,
+          "2022": 7.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 8.0,
+          "2022": 10.0,
+          "2024": 11.0
+        },
+        "safeComplain": {
+          "2019": 46.0,
+          "2020": 53.0,
+          "2022": 50.0,
+          "2024": 47.0
+        },
+        "fairPromotion": {
+          "2019": 50.0,
+          "2020": 54.0,
+          "2022": 54.0,
+          "2024": 42.0
+        },
+        "respectDifferences": {
+          "2019": 79.0,
+          "2020": 81.0,
+          "2022": 76.0,
+          "2024": 68.0
+        },
+        "treatedWithRespect": {
+          "2019": 86.0,
+          "2020": 88.0,
+          "2022": 83.0,
+          "2024": 74.0
+        },
+        "feelingValued": {
+          "2019": 73.0,
+          "2020": 77.0,
+          "2022": 74.0,
+          "2024": 67.0
+        },
+        "psychHealthy": {
+          "2019": 65.0,
+          "2020": 72.0,
+          "2022": 69.0,
+          "2024": 58.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 85.0,
+          "2020": 81.0,
+          "2022": 82.0,
+          "2024": 79.0
+        },
+        "speakRacismSafe": {
+          "2022": 78.0,
+          "2024": 73.0
+        },
+        "callToActionImpact": {
+          "2022": 48.0,
+          "2024": 41.0
+        }
+      }
+    },
+    {
+      "deptId": "housing-infrastructure-and-communities-canada",
+      "orgEn": "Housing, Infrastructure and Communities Canada",
+      "orgFr": "Logement, Infrastructures et Collectivités Canada",
+      "employees": 1552,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2020": 4.0,
+          "2022": 5.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 8.0,
+          "2022": 8.0,
+          "2024": 9.0
+        },
+        "safeComplain": {
+          "2019": 55.0,
+          "2020": 57.0,
+          "2022": 52.0,
+          "2024": 49.0
+        },
+        "fairPromotion": {
+          "2019": 62.0,
+          "2020": 58.0,
+          "2022": 65.0,
+          "2024": 55.0
+        },
+        "respectDifferences": {
+          "2019": 81.0,
+          "2020": 81.0,
+          "2022": 80.0,
+          "2024": 72.0
+        },
+        "treatedWithRespect": {
+          "2019": 90.0,
+          "2020": 90.0,
+          "2022": 86.0,
+          "2024": 82.0
+        },
+        "feelingValued": {
+          "2019": 79.0,
+          "2020": 80.0,
+          "2022": 75.0,
+          "2024": 70.0
+        },
+        "psychHealthy": {
+          "2019": 65.0,
+          "2020": 66.0,
+          "2022": 66.0,
+          "2024": 63.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 77.0,
+          "2020": 76.0,
+          "2022": 74.0,
+          "2024": 68.0
+        },
+        "speakRacismSafe": {
+          "2022": 80.0,
+          "2024": 76.0
+        },
+        "callToActionImpact": {
+          "2022": 61.0,
+          "2024": 50.0
+        }
+      }
+    },
+    {
+      "deptId": "immigration-and-refugee-board-of-canada",
+      "orgEn": "Immigration and Refugee Board of Canada",
+      "orgFr": "Commission de l'immigration et du statut de réfugié du Canada",
+      "employees": 2278,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 8.0,
+          "2022": 7.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 9.0,
+          "2022": 8.0,
+          "2024": 10.0
+        },
+        "safeComplain": {
+          "2019": 50.0,
+          "2020": 52.0,
+          "2022": 58.0,
+          "2024": 46.0
+        },
+        "fairPromotion": {
+          "2019": 48.0,
+          "2020": 51.0,
+          "2022": 57.0,
+          "2024": 43.0
+        },
+        "respectDifferences": {
+          "2019": 76.0,
+          "2020": 75.0,
+          "2022": 78.0,
+          "2024": 65.0
+        },
+        "treatedWithRespect": {
+          "2019": 84.0,
+          "2020": 85.0,
+          "2022": 87.0,
+          "2024": 76.0
+        },
+        "feelingValued": {
+          "2019": 66.0,
+          "2020": 69.0,
+          "2022": 72.0,
+          "2024": 63.0
+        },
+        "psychHealthy": {
+          "2019": 57.0,
+          "2020": 63.0,
+          "2022": 67.0,
+          "2024": 53.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 90.0,
+          "2020": 83.0,
+          "2022": 84.0,
+          "2024": 75.0
+        },
+        "speakRacismSafe": {
+          "2022": 73.0,
+          "2024": 68.0
+        },
+        "callToActionImpact": {
+          "2022": 52.0,
+          "2024": 40.0
+        }
+      }
+    },
+    {
+      "deptId": "immigration-refugees-and-citizenship-canada",
+      "orgEn": "Immigration, Refugees and Citizenship Canada",
+      "orgFr": "Immigration, Réfugiés et Citoyenneté Canada",
+      "employees": 10974,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 7.0,
+          "2022": 7.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 9.0,
+          "2022": 8.0,
+          "2024": 10.0
+        },
+        "safeComplain": {
+          "2019": 52.0,
+          "2020": 56.0,
+          "2022": 58.0,
+          "2024": 51.0
+        },
+        "fairPromotion": {
+          "2019": 60.0,
+          "2020": 61.0,
+          "2022": 68.0,
+          "2024": 52.0
+        },
+        "respectDifferences": {
+          "2019": 81.0,
+          "2020": 80.0,
+          "2022": 78.0,
+          "2024": 71.0
+        },
+        "treatedWithRespect": {
+          "2019": 86.0,
+          "2020": 88.0,
+          "2022": 87.0,
+          "2024": 80.0
+        },
+        "feelingValued": {
+          "2019": 71.0,
+          "2020": 73.0,
+          "2022": 75.0,
+          "2024": 66.0
+        },
+        "psychHealthy": {
+          "2019": 63.0,
+          "2020": 69.0,
+          "2022": 71.0,
+          "2024": 60.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 83.0,
+          "2020": 83.0,
+          "2022": 80.0,
+          "2024": 76.0
+        },
+        "speakRacismSafe": {
+          "2022": 76.0,
+          "2024": 71.0
+        },
+        "callToActionImpact": {
+          "2022": 59.0,
+          "2024": 51.0
+        }
+      }
+    },
+    {
+      "deptId": "impact-assessment-agency-of-canada",
+      "orgEn": "Impact Assessment Agency of Canada",
+      "orgFr": "Agence d'évaluation d'impact du Canada",
+      "employees": 550,
+      "metrics": {
+        "discrimination": {
+          "2019": 6.0,
+          "2020": 6.0,
+          "2022": 6.0,
+          "2024": 6.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 8.0,
+          "2022": 6.0,
+          "2024": 9.0
+        },
+        "safeComplain": {
+          "2019": 59.0,
+          "2020": 61.0,
+          "2022": 54.0,
+          "2024": 53.0
+        },
+        "fairPromotion": {
+          "2019": 59.0,
+          "2020": 52.0,
+          "2022": 59.0,
+          "2024": 57.0
+        },
+        "respectDifferences": {
+          "2019": 85.0,
+          "2020": 85.0,
+          "2022": 78.0,
+          "2024": 77.0
+        },
+        "treatedWithRespect": {
+          "2019": 90.0,
+          "2020": 90.0,
+          "2022": 89.0,
+          "2024": 89.0
+        },
+        "feelingValued": {
+          "2019": 80.0,
+          "2020": 79.0,
+          "2022": 81.0,
+          "2024": 76.0
+        },
+        "psychHealthy": {
+          "2019": 67.0,
+          "2020": 71.0,
+          "2022": 74.0,
+          "2024": 64.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 84.0,
+          "2020": 79.0,
+          "2022": 77.0,
+          "2024": 70.0
+        },
+        "speakRacismSafe": {
+          "2022": 83.0,
+          "2024": 77.0
+        },
+        "callToActionImpact": {
+          "2022": 55.0,
+          "2024": 47.0
+        }
+      }
+    },
+    {
+      "deptId": "indigenous-services-canada",
+      "orgEn": "Indigenous Services Canada",
+      "orgFr": "Services aux Autochtones Canada",
+      "employees": 8389,
+      "metrics": {
+        "discrimination": {
+          "2019": 12.0,
+          "2020": 9.0,
+          "2022": 10.0,
+          "2024": 10.0
+        },
+        "harassment": {
+          "2019": 22.0,
+          "2020": 15.0,
+          "2022": 14.0,
+          "2024": 16.0
+        },
+        "safeComplain": {
+          "2019": 42.0,
+          "2020": 49.0,
+          "2022": 49.0,
+          "2024": 46.0
+        },
+        "fairPromotion": {
+          "2019": 50.0,
+          "2020": 54.0,
+          "2022": 62.0,
+          "2024": 51.0
+        },
+        "respectDifferences": {
+          "2019": 72.0,
+          "2020": 75.0,
+          "2022": 75.0,
+          "2024": 68.0
+        },
+        "treatedWithRespect": {
+          "2019": 78.0,
+          "2020": 83.0,
+          "2022": 83.0,
+          "2024": 76.0
+        },
+        "feelingValued": {
+          "2019": 67.0,
+          "2020": 71.0,
+          "2022": 73.0,
+          "2024": 66.0
+        },
+        "psychHealthy": {
+          "2019": 52.0,
+          "2020": 65.0,
+          "2022": 65.0,
+          "2024": 54.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 80.0,
+          "2020": 84.0,
+          "2022": 80.0,
+          "2024": 70.0
+        },
+        "speakRacismSafe": {
+          "2022": 77.0,
+          "2024": 71.0
+        },
+        "callToActionImpact": {
+          "2022": 46.0,
+          "2024": 41.0
+        }
+      }
+    },
+    {
+      "deptId": "innovation-science-and-economic-development-canada",
+      "orgEn": "Innovation, Science and Economic Development Canada",
+      "orgFr": "Innovation, Sciences et Développement économique Canada",
+      "employees": 6091,
+      "metrics": {
+        "discrimination": {
+          "2019": 6.0,
+          "2020": 6.0,
+          "2022": 6.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 14.0,
+          "2020": 9.0,
+          "2022": 8.0,
+          "2024": 9.0
+        },
+        "safeComplain": {
+          "2019": 49.0,
+          "2020": 54.0,
+          "2022": 52.0,
+          "2024": 51.0
+        },
+        "fairPromotion": {
+          "2019": 54.0,
+          "2020": 55.0,
+          "2022": 60.0,
+          "2024": 53.0
+        },
+        "respectDifferences": {
+          "2019": 79.0,
+          "2020": 79.0,
+          "2022": 77.0,
+          "2024": 71.0
+        },
+        "treatedWithRespect": {
+          "2019": 85.0,
+          "2020": 88.0,
+          "2022": 85.0,
+          "2024": 81.0
+        },
+        "feelingValued": {
+          "2019": 72.0,
+          "2020": 75.0,
+          "2022": 76.0,
+          "2024": 70.0
+        },
+        "psychHealthy": {
+          "2019": 67.0,
+          "2020": 73.0,
+          "2022": 72.0,
+          "2024": 63.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 84.0,
+          "2020": 83.0,
+          "2022": 77.0,
+          "2024": 71.0
+        },
+        "speakRacismSafe": {
+          "2022": 79.0,
+          "2024": 71.0
+        },
+        "callToActionImpact": {
+          "2022": 50.0,
+          "2024": 45.0
+        }
+      }
+    },
+    {
+      "deptId": "library-and-archives-canada",
+      "orgEn": "Library and Archives Canada",
+      "orgFr": "Bibliothèque et Archives Canada",
+      "employees": 1108,
+      "metrics": {
+        "discrimination": {
+          "2019": 4.0,
+          "2020": 4.0,
+          "2022": 5.0,
+          "2024": 5.0
+        },
+        "harassment": {
+          "2019": 9.0,
+          "2020": 5.0,
+          "2022": 11.0,
+          "2024": 8.0
+        },
+        "safeComplain": {
+          "2019": 53.0,
+          "2020": 52.0,
+          "2022": 54.0,
+          "2024": 55.0
+        },
+        "fairPromotion": {
+          "2019": 52.0,
+          "2020": 40.0,
+          "2022": 58.0,
+          "2024": 51.0
+        },
+        "respectDifferences": {
+          "2019": 82.0,
+          "2020": 80.0,
+          "2022": 76.0,
+          "2024": 77.0
+        },
+        "treatedWithRespect": {
+          "2019": 87.0,
+          "2020": 88.0,
+          "2022": 85.0,
+          "2024": 86.0
+        },
+        "feelingValued": {
+          "2019": 76.0,
+          "2020": 74.0,
+          "2022": 74.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 67.0,
+          "2020": 68.0,
+          "2022": 71.0,
+          "2024": 68.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 85.0,
+          "2020": 80.0,
+          "2022": 59.0,
+          "2024": 81.0
+        },
+        "speakRacismSafe": {
+          "2022": 80.0,
+          "2024": 79.0
+        },
+        "callToActionImpact": {
+          "2022": 45.0,
+          "2024": 45.0
+        }
+      }
+    },
+    {
+      "deptId": "national-defence",
+      "orgEn": "National Defence",
+      "orgFr": "Défense nationale",
+      "employees": 28241,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 7.0,
+          "2022": 8.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 14.0,
+          "2020": 12.0,
+          "2022": 14.0,
+          "2024": 15.0
+        },
+        "safeComplain": {
+          "2019": 54.0,
+          "2020": 60.0,
+          "2022": 59.0,
+          "2024": 56.0
+        },
+        "fairPromotion": {
+          "2019": 44.0,
+          "2020": 46.0,
+          "2022": 49.0,
+          "2024": 46.0
+        },
+        "respectDifferences": {
+          "2019": 73.0,
+          "2020": 74.0,
+          "2022": 72.0,
+          "2024": 69.0
+        },
+        "treatedWithRespect": {
+          "2019": 81.0,
+          "2020": 84.0,
+          "2022": 83.0,
+          "2024": 81.0
+        },
+        "feelingValued": {
+          "2019": 67.0,
+          "2020": 69.0,
+          "2022": 68.0,
+          "2024": 67.0
+        },
+        "psychHealthy": {
+          "2019": 60.0,
+          "2020": 66.0,
+          "2022": 65.0,
+          "2024": 60.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 81.0,
+          "2020": 82.0,
+          "2022": 79.0,
+          "2024": 78.0
+        },
+        "speakRacismSafe": {
+          "2022": 77.0,
+          "2024": 73.0
+        },
+        "callToActionImpact": {
+          "2022": 42.0,
+          "2024": 38.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "National Film Board of Canada",
+      "orgFr": "National Film Board of Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 8.0,
+          "2020": 3.0,
+          "2022": 7.0,
+          "2024": 7.0
+        },
+        "harassment": {
+          "2019": 10.0,
+          "2020": 7.0,
+          "2022": 15.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 32.0,
+          "2020": 54.0,
+          "2022": 51.0,
+          "2024": 38.0
+        },
+        "fairPromotion": {
+          "2019": 20.0,
+          "2020": 34.0,
+          "2022": 46.0,
+          "2024": 38.0
+        },
+        "respectDifferences": {
+          "2019": 68.0,
+          "2020": 70.0,
+          "2022": 71.0,
+          "2024": 60.0
+        },
+        "treatedWithRespect": {
+          "2019": 79.0,
+          "2020": 88.0,
+          "2022": 84.0,
+          "2024": 76.0
+        },
+        "feelingValued": {
+          "2019": 60.0,
+          "2020": 73.0,
+          "2022": 67.0,
+          "2024": 61.0
+        },
+        "psychHealthy": {
+          "2019": 31.0,
+          "2020": 65.0,
+          "2022": 56.0,
+          "2024": 54.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 50.0,
+          "2020": 96.0,
+          "2022": 87.0,
+          "2024": 89.0
+        },
+        "speakRacismSafe": {
+          "2022": 78.0,
+          "2024": 78.0
+        },
+        "callToActionImpact": {
+          "2022": 53.0,
+          "2024": 44.0
+        }
+      }
+    },
+    {
+      "deptId": "national-research-council-canada",
+      "orgEn": "National Research Council Canada",
+      "orgFr": "National Research Council Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2020": 4.0,
+          "2022": 6.0,
+          "2024": 6.0
+        },
+        "harassment": {
+          "2019": 8.0,
+          "2020": 6.0,
+          "2022": 9.0,
+          "2024": 9.0
+        },
+        "safeComplain": {
+          "2019": 48.0,
+          "2020": 55.0,
+          "2022": 53.0,
+          "2024": 57.0
+        },
+        "fairPromotion": {
+          "2019": 47.0,
+          "2020": 50.0,
+          "2022": 50.0,
+          "2024": 50.0
+        },
+        "respectDifferences": {
+          "2019": 81.0,
+          "2020": 84.0,
+          "2022": 78.0,
+          "2024": 78.0
+        },
+        "treatedWithRespect": {
+          "2019": 87.0,
+          "2020": 90.0,
+          "2022": 87.0,
+          "2024": 86.0
+        },
+        "feelingValued": {
+          "2019": 73.0,
+          "2020": 76.0,
+          "2022": 73.0,
+          "2024": 74.0
+        },
+        "psychHealthy": {
+          "2019": 63.0,
+          "2020": 76.0,
+          "2022": 71.0,
+          "2024": 69.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 89.0,
+          "2020": 85.0,
+          "2022": 83.0,
+          "2024": 79.0
+        },
+        "speakRacismSafe": {
+          "2022": 77.0,
+          "2024": 75.0
+        },
+        "callToActionImpact": {
+          "2022": 43.0,
+          "2024": 43.0
+        }
+      }
+    },
+    {
+      "deptId": "natural-resources-canada",
+      "orgEn": "Natural Resources Canada",
+      "orgFr": "Ressources naturelles Canada",
+      "employees": 5613,
+      "metrics": {
+        "discrimination": {
+          "2019": 6.0,
+          "2020": 6.0,
+          "2022": 6.0,
+          "2024": 10.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 9.0,
+          "2022": 8.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 49.0,
+          "2020": 54.0,
+          "2022": 51.0,
+          "2024": 50.0
+        },
+        "fairPromotion": {
+          "2019": 49.0,
+          "2020": 50.0,
+          "2022": 56.0,
+          "2024": 51.0
+        },
+        "respectDifferences": {
+          "2019": 76.0,
+          "2020": 80.0,
+          "2022": 75.0,
+          "2024": 73.0
+        },
+        "treatedWithRespect": {
+          "2019": 83.0,
+          "2020": 87.0,
+          "2022": 84.0,
+          "2024": 80.0
+        },
+        "feelingValued": {
+          "2019": 70.0,
+          "2020": 75.0,
+          "2022": 74.0,
+          "2024": 72.0
+        },
+        "psychHealthy": {
+          "2019": 63.0,
+          "2020": 73.0,
+          "2022": 69.0,
+          "2024": 65.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 87.0,
+          "2020": 87.0,
+          "2022": 84.0,
+          "2024": 75.0
+        },
+        "speakRacismSafe": {
+          "2022": 79.0,
+          "2024": 76.0
+        },
+        "callToActionImpact": {
+          "2022": 50.0,
+          "2024": 44.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Natural Sciences and Engineering Research Council of Canada",
+      "orgFr": "Natural Sciences and Engineering Research Council of Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 4.0,
+          "2020": 5.0,
+          "2022": 5.0,
+          "2024": 4.0
+        },
+        "harassment": {
+          "2019": 8.0,
+          "2020": 7.0,
+          "2022": 7.0,
+          "2024": 7.0
+        },
+        "safeComplain": {
+          "2019": 54.0,
+          "2020": 57.0,
+          "2022": 63.0,
+          "2024": 64.0
+        },
+        "fairPromotion": {
+          "2019": 56.0,
+          "2020": 58.0,
+          "2022": 63.0,
+          "2024": 61.0
+        },
+        "respectDifferences": {
+          "2019": 86.0,
+          "2020": 85.0,
+          "2022": 88.0,
+          "2024": 85.0
+        },
+        "treatedWithRespect": {
+          "2019": 89.0,
+          "2020": 91.0,
+          "2022": 94.0,
+          "2024": 93.0
+        },
+        "feelingValued": {
+          "2019": 77.0,
+          "2020": 80.0,
+          "2022": 83.0,
+          "2024": 83.0
+        },
+        "psychHealthy": {
+          "2019": 76.0,
+          "2020": 81.0,
+          "2022": 83.0,
+          "2024": 81.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 82.0,
+          "2020": 82.0,
+          "2022": 88.0,
+          "2024": 93.0
+        },
+        "speakRacismSafe": {
+          "2022": 87.0,
+          "2024": 82.0
+        },
+        "callToActionImpact": {
+          "2022": 52.0,
+          "2024": 62.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Office of the Auditor General of Canada",
+      "orgFr": "Office of the Auditor General of Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 4.0,
+          "2020": 4.0,
+          "2022": 6.0,
+          "2024": 10.0
+        },
+        "harassment": {
+          "2019": 8.0,
+          "2020": 6.0,
+          "2022": 9.0,
+          "2024": 13.0
+        },
+        "safeComplain": {
+          "2019": 60.0,
+          "2020": 64.0,
+          "2022": 54.0,
+          "2024": 39.0
+        },
+        "fairPromotion": {
+          "2019": 57.0,
+          "2020": 62.0,
+          "2022": 58.0,
+          "2024": 38.0
+        },
+        "respectDifferences": {
+          "2019": 80.0,
+          "2020": 83.0,
+          "2022": 69.0,
+          "2024": 56.0
+        },
+        "treatedWithRespect": {
+          "2019": 90.0,
+          "2020": 94.0,
+          "2022": 85.0,
+          "2024": 68.0
+        },
+        "feelingValued": {
+          "2019": 75.0,
+          "2020": 80.0,
+          "2022": 71.0,
+          "2024": 57.0
+        },
+        "psychHealthy": {
+          "2019": 63.0,
+          "2020": 76.0,
+          "2022": 63.0,
+          "2024": 44.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 75.0,
+          "2020": 91.0,
+          "2022": 77.0,
+          "2024": 83.0
+        },
+        "speakRacismSafe": {
+          "2022": 79.0,
+          "2024": 68.0
+        },
+        "callToActionImpact": {
+          "2022": 40.0,
+          "2024": 31.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Office of the Chief Electoral Officer",
+      "orgFr": "Office of the Chief Electoral Officer",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 5.0,
+          "2022": 4.0,
+          "2024": 5.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 7.0,
+          "2022": 6.0,
+          "2024": 7.0
+        },
+        "safeComplain": {
+          "2019": 55.0,
+          "2020": 66.0,
+          "2022": 67.0,
+          "2024": 63.0
+        },
+        "fairPromotion": {
+          "2019": 57.0,
+          "2020": 63.0,
+          "2022": 63.0,
+          "2024": 58.0
+        },
+        "respectDifferences": {
+          "2019": 82.0,
+          "2020": 87.0,
+          "2022": 88.0,
+          "2024": 82.0
+        },
+        "treatedWithRespect": {
+          "2019": 88.0,
+          "2020": 93.0,
+          "2022": 92.0,
+          "2024": 89.0
+        },
+        "feelingValued": {
+          "2019": 78.0,
+          "2020": 80.0,
+          "2022": 84.0,
+          "2024": 77.0
+        },
+        "psychHealthy": {
+          "2019": 67.0,
+          "2020": 77.0,
+          "2022": 81.0,
+          "2024": 73.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 84.0,
+          "2020": 94.0,
+          "2022": 82.0,
+          "2024": 76.0
+        },
+        "speakRacismSafe": {
+          "2022": 84.0,
+          "2024": 77.0
+        },
+        "callToActionImpact": {
+          "2022": 55.0,
+          "2024": 49.0
+        }
+      }
+    },
+    {
+      "deptId": "office-of-the-commissioner-of-official-languages",
+      "orgEn": "Office of the Commissioner of Official Languages",
+      "orgFr": "Commissariat aux langues officielles",
+      "employees": 159,
+      "metrics": {
+        "discrimination": {
+          "2022": 7.0,
+          "2024": 5.0
+        },
+        "harassment": {
+          "2019": 8.0,
+          "2020": 5.0,
+          "2022": 8.0,
+          "2024": 5.0
+        },
+        "safeComplain": {
+          "2019": 47.0,
+          "2020": 56.0,
+          "2022": 48.0,
+          "2024": 58.0
+        },
+        "fairPromotion": {
+          "2019": 45.0,
+          "2020": 38.0,
+          "2022": 33.0,
+          "2024": 49.0
+        },
+        "respectDifferences": {
+          "2019": 85.0,
+          "2020": 85.0,
+          "2022": 80.0,
+          "2024": 86.0
+        },
+        "treatedWithRespect": {
+          "2019": 93.0,
+          "2020": 92.0,
+          "2022": 89.0,
+          "2024": 92.0
+        },
+        "feelingValued": {
+          "2019": 81.0,
+          "2020": 78.0,
+          "2022": 73.0,
+          "2024": 81.0
+        },
+        "psychHealthy": {
+          "2019": 76.0,
+          "2020": 78.0,
+          "2022": 75.0,
+          "2024": 72.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 100.0,
+          "2020": 91.0,
+          "2022": 71.0,
+          "2024": 88.0
+        },
+        "speakRacismSafe": {
+          "2022": 82.0,
+          "2024": 81.0
+        },
+        "callToActionImpact": {
+          "2022": 37.0,
+          "2024": 51.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Office of the Privacy Commissioner of Canada",
+      "orgFr": "Office of the Privacy Commissioner of Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2022": 3.0,
+          "2024": 5.0
+        },
+        "harassment": {
+          "2019": 8.0,
+          "2022": 5.0,
+          "2024": 6.0
+        },
+        "safeComplain": {
+          "2019": 58.0,
+          "2022": 63.0,
+          "2024": 67.0
+        },
+        "fairPromotion": {
+          "2019": 59.0,
+          "2022": 51.0,
+          "2024": 46.0
+        },
+        "respectDifferences": {
+          "2019": 83.0,
+          "2022": 87.0,
+          "2024": 81.0
+        },
+        "treatedWithRespect": {
+          "2019": 91.0,
+          "2022": 93.0,
+          "2024": 89.0
+        },
+        "feelingValued": {
+          "2019": 87.0,
+          "2022": 81.0,
+          "2024": 74.0
+        },
+        "psychHealthy": {
+          "2019": 78.0,
+          "2022": 80.0,
+          "2024": 70.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 76.0,
+          "2022": 100.0,
+          "2024": 86.0
+        },
+        "speakRacismSafe": {
+          "2022": 87.0,
+          "2024": 85.0
+        },
+        "callToActionImpact": {
+          "2022": 56.0,
+          "2024": 54.0
+        }
+      }
+    },
+    {
+      "deptId": "office-of-the-secretary-to-the-governor-general",
+      "orgEn": "Office of the Secretary to the Governor General",
+      "orgFr": "Bureau du secrétaire du gouverneur général",
+      "employees": 140,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2022": 5.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 22.0,
+          "2020": 17.0,
+          "2022": 12.0,
+          "2024": 17.0
+        },
+        "safeComplain": {
+          "2019": 44.0,
+          "2020": 34.0,
+          "2022": 51.0,
+          "2024": 39.0
+        },
+        "fairPromotion": {
+          "2019": 46.0,
+          "2020": 37.0,
+          "2022": 38.0,
+          "2024": 35.0
+        },
+        "respectDifferences": {
+          "2019": 72.0,
+          "2020": 68.0,
+          "2022": 77.0,
+          "2024": 61.0
+        },
+        "treatedWithRespect": {
+          "2019": 76.0,
+          "2020": 79.0,
+          "2022": 81.0,
+          "2024": 71.0
+        },
+        "feelingValued": {
+          "2019": 78.0,
+          "2020": 71.0,
+          "2022": 73.0,
+          "2024": 65.0
+        },
+        "psychHealthy": {
+          "2019": 56.0,
+          "2020": 49.0,
+          "2022": 56.0,
+          "2024": 45.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 93.0,
+          "2024": 85.0
+        },
+        "speakRacismSafe": {
+          "2022": 75.0,
+          "2024": 73.0
+        },
+        "callToActionImpact": {
+          "2022": 40.0,
+          "2024": 30.0
+        }
+      }
+    },
+    {
+      "deptId": "parks-canada",
+      "orgEn": "Parks Canada",
+      "orgFr": "Parks Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 6.0,
+          "2022": 9.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 14.0,
+          "2020": 12.0,
+          "2022": 15.0,
+          "2024": 16.0
+        },
+        "safeComplain": {
+          "2019": 53.0,
+          "2020": 55.0,
+          "2022": 51.0,
+          "2024": 51.0
+        },
+        "fairPromotion": {
+          "2019": 52.0,
+          "2020": 52.0,
+          "2022": 56.0,
+          "2024": 53.0
+        },
+        "respectDifferences": {
+          "2019": 76.0,
+          "2020": 79.0,
+          "2022": 76.0,
+          "2024": 75.0
+        },
+        "treatedWithRespect": {
+          "2019": 84.0,
+          "2020": 85.0,
+          "2022": 85.0,
+          "2024": 83.0
+        },
+        "feelingValued": {
+          "2019": 72.0,
+          "2020": 71.0,
+          "2022": 72.0,
+          "2024": 72.0
+        },
+        "psychHealthy": {
+          "2019": 60.0,
+          "2020": 67.0,
+          "2022": 66.0,
+          "2024": 63.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 85.0,
+          "2020": 81.0,
+          "2022": 77.0,
+          "2024": 81.0
+        },
+        "speakRacismSafe": {
+          "2022": 81.0,
+          "2024": 79.0
+        },
+        "callToActionImpact": {
+          "2022": 44.0,
+          "2024": 41.0
+        }
+      }
+    },
+    {
+      "deptId": "parole-board-of-canada",
+      "orgEn": "Parole Board of Canada",
+      "orgFr": "Commission des libérations conditionnelles du Canada",
+      "employees": 448,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2022": 7.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 10.0,
+          "2022": 12.0,
+          "2024": 11.0
+        },
+        "safeComplain": {
+          "2019": 54.0,
+          "2022": 63.0,
+          "2024": 55.0
+        },
+        "fairPromotion": {
+          "2019": 49.0,
+          "2022": 60.0,
+          "2024": 49.0
+        },
+        "respectDifferences": {
+          "2019": 74.0,
+          "2022": 82.0,
+          "2024": 74.0
+        },
+        "treatedWithRespect": {
+          "2019": 83.0,
+          "2022": 88.0,
+          "2024": 83.0
+        },
+        "feelingValued": {
+          "2019": 74.0,
+          "2022": 78.0,
+          "2024": 70.0
+        },
+        "psychHealthy": {
+          "2019": 61.0,
+          "2022": 71.0,
+          "2024": 57.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 74.0,
+          "2022": 83.0,
+          "2024": 65.0
+        },
+        "speakRacismSafe": {
+          "2022": 83.0,
+          "2024": 73.0
+        },
+        "callToActionImpact": {
+          "2022": 48.0,
+          "2024": 48.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Prairies Economic Development Canada",
+      "orgFr": "Prairies Economic Development Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2022": 4.0,
+          "2024": 3.0
+        },
+        "harassment": {
+          "2022": 5.0,
+          "2024": 9.0
+        },
+        "safeComplain": {
+          "2022": 64.0,
+          "2024": 68.0
+        },
+        "fairPromotion": {
+          "2022": 57.0,
+          "2024": 50.0
+        },
+        "respectDifferences": {
+          "2022": 85.0,
+          "2024": 80.0
+        },
+        "treatedWithRespect": {
+          "2022": 93.0,
+          "2024": 87.0
+        },
+        "feelingValued": {
+          "2022": 83.0,
+          "2024": 78.0
+        },
+        "psychHealthy": {
+          "2022": 81.0,
+          "2024": 76.0
+        },
+        "accommodationsSatisfied": {
+          "2022": 84.0,
+          "2024": 75.0
+        },
+        "speakRacismSafe": {
+          "2022": 85.0,
+          "2024": 81.0
+        },
+        "callToActionImpact": {
+          "2022": 52.0,
+          "2024": 51.0
+        }
+      }
+    },
+    {
+      "deptId": "privy-council-office",
+      "orgEn": "Privy Council Office",
+      "orgFr": "Bureau du Conseil privé",
+      "employees": 1130,
+      "metrics": {
+        "discrimination": {
+          "2019": 6.0,
+          "2020": 5.0,
+          "2022": 7.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 8.0,
+          "2022": 11.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 52.0,
+          "2020": 53.0,
+          "2022": 49.0,
+          "2024": 51.0
+        },
+        "fairPromotion": {
+          "2019": 50.0,
+          "2020": 54.0,
+          "2022": 52.0,
+          "2024": 42.0
+        },
+        "respectDifferences": {
+          "2019": 84.0,
+          "2020": 83.0,
+          "2022": 74.0,
+          "2024": 72.0
+        },
+        "treatedWithRespect": {
+          "2019": 90.0,
+          "2020": 89.0,
+          "2022": 86.0,
+          "2024": 84.0
+        },
+        "feelingValued": {
+          "2019": 79.0,
+          "2020": 76.0,
+          "2022": 77.0,
+          "2024": 77.0
+        },
+        "psychHealthy": {
+          "2019": 70.0,
+          "2020": 72.0,
+          "2022": 68.0,
+          "2024": 62.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 86.0,
+          "2020": 77.0,
+          "2022": 77.0,
+          "2024": 77.0
+        },
+        "speakRacismSafe": {
+          "2022": 81.0,
+          "2024": 74.0
+        },
+        "callToActionImpact": {
+          "2022": 48.0,
+          "2024": 56.0
+        }
+      }
+    },
+    {
+      "deptId": "public-health-agency-of-canada",
+      "orgEn": "Public Health Agency of Canada",
+      "orgFr": "Agence de la santé publique du Canada",
+      "employees": 3164,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 6.0,
+          "2022": 7.0,
+          "2024": 10.0
+        },
+        "harassment": {
+          "2019": 13.0,
+          "2020": 11.0,
+          "2022": 11.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 42.0,
+          "2020": 48.0,
+          "2022": 52.0,
+          "2024": 47.0
+        },
+        "fairPromotion": {
+          "2019": 46.0,
+          "2020": 53.0,
+          "2022": 56.0,
+          "2024": 37.0
+        },
+        "respectDifferences": {
+          "2019": 77.0,
+          "2020": 77.0,
+          "2022": 76.0,
+          "2024": 67.0
+        },
+        "treatedWithRespect": {
+          "2019": 84.0,
+          "2020": 85.0,
+          "2022": 83.0,
+          "2024": 73.0
+        },
+        "feelingValued": {
+          "2019": 71.0,
+          "2020": 74.0,
+          "2022": 74.0,
+          "2024": 66.0
+        },
+        "psychHealthy": {
+          "2019": 65.0,
+          "2020": 62.0,
+          "2022": 65.0,
+          "2024": 54.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 82.0,
+          "2020": 85.0,
+          "2022": 83.0,
+          "2024": 78.0
+        },
+        "speakRacismSafe": {
+          "2022": 80.0,
+          "2024": 75.0
+        },
+        "callToActionImpact": {
+          "2022": 43.0,
+          "2024": 36.0
+        }
+      }
+    },
+    {
+      "deptId": "public-prosecution-service-of-canada",
+      "orgEn": "Public Prosecution Service of Canada",
+      "orgFr": "Service des poursuites pénales du Canada",
+      "employees": 1136,
+      "metrics": {
+        "discrimination": {
+          "2019": 9.0,
+          "2020": 9.0,
+          "2022": 10.0,
+          "2024": 12.0
+        },
+        "harassment": {
+          "2019": 16.0,
+          "2020": 15.0,
+          "2022": 13.0,
+          "2024": 14.0
+        },
+        "safeComplain": {
+          "2019": 43.0,
+          "2020": 47.0,
+          "2022": 50.0,
+          "2024": 48.0
+        },
+        "fairPromotion": {
+          "2019": 42.0,
+          "2020": 48.0,
+          "2022": 50.0,
+          "2024": 46.0
+        },
+        "respectDifferences": {
+          "2019": 69.0,
+          "2020": 74.0,
+          "2022": 75.0,
+          "2024": 67.0
+        },
+        "treatedWithRespect": {
+          "2019": 79.0,
+          "2020": 82.0,
+          "2022": 86.0,
+          "2024": 80.0
+        },
+        "feelingValued": {
+          "2019": 67.0,
+          "2020": 69.0,
+          "2022": 71.0,
+          "2024": 65.0
+        },
+        "psychHealthy": {
+          "2019": 50.0,
+          "2020": 61.0,
+          "2022": 63.0,
+          "2024": 52.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 73.0,
+          "2020": 86.0,
+          "2022": 85.0,
+          "2024": 70.0
+        },
+        "speakRacismSafe": {
+          "2022": 76.0,
+          "2024": 64.0
+        },
+        "callToActionImpact": {
+          "2022": 56.0,
+          "2024": 46.0
+        }
+      }
+    },
+    {
+      "deptId": "public-safety-canada",
+      "orgEn": "Public Safety Canada",
+      "orgFr": "Sécurité publique Canada",
+      "employees": 1628,
+      "metrics": {
+        "discrimination": {
+          "2019": 9.0,
+          "2020": 9.0,
+          "2022": 7.0,
+          "2024": 10.0
+        },
+        "harassment": {
+          "2019": 17.0,
+          "2020": 9.0,
+          "2022": 10.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 44.0,
+          "2020": 48.0,
+          "2022": 51.0,
+          "2024": 46.0
+        },
+        "fairPromotion": {
+          "2019": 52.0,
+          "2020": 52.0,
+          "2022": 61.0,
+          "2024": 51.0
+        },
+        "respectDifferences": {
+          "2019": 75.0,
+          "2020": 75.0,
+          "2022": 76.0,
+          "2024": 71.0
+        },
+        "treatedWithRespect": {
+          "2019": 84.0,
+          "2020": 86.0,
+          "2022": 85.0,
+          "2024": 80.0
+        },
+        "feelingValued": {
+          "2019": 73.0,
+          "2020": 73.0,
+          "2022": 76.0,
+          "2024": 68.0
+        },
+        "psychHealthy": {
+          "2019": 58.0,
+          "2020": 68.0,
+          "2022": 66.0,
+          "2024": 54.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 81.0,
+          "2020": 84.0,
+          "2022": 79.0,
+          "2024": 80.0
+        },
+        "speakRacismSafe": {
+          "2022": 79.0,
+          "2024": 72.0
+        },
+        "callToActionImpact": {
+          "2022": 50.0,
+          "2024": 38.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Public Service",
+      "orgFr": "Public Service",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 8.0,
+          "2020": 7.0,
+          "2022": 8.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 14.0,
+          "2020": 11.0,
+          "2022": 11.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 50.0,
+          "2020": 55.0,
+          "2022": 56.0,
+          "2024": 51.0
+        },
+        "fairPromotion": {
+          "2019": 52.0,
+          "2020": 55.0,
+          "2022": 60.0,
+          "2024": 51.0
+        },
+        "respectDifferences": {
+          "2019": 75.0,
+          "2020": 77.0,
+          "2022": 75.0,
+          "2024": 69.0
+        },
+        "treatedWithRespect": {
+          "2019": 82.0,
+          "2020": 85.0,
+          "2022": 84.0,
+          "2024": 78.0
+        },
+        "feelingValued": {
+          "2019": 68.0,
+          "2020": 71.0,
+          "2022": 72.0,
+          "2024": 67.0
+        },
+        "psychHealthy": {
+          "2019": 61.0,
+          "2020": 68.0,
+          "2022": 68.0,
+          "2024": 59.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 80.0,
+          "2020": 82.0,
+          "2022": 80.0,
+          "2024": 77.0
+        },
+        "speakRacismSafe": {
+          "2022": 77.0,
+          "2024": 72.0
+        },
+        "callToActionImpact": {
+          "2022": 49.0,
+          "2024": 43.0
+        }
+      }
+    },
+    {
+      "deptId": "public-service-commission-of-canada",
+      "orgEn": "Public Service Commission of Canada",
+      "orgFr": "Commission de la fonction publique du Canada",
+      "employees": 771,
+      "metrics": {
+        "discrimination": {
+          "2019": 8.0,
+          "2020": 8.0,
+          "2022": 8.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 9.0,
+          "2020": 9.0,
+          "2022": 7.0,
+          "2024": 11.0
+        },
+        "safeComplain": {
+          "2019": 53.0,
+          "2020": 58.0,
+          "2022": 59.0,
+          "2024": 52.0
+        },
+        "fairPromotion": {
+          "2019": 48.0,
+          "2020": 50.0,
+          "2022": 60.0,
+          "2024": 43.0
+        },
+        "respectDifferences": {
+          "2019": 84.0,
+          "2020": 81.0,
+          "2022": 82.0,
+          "2024": 70.0
+        },
+        "treatedWithRespect": {
+          "2019": 91.0,
+          "2020": 89.0,
+          "2022": 90.0,
+          "2024": 77.0
+        },
+        "feelingValued": {
+          "2019": 76.0,
+          "2020": 74.0,
+          "2022": 78.0,
+          "2024": 67.0
+        },
+        "psychHealthy": {
+          "2019": 77.0,
+          "2020": 74.0,
+          "2022": 75.0,
+          "2024": 56.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 84.0,
+          "2020": 82.0,
+          "2022": 85.0,
+          "2024": 83.0
+        },
+        "speakRacismSafe": {
+          "2022": 79.0,
+          "2024": 76.0
+        },
+        "callToActionImpact": {
+          "2022": 57.0,
+          "2024": 49.0
+        }
+      }
+    },
+    {
+      "deptId": "public-services-and-procurement-canada",
+      "orgEn": "Public Services and Procurement Canada",
+      "orgFr": "Services publics et Approvisionnement Canada",
+      "employees": 18381,
+      "metrics": {
+        "discrimination": {
+          "2019": 6.0,
+          "2020": 5.0,
+          "2022": 6.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 11.0,
+          "2020": 8.0,
+          "2022": 8.0,
+          "2024": 9.0
+        },
+        "safeComplain": {
+          "2019": 53.0,
+          "2020": 60.0,
+          "2022": 59.0,
+          "2024": 56.0
+        },
+        "fairPromotion": {
+          "2019": 60.0,
+          "2020": 63.0,
+          "2022": 63.0,
+          "2024": 57.0
+        },
+        "respectDifferences": {
+          "2019": 80.0,
+          "2020": 83.0,
+          "2022": 79.0,
+          "2024": 74.0
+        },
+        "treatedWithRespect": {
+          "2019": 86.0,
+          "2020": 90.0,
+          "2022": 88.0,
+          "2024": 83.0
+        },
+        "feelingValued": {
+          "2019": 71.0,
+          "2020": 76.0,
+          "2022": 77.0,
+          "2024": 70.0
+        },
+        "psychHealthy": {
+          "2019": 66.0,
+          "2020": 76.0,
+          "2022": 73.0,
+          "2024": 64.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 84.0,
+          "2020": 88.0,
+          "2022": 84.0,
+          "2024": 79.0
+        },
+        "speakRacismSafe": {
+          "2022": 80.0,
+          "2024": 75.0
+        },
+        "callToActionImpact": {
+          "2022": 54.0,
+          "2024": 49.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Royal Canadian Mounted Police",
+      "orgFr": "Royal Canadian Mounted Police",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 7.0,
+          "2022": 7.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 15.0,
+          "2020": 14.0,
+          "2022": 13.0,
+          "2024": 15.0
+        },
+        "safeComplain": {
+          "2019": 51.0,
+          "2020": 53.0,
+          "2022": 53.0,
+          "2024": 53.0
+        },
+        "fairPromotion": {
+          "2019": 47.0,
+          "2020": 48.0,
+          "2022": 54.0,
+          "2024": 54.0
+        },
+        "respectDifferences": {
+          "2019": 77.0,
+          "2020": 73.0,
+          "2022": 72.0,
+          "2024": 72.0
+        },
+        "treatedWithRespect": {
+          "2019": 84.0,
+          "2020": 84.0,
+          "2022": 84.0,
+          "2024": 83.0
+        },
+        "feelingValued": {
+          "2019": 72.0,
+          "2020": 71.0,
+          "2022": 72.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 65.0,
+          "2020": 66.0,
+          "2022": 64.0,
+          "2024": 62.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 82.0,
+          "2020": 80.0,
+          "2022": 83.0,
+          "2024": 81.0
+        },
+        "speakRacismSafe": {
+          "2022": 80.0,
+          "2024": 78.0
+        },
+        "callToActionImpact": {
+          "2022": 41.0,
+          "2024": 40.0
+        }
+      }
+    },
+    {
+      "deptId": "shared-services-canada",
+      "orgEn": "Shared Services Canada",
+      "orgFr": "Services partagés Canada",
+      "employees": 8671,
+      "metrics": {
+        "discrimination": {
+          "2019": 6.0,
+          "2020": 6.0,
+          "2022": 7.0,
+          "2024": 7.0
+        },
+        "harassment": {
+          "2019": 10.0,
+          "2020": 9.0,
+          "2022": 8.0,
+          "2024": 9.0
+        },
+        "safeComplain": {
+          "2019": 52.0,
+          "2020": 59.0,
+          "2022": 59.0,
+          "2024": 54.0
+        },
+        "fairPromotion": {
+          "2019": 56.0,
+          "2020": 58.0,
+          "2022": 65.0,
+          "2024": 53.0
+        },
+        "respectDifferences": {
+          "2019": 78.0,
+          "2020": 82.0,
+          "2022": 81.0,
+          "2024": 75.0
+        },
+        "treatedWithRespect": {
+          "2019": 83.0,
+          "2020": 87.0,
+          "2022": 87.0,
+          "2024": 82.0
+        },
+        "feelingValued": {
+          "2019": 69.0,
+          "2020": 75.0,
+          "2022": 77.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 65.0,
+          "2020": 74.0,
+          "2022": 76.0,
+          "2024": 65.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 85.0,
+          "2020": 86.0,
+          "2022": 85.0,
+          "2024": 87.0
+        },
+        "speakRacismSafe": {
+          "2022": 81.0,
+          "2024": 76.0
+        },
+        "callToActionImpact": {
+          "2022": 49.0,
+          "2024": 44.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Social Sciences and Humanities Research Council of Canada",
+      "orgFr": "Social Sciences and Humanities Research Council of Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2019": 8.0,
+          "2020": 5.0,
+          "2022": 8.0,
+          "2024": 5.0
+        },
+        "harassment": {
+          "2019": 20.0,
+          "2020": 11.0,
+          "2022": 13.0,
+          "2024": 8.0
+        },
+        "safeComplain": {
+          "2019": 52.0,
+          "2020": 48.0,
+          "2022": 59.0,
+          "2024": 58.0
+        },
+        "fairPromotion": {
+          "2019": 57.0,
+          "2020": 50.0,
+          "2022": 57.0,
+          "2024": 60.0
+        },
+        "respectDifferences": {
+          "2019": 78.0,
+          "2020": 75.0,
+          "2022": 82.0,
+          "2024": 77.0
+        },
+        "treatedWithRespect": {
+          "2019": 88.0,
+          "2020": 87.0,
+          "2022": 90.0,
+          "2024": 91.0
+        },
+        "feelingValued": {
+          "2019": 77.0,
+          "2020": 74.0,
+          "2022": 81.0,
+          "2024": 78.0
+        },
+        "psychHealthy": {
+          "2019": 69.0,
+          "2020": 70.0,
+          "2022": 76.0,
+          "2024": 73.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 83.0,
+          "2020": 80.0,
+          "2022": 72.0,
+          "2024": 80.0
+        },
+        "speakRacismSafe": {
+          "2022": 77.0,
+          "2024": 78.0
+        },
+        "callToActionImpact": {
+          "2022": 55.0,
+          "2024": 58.0
+        }
+      }
+    },
+    {
+      "deptId": "statistics-canada",
+      "orgEn": "Statistics Canada",
+      "orgFr": "Statistique Canada",
+      "employees": 6845,
+      "metrics": {
+        "discrimination": {
+          "2019": 4.0,
+          "2020": 5.0,
+          "2022": 6.0,
+          "2024": 7.0
+        },
+        "harassment": {
+          "2019": 7.0,
+          "2020": 6.0,
+          "2022": 7.0,
+          "2024": 8.0
+        },
+        "safeComplain": {
+          "2019": 53.0,
+          "2020": 58.0,
+          "2022": 51.0,
+          "2024": 50.0
+        },
+        "fairPromotion": {
+          "2019": 61.0,
+          "2020": 62.0,
+          "2022": 59.0,
+          "2024": 52.0
+        },
+        "respectDifferences": {
+          "2019": 84.0,
+          "2020": 84.0,
+          "2022": 75.0,
+          "2024": 72.0
+        },
+        "treatedWithRespect": {
+          "2019": 89.0,
+          "2020": 89.0,
+          "2022": 78.0,
+          "2024": 78.0
+        },
+        "feelingValued": {
+          "2019": 75.0,
+          "2020": 78.0,
+          "2022": 74.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 72.0,
+          "2020": 75.0,
+          "2022": 65.0,
+          "2024": 62.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 81.0,
+          "2020": 87.0,
+          "2022": 78.0,
+          "2024": 74.0
+        },
+        "speakRacismSafe": {
+          "2022": 79.0,
+          "2024": 74.0
+        },
+        "callToActionImpact": {
+          "2022": 41.0,
+          "2024": 41.0
+        }
+      }
+    },
+    {
+      "deptId": null,
+      "orgEn": "Supreme Court of Canada",
+      "orgFr": "Supreme Court of Canada",
+      "employees": null,
+      "metrics": {
+        "discrimination": {
+          "2024": 3.0
+        },
+        "harassment": {
+          "2024": 7.0
+        },
+        "safeComplain": {
+          "2024": 62.0
+        },
+        "fairPromotion": {
+          "2024": 48.0
+        },
+        "respectDifferences": {
+          "2024": 83.0
+        },
+        "treatedWithRespect": {
+          "2024": 92.0
+        },
+        "feelingValued": {
+          "2024": 80.0
+        },
+        "psychHealthy": {
+          "2024": 71.0
+        },
+        "accommodationsSatisfied": {
+          "2024": 100.0
+        },
+        "speakRacismSafe": {
+          "2024": 76.0
+        },
+        "callToActionImpact": {
+          "2024": 51.0
+        }
+      }
+    },
+    {
+      "deptId": "transport-canada",
+      "orgEn": "Transport Canada",
+      "orgFr": "Transports Canada",
+      "employees": 6361,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0,
+          "2020": 6.0,
+          "2022": 7.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 14.0,
+          "2020": 10.0,
+          "2022": 10.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 51.0,
+          "2020": 59.0,
+          "2022": 56.0,
+          "2024": 52.0
+        },
+        "fairPromotion": {
+          "2019": 52.0,
+          "2020": 56.0,
+          "2022": 56.0,
+          "2024": 50.0
+        },
+        "respectDifferences": {
+          "2019": 77.0,
+          "2020": 80.0,
+          "2022": 77.0,
+          "2024": 71.0
+        },
+        "treatedWithRespect": {
+          "2019": 83.0,
+          "2020": 88.0,
+          "2022": 85.0,
+          "2024": 78.0
+        },
+        "feelingValued": {
+          "2019": 70.0,
+          "2020": 75.0,
+          "2022": 73.0,
+          "2024": 67.0
+        },
+        "psychHealthy": {
+          "2019": 61.0,
+          "2020": 75.0,
+          "2022": 71.0,
+          "2024": 63.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 79.0,
+          "2020": 83.0,
+          "2022": 79.0,
+          "2024": 74.0
+        },
+        "speakRacismSafe": {
+          "2022": 81.0,
+          "2024": 74.0
+        },
+        "callToActionImpact": {
+          "2022": 49.0,
+          "2024": 40.0
+        }
+      }
+    },
+    {
+      "deptId": "transportation-safety-board-of-canada",
+      "orgEn": "Transportation Safety Board of Canada",
+      "orgFr": "Bureau de la sécurité des transports du Canada",
+      "employees": 216,
+      "metrics": {
+        "discrimination": {
+          "2019": 8.0,
+          "2020": 7.0,
+          "2022": 4.0,
+          "2024": 6.0
+        },
+        "harassment": {
+          "2019": 14.0,
+          "2020": 10.0,
+          "2022": 7.0,
+          "2024": 9.0
+        },
+        "safeComplain": {
+          "2019": 50.0,
+          "2020": 56.0,
+          "2022": 54.0,
+          "2024": 59.0
+        },
+        "fairPromotion": {
+          "2019": 30.0,
+          "2020": 31.0,
+          "2022": 35.0,
+          "2024": 30.0
+        },
+        "respectDifferences": {
+          "2019": 75.0,
+          "2020": 80.0,
+          "2022": 77.0,
+          "2024": 76.0
+        },
+        "treatedWithRespect": {
+          "2019": 80.0,
+          "2020": 84.0,
+          "2022": 84.0,
+          "2024": 85.0
+        },
+        "feelingValued": {
+          "2019": 74.0,
+          "2020": 74.0,
+          "2022": 71.0,
+          "2024": 78.0
+        },
+        "psychHealthy": {
+          "2019": 52.0,
+          "2020": 67.0,
+          "2022": 74.0,
+          "2024": 68.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 74.0,
+          "2020": 86.0,
+          "2022": 90.0,
+          "2024": 100.0
+        },
+        "speakRacismSafe": {
+          "2022": 86.0,
+          "2024": 83.0
+        },
+        "callToActionImpact": {
+          "2022": 30.0,
+          "2024": 30.0
+        }
+      }
+    },
+    {
+      "deptId": "treasury-board-of-canada-secretariat",
+      "orgEn": "Treasury Board of Canada Secretariat",
+      "orgFr": "Secrétariat du Conseil du Trésor du Canada",
+      "employees": 2271,
+      "metrics": {
+        "discrimination": {
+          "2019": 8.0,
+          "2020": 7.0,
+          "2022": 8.0,
+          "2024": 9.0
+        },
+        "harassment": {
+          "2019": 13.0,
+          "2020": 10.0,
+          "2022": 10.0,
+          "2024": 12.0
+        },
+        "safeComplain": {
+          "2019": 51.0,
+          "2020": 57.0,
+          "2022": 50.0,
+          "2024": 45.0
+        },
+        "fairPromotion": {
+          "2019": 60.0,
+          "2020": 60.0,
+          "2022": 64.0,
+          "2024": 51.0
+        },
+        "respectDifferences": {
+          "2019": 81.0,
+          "2020": 82.0,
+          "2022": 78.0,
+          "2024": 71.0
+        },
+        "treatedWithRespect": {
+          "2019": 88.0,
+          "2020": 89.0,
+          "2022": 85.0,
+          "2024": 79.0
+        },
+        "feelingValued": {
+          "2019": 77.0,
+          "2020": 77.0,
+          "2022": 79.0,
+          "2024": 73.0
+        },
+        "psychHealthy": {
+          "2019": 69.0,
+          "2020": 71.0,
+          "2022": 73.0,
+          "2024": 62.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 81.0,
+          "2020": 80.0,
+          "2022": 76.0,
+          "2024": 76.0
+        },
+        "speakRacismSafe": {
+          "2022": 82.0,
+          "2024": 75.0
+        },
+        "callToActionImpact": {
+          "2022": 52.0,
+          "2024": 44.0
+        }
+      }
+    },
+    {
+      "deptId": "veterans-affairs-canada",
+      "orgEn": "Veterans Affairs Canada",
+      "orgFr": "Anciens Combattants Canada",
+      "employees": 3657,
+      "metrics": {
+        "discrimination": {
+          "2019": 5.0,
+          "2020": 4.0,
+          "2022": 6.0,
+          "2024": 7.0
+        },
+        "harassment": {
+          "2019": 13.0,
+          "2020": 9.0,
+          "2022": 9.0,
+          "2024": 11.0
+        },
+        "safeComplain": {
+          "2019": 49.0,
+          "2020": 63.0,
+          "2022": 58.0,
+          "2024": 53.0
+        },
+        "fairPromotion": {
+          "2019": 54.0,
+          "2020": 61.0,
+          "2022": 57.0,
+          "2024": 53.0
+        },
+        "respectDifferences": {
+          "2019": 77.0,
+          "2020": 83.0,
+          "2022": 75.0,
+          "2024": 73.0
+        },
+        "treatedWithRespect": {
+          "2019": 84.0,
+          "2020": 90.0,
+          "2022": 83.0,
+          "2024": 80.0
+        },
+        "feelingValued": {
+          "2019": 69.0,
+          "2020": 77.0,
+          "2022": 73.0,
+          "2024": 71.0
+        },
+        "psychHealthy": {
+          "2019": 66.0,
+          "2020": 76.0,
+          "2022": 69.0,
+          "2024": 64.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 78.0,
+          "2020": 83.0,
+          "2022": 80.0,
+          "2024": 80.0
+        },
+        "speakRacismSafe": {
+          "2022": 82.0,
+          "2024": 79.0
+        },
+        "callToActionImpact": {
+          "2022": 49.0,
+          "2024": 47.0
+        }
+      }
+    },
+    {
+      "deptId": "veterans-review-and-appeal-board",
+      "orgEn": "Veterans Review and Appeal Board",
+      "orgFr": "Tribunal des anciens combattants (révision et appel)",
+      "employees": 129,
+      "metrics": {
+        "discrimination": {
+          "2019": 7.0
+        },
+        "harassment": {
+          "2019": 18.0
+        },
+        "safeComplain": {
+          "2019": 53.0,
+          "2020": 60.0,
+          "2022": 71.0,
+          "2024": 72.0
+        },
+        "fairPromotion": {
+          "2019": 57.0,
+          "2020": 68.0,
+          "2022": 70.0,
+          "2024": 73.0
+        },
+        "respectDifferences": {
+          "2019": 70.0,
+          "2020": 84.0,
+          "2022": 79.0,
+          "2024": 85.0
+        },
+        "treatedWithRespect": {
+          "2019": 75.0,
+          "2020": 84.0,
+          "2022": 88.0,
+          "2024": 93.0
+        },
+        "feelingValued": {
+          "2019": 63.0,
+          "2020": 75.0,
+          "2022": 85.0,
+          "2024": 85.0
+        },
+        "psychHealthy": {
+          "2019": 66.0,
+          "2020": 76.0,
+          "2022": 82.0,
+          "2024": 81.0
+        },
+        "speakRacismSafe": {
+          "2022": 91.0,
+          "2024": 87.0
+        },
+        "callToActionImpact": {
+          "2022": 61.0,
+          "2024": 61.0
+        }
+      }
+    },
+    {
+      "deptId": "women-and-gender-equality-canada",
+      "orgEn": "Women and Gender Equality Canada",
+      "orgFr": "Femmes et Égalité des genres Canada",
+      "employees": 376,
+      "metrics": {
+        "discrimination": {
+          "2019": 9.0,
+          "2020": 7.0,
+          "2022": 5.0,
+          "2024": 8.0
+        },
+        "harassment": {
+          "2019": 14.0,
+          "2020": 9.0,
+          "2022": 7.0,
+          "2024": 10.0
+        },
+        "safeComplain": {
+          "2019": 41.0,
+          "2020": 52.0,
+          "2022": 54.0,
+          "2024": 47.0
+        },
+        "fairPromotion": {
+          "2019": 57.0,
+          "2020": 48.0,
+          "2022": 63.0,
+          "2024": 42.0
+        },
+        "respectDifferences": {
+          "2019": 78.0,
+          "2020": 81.0,
+          "2022": 84.0,
+          "2024": 75.0
+        },
+        "treatedWithRespect": {
+          "2019": 86.0,
+          "2020": 87.0,
+          "2022": 89.0,
+          "2024": 84.0
+        },
+        "feelingValued": {
+          "2019": 74.0,
+          "2020": 71.0,
+          "2022": 78.0,
+          "2024": 72.0
+        },
+        "psychHealthy": {
+          "2019": 50.0,
+          "2020": 58.0,
+          "2022": 76.0,
+          "2024": 62.0
+        },
+        "accommodationsSatisfied": {
+          "2019": 82.0,
+          "2020": 90.0,
+          "2022": 95.0,
+          "2024": 84.0
+        },
+        "speakRacismSafe": {
+          "2022": 83.0,
+          "2024": 79.0
+        },
+        "callToActionImpact": {
+          "2022": 68.0,
+          "2024": 40.0
+        }
+      }
+    }
+  ],
+  "leadershipPerceptionGap": [
+    {
+      "labelEn": "Feeling safe speaking about racism",
+      "labelFr": "Aisance à parler de racisme sans crainte",
+      "execPct": 85.0,
+      "managerPct": 76.9,
+      "employeePct": 70.9,
+      "gapPP": 14.1,
+      "reportingOrgs": 62
+    },
+    {
+      "labelEn": "Perceived impact of the Call to Action",
+      "labelFr": "Impact perçu de l’Appel à l’action",
+      "execPct": 57.1,
+      "managerPct": 40.6,
+      "employeePct": 44.1,
+      "gapPP": 13.0,
+      "reportingOrgs": 62
+    },
+    {
+      "labelEn": "Job satisfaction",
+      "labelFr": "Satisfaction au travail",
+      "execPct": 83.5,
+      "managerPct": 74.6,
+      "employeePct": 71.7,
+      "gapPP": 11.8,
+      "reportingOrgs": 62
+    },
+    {
+      "labelEn": "Respect for individual differences",
+      "labelFr": "Respect des différences individuelles",
+      "execPct": 77.5,
+      "managerPct": 70.4,
+      "employeePct": 69.8,
+      "gapPP": 7.7,
+      "reportingOrgs": 62
+    },
+    {
+      "labelEn": "Starting a formal recourse process",
+      "labelFr": "Amorcer un recours officiel",
+      "execPct": 58.5,
+      "managerPct": 49.4,
+      "employeePct": 51.7,
+      "gapPP": 6.8,
+      "reportingOrgs": 62
+    },
+    {
+      "labelEn": "Feeling comfortable asking for accommodation",
+      "labelFr": "Aisance à demander des mesures d’adaptation",
+      "execPct": 85.1,
+      "managerPct": 80.5,
+      "employeePct": 78.8,
+      "gapPP": 6.3,
+      "reportingOrgs": 62
+    },
+    {
+      "labelEn": "A psychologically healthy workplace",
+      "labelFr": "Un milieu de travail sain sur le plan psychologique",
+      "execPct": 65.6,
+      "managerPct": 57.4,
+      "employeePct": 60.2,
+      "gapPP": 5.4,
+      "reportingOrgs": 62
+    },
+    {
+      "labelEn": "Being treated with respect",
+      "labelFr": "Se sentir traité avec respect",
+      "execPct": 83.3,
+      "managerPct": 77.5,
+      "employeePct": 79.0,
+      "gapPP": 4.3,
+      "reportingOrgs": 62
+    },
+    {
+      "labelEn": "Initiatives against racism at work",
+      "labelFr": "Initiatives de lutte contre le racisme au travail",
+      "execPct": 69.9,
+      "managerPct": 65.4,
+      "employeePct": 65.8,
+      "gapPP": 4.1,
+      "reportingOrgs": 62
+    }
+  ],
+  "frontlineOccupations": [
+    {
+      "code": "CX",
+      "labelEn": "Correctional Services",
+      "labelFr": "Services correctionnels",
+      "discriminationPct": 36.0,
+      "harassmentPct": 44.0,
+      "respondents": 955
+    },
+    {
+      "code": "FB",
+      "labelEn": "Border Services",
+      "labelFr": "Services frontaliers",
+      "discriminationPct": 21.0,
+      "harassmentPct": 26.0,
+      "respondents": 3705
+    },
+    {
+      "code": "FS",
+      "labelEn": "Foreign Service",
+      "labelFr": "Service extérieur",
+      "discriminationPct": 16.0,
+      "harassmentPct": 16.0,
+      "respondents": 1060
+    },
+    {
+      "code": "NB",
+      "labelEn": "Separate Employer / Non-Standard Group",
+      "labelFr": "Organisme distinct / groupe hors norme",
+      "discriminationPct": 15.0,
+      "harassmentPct": 14.0,
+      "respondents": 345
+    },
+    {
+      "code": "WP",
+      "labelEn": "Welfare Programmes",
+      "labelFr": "Programmes de bien-être social",
+      "discriminationPct": 15.0,
+      "harassmentPct": 22.0,
+      "respondents": 2145
+    },
+    {
+      "code": "DS",
+      "labelEn": "Defence Scientific Service",
+      "labelFr": "Services scientifiques de la défense",
+      "discriminationPct": 14.0,
+      "harassmentPct": 15.0,
+      "respondents": 315
+    },
+    {
+      "code": "NU",
+      "labelEn": "Nursing",
+      "labelFr": "Sciences infirmières",
+      "discriminationPct": 13.0,
+      "harassmentPct": 25.0,
+      "respondents": 1035
+    },
+    {
+      "code": "GS",
+      "labelEn": "General Services",
+      "labelFr": "Services généraux",
+      "discriminationPct": 12.0,
+      "harassmentPct": 21.0,
+      "respondents": 845
+    },
+    {
+      "code": "LP",
+      "labelEn": "Law Practitioners",
+      "labelFr": "Praticiens du droit",
+      "discriminationPct": 12.0,
+      "harassmentPct": 13.0,
+      "respondents": 1565
+    },
+    {
+      "code": "VM",
+      "labelEn": "Veterinary Medicine",
+      "labelFr": "Médecine vétérinaire",
+      "discriminationPct": 12.0,
+      "harassmentPct": 15.0,
+      "respondents": 325
+    },
+    {
+      "code": "AR",
+      "labelEn": "Architecture and Town Planning",
+      "labelFr": "Architecture et urbanisme",
+      "discriminationPct": 11.0,
+      "harassmentPct": 11.0,
+      "respondents": 200
+    },
+    {
+      "code": "EC",
+      "labelEn": "Economics and Social Science",
+      "labelFr": "Économique et services sociaux",
+      "discriminationPct": 11.0,
+      "harassmentPct": 12.0,
+      "respondents": 16340
+    }
+  ],
+  "earlierAnchors": [
+    {
+      "id": "anchor_safe_complain",
+      "labelEn": "Feel safe filing a formal complaint without fear of reprisal",
+      "labelFr": "À l’aise de déposer une plainte sans crainte de représailles",
+      "y2011": 44.0,
+      "y2019": 50.3,
+      "y2022": 56.0,
+      "y2024": 51.0,
+      "direction": "higher_better"
+    },
+    {
+      "id": "anchor_fair_promo",
+      "labelEn": "Believe I have opportunities for promotion",
+      "labelFr": "Crois avoir des possibilités de promotion",
+      "y2011": 44.0,
+      "y2019": 52.0,
+      "y2022": 60.0,
+      "y2024": 51.0,
+      "direction": "higher_better"
+    },
+    {
+      "id": "anchor_respect_diff",
+      "labelEn": "Organization respects individual differences",
+      "labelFr": "L’organisation respecte les différences individuelles",
+      "y2011": 72.0,
+      "y2019": 75.0,
+      "y2022": 75.0,
+      "y2024": 69.0,
+      "direction": "higher_better"
+    },
+    {
+      "id": "anchor_treated_respect",
+      "labelEn": "Overall, organization treats me with respect",
+      "labelFr": "Dans l’ensemble, l’organisation me traite avec respect",
+      "y2011": 76.0,
+      "y2019": 82.0,
+      "y2022": 84.0,
+      "y2024": 78.0,
+      "direction": "higher_better"
+    }
+  ]
+}

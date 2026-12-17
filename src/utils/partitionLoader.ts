@@ -20,7 +20,9 @@ export type PartitionFile =
   | 'justice-accountability.json'
   | 'coverage-register.json'
   | 'additional-evidence.json'
-  | 'gc-equity-complete.json';
+  | 'gc-equity-complete.json'
+  | 'recent-updates-2026.json'
+  | 'historic-pses-bundle.json';
 
 export interface PartitionManifest {
   schemaVersion: string;
@@ -843,20 +845,177 @@ export interface GcEquityCompletePartition {
   };
 }
 
+export interface RecentUpdates2026Partition {
+  partitionId: string;
+  version: string;
+  generatedAt: string;
+  careerByService2024: {
+    sourceLabelEn: string;
+    sourceLabelFr: string;
+    sourceUrl: string;
+    noteEn: string;
+    noteFr: string;
+    questions: Array<{ en: string; fr: string }>;
+    serviceBands: Array<{ en: string; fr: string }>;
+    organizations: Array<{ en: string; fr: string }>;
+    rows: Array<{
+      questionEn: string;
+      questionFr: string;
+      orgEn: string;
+      orgFr: string;
+      serviceBandEn: string;
+      serviceBandFr: string;
+      agreedPct: number | null;
+      responses: number | null;
+    }>;
+  };
+  workArrangementDiscrimination2024: {
+    sourceLabelEn: string;
+    sourceLabelFr: string;
+    sourceUrl: string;
+    rows: Array<{
+      dimension: 'work_arrangement' | 'shift_work';
+      categoryEn: string;
+      categoryFr: string;
+      discriminationPct: number | null;
+      responses: number | null;
+    }>;
+  };
+  ageExperiences2024: {
+    sourceLabelEn: string;
+    sourceLabelFr: string;
+    sourceUrl: string;
+    rows: Array<{
+      order: number;
+      ageGroupEn: string;
+      ageGroupFr: string;
+      harassmentPct: number | null;
+      discriminationPct: number | null;
+      responses: number | null;
+    }>;
+  };
+  cafMilitaryMetrics: {
+    employerRegimeEn: string;
+    employerRegimeFr: string;
+    attritionPeriod: string;
+    attritionSourceUrl: string;
+    womenSnapshotDate: string;
+    womenSourceUrl: string;
+    regularForceDepartureByService: Array<{
+      yearsOfServiceEn: string;
+      yearsOfServiceFr: string;
+      womenCount2019_20: number | null;
+      womenDeparturePct: number | null;
+      menCount2019_20: number | null;
+      menDeparturePct: number | null;
+    }>;
+    primaryReserveDepartureByService: Array<{
+      yearsOfServiceEn: string;
+      yearsOfServiceFr: string;
+      womenCount2019_20: number | null;
+      womenDeparturePct: number | null;
+      menCount2019_20: number | null;
+      menDeparturePct: number | null;
+    }>;
+    womenByComponent: Array<{
+      groupEn: string;
+      groupFr: string;
+      womenPct: number | null;
+    }>;
+    womenByEnvironment: Array<{
+      groupEn: string;
+      groupFr: string;
+      womenPct: number | null;
+    }>;
+  };
+}
+
+export interface HistoricFederalMetric {
+  id: string;
+  code: string;
+  category: 'safety' | 'trust' | 'career' | 'culture' | 'wellbeing';
+  direction: 'higher_better' | 'lower_better';
+  labelEn: string;
+  labelFr: string;
+  shortEn: string;
+  shortFr: string;
+  noteEn: string;
+  noteFr: string;
+  values: Record<string, number | null>;
+  earlierBaseline?: {
+    year: number;
+    value: number | null;
+    windowEn: string;
+    windowFr: string;
+  };
+}
+
+export interface HistoricEquityTopic {
+  id: string;
+  direction: 'higher_better' | 'lower_better';
+  labelEn: string;
+  labelFr: string;
+  noteEn: string;
+  noteFr: string;
+  series: Array<{
+    groupId: string;
+    labelEn: string;
+    labelFr: string;
+    values: Record<string, number | null>;
+  }>;
+}
+
+export interface HistoricOrgTrendRow {
+  deptId: string | null;
+  orgEn: string;
+  orgFr: string;
+  employees: number | null;
+  metrics: Record<string, Record<string, number | null>>;
+}
+
+export interface HistoricPsesBundlePartition {
+  partitionId: string;
+  version: string;
+  generatedAt: string;
+  yearsCovered: number[];
+  orgCount: number;
+  federalLongSpan: HistoricFederalMetric[];
+  equityGroupHistory: HistoricEquityTopic[];
+  orgTrends2019to2024: HistoricOrgTrendRow[];
+  leadershipPerceptionGap: Array<{
+    labelEn: string;
+    labelFr: string;
+    execPct: number | null;
+    managerPct: number | null;
+    employeePct: number | null;
+    gapPP: number | null;
+    reportingOrgs: number | null;
+  }>;
+  frontlineOccupations: Array<{
+    code: string;
+    labelEn: string;
+    labelFr: string;
+    discriminationPct: number | null;
+    harassmentPct: number | null;
+    respondents: number | null;
+  }>;
+  earlierAnchors: Array<{
+    id: string;
+    labelEn: string;
+    labelFr: string;
+    y2011: number | null;
+    y2019: number | null;
+    y2022: number | null;
+    y2024: number | null;
+    direction: 'higher_better' | 'lower_better';
+  }>;
+}
+
 const partitionCache = new Map<string, Promise<unknown>>();
 
-const PARTITION_IMPORTERS: Record<PartitionFile, () => Promise<{ default: unknown }>> = {
-  'manifest.json': () => import('../data/partitions/manifest.json'),
-  'pses-history.json': () => import('../data/partitions/pses-history.json'),
-  'snps-complete.json': () => import('../data/partitions/snps-complete.json'),
-  'staffing-outcomes.json': () => import('../data/partitions/staffing-outcomes.json'),
-  'workforce-leadership.json': () => import('../data/partitions/workforce-leadership.json'),
-  'austerity-fte.json': () => import('../data/partitions/austerity-fte.json'),
-  'specialized-employers.json': () => import('../data/partitions/specialized-employers.json'),
-  'justice-accountability.json': () => import('../data/partitions/justice-accountability.json'),
-  'coverage-register.json': () => import('../data/partitions/coverage-register.json'),
-  'additional-evidence.json': () => import('../data/partitions/additional-evidence.json'),
-  'gc-equity-complete.json': () => import('../data/partitions/gc-equity-complete.json'),
+const PARTITION_IMPORTERS: Partial<Record<PartitionFile, () => Promise<{ default: unknown }>>> = {
+  'recent-updates-2026.json': () => import('../data/partitions/recent-updates-2026.json'),
+  'historic-pses-bundle.json': () => import('../data/partitions/historic-pses-bundle.json'),
 };
 
 export function getPartitionUrl(file: PartitionFile): string {

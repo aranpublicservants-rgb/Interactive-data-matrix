@@ -11,6 +11,7 @@ export type IdentityGroupKey =
 
 export type ViewTab =
   | 'overview'
+  | 'stories'
   | 'datasets'
   | 'builder'
   | 'conclusions'

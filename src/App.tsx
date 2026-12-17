@@ -14,20 +14,26 @@ import {
   buildCorrelationMatrix,
   buildFilteredCsv,
   filterDepartments,
+  generatePlainLanguageConclusions,
   generateSmartInsights,
   getMetricCatalog,
 } from './utils/analytics';
 import { TopBar } from './components/TopBar';
 import { FilterToolbar } from './components/FilterToolbar';
 import { KpiStrip } from './components/KpiStrip';
+import { ConclusionsAtlasView } from './components/ConclusionsAtlasView';
 import { HiddenBiasExplorerView } from './components/HiddenBiasExplorerView';
 import { SpatialObservatory3D } from './components/SpatialObservatory3D';
+import { PredictiveLabView } from './components/PredictiveLabView';
 import { CorrelationMatrixView } from './components/CorrelationMatrixView';
 import { BigPictureView } from './components/BigPictureView';
+import { GuidedStorytellingView } from './components/GuidedStorytellingView';
+import { EvidenceExplorerView } from './components/EvidenceExplorerView';
 import { CreateVisualisationView } from './components/CreateVisualisationView';
 import { IdentityBarriersView } from './components/IdentityBarriersView';
 import { TimelinesView } from './components/TimelinesView';
 import { BranchesSectorsView } from './components/BranchesSectorsView';
+import { StoryExploreLink } from './utils/storytelling';
 import { SmartInsightsPanel } from './components/SmartInsightsPanel';
 import { DepartmentDossierModal } from './components/DepartmentDossierModal';
 import { PlainLanguageGuide } from './components/PlainLanguageGuide';
@@ -36,7 +42,7 @@ import { GUIDED_TOUR_STEPS, GuidedTourBanner } from './components/GuidedTourBann
 import { BriefingPinboardModal } from './components/BriefingPinboardModal';
 import { DepartmentCompareModal } from './components/DepartmentCompareModal';
 import { SourcesFooter } from './components/SourcesFooter';
-import { getGroupLabel, t } from './utils/i18n';
+import { getGroupLabel, t, VIEW_PAGE_TITLES } from './utils/i18n';
 import {
   buildShareableUrl,
   EvidenceTabId,
@@ -100,6 +106,8 @@ export default function App() {
   const [lang, setLang] = useState<Language>(initialUrl.lang || 'en');
   const [activeView, setActiveView] = useState<ViewTab>(initialUrl.view || 'overview');
   const [evidenceTab, setEvidenceTab] = useState<EvidenceTabId>(initialUrl.evidenceTab || 'canada');
+  const [activeStoryId, setActiveStoryId] = useState<string>(initialUrl.storyId || 'safety-and-silence');
+  const [activeStoryStep, setActiveStoryStep] = useState<number>(initialUrl.storyStep ?? 0);
   const [filters, setFilters] = useState<DashboardFilters>({
     ...INITIAL_FILTERS,
     identityGroup: initialUrl.identityGroup || INITIAL_FILTERS.identityGroup,
@@ -194,14 +202,24 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Reset scroll position to top when navigating between major views
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeView]);
+
   // Keep document title, language, and shareable URL parameters synced for GC Equity GitHub Pages linking
   useEffect(() => {
     if (typeof window === 'undefined') return;
     document.documentElement.lang = lang;
-    document.title =
-      lang === 'fr'
-        ? 'Carrefour interactif de visualisation des données — Équité-GC'
-        : 'Interactive Data Visualisation Hub — GC Equity';
+    const viewTitle = VIEW_PAGE_TITLES[activeView];
+    document.title = viewTitle
+      ? lang === 'fr'
+        ? viewTitle.fr
+        : viewTitle.en
+      : lang === 'fr'
+      ? 'Carrefour interactif de visualisation des données — Équité-GC'
+      : 'Interactive Data Visualisation Hub — GC Equity';
     try {
       const nextHref = buildShareableUrl(window.location.href, {
         lang,
@@ -209,6 +227,8 @@ export default function App() {
         evidenceTab,
         filters,
         deptId: activeDeptId,
+        storyId: activeStoryId,
+        storyStep: activeStoryStep,
       });
       if (nextHref !== window.location.href) {
         window.history.replaceState({}, '', nextHref);
@@ -216,7 +236,7 @@ export default function App() {
     } catch {
       // Ignore history errors inside restricted sandboxes
     }
-  }, [lang, activeView, evidenceTab, filters, activeDeptId]);
+  }, [lang, activeView, evidenceTab, filters, activeDeptId, activeStoryId, activeStoryStep]);
 
   // 4D Timeline playback (cycles smoothly 2017 -> 2025)
   useEffect(() => {
@@ -272,6 +292,17 @@ export default function App() {
     [filteredDepartments, filters, matrix, metrics]
   );
 
+  const conclusions = useMemo(
+    () =>
+      generatePlainLanguageConclusions(
+        snapshot,
+        filteredDepartments,
+        filters,
+        matrix
+      ),
+    [filteredDepartments, filters, matrix]
+  );
+
   const activeDepartment = useMemo(
     () => snapshot.departments.find((d) => d.id === activeDeptId) || null,
     [activeDeptId]
@@ -324,6 +355,8 @@ export default function App() {
       evidenceTab,
       filters,
       deptId: activeDeptId,
+      storyId: activeStoryId,
+      storyStep: activeStoryStep,
     });
     try {
       await navigator.clipboard.writeText(href);
@@ -398,6 +431,7 @@ export default function App() {
     const grpEn = getGroupLabel(filters.identityGroup, 'en', true);
     const grpFr = getGroupLabel(filters.identityGroup, 'fr', true);
     const id = `snap-${activeView}-${filters.identityGroup}-${filters.year}-${Date.now()}`;
+    const topConclusion = conclusions[0];
     setPins((prev) => [
       {
         id,
@@ -405,8 +439,10 @@ export default function App() {
         titleEn: `Saved View (${activeView}) · ${grpEn} (${filters.year})`,
         titleFr: `Vue enregistrée (${activeView}) · ${grpFr} (${filters.year})`,
         summaryEn:
+          topConclusion?.title ||
           `${filteredDepartments.length} organizations in scope for ${grpEn} (${filters.year}).`,
         summaryFr:
+          topConclusion?.titleFr ||
           `${filteredDepartments.length} organisations analysées pour ${grpFr} (${filters.year}).`,
         view: activeView,
         pinnedAt: new Date().toISOString(),
@@ -415,20 +451,43 @@ export default function App() {
     ]);
   };
 
+  const handleStoryExploreLink = (link: StoryExploreLink) => {
+    if (link.deptId) {
+      setActiveDeptId(link.deptId);
+      return;
+    }
+    if (link.targetGroup) {
+      setFilters((prev) => ({ ...prev, identityGroup: link.targetGroup! }));
+    }
+    if (link.targetPair) {
+      setSelectedPair(link.targetPair);
+    }
+    if (link.targetEvidenceTab) {
+      setEvidenceTab(link.targetEvidenceTab);
+    }
+    setActiveView(link.targetView);
+  };
+
   const isFullWidthStage =
     activeView === 'overview' ||
+    activeView === 'stories' ||
     activeView === 'datasets' ||
     activeView === 'builder' ||
     activeView === 'spatial' ||
     activeView === 'predictive' ||
     activeView === 'bias' ||
-    activeView === 'matrix';
+    activeView === 'matrix' ||
+    activeView === 'timelines';
   const isPatternsView =
     activeView === 'matrix' || activeView === 'bias' || activeView === 'conclusions';
   const isSpatialGroupView = activeView === 'spatial' || activeView === 'predictive';
   const isDeepDiveView =
     activeView === 'barriers' || activeView === 'timelines' || activeView === 'branches';
-  const showGlobalFilterBar = activeView !== 'overview' && activeView !== 'datasets';
+  const showGlobalFilterBar =
+    activeView !== 'overview' &&
+    activeView !== 'datasets' &&
+    activeView !== 'stories' &&
+    activeView !== 'timelines';
 
   return (
     <div
@@ -473,7 +532,11 @@ export default function App() {
         />
       )}
 
-      <main className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-5">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-5 focus:outline-none"
+      >
         <GuidedTourBanner
           open={tourOpen}
           stepIndex={tourStep}
@@ -536,7 +599,7 @@ export default function App() {
             {(
               [
                 { id: 'spatial', en: 'Interactive 3D view & 2017–2025 trails', fr: 'Vue 3D interactive et trajectoires 2017–2025' },
-                { id: 'predictive', en: 'Forecast availability', fr: 'Disponibilité des prévisions' },
+                { id: 'predictive', en: 'Try future workplace scenarios (2025–2035)', fr: 'Tester des scénarios futurs (2025–2035)' },
               ] as Array<{ id: ViewTab; en: string; fr: string }>
             ).map((sub) => {
               const active = activeView === sub.id;
@@ -569,6 +632,11 @@ export default function App() {
             {(
               [
                 {
+                  id: 'timelines',
+                  en: 'Historic survey & timelines (2011–2025)',
+                  fr: 'Historique du sondage et tendances (2011–2025)',
+                },
+                {
                   id: 'branches',
                   en: 'Branches to watch out for & sectors',
                   fr: 'Directions à surveiller et secteurs',
@@ -577,11 +645,6 @@ export default function App() {
                   id: 'barriers',
                   en: 'Identity & intersectional groups (68+)',
                   fr: 'Identités et groupes intersectionnels (68+)',
-                },
-                {
-                  id: 'timelines',
-                  en: 'Timelines, pay & career paths',
-                  fr: 'Tendances, salaires et filières',
                 },
               ] as Array<{ id: ViewTab; en: string; fr: string }>
             ).map((sub) => {
@@ -606,7 +669,7 @@ export default function App() {
           </div>
         )}
 
-        {filteredDepartments.length === 0 && activeView !== 'datasets' ? (
+        {filteredDepartments.length === 0 && activeView !== 'datasets' && activeView !== 'stories' ? (
           <section className="gc-card p-10 text-center space-y-3">
             <h2 className="font-display text-base font-bold text-[#153b59]">
               {t(lang, 'No organizations match your filters', 'Aucune organisation ne correspond à vos filtres')}
@@ -652,42 +715,65 @@ export default function App() {
             )}
 
             {activeView === 'predictive' && (
-              <section className="gc-card p-5 space-y-3" aria-labelledby="forecast-status">
-                <h2 id="forecast-status" className="text-xl font-bold">{t(lang, 'Forecasts are not available in this release', 'Les prévisions ne sont pas disponibles dans cette version')}</h2>
-                <p>{t(lang, 'Use published results to compare reporting years. The chart builder shows observed values, not forecasts.', 'Comparez les années de référence à partir des résultats publiés. Le créateur de graphiques présente des valeurs observées, et non des prévisions.')}</p>
-                <button className="underline" onClick={() => setActiveView('timelines')}>{t(lang, 'View published results over time', 'Voir les résultats publiés au fil du temps')}</button>
-              </section>
+              <PredictiveLabView
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                identityGroup={filters.identityGroup}
+                year={filters.year}
+                lang={lang}
+                onOpenDepartment={setActiveDeptId}
+              />
             )}
 
             {activeView === 'overview' && (
               <BigPictureView
                 snapshot={snapshot}
+                departments={filteredDepartments}
                 allDepartments={snapshot.departments}
+                sectors={sectors}
+                metrics={metrics}
                 filters={filters}
                 lang={lang}
                 onChangeFilters={handleChangeFilters}
-                onSelectView={setActiveView}
+                onSelectView={(view, evTab) => {
+                  if (evTab) setEvidenceTab(evTab);
+                  setActiveView(view);
+                }}
                 onOpenDepartment={setActiveDeptId}
-                onOpenCompare={() => {
-                  setCompareInitialDeptId(null);
+                onOpenCompare={(deptAId) => {
+                  setCompareInitialDeptId(deptAId || null);
                   setCompareModalOpen(true);
                 }}
+                onOpenBriefing={() => setBriefingOpen(true)}
+              />
+            )}
+
+            {activeView === 'stories' && (
+              <GuidedStorytellingView
+                snapshot={snapshot}
+                lang={lang}
+                reducedMotion={reducedMotion}
+                initialStoryId={activeStoryId}
+                initialStepIndex={activeStoryStep}
+                onStoryStateChange={(storyId, stepIndex) => {
+                  setActiveStoryId(storyId);
+                  setActiveStoryStep(stepIndex);
+                }}
+                onExploreLink={handleStoryExploreLink}
+                onOpenDepartment={setActiveDeptId}
+                onCopyShareLink={handleCopyShareLink}
+                shareLinkCopied={shareLinkCopied}
               />
             )}
 
             {activeView === 'datasets' && (
-              <section className="gc-card p-5 space-y-4" aria-labelledby="verified-sources">
-                <h2 id="verified-sources" className="text-xl font-bold">{t(lang, 'Data sources for this release', 'Sources de données de cette version')}</h2>
-                <p>{t(lang, 'These are the sources used in this version of the hub. Additional datasets are not available here while their figures and limits are checked.', 'Voici les sources utilisées dans cette version du carrefour. Les autres jeux de données ne sont pas disponibles ici pendant la vérification de leurs chiffres et de leurs limites.')}</p>
-                <ul className="space-y-3">
-                  {(snapshot.datasetCatalogue ?? []).map(source => (
-                    <li key={source.id} className="border-t border-current/20 pt-2">
-                      <a className="font-semibold underline" href={source.url}>{lang === 'fr' ? source.titleFr : source.titleEn}</a>
-                      <span className="block text-sm">{source.period}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <EvidenceExplorerView
+                snapshot={snapshot}
+                lang={lang}
+                requestedTab={evidenceTab}
+                onTabChange={setEvidenceTab}
+                onOpenDepartment={setActiveDeptId}
+              />
             )}
 
             {activeView === 'builder' && (
@@ -715,19 +801,32 @@ export default function App() {
                 onOpenDepartment={setActiveDeptId}
               />
             )}
+
+            {activeView === 'timelines' && (
+              <TimelinesView
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                activeYear={filters.year}
+                identityGroup={filters.identityGroup}
+                lang={lang}
+                onSelectYear={(yr) => handleChangeFilters({ year: yr })}
+                onOpenDepartment={setActiveDeptId}
+              />
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             <div className="xl:col-span-8 min-w-0">
               {activeView === 'conclusions' && (
-                <section className="gc-card p-5 space-y-4" aria-labelledby="evidence-summary">
-                  <h2 id="evidence-summary" className="text-xl font-bold">{t(lang, 'Read the published evidence', 'Consulter les données publiées')}</h2>
-                  <p>{t(lang, 'Start with recorded results. Differences between groups or organizations do not establish a cause. Check the population, question and year before comparing them.', 'Commencez par les résultats publiés. Les écarts entre groupes ou organisations ne permettent pas d’établir une cause. Vérifiez la population, la question et l’année avant de les comparer.')}</p>
-                  <div className="flex flex-wrap gap-4">
-                    <button type="button" className="underline" onClick={() => setActiveView('overview')}>{t(lang, 'Explore published results', 'Explorer les résultats publiés')}</button>
-                    <button type="button" className="underline" onClick={() => setActiveView('datasets')}>{t(lang, 'Read sources and methods', 'Consulter les sources et méthodes')}</button>
-                  </div>
-                </section>
+                <ConclusionsAtlasView
+                  snapshot={snapshot}
+                  departments={filteredDepartments}
+                  conclusions={conclusions}
+                  identityGroup={filters.identityGroup}
+                  lang={lang}
+                  onAction={handleInsightAction}
+                  onOpenDepartment={setActiveDeptId}
+                />
               )}
 
               {activeView === 'barriers' && (
@@ -737,17 +836,6 @@ export default function App() {
                   year={filters.year}
                   lang={lang}
                   onOpenDepartment={setActiveDeptId}
-                />
-              )}
-
-              {activeView === 'timelines' && (
-                <TimelinesView
-                  snapshot={snapshot}
-                  departments={filteredDepartments}
-                  activeYear={filters.year}
-                  identityGroup={filters.identityGroup}
-                  lang={lang}
-                  onSelectYear={(yr) => handleChangeFilters({ year: yr })}
                 />
               )}
 

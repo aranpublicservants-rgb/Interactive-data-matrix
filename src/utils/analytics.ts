@@ -12,6 +12,7 @@ import {
   SmartInsight,
 } from '../types/equity';
 import { IDENTITY_GROUPS, getGroupLabel } from './i18n';
+import { classifyZeroOrSuppressed, MEASURE_REGISTRY } from './measureRegistry';
 
 export const AVAILABLE_YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] as const;
 
@@ -1643,25 +1644,47 @@ export function buildFilteredCsv(
   group: IdentityGroupKey,
   year: number
 ): string {
+  const cpaDepts = departments.filter((d) => typeof d.employees === 'number' && d.employees > 0);
+  const cpaTotal = cpaDepts.reduce((s, d) => s + (d.employees || 0), 0);
+  const psesOrgCount = departments.filter(
+    (d) => extractDepartmentMetric(d, 'pses_q65', group, year) !== null
+  ).length;
+  const snpsOrgCount = departments.filter(
+    (d) => extractDepartmentMetric(d, 'snps_sta14a', group, year) !== null
+  ).length;
+
+  const metadataLines = [
+    `# Source: GC Equity Interactive Data Hub (https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sources.html)`,
+    `# Identity_Group: ${group} | Workforce_EE_Year: ${year} | Employee_Survey_Year: PSES_2024 (n=${psesOrgCount} orgs; 52.1% response rate) | Hiring_Survey_Year: SNPS_2025 (n=${snpsOrgCount} orgs; 26.8% response rate)`,
+    `# Universe: ${departments.length} organizations in filter (${cpaDepts.length} Core Public Administration orgs totaling ${cpaTotal} employees as of March 31, 2025; separate agencies outside CPA show blank Employees_CPA_2025)`,
+    `# Denominator_and_Weighting: Individual org figures are published TBS/PSC org-level percentages; cross-org averages are unweighted unless explicitly weighted by Employees_CPA_2025`,
+    `# Suppression_Encoding: Blank cells or SUPPRESSED_OR_NOT_PUBLISHED = suppressed/not published (never 0); 0_SMALL_ORG_ROUNDED = micro-agency (<100 staff) rounded to 0%; TRUE_ZERO = published 0% with >=100 staff`,
+    `# Verified_SHA256: workforce-leadership.json=${MEASURE_REGISTRY.rep.sourceSha256} | pses-history.json=${MEASURE_REGISTRY.pses_q65.sourceSha256} | snps-complete.json=${MEASURE_REGISTRY.snps_sta14a.sourceSha256}`,
+  ];
+
   const headers = [
     'Department',
     'Acronym',
     'Sector',
-    'Employees_2025',
+    'Employees_CPA_2025',
     `Representation_${group === 'all' ? 'racialized' : group}_${year}_pct`,
-    group === 'all' ? `Mean_Available_WFA_Gaps_Indigenous_Disability_Racialized_${year}_pp` : `WFA_Gap_${group}_${year}_pp`,
-    `PSES_Discrimination_Q65_${group}_pct`,
-    `PSES_Harassment_Q58_${group}_pct`,
-    `PSES_Recourse_Safety_Q42_${group}_pct`,
-    `PSES_Promotion_Q45_${group}_pct`,
-    `SNPS_Staffing_Bias_STA14A_${group}_pct`,
-    `SNPS_Bias_Reduction_STA13_${group}_pct`,
-    'Branch_Peak_Q65_Gap_pp',
+    group === 'all'
+      ? `Mean_Available_WFA_Gaps_Indigenous_Disability_Racialized_${year}_pp`
+      : `WFA_Gap_${group}_${year}_pp`,
+    `PSES_2024_Discrimination_Q65_${group}_pct`,
+    `PSES_2024_Discrimination_Status`,
+    `PSES_2024_Harassment_Q58_${group}_pct`,
+    `PSES_2024_Recourse_Safety_Q42_${group}_pct`,
+    `PSES_2024_Promotion_Q45_${group}_pct`,
+    `SNPS_2025_Staffing_Bias_STA14A_${group}_pct`,
+    `SNPS_2025_Staffing_Bias_Status`,
+    `SNPS_2025_Bias_Reduction_STA13_${group}_pct`,
+    'PSES_2024_Branch_Peak_Q65_Gap_pp',
     'DTA_Satisfaction_Gap_Under_Review',
     'CTA_Actions_Count',
     `CTA_Rep_Change_${['ind', 'pwd', 'black'].includes(group) ? group : 'racialized'}_21_25_pp`,
     'Plan_2026_Targets',
-    'FOL_Q65_Gap_pp',
+    'PSES_2024_FOL_Q65_Gap_pp',
   ];
 
   const escape = (v: string | number | null) => {
@@ -1672,19 +1695,31 @@ export function buildFilteredCsv(
       : s;
   };
 
-  const rows = departments.map((d) =>
-    [
+  const statusTag = (val: number | null, employees: number | null) => {
+    const cls = classifyZeroOrSuppressed(val, employees);
+    if (cls === 'suppressed') return 'SUPPRESSED_OR_NOT_PUBLISHED';
+    if (cls === 'small_org_rounded_zero') return '0_SMALL_ORG_ROUNDED';
+    if (cls === 'true_zero') return 'TRUE_ZERO';
+    return 'PUBLISHED';
+  };
+
+  const rows = departments.map((d) => {
+    const q65 = extractDepartmentMetric(d, 'pses_q65', group, year);
+    const sta14a = extractDepartmentMetric(d, 'snps_sta14a', group, year);
+    return [
       d.name,
       d.acronym,
       d.sector,
       d.employees,
       extractDepartmentMetric(d, 'rep', group, year),
       extractDepartmentMetric(d, 'wfa_gap', group, year),
-      extractDepartmentMetric(d, 'pses_q65', group, year),
+      q65,
+      statusTag(q65, d.employees),
       extractDepartmentMetric(d, 'pses_q58', group, year),
       extractDepartmentMetric(d, 'pses_q42', group, year),
       extractDepartmentMetric(d, 'pses_q45', group, year),
-      extractDepartmentMetric(d, 'snps_sta14a', group, year),
+      sta14a,
+      statusTag(sta14a, d.employees),
       extractDepartmentMetric(d, 'snps_sta13', group, year),
       extractDepartmentMetric(d, 'branch_max_gap', group, year),
       extractDepartmentMetric(d, 'dta_sat_gap', group, year),
@@ -1694,8 +1729,8 @@ export function buildFilteredCsv(
       extractDepartmentMetric(d, 'fol_q65_gap', group, year),
     ]
       .map(escape)
-      .join(',')
-  );
+      .join(',');
+  });
 
-  return [headers.join(','), ...rows].join('\n');
+  return [...metadataLines, headers.join(','), ...rows].join('\n');
 }

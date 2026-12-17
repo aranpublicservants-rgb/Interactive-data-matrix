@@ -74,6 +74,8 @@ export interface ParsedUrlState {
   year?: number;
   search?: string;
   deptId?: string;
+  storyId?: string;
+  storyStep?: number;
 }
 
 export const GUIDED_QUESTIONS: GuidedQuestionItem[] = [
@@ -184,6 +186,15 @@ export const GUIDED_QUESTIONS: GuidedQuestionItem[] = [
     targetView: 'datasets',
     targetEvidenceTab: 'additional',
   },
+  {
+    id: 'q-historic-survey',
+    questionEn: 'How has workplace climate changed since 2011 and 2019 across equity groups and departments?',
+    questionFr: 'Comment le climat de travail a-t-il évolué depuis 2011 et 2019 par groupe et ministère?',
+    answerHintEn: 'Opens Historic Employee Survey & Multi-Dataset Trends (2011–2025) across 70 organizations and equity groups.',
+    answerHintFr: 'Ouvre l’Historique du sondage et tendances multi-données (2011–2025) dans 70 organisations.',
+    keywords: ['historic', 'history', 'pses', 'survey', 'over time', '2011', '2017', '2019', '2020', '2022', '2024', 'trend', 'historique', 'sondage', 'évolution'],
+    targetView: 'timelines',
+  },
 ];
 
 const VIEW_DIRECTORY: Array<{
@@ -201,6 +212,14 @@ const VIEW_DIRECTORY: Array<{
     descEn: 'Compare any two federal departments side-by-side and explore headline equity trends.',
     descFr: 'Comparez deux ministères fédéraux côte à côte et explorez les grandes tendances.',
     keywords: ['start', 'home', 'overview', 'compare', 'beginner', 'summary', 'accueil', 'comparer'],
+  },
+  {
+    id: 'stories',
+    en: 'Guided Stories',
+    fr: 'Parcours narratifs',
+    descEn: 'Step-by-step plain-language stories walking through key correlations and new datasets.',
+    descFr: 'Récits guidés étape par étape présentant les corrélations clés et nouveaux jeux de données.',
+    keywords: ['story', 'stories', 'guided', 'narrative', 'walkthrough', 'correlation', 'récit', 'parcours', 'narratif'],
   },
   {
     id: 'datasets',
@@ -603,6 +622,7 @@ export function buildDepartmentPlainSummary(
 
 const VALID_VIEWS: ViewTab[] = [
   'overview',
+  'stories',
   'datasets',
   'builder',
   'conclusions',
@@ -666,6 +686,15 @@ export function parseUrlState(searchString: string): ParsedUrlState {
   const dept = params.get('dept');
   if (dept) out.deptId = dept;
 
+  const story = params.get('story');
+  if (story) out.storyId = story;
+
+  const stepRaw = params.get('step');
+  if (stepRaw !== null) {
+    const step = Number(stepRaw);
+    if (Number.isInteger(step) && step >= 0 && step <= 20) out.storyStep = step;
+  }
+
   return out;
 }
 
@@ -680,6 +709,8 @@ export function buildShareableUrl(
     evidenceTab?: EvidenceTabId;
     filters: DashboardFilters;
     deptId?: string | null;
+    storyId?: string | null;
+    storyStep?: number;
   }
 ): string {
   const url = new URL(baseHref);
@@ -688,6 +719,12 @@ export function buildShareableUrl(
   url.searchParams.set('lang', state.lang);
   if (state.view === 'datasets' && state.evidenceTab && state.evidenceTab !== 'canada') {
     url.searchParams.set('tab', state.evidenceTab);
+  }
+  if (state.view === 'stories' && state.storyId) {
+    url.searchParams.set('story', state.storyId);
+    if (typeof state.storyStep === 'number' && state.storyStep > 0) {
+      url.searchParams.set('step', String(state.storyStep));
+    }
   }
   if (state.filters.identityGroup !== 'all') {
     url.searchParams.set('group', state.filters.identityGroup);
