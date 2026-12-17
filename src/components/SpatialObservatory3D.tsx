@@ -1162,8 +1162,8 @@ export function SpatialObservatory3D({
       : mode === 'cube'
       ? t(
           lang,
-          `3D Multi-Axis Correlation Cube mapping ${xMetricObj.shortLabel} (X, light blue) × ${yMetricObj.shortLabel} (Y, crimson) × ${zMetricObj.shortLabel} (Z, steel blue) with a translucent 3D trend plane.`,
-          `Cube 3D reliant ${xMetricObj.shortLabelFr} (X, bleu clair) × ${yMetricObj.shortLabelFr} (Y, cramoisi) × ${zMetricObj.shortLabelFr} (Z, bleu acier) avec surface de tendance 3D.`
+          `4D Multi-Axis Correlation Cube mapping ${xMetricObj.shortLabel} (X, light blue) × ${yMetricObj.shortLabel} (Y, crimson) × ${zMetricObj.shortLabel} (Z, steel blue) across ${filters.year} with a translucent trend plane.`,
+          `Cube 4D reliant ${xMetricObj.shortLabelFr} (X, bleu clair) × ${yMetricObj.shortLabelFr} (Y, cramoisi) × ${zMetricObj.shortLabelFr} (Z, bleu acier) en ${filters.year} avec surface de tendance.`
         )
       : mode === 'layers'
       ? t(
@@ -1187,7 +1187,7 @@ export function SpatialObservatory3D({
               <span className="inline-flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 shrink-0 text-[#8db1d6]" aria-hidden="true" />
                 <span>
-                  {t(lang, '3D / 4D Spatial Observatory', 'Observatoire spatial 3D / 4D')}
+                  {t(lang, '4D Spatial Observatory · Advanced Analysis', 'Observatoire spatial 4D · Analyse avancée')}
                 </span>
               </span>
               <span className="text-[#7a91a3]">·</span>
@@ -1199,7 +1199,7 @@ export function SpatialObservatory3D({
               {mode === 'topography'
                 ? t(lang, '4D Barrier Topography Across Federal Organizations', 'Topographie 4D des obstacles fédéraux')
                 : mode === 'cube'
-                ? t(lang, '3D Multi-Axis Correlation Cube', 'Cube 3D de corrélation multiaxe')
+                ? t(lang, '4D Multi-Axis Correlation Cube', 'Cube 4D de corrélation multiaxe')
                 : mode === 'layers'
                 ? t(lang, 'Exploded 5-Layer Systemic Barrier Stack', 'Pile éclatée des 5 couches d’obstacles')
                 : t(lang, '4D Predictive Futures Tunnel (2017 → 2035)', 'Tunnel prédictif 4D (2017 → 2035)')}
@@ -1209,13 +1209,13 @@ export function SpatialObservatory3D({
           {/* 4 Spatial Mode Switchers */}
           <div
             role="tablist"
-            aria-label={t(lang, '3D visualization mode', 'Mode 3D')}
+            aria-label={t(lang, '4D visualization mode', 'Mode 4D')}
             className="flex flex-wrap items-center gap-1 p-1 bg-[#122638] border border-[#2d4d65] rounded-md w-full lg:w-auto lg:shrink-0"
           >
             {(
               [
                 { id: 'topography', en: '4D Topography', fr: 'Topographie 4D' },
-                { id: 'cube', en: '3D Cube', fr: 'Cube 3D' },
+                { id: 'cube', en: '4D Cube', fr: 'Cube 4D' },
                 { id: 'layers', en: '5 Layers', fr: '5 Couches' },
               ] as Array<{ id: SpatialMode; en: string; fr: string }>
             ).map((tab) => {
@@ -1247,7 +1247,7 @@ export function SpatialObservatory3D({
 
           {contextLost && (
             <div className="absolute inset-0 flex items-center justify-center bg-[#122638]/95 text-[#eaf3fb] text-sm">
-              {t(lang, 'Restoring 3D graphics context…', 'Restauration du contexte graphique 3D…')}
+              {t(lang, 'Restoring 4D spatial graphics context…', 'Restauration du contexte graphique spatial 4D…')}
             </div>
           )}
 
@@ -1291,8 +1291,8 @@ export function SpatialObservatory3D({
               <div className="hidden sm:block px-3 py-2 rounded-md bg-[#173044]/95 border border-[#2d4d65] text-[11px] text-[#d3e1ed]">
                 {t(
                   lang,
-                  'Pick a department below to spotlight it, or drag to orbit and click any 3D shape',
-                  'Choisissez un ministère ci-dessous pour le cibler, ou cliquez une forme 3D'
+                  'Pick a department below to spotlight it, or drag to orbit and click any plotted organization',
+                  'Choisissez un ministère ci-dessous pour le cibler, ou faites pivoter et cliquez une organisation'
                 )}
               </div>
             )}
@@ -1535,8 +1535,8 @@ export function SpatialObservatory3D({
             <h3 className="font-display text-sm sm:text-base font-bold text-[#173044]">
               {t(
                 lang,
-                'What the 5 Barrier Layers Mean (Click any layer to highlight it in 3D)',
-                'Ce que signifient les 5 couches d’obstacles (cliquez une couche pour l’isoler en 3D)'
+                'What the 5 Barrier Layers Mean (Click any layer to highlight it in the 4D view)',
+                'Ce que signifient les 5 couches d’obstacles (cliquez une couche pour l’isoler dans la vue 4D)'
               )}
             </h3>
             <p className="text-xs text-[#486174] max-w-4xl">
@@ -1679,13 +1679,13 @@ export function SpatialObservatory3D({
             })}
           </div>
 
-          {/* WCAG Accessible Table Alternative for the 3D WebGL View */}
+          {/* WCAG Accessible Table Alternative for the 4D Spatial View */}
           <details className="pt-3 border-t border-[#d3e1ed]">
             <summary className="cursor-pointer text-xs font-bold text-[#083c6b] hover:underline select-none">
               {t(
                 lang,
-                `Accessible 3D Data Table — All ${formatInt(nodes.length, 'en')} Plotted Organizations (Keyboard & Screen-Reader Alternative)`,
-                `Tableau accessible des données 3D — ${formatInt(nodes.length, 'fr')} organisations affichées (alternative clavier et lecteur d’écran)`
+                `Accessible 4D Data Table — All ${formatInt(nodes.length, 'en')} Plotted Organizations (Keyboard & Screen-Reader Alternative)`,
+                `Tableau accessible des données 4D — ${formatInt(nodes.length, 'fr')} organisations affichées (alternative clavier et lecteur d’écran)`
               )}
             </summary>
             <div className="mt-3 overflow-x-auto border border-[#d3e1ed] rounded-lg">

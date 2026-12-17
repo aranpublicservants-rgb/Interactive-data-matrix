@@ -42,15 +42,21 @@
 
   html {
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: 16.5px;
     color: var(--ink);
     background-color: var(--cream);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  @media (min-width: 640px) {
+    html {
+      font-size: 17.5px;
+    }
+  }
+
   html[data-text-size="large"] {
-    font-size: 18px;
+    font-size: 19.5px;
   }
 
   body {
@@ -65,8 +71,9 @@
   h3,
   h4 {
     font-family: var(--font-sans);
-    line-height: 1.23;
+    line-height: 1.24;
     letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 
   :is(a, button, input, select, textarea, summary):focus-visible {

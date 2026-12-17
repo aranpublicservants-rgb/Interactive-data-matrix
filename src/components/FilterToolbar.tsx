@@ -56,36 +56,9 @@ export function FilterToolbar({
   return (
     <section
       aria-label={t(lang, 'Dataset filters', 'Filtres des jeux de données')}
-      className="gc-hero-banner"
+      className="bg-[#eaf3fb]/65 border-b border-[#d3e1ed]"
     >
-      <div className="max-w-[1260px] mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-3 sm:space-y-4">
-        {/* Authentic ARAN / GC Equity Hero Editorial Block */}
-        <div className="max-w-3xl space-y-1.5">
-          <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] text-[#9c3442]">
-            {t(lang, 'GC Equity · ARAN / RAAR', 'Équité-GC · RAAR / ARAN')}
-          </div>
-          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-[#173044] leading-tight">
-            {t(
-              lang,
-              'Interactive Data Visualisation Hub',
-              'Carrefour interactif de visualisation des données'
-            )}
-          </h1>
-          <p className="text-sm sm:text-[15px] text-[#2d4d65] leading-relaxed">
-            {t(
-              lang,
-              'Compare representation, employee experiences, hiring fairness, workforce changes, specialized employers, accommodations and branch disparities across published federal public service data.',
-              'Comparez la représentation, les expériences du personnel, l’équité en dotation, l’évolution des effectifs, les employeurs distincts, les mesures d’adaptation et les écarts par direction à partir des données fédérales publiées.'
-            )}
-          </p>
-          <p className="text-xs text-[#486174]">
-            {t(
-              lang,
-              'Independent resource based on published federal data. Not an official Government of Canada website.',
-              'Ressource indépendante fondée sur des données fédérales publiées. Ce site n’est pas un site officiel du gouvernement du Canada.'
-            )}
-          </p>
-        </div>
+      <div className="max-w-[1260px] mx-auto px-3 sm:px-6 py-2.5 sm:py-3 space-y-2.5">
 
         {/* Compact mobile filter bar toggle so phone users see page content right away */}
         <div className="md:hidden flex items-center justify-between gap-2 pt-0.5">

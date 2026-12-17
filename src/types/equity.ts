@@ -10,10 +10,12 @@ export type IdentityGroupKey =
   | 'lgbt';
 
 export type ViewTab =
+  | 'home'
   | 'overview'
   | 'stories'
   | 'datasets'
   | 'builder'
+  | 'investigate'
   | 'conclusions'
   | 'bias'
   | 'spatial'
@@ -22,6 +24,20 @@ export type ViewTab =
   | 'barriers'
   | 'timelines'
   | 'branches';
+
+export type SystemicBarrierThemeId =
+  | 'recruitment'
+  | 'career'
+  | 'racism'
+  | 'harassment'
+  | 'accommodations'
+  | 'representation'
+  | 'languages'
+  | 'mental-health'
+  | 'leadership'
+  | 'austerity'
+  | 'recourse'
+  | 'intersectionality';
 
 export type SizeBand = 'All' | 'Large (10,000+)' | 'Medium (2,000–9,999)' | 'Small (<2,000)';
 

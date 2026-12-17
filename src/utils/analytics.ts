@@ -1475,8 +1475,8 @@ export function generatePlainLanguageConclusions(
   conclusions.push({
     id: 'conc-9-compound-layers',
     number: 9,
-    domain: '3D / 4D Multi-Layer Synthesis',
-    domainFr: 'Synthèse multi-couches 3D / 4D',
+    domain: '4D Multi-Layer Synthesis',
+    domainFr: 'Synthèse multi-couches 4D',
     severity: 'critical',
     title: `${severeCompoundCount} organizations trigger 3 or more independent barrier alarms simultaneously`,
     titleFr: `${severeCompoundCount} organisations déclenchent simultanément au moins 3 signaux d’obstacles indépendants`,
@@ -1491,9 +1491,9 @@ export function generatePlainLanguageConclusions(
     rootCauseFr:
       'Les obstacles se renforcent mutuellement tout au long du parcours d’emploi, de l’embauche à la gestion quotidienne et aux recours.',
     forecast2030:
-      'Inspecting the Exploded 5-Layer Stack in the 3D / 4D Studio shows which exact layer is driving each organization’s steepest bottleneck so leadership can sequence reforms effectively.',
+      'Inspecting the Exploded 5-Layer Stack in the 4D Spatial Observatory (Advanced Analysis) shows which exact layer is driving each organization’s steepest bottleneck so leadership can sequence reforms effectively.',
     forecast2030Fr:
-      'La pile éclatée à 5 couches du Studio 3D/4D montre exactement quelle couche crée le plus fort goulot dans chaque ministère.',
+      'La pile éclatée à 5 couches de l’Observatoire spatial 4D (Analyse avancée) montre exactement quelle couche crée le plus fort goulot dans chaque ministère.',
     whatWorks:
       'Deploy coordinated multi-layer interventions in the top compound-risk organizations first—combining independent complaint intake, fast-track accommodations, and branch-level leadership accountability.',
     whatWorksFr:
@@ -1508,8 +1508,8 @@ export function generatePlainLanguageConclusions(
     datasetSourceFr: '6 couches d’obstacles combinées (Effectif + Sondages + Adaptation + Directions)',
     action: {
       type: 'switch_view',
-      label: 'Inspect in 3D / 4D Studio',
-      labelFr: 'Explorer en Studio 3D / 4D',
+      label: 'Inspect in 4D Observatory',
+      labelFr: 'Explorer dans l’Observatoire 4D',
       view: 'spatial',
     },
   });

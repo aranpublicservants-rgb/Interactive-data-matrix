@@ -182,53 +182,61 @@ export function getDeptAcronym(acronym: string | null | undefined, lang: Languag
 }
 
 export const VIEW_PAGE_TITLES: Record<string, { en: string; fr: string }> = {
+  home: {
+    en: 'Interactive Data Matrix — GC Equity',
+    fr: 'Matrice interactive de données — Équité-GC',
+  },
   overview: {
-    en: 'Compare Organizations — GC Equity Data Hub',
-    fr: 'Comparer les organisations — Carrefour Équité-GC',
+    en: 'Compare Organizations — Interactive Data Matrix',
+    fr: 'Comparer les organisations — Matrice Équité-GC',
   },
   stories: {
-    en: 'Guided Stories — GC Equity Data Hub',
-    fr: 'Parcours narratifs — Carrefour Équité-GC',
+    en: 'Guided Stories — Interactive Data Matrix',
+    fr: 'Parcours narratifs — Matrice Équité-GC',
   },
   datasets: {
-    en: 'Canada, Staffing & Pay — GC Equity Data Hub',
-    fr: 'Canada, dotation et salaires — Carrefour Équité-GC',
+    en: 'Dataset Directory & Coverage — Interactive Data Matrix',
+    fr: 'Répertoire des jeux de données — Matrice Équité-GC',
   },
   builder: {
-    en: 'Build a Chart — GC Equity Data Hub',
-    fr: 'Créer un graphique — Carrefour Équité-GC',
+    en: 'Build Your Own Chart — Interactive Data Matrix',
+    fr: 'Créer votre graphique — Matrice Équité-GC',
+  },
+  investigate: {
+    en: 'Investigate Systemic Barriers — Interactive Data Matrix',
+    fr: 'Enquêter sur les obstacles systémiques — Matrice Équité-GC',
   },
   matrix: {
-    en: 'Explore Patterns & Correlations — GC Equity Data Hub',
-    fr: 'Explorer les liens et corrélations — Carrefour Équité-GC',
+    en: 'Explore the Full Matrix — Interactive Data Matrix',
+    fr: 'Explorer la matrice complète — Matrice Équité-GC',
   },
   bias: {
-    en: 'Hidden Bias Signals — GC Equity Data Hub',
-    fr: 'Signaux de préjugés cachés — Carrefour Équité-GC',
+    en: 'Complaint Safety & Executive Perception — Interactive Data Matrix',
+    fr: 'Sécurité des plaintes et perception des cadres — Matrice Équité-GC',
   },
   conclusions: {
-    en: 'Key Conclusions Atlas — GC Equity Data Hub',
-    fr: 'Atlas des conclusions — Carrefour Équité-GC',
+    en: 'Plain-Language Findings — Interactive Data Matrix',
+    fr: 'Constats en langage clair — Matrice Équité-GC',
   },
   spatial: {
-    en: '3D Spatial Observatory — GC Equity Data Hub',
-    fr: 'Observatoire spatial 3D — Carrefour Équité-GC',
+    en: '4D Spatial Observatory (Advanced Analysis) — Interactive Data Matrix',
+    fr: 'Observatoire spatial 4D (Analyse avancée) — Matrice Équité-GC',
   },
   predictive: {
-    en: 'Policy Sensitivity Scenarios (2030) — GC Equity Data Hub',
-    fr: 'Scénarios de sensibilité (2030) — Carrefour Équité-GC',
+    en: 'Policy Sensitivity Simulator (Advanced Analysis) — Interactive Data Matrix',
+    fr: 'Simulateur de sensibilité (Analyse avancée) — Matrice Équité-GC',
   },
   timelines: {
-    en: 'Historical Trends (2017–2025) — GC Equity Data Hub',
-    fr: 'Tendances historiques (2017–2025) — Carrefour Équité-GC',
+    en: 'Historical Trends (2011–2025) — Interactive Data Matrix',
+    fr: 'Tendances historiques (2011–2025) — Matrice Équité-GC',
   },
   branches: {
-    en: 'Branch Watchlist & Sectors — GC Equity Data Hub',
-    fr: 'Directions et secteurs — Carrefour Équité-GC',
+    en: 'Branch-Level Disparities & Sectors — Interactive Data Matrix',
+    fr: 'Écarts par direction et secteurs — Matrice Équité-GC',
   },
   barriers: {
-    en: 'Equity Group Comparisons — GC Equity Data Hub',
-    fr: 'Comparaisons par groupe d’équité — Carrefour Équité-GC',
+    en: 'Compare Equity Groups — Interactive Data Matrix',
+    fr: 'Comparer les groupes d’équité — Matrice Équité-GC',
   },
 };
 

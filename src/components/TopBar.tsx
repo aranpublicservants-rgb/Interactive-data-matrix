@@ -24,28 +24,53 @@ interface TopBarProps {
   lang: Language;
 }
 
-const NAV_ITEMS: Array<{ id: ViewTab; en: string; fr: string; matchTabs?: ViewTab[] }> = [
-  { id: 'overview', en: 'Compare organizations', fr: 'Comparer les organisations' },
-  { id: 'stories', en: 'Guided stories', fr: 'Parcours narratifs' },
-  { id: 'datasets', en: 'Canada, staffing & pay', fr: 'Canada, dotation et salaires' },
-  { id: 'builder', en: 'Build a chart', fr: 'Créer un graphique' },
+const NAV_ITEMS: Array<{
+  id: ViewTab;
+  en: string;
+  fr: string;
+  mobileEn: string;
+  mobileFr: string;
+  matchTabs?: ViewTab[];
+}> = [
   {
     id: 'matrix',
-    en: 'Explore patterns',
-    fr: 'Explorer les liens',
-    matchTabs: ['matrix', 'bias', 'conclusions'],
+    en: 'Full Matrix',
+    fr: 'Matrice complète',
+    mobileEn: 'Matrix',
+    mobileFr: 'Matrice',
+    matchTabs: ['matrix'],
   },
   {
-    id: 'spatial',
-    en: '3D & scenarios',
-    fr: '3D et scénarios',
-    matchTabs: ['spatial', 'predictive'],
+    id: 'builder',
+    en: 'Build a Chart',
+    fr: 'Créer un graphique',
+    mobileEn: 'Chart',
+    mobileFr: 'Graphique',
+    matchTabs: ['builder'],
   },
   {
-    id: 'timelines',
-    en: 'History, branches & groups',
-    fr: 'Historique, directions et groupes',
-    matchTabs: ['timelines', 'branches', 'barriers'],
+    id: 'overview',
+    en: 'Organizations',
+    fr: 'Organisations',
+    mobileEn: 'Orgs',
+    mobileFr: 'Orgs.',
+    matchTabs: ['overview', 'branches'],
+  },
+  {
+    id: 'barriers',
+    en: 'Equity Groups',
+    fr: 'Groupes d’équité',
+    mobileEn: 'Groups',
+    mobileFr: 'Groupes',
+    matchTabs: ['barriers', 'timelines'],
+  },
+  {
+    id: 'investigate',
+    en: 'Systemic Barriers',
+    fr: 'Obstacles systémiques',
+    mobileEn: 'Barriers',
+    mobileFr: 'Obstacles',
+    matchTabs: ['investigate', 'bias', 'conclusions', 'stories', 'datasets', 'spatial', 'predictive'],
   },
 ];
 
@@ -248,18 +273,18 @@ export function TopBar({
           href="#main-content"
           onClick={(e) => {
             e.preventDefault();
-            onSelectView('overview');
+            onSelectView('home');
           }}
-          className="text-[13px] sm:text-lg font-bold tracking-tight text-[#173044] leading-tight truncate min-w-0 rounded"
+          className="text-sm sm:text-lg font-bold tracking-tight text-[#173044] hover:text-[#083c6b] leading-tight truncate min-w-0 rounded"
           title={t(
             lang,
-            'Interactive Data Visualisation Hub',
-            'Carrefour interactif de visualisation des données'
+            'GC Equity Interactive Data Matrix — Home',
+            'Matrice interactive de données Équité-GC — Accueil'
           )}
         >
-          <span className="sm:hidden">{t(lang, 'GC Equity Hub', 'Équité-GC')}</span>
+          <span className="sm:hidden">{t(lang, 'Data Matrix', 'Matrice GC')}</span>
           <span className="hidden sm:inline">
-            {t(lang, 'Interactive Data Visualisation Hub', 'Carrefour interactif de visualisation')}
+            {t(lang, 'Interactive Data Matrix', 'Matrice interactive de données')}
           </span>
         </a>
 
@@ -323,7 +348,7 @@ export function TopBar({
         <nav
           ref={navRef}
           aria-label={t(lang, 'Primary views', 'Vues principales')}
-          className="max-w-[1260px] mx-auto px-3 sm:px-6 overflow-x-auto flex items-center gap-3.5 sm:gap-5 lg:gap-6"
+          className="max-w-[1260px] mx-auto px-3 sm:px-6 overflow-x-auto flex items-center justify-between sm:justify-start gap-2.5 sm:gap-5 lg:gap-6"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = item.matchTabs
@@ -341,7 +366,8 @@ export function TopBar({
                     : 'text-[#2d4d65] font-medium hover:text-[#083c6b]'
                 }`}
               >
-                {lang === 'fr' ? item.fr : item.en}
+                <span className="sm:hidden">{lang === 'fr' ? item.mobileFr : item.mobileEn}</span>
+                <span className="hidden sm:inline">{lang === 'fr' ? item.fr : item.en}</span>
                 {isActive && (
                   <span
                     aria-hidden="true"

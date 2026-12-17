@@ -4,6 +4,7 @@ import {
   IdentityGroupKey,
   Language,
   SizeBand,
+  SystemicBarrierThemeId,
   ViewTab,
 } from '../types/equity';
 import { extractDepartmentMetric, mean } from './analytics';
@@ -76,6 +77,9 @@ export interface ParsedUrlState {
   deptId?: string;
   storyId?: string;
   storyStep?: number;
+  theme?: SystemicBarrierThemeId;
+  xMetric?: string;
+  yMetric?: string;
 }
 
 export const GUIDED_QUESTIONS: GuidedQuestionItem[] = [
@@ -206,12 +210,28 @@ const VIEW_DIRECTORY: Array<{
   keywords: string[];
 }> = [
   {
+    id: 'home',
+    en: 'Interactive Data Matrix Home',
+    fr: 'Accueil — Matrice interactive de données',
+    descEn: 'Start from five clear entry points, plain-language investigation search, and 12 workplace barrier themes.',
+    descFr: 'Commencez par cinq points d’entrée clairs, la recherche par question et 12 thèmes d’obstacles.',
+    keywords: ['start', 'home', 'landing', 'accueil', 'hub', 'matrix'],
+  },
+  {
+    id: 'investigate',
+    en: 'Investigate Systemic Barriers',
+    fr: 'Examiner les obstacles systémiques',
+    descEn: 'Connect independent evidence sources, barrier heatmaps, correlations, documented findings, and evidence gaps.',
+    descFr: 'Reliez des sources indépendantes, cartes thermiques d’obstacles, corrélations, constats et lacunes.',
+    keywords: ['systemic', 'barriers', 'investigate', 'evidence', 'convergence', 'heatmap', 'obstacles', 'systémiques'],
+  },
+  {
     id: 'overview',
     en: 'Compare Organizations',
     fr: 'Comparer les organisations',
-    descEn: 'Compare any two federal departments side-by-side and explore headline equity trends.',
-    descFr: 'Comparez deux ministères fédéraux côte à côte et explorez les grandes tendances.',
-    keywords: ['start', 'home', 'overview', 'compare', 'beginner', 'summary', 'accueil', 'comparer'],
+    descEn: 'Compare 2 to 4 federal departments side-by-side against the Public Service benchmark.',
+    descFr: 'Comparez de 2 à 4 ministères fédéraux côte à côte avec le repère de la fonction publique.',
+    keywords: ['overview', 'compare', 'organizations', 'departments', 'comparer', 'ministères'],
   },
   {
     id: 'stories',
@@ -263,11 +283,11 @@ const VIEW_DIRECTORY: Array<{
   },
   {
     id: 'spatial',
-    en: '3D / 4D Spatial Observatory',
-    fr: 'Observatoire spatial 3D / 4D',
-    descEn: 'Interactive multi-layer 3D scatter and timeline trails (2017–2025).',
-    descFr: 'Nuage 3D interactif et trajectoires 2017–2025.',
-    keywords: ['3d', '4d', 'spatial', 'three', 'cube', 'observatory'],
+    en: '4D Spatial Observatory (Advanced Analysis)',
+    fr: 'Observatoire spatial 4D (Analyse avancée)',
+    descEn: 'Interactive multi-layer 4D visualization and 2017–2025 timeline trails.',
+    descFr: 'Visualisation spatiale 4D multi-couches et trajectoires 2017–2025.',
+    keywords: ['4d', 'spatial', 'cube', 'observatory', 'advanced', 'avancé'],
   },
   {
     id: 'predictive',
@@ -621,6 +641,8 @@ export function buildDepartmentPlainSummary(
 }
 
 const VALID_VIEWS: ViewTab[] = [
+  'home',
+  'investigate',
   'overview',
   'stories',
   'datasets',
@@ -633,6 +655,21 @@ const VALID_VIEWS: ViewTab[] = [
   'barriers',
   'timelines',
   'branches',
+];
+
+const VALID_THEMES: SystemicBarrierThemeId[] = [
+  'recruitment',
+  'career',
+  'racism',
+  'harassment',
+  'accommodations',
+  'representation',
+  'languages',
+  'mental-health',
+  'leadership',
+  'austerity',
+  'recourse',
+  'intersectionality',
 ];
 
 const VALID_EVIDENCE_TABS: EvidenceTabId[] = [
@@ -695,6 +732,15 @@ export function parseUrlState(searchString: string): ParsedUrlState {
     if (Number.isInteger(step) && step >= 0 && step <= 20) out.storyStep = step;
   }
 
+  const theme = params.get('theme') as SystemicBarrierThemeId | null;
+  if (theme && VALID_THEMES.includes(theme)) out.theme = theme;
+
+  const xMetric = params.get('x');
+  if (xMetric) out.xMetric = xMetric;
+
+  const yMetric = params.get('y');
+  if (yMetric) out.yMetric = yMetric;
+
   return out;
 }
 
@@ -711,6 +757,7 @@ export function buildShareableUrl(
     deptId?: string | null;
     storyId?: string | null;
     storyStep?: number;
+    theme?: SystemicBarrierThemeId | null;
   }
 ): string {
   const url = new URL(baseHref);
@@ -719,6 +766,9 @@ export function buildShareableUrl(
   url.searchParams.set('lang', state.lang);
   if (state.view === 'datasets' && state.evidenceTab && state.evidenceTab !== 'canada') {
     url.searchParams.set('tab', state.evidenceTab);
+  }
+  if (state.view === 'investigate' && state.theme) {
+    url.searchParams.set('theme', state.theme);
   }
   if (state.view === 'stories' && state.storyId) {
     url.searchParams.set('story', state.storyId);
