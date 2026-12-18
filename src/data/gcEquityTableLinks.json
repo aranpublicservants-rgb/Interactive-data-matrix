@@ -438,6 +438,45 @@
       ],
       "path": "systemic-change/equity-under-austerity/",
       "anchor": "wave3-psc"
+    },
+    {
+      "en": "Average age by department and agency",
+      "fr": "Âge moyen par ministère et organisme",
+      "ids": [
+        "GC-0277",
+        "GC-0278"
+      ],
+      "path": "organizations.html",
+      "anchor": "march-average-age-by-organization"
+    },
+    {
+      "en": "Second-language test results",
+      "fr": "Résultats des tests de langue seconde",
+      "ids": [],
+      "publisherEn": "Public Service Commission of Canada",
+      "publisherFr": "Commission de la fonction publique du Canada",
+      "path": "staffing.html",
+      "anchor": "second-language-testing"
+    },
+    {
+      "en": "ISC: staffing survey by type of disability",
+      "fr": "SAC : sondage sur la dotation selon le type d’incapacité",
+      "ids": [
+        "GC-0167"
+      ],
+      "path": "isc/employees-with-disabilities/",
+      "anchor": "staffing-disability-types-2025"
+    },
+    {
+      "en": "ISC: staffing survey by sexual orientation or gender identity",
+      "fr": "SAC : sondage sur la dotation selon l’orientation sexuelle ou l’identité de genre",
+      "ids": [
+        "GC-0161",
+        "GC-0162"
+      ],
+      "path": "isc/",
+      "anchor": "isc-staffing-sogi-2025-en",
+      "anchorFr": "isc-staffing-sogi-2025-fr"
     }
   ]
 }

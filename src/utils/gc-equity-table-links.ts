@@ -8,6 +8,9 @@ export interface LinkedTable {
   readonly ids: readonly string[];
   readonly path: string;
   readonly anchor: string;
+  readonly anchorFr?: string;
+  readonly publisherEn?: string;
+  readonly publisherFr?: string;
 }
 
 export const linkedGcTables: readonly LinkedTable[] = manifest.tables;
@@ -18,7 +21,7 @@ export function findLinkedGcTables(query: string): readonly LinkedTable[] {
   const terms = fold(query).trim().split(/\s+/).filter(Boolean);
   if (!terms.length) return linkedGcTables;
   return linkedGcTables.filter(row => {
-    const haystack = fold([row.en, row.fr, ...row.ids].join(' '));
+    const haystack = fold([row.en, row.fr, row.publisherEn, row.publisherFr, ...row.ids].join(' '));
     return terms.every(term => haystack.includes(term));
   });
 }
@@ -26,6 +29,6 @@ export function findLinkedGcTables(query: string): readonly LinkedTable[] {
 export function linkedGcTableHref(row: LinkedTable, lang: Language): string {
   const url = new URL(row.path, gcEquityBase);
   url.searchParams.set('lang', lang);
-  url.hash = row.anchor;
+  url.hash = lang === 'fr' ? (row.anchorFr ?? row.anchor) : row.anchor;
   return url.toString();
 }

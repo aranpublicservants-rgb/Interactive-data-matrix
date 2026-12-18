@@ -14,8 +14,8 @@ export function LinkedGcEquityTables({ lang }: { lang: Language }) {
       </h3>
       <p className="text-sm">
         {t(lang,
-          `These ${linkedGcTables.length} tables use ${linkedGcSourceCount} source records. They open on GC Equity; they are not inputs to the Matrix chart builder.`,
-          `Ces ${linkedGcTables.length} tableaux reposent sur ${linkedGcSourceCount} références. Ils s’ouvrent dans Équité-GC et ne sont pas des sources de données pour l’outil de création de graphiques.`
+          `Browse ${linkedGcTables.length} links to tables, with ${linkedGcSourceCount} distinct source IDs listed. They open on GC Equity; they are not inputs to the Matrix chart builder.`,
+          `Parcourez ${linkedGcTables.length} liens vers des tableaux, avec ${linkedGcSourceCount} identifiants de source distincts. Ils s’ouvrent dans Équité-GC et ne sont pas des sources de données pour l’outil de création de graphiques.`
         )}
       </p>
       <p className="text-sm">
@@ -33,7 +33,7 @@ export function LinkedGcEquityTables({ lang }: { lang: Language }) {
           ? t(lang, 'No matching tables.', 'Aucun tableau ne correspond à la recherche.')
           : t(lang,
             `${filtered.length} of ${linkedGcTables.length} tables`,
-            `${filtered.length} tableaux sur ${linkedGcTables.length}`)}
+            `${filtered.length} ${filtered.length === 1 ? 'tableau' : 'tableaux'} sur ${linkedGcTables.length}`)}
       </p>
       {filtered.length > 0 && (
         <div role="region" tabIndex={0} aria-labelledby="linked-gc-equity-tables-heading" className="max-h-96 overflow-auto rounded border px-3">
@@ -43,7 +43,9 @@ export function LinkedGcEquityTables({ lang }: { lang: Language }) {
                 <a className="inline-flex min-h-11 items-center font-semibold text-[#0a5795] underline"
                   href={linkedGcTableHref(row, lang)}>{row[lang]}</a>
                 <p className="text-xs text-[#486174]">
-                  {t(lang, 'Source IDs', 'Identifiants de source')}: {row.ids.join(', ')}
+                  {row.ids.length > 0
+                    ? <>{t(lang, 'Source IDs', 'Identifiants de source')}: {row.ids.join(', ')}</>
+                    : <>{t(lang, 'Publisher', 'Organisme responsable')}: {lang === 'fr' ? row.publisherFr : row.publisherEn}</>}
                 </p>
               </li>
             ))}
