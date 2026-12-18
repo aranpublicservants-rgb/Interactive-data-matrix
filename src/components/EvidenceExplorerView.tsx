@@ -28,9 +28,12 @@ import { AdditionalEvidencePanel } from './AdditionalEvidencePanel';
 import { CanadaWorkforceInsightsPanel } from './CanadaWorkforceInsightsPanel';
 import { HistoricSurveyPanel } from './HistoricSurveyPanel';
 import { RecentUpdatesPanel } from './RecentUpdatesPanel';
+import { WorkplaceAccommodationReader } from './WorkplaceAccommodationReader';
+import type { MatrixOrganization } from '../utils/q87-model';
 
 interface EvidenceExplorerViewProps {
   snapshot?: GcEquitySnapshot;
+  organizations?: readonly MatrixOrganization[];
   lang: Language;
   requestedTab?: EvidenceTabId;
   embeddedInTheme?: boolean;
@@ -324,6 +327,7 @@ function ReusableTimelineSvg({
 
 export function EvidenceExplorerView({
   snapshot,
+  organizations,
   lang,
   requestedTab,
   embeddedInTheme = false,
@@ -1682,6 +1686,13 @@ export function EvidenceExplorerView({
       {/* ================================================================= */}
       {/* TAB 5: JUSTICE, INTERSECTIONAL DTA & EMPLOYEE NETWORK TRACKER     */}
       {/* ================================================================= */}
+      {activeTab === 'justice' && justiceLens === 'dta' && (organizations || snapshot) && (
+        <WorkplaceAccommodationReader
+          lang={lang}
+          organizations={organizations ?? snapshot?.departments ?? []}
+          onOpenDepartment={onOpenDepartment}
+        />
+      )}
       {activeTab === 'justice' && justice && (
         <section className="gc-card p-4 sm:p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">

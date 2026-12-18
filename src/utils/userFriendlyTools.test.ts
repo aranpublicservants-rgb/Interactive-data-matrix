@@ -75,6 +75,19 @@ test('buildShareableUrl and parseUrlState round-trip all active hub filters clea
   assert.equal(parsed.deptId, 'canada-border-services-agency');
 });
 
+test('preserves the old accommodations link in both languages', () => {
+  for (const lang of ['en', 'fr'] as const) {
+    const legacy = parseUrlState(`?view=accommodation&tab=additional&lang=${lang}&q=Canada`);
+    const canonical = parseUrlState(`?view=datasets&tab=justice&lang=${lang}&q=Canada`);
+    assert.deepEqual(legacy, canonical);
+    assert.equal(legacy.lang, lang);
+    assert.equal(legacy.view, 'datasets');
+    assert.equal(legacy.evidenceTab, 'justice');
+    assert.equal(legacy.search, 'Canada');
+    assert.equal(parseUrlState(`?view=builder&lang=${lang}`).view, 'builder');
+  }
+});
+
 test('buildBriefingPlainText and buildBriefingCsv serialize pinned departments cleanly', () => {
   const pins: PinnedNoteItem[] = [
     {

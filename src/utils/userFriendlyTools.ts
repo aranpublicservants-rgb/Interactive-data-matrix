@@ -714,11 +714,17 @@ export function parseUrlState(searchString: string): ParsedUrlState {
   const lang = params.get('lang');
   if (lang === 'fr' || lang === 'en') out.lang = lang;
 
-  const view = params.get('view') as ViewTab | null;
-  if (view && VALID_VIEWS.includes(view)) out.view = view;
+  const rawView = params.get('view');
+  const view = rawView as ViewTab | null;
+  if (rawView === 'accommodation') {
+    out.view = 'datasets';
+    out.evidenceTab = 'justice';
+  } else {
+    if (view && VALID_VIEWS.includes(view)) out.view = view;
 
-  const tab = params.get('tab') as EvidenceTabId | null;
-  if (tab && VALID_EVIDENCE_TABS.includes(tab)) out.evidenceTab = tab;
+    const tab = params.get('tab') as EvidenceTabId | null;
+    if (tab && VALID_EVIDENCE_TABS.includes(tab)) out.evidenceTab = tab;
+  }
 
   const group = params.get('group') as IdentityGroupKey | null;
   if (group && VALID_GROUPS.includes(group)) out.identityGroup = group;

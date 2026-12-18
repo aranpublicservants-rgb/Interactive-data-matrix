@@ -809,6 +809,7 @@ export default function App() {
             {activeView === 'datasets' && (
               <EvidenceExplorerView
                 snapshot={snapshot}
+                organizations={filteredDepartments}
                 lang={lang}
                 requestedTab={evidenceTab}
                 embeddedInTheme
