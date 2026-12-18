@@ -41,3 +41,24 @@ test('Q87 disability matches existing organization codes and keeps the federal c
   assert.equal(getRows(organizations, 'disability', 'en', 'not a matching organization').length, 0);
   assert.deepEqual(federalDisability(), {first:[72,11770],second:[82,11955],gap:-10});
 });
+
+test('Q87 uses the published French names for searches and CSV exports', () => {
+  const cases = [
+    ['canada-revenue-agency', 'Canada Revenue Agency', 'Agence du revenu du Canada', '01'],
+    ['national-research-council-canada', 'National Research Council Canada', 'Conseil national de recherches Canada', '50'],
+    ['canadian-food-inspection-agency', 'Canadian Food Inspection Agency', "Agence canadienne d'inspection des aliments", '86'],
+    ['parks-canada', 'Parks Canada', 'Parcs Canada', '88'],
+  ] as const;
+  const organizations = cases.map(([id, name]) => ({id, name, nameFr: name}));
+  for (const [id, en, fr, code] of cases) {
+    const french = getRows(organizations, 'disability', 'fr', fr);
+    const english = getRows(organizations, 'disability', 'en', en);
+    assert.deepEqual(french.map(row => [row.id, row.nameFr, row.name, row.publisherCode]), [[id, fr, en, code]]);
+    assert.deepEqual(english, french);
+    for (const [name, result, lang] of [[en, english, 'en'], [fr, french, 'fr']] as const) {
+      const csv = getCsv(result, 'disability', lang);
+      assert.ok(csv.split('\r\n')[1].startsWith(`"${name}","${code}","2024","Q87",`));
+    }
+    if (code === '01') assert.deepEqual([french[0].first, french[0].second, french[0].gap], [[71, 2140], [81, 2200], -10]);
+  }
+});
