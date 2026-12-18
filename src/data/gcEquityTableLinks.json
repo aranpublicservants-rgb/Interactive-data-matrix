@@ -507,6 +507,27 @@
       "path": "dnd/",
       "anchor": "dnd-civilian-results-2019-2022-en",
       "anchorFr": "dnd-civilian-results-2019-2022-fr"
+    },
+    {
+      "en": "ESDC: 2024 survey on harassment, discrimination and recourse",
+      "fr": "EDSC : sondage de 2024 sur le harcèlement, la discrimination et les recours",
+      "ids": [
+        "GC-0066"
+      ],
+      "path": "esdc/",
+      "anchor": "harassment",
+      "anchorFr": "harcelement"
+    },
+    {
+      "en": "Natural Resources Canada: 2024 employee survey results",
+      "fr": "Ressources naturelles Canada : résultats du sondage de 2024 auprès des fonctionnaires",
+      "ids": [
+        "GC-0066",
+        "GC-0077"
+      ],
+      "path": "natural-resources-canada/",
+      "anchor": "experience",
+      "anchorFr": "experience-fr"
     }
   ]
 }

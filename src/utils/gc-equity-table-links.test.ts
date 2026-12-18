@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { findLinkedGcTables, linkedGcTableHref, linkedGcSourceCount, linkedGcTables } from './gc-equity-table-links';
 
-test('linked-table bridge has 51 distinct canonical mounts and 74 in-scope source IDs', () => {
-  assert.equal(linkedGcTables.length, 51);
-  assert.equal(linkedGcSourceCount, 74);
+test('linked-table bridge has 53 distinct canonical mounts and 76 in-scope source IDs', () => {
+  assert.equal(linkedGcTables.length, 53);
+  assert.equal(linkedGcSourceCount, 76);
   const targets = new Set<string>();
   const frTargets = new Set<string>();
   for (const row of linkedGcTables) {
@@ -36,13 +36,13 @@ test('linked-table bridge has 51 distinct canonical mounts and 74 in-scope sourc
     targets.add(en.pathname + en.hash);
     frTargets.add(fr.pathname + fr.hash);
   }
-  assert.equal(targets.size, 51);
-  assert.equal(frTargets.size, 51);
+  assert.equal(targets.size, 53);
+  assert.equal(frTargets.size, 53);
   assert.equal(linkedGcTables.filter(r => r.ids.length === 0).length, 3);
 });
 
 test('search matches both languages, ignores accents, and supports exact GC register IDs', () => {
-  assert.equal(findLinkedGcTables('  ').length, 51);
+  assert.equal(findLinkedGcTables('  ').length, 53);
   const match = findLinkedGcTables('gc-0075');
   assert.equal(match.length, 1);
   assert.equal(linkedGcTableHref(match[0], 'fr'),
@@ -84,4 +84,15 @@ test('DND links preserve military and civilian scopes without pointing to invali
       assert.ok(!['#caf-files', '#caf-fr'].includes(linked.hash));
     }
   }
+});
+
+test('departmental survey links point to distinct ESDC and NRCan readers', () => {
+  const rows = findLinkedGcTables('GC-0066');
+  assert.deepEqual(rows.map(row => row.path), ['esdc/', 'natural-resources-canada/']);
+  assert.deepEqual(rows.map(row => row.ids), [['GC-0066'], ['GC-0066', 'GC-0077']]);
+  assert.deepEqual(findLinkedGcTables('GC-0077'), [rows[1]]);
+  assert.equal(linkedGcTableHref(rows[0], 'en'), 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/esdc/?lang=en#harassment');
+  assert.equal(linkedGcTableHref(rows[0], 'fr'), 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/esdc/?lang=fr#harcelement');
+  assert.equal(linkedGcTableHref(rows[1], 'en'), 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/natural-resources-canada/?lang=en#experience');
+  assert.equal(linkedGcTableHref(rows[1], 'fr'), 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/natural-resources-canada/?lang=fr#experience-fr');
 });
