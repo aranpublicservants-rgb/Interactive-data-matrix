@@ -29,6 +29,13 @@ export const pairLabels = (pair: Pair, lang: Language) =>
   pairs[pair].map(group => raw.groups[group][lang]) as [string, string];
 export const presentInSource = (id: string): boolean => Object.hasOwn(rows, id);
 
+const publisherFrenchNames: Readonly<Partial<Record<string, string>>> = {
+  '01': 'Agence du revenu du Canada',
+  '50': 'Conseil national de recherches Canada',
+  '86': "Agence canadienne d'inspection des aliments",
+  '88': 'Parcs Canada',
+};
+
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 export function getRows(
   organizations: readonly MatrixOrganization[], pair: Pair, lang: Language, filter = '',
@@ -39,11 +46,13 @@ export function getRows(
   return organizations.flatMap(org => {
     if (!presentInSource(org.id) || seen.has(org.id)) return [];
     seen.add(org.id);
-    if (key && ![org.name, org.nameFr, org.id].some(v => normalize(v).includes(key))) return [];
     const row = rows[org.id];
+    // Treasury Board EEINFODV.csv, 2024 organization name by exact publisher code (DEPT_F).
+    const nameFr = publisherFrenchNames[row.publisherOrganizationCode] ?? org.nameFr;
+    if (key && ![org.name, nameFr, org.id].some(v => normalize(v).includes(key))) return [];
     const first = row[a], second = row[b];
     const gap = first[0] === null || second[0] === null ? null : first[0] - second[0];
-    return [{...org, publisherCode: row.publisherOrganizationCode, first, second, gap}];
+    return [{...org, nameFr, publisherCode: row.publisherOrganizationCode, first, second, gap}];
   }).sort((a,b) => new Intl.Collator(lang === 'fr' ? 'fr-CA' : 'en-CA').compare(
     lang === 'fr' ? a.nameFr : a.name, lang === 'fr' ? b.nameFr : b.name));
 }
