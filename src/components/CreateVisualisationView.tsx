@@ -98,6 +98,7 @@ interface CreateVisualisationViewProps {
   lang: Language;
   onChangeFilters: (next: Partial<DashboardFilters>) => void;
   onOpenDepartment: (deptId: string) => void;
+  onOpenSalaryDi?: () => void;
 }
 
 const CHART_TYPE_OPTIONS: Array<{
@@ -187,6 +188,7 @@ export function CreateVisualisationView({
   lang,
   onChangeFilters,
   onOpenDepartment,
+  onOpenSalaryDi,
 }: CreateVisualisationViewProps) {
   const [config, setConfig] = useState<CustomChartConfig>({
     ...DEFAULT_CHART_CONFIG,
@@ -521,20 +523,22 @@ export function CreateVisualisationView({
               )}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              setAutoVizMode(true);
-              setCompareAgainst('benchmark');
-              setOrgScope('top_12');
-              setTimeScope('latest');
-              applyTemplate('highest-disc');
-            }}
-            className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1.5 text-xs font-semibold text-[#0a5795] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded cursor-pointer whitespace-nowrap"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{t(lang, 'Reset builder', 'Réinitialiser')}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => {
+                setAutoVizMode(true);
+                setCompareAgainst('benchmark');
+                setOrgScope('top_12');
+                setTimeScope('latest');
+                applyTemplate('highest-disc');
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0a5795] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded cursor-pointer whitespace-nowrap"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{t(lang, 'Reset builder', 'Réinitialiser')}</span>
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">

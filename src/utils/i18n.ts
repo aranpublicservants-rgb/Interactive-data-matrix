@@ -210,6 +210,10 @@ export const VIEW_PAGE_TITLES: Record<string, { en: string; fr: string }> = {
     en: 'Explore the Full Matrix — Interactive Data Matrix',
     fr: 'Explorer la matrice complète — Matrice Équité-GC',
   },
+  'salary-di': {
+    en: 'Salary Disproportionality Index (DI) & Career Equity — Interactive Data Matrix',
+    fr: 'Indice de disproportionnalité salariale (ID) et équité de carrière — Matrice Équité-GC',
+  },
   bias: {
     en: 'Complaint Safety & Executive Perception — Interactive Data Matrix',
     fr: 'Sécurité des plaintes et perception des cadres — Matrice Équité-GC',

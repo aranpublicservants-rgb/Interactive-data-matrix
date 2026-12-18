@@ -1,0 +1,719 @@
+Below is a comprehensive, copy-ready request for the originator of the Interactive Data Matrix. It combines the dedicated Disproportionality Index visualization suite, cross-dataset analysis, licensing, researcher attribution and additional improvements that would strengthen the Matrix without fundamentally changing its existing design.
+
+# GC Equity — Interactive Data Matrix Enhancement Request
+
+## 1. Primary objective
+
+Enhance the existing Interactive Data Matrix by incorporating a dedicated **Disproportionality Index (DI), Salary Distribution and Career Equity** visualization suite.
+
+The objective is to build upon the excellent research conducted by the Employment Equity research team by integrating their methodology and findings with the extensive federal public service datasets already available through GC Equity.
+
+The new functionality should help users examine not only whether employment equity groups are represented within the public service, but also where employees are positioned within its occupational, organizational and salary structures, and what potential systemic barriers may be associated with those outcomes.
+
+This is an enhancement to the existing Matrix, not a replacement or redesign.
+
+## 2. Preserve the existing Matrix
+
+Retain all existing:
+
+- Visualizations and datasets.
+- Chart-building capabilities.
+- Filters and comparison tools.
+- Navigation and page structure.
+- Bilingual functionality.
+- Accessibility features.
+- Download capabilities.
+- Visual identity and styling.
+- Links to GC Equity.
+
+The new DI visualization suite should be accessible through both **Explore Full Matrix** and **Build Your Own Chart**, without overwhelming the existing interface.
+
+Avoid creating dozens of separate visualization pages. Instead, create a small number of powerful interactive visualizations with extensive selectable datasets.
+
+## 3. Original research and attribution
+
+Original research website:
+
+https://employment-equity.github.io/
+
+Tables and visualizations:
+
+https://employment-equity.github.io/Visualizations.html
+
+Disproportionality Index methodology:
+
+https://employment-equity.github.io/DI.html
+
+Frequently asked questions and limitations:
+
+https://employment-equity.github.io/FAQ.html
+
+Original source code:
+
+https://github.com/Employment-Equity/employment-equity.github.io
+
+### Researcher recognition
+
+Provide permanent recognition to the original contributors:
+
+- **Dr. Martin Nicholas:** Development of the Disproportionality Index and analytical guidance.
+- **Catalina Albury:** Analysis website development and maintenance.
+- **Brittny Vongdara:** Visualization feedback and French translation.
+- **Shamir Kanji:** Analytical feedback and advocacy.
+
+Distinguish the team's original work from new analytical applications developed through GC Equity.
+
+Do not present the original DI methodology as having been developed by GC Equity or ARAN.
+
+### Suggested attribution
+
+"The salary Disproportionality Index analysis presented here builds upon the work of Catalina Albury, Dr. Martin Nicholas, Brittny Vongdara and Shamir Kanji. The methodology was developed by Dr. Martin Nicholas and uses publicly available Treasury Board of Canada Secretariat employment equity statistics.
+
+GC Equity extends this work by enabling comparisons with additional federal public service datasets. These additional analyses are independent extensions and do not imply endorsement by the original researchers."
+
+Include direct links to their website, methodology and original research.
+
+Place the full attribution in a compact, expandable Sources and Methodology section and at the bottom of the relevant page. Do not repeatedly display large attribution notices on individual charts.
+
+## 4. Data and methodology requirements
+
+Incorporate all verified historical salary distribution data, including the original research covering 2017–2025 and subsequent official releases when available.
+
+Include:
+
+- Employee counts by salary range.
+- Percentage distribution by salary range.
+- Published Disproportionality Index values.
+- Estimated median salaries.
+- Median salary differences in dollars.
+- Median salary differences as percentages.
+- Historical changes in salary distribution.
+- Representation in higher and lower salary ranges.
+
+Include all available equity groups and subgroups supported by official evidence.
+
+Distinguish groups included in the team's original analysis from additional groups incorporated by GC Equity.
+
+### Disproportionality Index calculation
+
+DI = Percentage of employees within a particular equity group in a selected salary range ÷ Percentage of all employees in that same salary range.
+
+Interpretation:
+
+- DI = 1.00: Proportional distribution relative to the benchmark.
+- DI greater than 1.00: Higher relative concentration.
+- DI less than 1.00: Lower relative concentration.
+
+A DI above 1.00 is not necessarily a favourable outcome, particularly when examining lower salary ranges.
+
+Preserve the original researchers' methodology, rounding conventions and salary-band definitions.
+
+### Important methodological safeguards
+
+- The original salary analysis covers the Core Public Administration (CPA), not individual departments.
+- Never attribute CPA-wide salary figures to individual departments.
+- Do not equate the non-visible-minority category with White employees.
+- Distinguish estimated median salaries from actual observed medians.
+- Distinguish salary from total compensation.
+- Preserve the distinction between original published statistics and calculated indicators.
+- Verify changing salary-band boundaries across years.
+- Flag inconsistencies in published salary-band labels rather than silently correcting them.
+- Preserve official data suppression.
+- Clearly disclose where the original researchers used imputation.
+- Do not reconstruct confidential suppressed employee counts.
+- Do not imply that aggregate salary differences establish unequal pay for equivalent work.
+
+## 5. Dedicated DI visualization suite
+
+### Visualization 1 — Salary distribution explorer
+
+Compare the percentage distribution of selected employment equity groups across salary ranges.
+
+Features:
+
+- Select one or multiple equity groups.
+- Select year.
+- Compare against all CPA employees.
+- Switch between employee counts, percentages and DI values.
+- Display exact values and denominators.
+- Download underlying data.
+
+Recommended visualizations: grouped bar charts and 100% stacked bar charts.
+
+### Visualization 2 — Disproportionality heatmap
+
+Create an interactive heatmap showing DI values across:
+
+- Equity groups.
+- Salary ranges.
+- Years.
+
+Use 1.00 as the neutral reference point.
+
+The heatmap should reveal concentrations in lower salary ranges and underrepresentation in higher salary ranges.
+
+Use accessible colours, numerical labels and a table alternative. Avoid automatically treating all values above 1.00 as positive.
+
+### Visualization 3 — Historical career equity trends
+
+Allow users to examine historical changes in:
+
+- Estimated median salaries.
+- Salary gaps.
+- DI values.
+- Concentration in higher salary ranges.
+- Concentration in lower salary ranges.
+- Differences between selected equity groups.
+
+Allow absolute dollar comparisons and relative percentage comparisons.
+
+Where reliable inflation data is available, optionally allow inflation-adjusted salary comparisons, clearly distinguishing nominal and real dollars.
+
+### Visualization 4 — Cross-dataset correlation explorer
+
+This should be the principal enhancement to the original research.
+
+Allow users to select a salary or DI outcome and compare it with additional indicators from the existing Matrix.
+
+For example:
+
+- DI in higher salary ranges versus executive representation.
+- Estimated median salary gap versus promotion rates.
+- DI in lower salary ranges versus occupational classification.
+- Salary distribution versus acting appointment access.
+- Salary disparity versus reported career development barriers.
+- Salary disparity versus discrimination and harassment.
+
+Display compatible observations using scatterplots, aligned historical charts and comparison tables.
+
+Allow multiple supporting indicators to be selected simultaneously, where appropriate.
+
+### Visualization 5 — Systemic barriers evidence convergence
+
+Create a structured visualization connecting different stages of an employee's career:
+
+Recruitment → Assessment → Appointment → Career development → Acting opportunities → Promotion → Leadership → Salary outcomes → Retention.
+
+For each stage, allow users to examine relevant evidence already available in the Matrix.
+
+The purpose is to investigate where different evidence sources converge, diverge or identify gaps.
+
+This is a conceptual framework for examining potential systemic barriers, not a proven causal model.
+
+## 6. Cross-dataset indicators
+
+Identify and incorporate the maximum number of defensible comparisons using the Matrix's existing evidence.
+
+The following 72 candidate indicators should serve as the initial implementation inventory. Expand them where additional compatible datasets exist.
+
+### A. Representation and organizational hierarchy
+
+1. Overall employment equity representation.
+2. Workforce availability.
+3. Representation gap against workforce availability.
+4. Representation-to-availability ratio.
+5. Overall executive representation.
+6. Non-executive representation.
+7. EX-01 representation.
+8. EX-02 representation.
+9. EX-03 representation.
+10. EX-04 representation.
+11. EX-05 representation.
+12. Executive-to-non-executive representation ratio.
+
+### B. Occupational and employment composition
+
+13. Occupational categories.
+14. Occupational groups.
+15. Classification levels.
+16. Executive feeder groups.
+17. Age distribution.
+18. Years of service.
+19. Indeterminate employment.
+20. Term employment.
+21. Casual and student employment, where comparable.
+22. Full-time and part-time employment.
+23. Geographic and regional distribution.
+24. Official language and position language requirements.
+
+### C. Staffing and career progression
+
+25. Employee hiring numbers.
+26. Hiring rates.
+27. Internal appointments.
+28. External appointments.
+29. Promotion numbers.
+30. Promotion rates.
+31. Acting appointment numbers.
+32. Acting appointment rates.
+33. Lateral mobility and deployments.
+34. Employee separations.
+35. Separation rates.
+36. Retirement and other departure patterns.
+
+### D. Recruitment and assessment
+
+37. Applicant representation.
+38. Screening success rates.
+39. Assessment success rates.
+40. Selection and appointment rates.
+41. Attrition across recruitment stages.
+42. Access to advertised staffing processes.
+43. Access to non-advertised staffing processes.
+44. Second language evaluation outcomes.
+45. Assessment accommodation outcomes.
+46. Perceived staffing fairness and transparency.
+
+### E. Career development and workplace support
+
+47. Career development support.
+48. Opportunities for promotion.
+49. Access to training.
+50. Mentorship and coaching.
+51. Immediate supervisor support.
+52. Employee recognition.
+53. Performance feedback.
+54. Fairness of performance assessments.
+55. Employee empowerment and participation.
+56. Psychological safety and ability to speak up.
+57. Organizational trust.
+58. Intention to leave.
+
+### F. Systemic barriers and inclusion
+
+59. Discrimination prevalence.
+60. Race-related discrimination.
+61. Disability-related discrimination.
+62. Harassment prevalence.
+63. Confidence in reporting and recourse mechanisms.
+64. Satisfaction with complaint resolution.
+65. Duty to accommodate requests.
+66. Adequacy and timeliness of accommodations.
+67. Accessibility barriers.
+68. Perceived bias in staffing and assessment.
+
+### G. Oversight and accountability
+
+69. Canadian Human Rights Commission employment equity audit findings.
+70. Public Service Commission recruitment and acting appointment audits.
+71. Federal public service grievance and recourse evidence.
+72. Clerk's Call to Action implementation commitments and milestones.
+
+These are candidate indicators, not an assertion that compatible numerical data exists for every indicator.
+
+Where an indicator is available through multiple survey questions, years, sources or equity subgroups, incorporate all eligible observations rather than limiting the analysis to one selected measure.
+
+## 7. Main data sources
+
+Use the existing GC Equity dataset catalogue and Matrix inventory as the starting point.
+
+### Treasury Board of Canada Secretariat
+
+Diversity and Inclusion Statistics:
+
+https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
+
+Salary distributions, employment equity annual reports, demographic snapshots, executive representation, occupational groups, hiring, separations, age, tenure and other workforce characteristics.
+
+### Public Service Commission
+
+https://www.canada.ca/en/public-service-commission.html
+
+Staffing statistics, annual reports, recruitment audits, acting appointment audits, assessment evidence, official language assessment and the Staffing and Non-Partisanship Survey.
+
+### Public Service Employee Survey
+
+https://www.canada.ca/en/treasury-board-secretariat/services/innovation/public-service-employee-survey.html
+
+Include all relevant compatible questions, particularly those concerning career development, discrimination, harassment, management, accommodation, fairness and workplace inclusion.
+
+### Canadian Human Rights Commission
+
+https://www.chrc-ccdp.gc.ca/
+
+Use applicable federal public service employment equity audits and other eligible oversight evidence.
+
+### Government of Canada Open Data
+
+https://open.canada.ca/
+
+Use official machine-readable datasets wherever available.
+
+Preserve existing federal public service scope restrictions. Do not incorporate general-population, private-sector, departmental equity spending or excluded PBO personnel expenditure datasets.
+
+## 8. Statistical correlation requirements
+
+The Matrix must distinguish between three types of analysis.
+
+**Statistical correlation:** Numerical association between compatible observations.
+
+**Descriptive comparison:** Side-by-side presentation of indicators where a statistical correlation would not be defensible.
+
+**Evidence convergence:** Examination of whether independent quantitative and qualitative sources identify similar or contradictory potential barriers.
+
+Only calculate statistical correlations where the observations have compatible:
+
+- Population scope.
+- Equity group definitions.
+- Reference periods.
+- Units and denominators.
+- Geographic or organizational scope.
+
+For defensible exploratory correlations, provide:
+
+- Pearson correlation coefficient.
+- Spearman rank correlation coefficient.
+- Number of matched observations.
+- Reference years.
+- Direction and strength of association.
+- Scatterplot.
+- Underlying observation table.
+- Missing-data explanation.
+- Methodological limitations.
+
+Do not calculate correlations from insufficient observations, incompatible populations or artificially interpolated survey results.
+
+Avoid treating overlapping equity groups as independent observations.
+
+Account for the risks of common historical trends, autocorrelation, multiple comparisons and aggregate-level inference.
+
+Allow users to examine earlier staffing or workplace indicators against subsequent salary outcomes where sufficient comparable evidence exists.
+
+Clearly identify these as exploratory lagged associations, not causal relationships.
+
+Display weak, contradictory and null results as readily as strong associations.
+
+## 9. Additional improvements to the existing Matrix
+
+Where these features do not already exist, incorporate them incrementally without disrupting existing functionality.
+
+### A. Dataset compatibility checker
+
+Automatically identify whether two selected datasets can be meaningfully compared.
+
+Provide three plain-language statuses:
+
+- Suitable for statistical comparison.
+- Suitable for descriptive comparison only.
+- Not comparable.
+
+Explain the reason for any incompatibility.
+
+### B. Suggested related evidence
+
+When a user selects an indicator, identify other relevant datasets already available in the Matrix.
+
+For example, selecting salary disparity could surface executive representation, promotions, acting appointments, occupational groups and career development evidence.
+
+Do not imply that suggested indicators are already statistically correlated.
+
+### C. Evidence gap identification
+
+Identify missing or unavailable evidence that would strengthen the analysis.
+
+Examples:
+
+- Salary distributions by department and equity group.
+- Promotions by occupational classification and equity group.
+- Career progression by years of service.
+- Intersectional representation across executive levels.
+- Longitudinal individual-level career progression.
+
+Clearly distinguish unavailable evidence from zero values.
+
+Allow users to download an evidence-gap report.
+
+### D. Benchmark comparison
+
+Where compatible, allow users to compare selected equity groups against:
+
+- All employees.
+- Workforce availability.
+- Historical representation.
+- Other selected equity groups.
+
+Identify the selected benchmark explicitly.
+
+Do not substitute alternative benchmarks into the original salary DI calculation without identifying the result as a different calculated measure.
+
+### E. Improved data discovery
+
+Allow users to search for workplace questions rather than needing to know official dataset titles.
+
+Examples:
+
+- Are Black employees advancing into leadership positions?
+- Are persons with disabilities receiving equitable access to acting appointments?
+- Has occupational segregation improved?
+- Are representation improvements accompanied by improvements in salary distribution?
+
+Use existing search and dataset-selection capabilities where possible.
+
+Respect existing search-code freezes and coordinate any changes to shared functionality separately.
+
+### F. Comparison workspace
+
+Allow users to retain selected indicators while adding or removing comparison datasets.
+
+Provide reset, save comparison and share comparison link functionality where feasible.
+
+A shared link should preserve the selected indicators, groups, years and visualization type.
+
+### G. Improved downloads
+
+Allow users to export:
+
+- Raw source data.
+- Selected comparison data.
+- Calculated indicators.
+- Correlation results.
+- Accessible charts.
+- Source references.
+- Methodology and limitations.
+
+Provide CSV downloads as well as chart image downloads where appropriate.
+
+### H. Data provenance
+
+Every dataset should carry:
+
+- Original publisher.
+- Dataset title.
+- Original source URL.
+- Reference date.
+- Publication date.
+- Population scope.
+- Equity group definitions.
+- Numerator and denominator, where applicable.
+- Original or calculated status.
+- Applicable licence.
+- Missing or suppressed data indicators.
+
+Use consistent, expandable source information rather than cluttering the interface.
+
+### I. Evidence freshness
+
+Identify the most recent available release of each dataset.
+
+Show whether a dataset is current, historical or awaiting a new official release.
+
+Do not remove historical evidence simply because a newer release exists.
+
+### J. Accessibility and usability
+
+Maintain English and French parity.
+
+Ensure all new functionality supports:
+
+- Keyboard navigation.
+- Screen readers.
+- Mobile and desktop layouts.
+- High-contrast display.
+- Accessible data tables as alternatives to charts.
+- Plain-language descriptions.
+- Colour-independent interpretation.
+- Accessible downloads.
+
+Follow applicable WCAG accessibility requirements.
+
+## 10. Licensing framework
+
+Implement a differentiated open-source and open-data licensing framework across the Matrix and, in coordination with the GC Equity team, the broader website ecosystem.
+
+### Original software
+
+Proposed licence: MIT.
+
+Apply only to original software that the project has confirmed it owns or is authorized to license.
+
+https://opensource.org/license/mit
+
+### Original written content and research
+
+Proposed licence: Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Apply only to eligible original GC Equity content for which licensing rights have been confirmed.
+
+https://creativecommons.org/licenses/by/4.0/
+
+### Government of Canada datasets
+
+Apply the Open Government Licence – Canada where the specific source identifies that licence as applicable.
+
+https://open.canada.ca/en/open-government-licence-canada
+
+Preserve required source attribution and identify modifications or calculations made by GC Equity.
+
+### Original Employment Equity research team's software
+
+The team's GitHub repository identifies an MIT licence.
+
+Where their licensed software is reused, retain the original copyright and licence notices in accordance with its terms.
+
+Do not assume that the software licence automatically covers every external dataset, research publication, image or third-party asset.
+
+Confirm the applicable terms before reproducing those materials.
+
+### Other third-party content
+
+Preserve original licences, copyright notices and attribution requirements.
+
+Do not relicense third-party or Crown-owned material without appropriate authorization.
+
+### Repository requirements
+
+Where appropriate and authorized, include:
+
+- LICENSE file.
+- NOTICE or THIRD-PARTY-NOTICES file.
+- CONTRIBUTORS file.
+- Data source and licence inventory.
+- Methodology documentation.
+
+Do not invent copyright holders or ownership claims.
+
+## 11. Footer and disclaimer
+
+Licensing information should not dominate the website or be prominently repeated on every table.
+
+Use a discreet footer linking to detailed information.
+
+### Proposed English footer
+
+Presented by the Anti-Racism Ambassadors Network.
+
+GC Equity is an independent evidence resource. Original software and content, Government of Canada data and third-party materials are subject to their respective licences. Sources, contributors and analytical methodologies are acknowledged where applicable.
+
+Sources | Methodology | Contributors | Licensing
+
+### Proposed French footer
+
+Présenté par le Réseau des ambassadeurs de la lutte contre le racisme.
+
+Équité GC est une ressource indépendante fondée sur des données probantes. Les logiciels et contenus originaux, les données du gouvernement du Canada et les ressources de tiers sont assujettis à leurs licences respectives. Les sources, les contributions et les méthodes d’analyse sont reconnues, selon le cas.
+
+Sources | Méthodologie | Contributions | Licences
+
+Use the project's approved bilingual organizational name and terminology.
+
+### DI-specific methodological disclaimer
+
+"The Disproportionality Index is a descriptive measure based on publicly available aggregate data. Salary estimates and cross-dataset associations do not independently establish causation, individual career progression, discrimination or unequal pay for equivalent work. Additional analysis using appropriately authorized individual-level data would be required to investigate contributing factors."
+
+Provide this information in the DI methodology section and relevant analytical views.
+
+## 12. Technical implementation requirements
+
+Use the existing Matrix architecture and datasets wherever possible.
+
+Avoid unnecessary duplication, new dependencies or parallel visualization systems.
+
+Create a structured indicator registry that can support:
+
+- Existing Matrix indicators.
+- New salary distribution indicators.
+- DI calculations.
+- Cross-dataset compatibility checks.
+- Automated identification of eligible comparisons.
+- Future official data releases.
+
+The system should identify the maximum number of valid comparison combinations across eligible indicators, equity groups and years rather than enforce an arbitrary numerical target.
+
+Maintain separate designations for:
+
+1. Official published data.
+2. Original research-team calculations.
+3. GC Equity calculated indicators.
+4. Statistical associations.
+5. Descriptive comparisons.
+6. Qualitative evidence convergence.
+
+Do not rebuild the separate Visualization Hub. Coordinate dataset access and compatibility with its existing owner.
+
+## 13. Testing and acceptance criteria
+
+Before publication, verify:
+
+- Original DI calculations reproduce published results within documented rounding tolerances.
+- Official source values are preserved.
+- Salary-band boundaries and dates are correct.
+- Equity group definitions and denominators are accurate.
+- Suppressed values remain protected.
+- Incompatible correlations are prevented.
+- Existing Matrix functionality remains intact.
+- Departmental filtering does not generate false departmental salary results.
+- English and French functionality is equivalent.
+- All new charts have accessible alternatives.
+- Mobile and desktop layouts function properly.
+- Downloads contain the correct selected data.
+- Licensing and researcher attribution are accurate.
+- Existing links and visualizations do not regress.
+
+Coordinate release with existing project controls and verify actual live functionality after deployment.
+
+## 14. Required deliverables
+
+Provide:
+
+1. A fully functional DI and Career Equity visualization suite within the existing Matrix.
+2. An inventory of all identified cross-dataset comparison opportunities.
+3. A list of unavailable or incompatible comparisons and reasons.
+4. A documented methodology and data provenance inventory.
+5. Bilingual researcher attribution and licensing information.
+6. Downloadable underlying data and derived results.
+7. A summary of additional Matrix improvements implemented.
+8. A complete quality assurance and live verification report.
+9. An updated Master Tracking Sheet identifying completed and outstanding work.
+
+Existing implementation request:
+
+https://github.com/aranpublicservants-rgb/Interactive-data-matrix/issues/21
+
+Master Tracking Sheet:
+
+https://docs.google.com/spreadsheets/d/1gBhWUdweW6a7EyO7n1sQ9XoRw26CoWHs1tLTXjmtqpM/edit
+
+The overall objective is to strengthen the Matrix as a comprehensive evidence-based tool for identifying potential systemic barriers, while recognizing the original researchers, preserving methodological integrity and making complex evidence accessible to all users.
+
+### How the new visualization suite could look
+
+This is an illustrative interface concept, not actual statistical results or a redesign of the existing Matrix.
+
+### Disproportionality Index & Career Equity
+
+Explore salary distribution and potential systemic barriers across the Core Public Administration.
+
+DistributionHeatmapTrendsCorrelationsEvidence
+
+Equity groupBlack employees
+
+Reference year
+
+2025
+
+Salary disproportionality
+
+Actual published 2025 DI values. Salary bands are abbreviated here.
+
+Salary DI research: Catalina Albury, Dr. Martin Nicholas, Brittny Vongdara and Shamir Kanji. Underlying data: Treasury Board of Canada Secretariat.[Original research](https://employment-equity.github.io/Visualizations.html?utm_source=chatgpt.com) · [Methodology](https://employment-equity.github.io/DI.html?utm_source=chatgpt.com) · [Source code and licensing](https://github.com/Employment-Equity/employment-equity.github.io?utm_source=chatgpt.com)
+
+The published figures and methodological information used in this example come directly from the researchers' website. Employment Equity +2
+
+### My recommended priorities
+
+| Priority | Enhancement                          |
+| -------- | ------------------------------------ |
+| P1       | Dedicated DI visualization suite     |
+| P1       | Cross-dataset correlation explorer   |
+| P1       | Dataset compatibility checker        |
+| P1       | Researcher attribution and licensing |
+| P1       | Maximum eligible dataset integration |
+| P2       | Suggested related evidence           |
+| P2       | Evidence gap identification          |
+| P2       | Shareable comparisons                |
+| P2       | Enhanced downloads                   |
+| P2       | Evidence freshness indicators        |
+
+The most important additional improvement is the dataset compatibility checker combined with suggested related evidence. This would strengthen the entire Matrix by helping users discover meaningful relationships without needing extensive statistical expertise.
+
+I verified the original team's methodology, acknowledgements and repository's MIT licence. GitHub +2 I could not independently inspect the current live Matrix interface during this review, so the additional features are framed as improvements to implement only where they do not already exist. No website modifications or licensing changes have been made through this request.

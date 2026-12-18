@@ -166,8 +166,9 @@ export function D3CorrelationMatrix({
   const [sortMode, setSortMode] = useState<MatrixSortMode>('family');
   const [thresholdMode, setThresholdMode] = useState<MatrixThresholdMode>('all');
   const [cellStyle, setCellStyle] = useState<MatrixCellStyle>('heatmap');
-  const [labelMode, setLabelMode] = useState<'numbers' | 'words'>('numbers');
+  const [labelMode, setLabelMode] = useState<'numbers' | 'words'>('words');
   const [showGuide, setShowGuide] = useState<boolean>(false);
+  const [showCustomize, setShowCustomize] = useState<boolean>(false);
   const [deptSort, setDeptSort] = useState<DeptProfileSort>('barrier');
   const [deptLimit, setDeptLimit] = useState<number>(20);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
@@ -371,23 +372,23 @@ export function D3CorrelationMatrix({
 
       const nItems = items.length;
       const cellSize = isGroups
-        ? 70
+        ? 82
         : labelMode === 'words'
         ? nItems <= 6
-          ? 68
+          ? 78
           : nItems <= 10
-          ? 58
-          : 54
+          ? 68
+          : 62
         : nItems <= 6
-        ? 64
+        ? 74
         : nItems <= 10
-        ? 52
-        : 44;
+        ? 62
+        : 54;
       const margin = {
-        top: isGroups ? 86 : 104,
-        right: 76,
-        bottom: 20,
-        left: isGroups ? 132 : 156,
+        top: isGroups ? 104 : 126,
+        right: 92,
+        bottom: 24,
+        left: isGroups ? 168 : 196,
       };
       const gridSize = nItems * cellSize;
       const width = margin.left + gridSize + margin.right;
@@ -458,12 +459,12 @@ export function D3CorrelationMatrix({
         .attr('text-anchor', 'end')
         .attr('fill', (d) => {
           const selY = isGroups ? selectedGroupPair.yId : selectedDatasetPair.yId;
-          return d.id === selY ? '#083c6b' : '#2d4d65';
+          return d.id === selY ? '#083c6b' : '#173044';
         })
-        .attr('font-size', isGroups ? '12px' : '11.5px')
+        .attr('font-size', isGroups ? '14.5px' : '13.5px')
         .attr('font-weight', (d) => {
           const selY = isGroups ? selectedGroupPair.yId : selectedDatasetPair.yId;
-          return d.id === selY ? '700' : '500';
+          return d.id === selY ? '700' : '600';
         })
         .text((d) => d.label)
         .append('title')
@@ -482,22 +483,22 @@ export function D3CorrelationMatrix({
         .attr('x', -Math.min(12, cellW * 0.28))
         .attr('y', 1)
         .attr('width', Math.min(24, cellW * 0.56))
-        .attr('height', 3.5)
+        .attr('height', 4)
         .attr('rx', 1.5)
         .attr('fill', (d) => d.familyColor);
 
       colLabels
         .append('text')
-        .attr('transform', 'translate(0, -4) rotate(-38)')
+        .attr('transform', 'translate(0, -5) rotate(-38)')
         .attr('text-anchor', 'start')
         .attr('fill', (d) => {
           const selX = isGroups ? selectedGroupPair.xId : selectedDatasetPair.xId;
-          return d.id === selX ? '#083c6b' : '#2d4d65';
+          return d.id === selX ? '#083c6b' : '#173044';
         })
-        .attr('font-size', isGroups ? '12px' : '11px')
+        .attr('font-size', isGroups ? '14.5px' : '13.5px')
         .attr('font-weight', (d) => {
           const selX = isGroups ? selectedGroupPair.xId : selectedDatasetPair.xId;
-          return d.id === selX ? '700' : '500';
+          return d.id === selX ? '700' : '600';
         })
         .text((d) => d.label)
         .append('title')
@@ -601,11 +602,11 @@ export function D3CorrelationMatrix({
         .attr('text-anchor', 'middle')
         .attr('font-size', () => {
           if (labelMode === 'words') {
-            return cellW >= 60 ? '9.5px' : '8.5px';
+            return cellW >= 64 ? '12px' : '11px';
           }
-          return cellW >= 54 ? '11.5px' : '10px';
+          return cellW >= 56 ? '13.5px' : '12.5px';
         })
-        .attr('font-weight', (d) => (d.isSelected ? '700' : '600'))
+        .attr('font-weight', (d) => (d.isSelected ? '800' : '700'))
         .style('font-variant-numeric', 'tabular-nums')
         .style('pointer-events', 'none')
         .attr('fill', (d) => {
@@ -857,10 +858,10 @@ export function D3CorrelationMatrix({
 
       colG
         .append('text')
-        .attr('transform', 'translate(0, -4) rotate(-38)')
+        .attr('transform', 'translate(0, -5) rotate(-38)')
         .attr('text-anchor', 'start')
-        .attr('fill', '#2d4d65')
-        .attr('font-size', '11px')
+        .attr('fill', '#173044')
+        .attr('font-size', '13px')
         .attr('font-weight', '600')
         .text((d) => COMPACT_METRIC_LABELS[d.id]?.[lang] || (lang === 'fr' ? d.shortLabelFr : d.shortLabel));
 
@@ -870,7 +871,7 @@ export function D3CorrelationMatrix({
         .attr('y', -14)
         .attr('text-anchor', 'middle')
         .attr('fill', '#173044')
-        .attr('font-size', '10.5px')
+        .attr('font-size', '12.5px')
         .attr('font-weight', '700')
         .text(t(lang, 'Avg Index', 'Indice moy.'));
 
@@ -897,7 +898,7 @@ export function D3CorrelationMatrix({
         .attr('text-anchor', 'end')
         .attr('dy', '0.35em')
         .attr('fill', '#0a5795')
-        .attr('font-size', '11px')
+        .attr('font-size', '13px')
         .attr('font-weight', '600')
         .text((d) => shortDeptName(d.dept, lang))
         .append('title')
@@ -912,7 +913,7 @@ export function D3CorrelationMatrix({
         .attr('y', (d) => (yBand(d.dept.id) ?? 0) + ch / 2)
         .attr('dy', '0.35em')
         .attr('text-anchor', 'middle')
-        .attr('font-size', '11px')
+        .attr('font-size', '13px')
         .attr('font-weight', '700')
         .style('font-variant-numeric', 'tabular-nums')
         .attr('fill', (d) => {
@@ -971,8 +972,8 @@ export function D3CorrelationMatrix({
         .attr('y', ch / 2)
         .attr('dy', '0.35em')
         .attr('text-anchor', 'middle')
-        .attr('font-size', '10px')
-        .attr('font-weight', '600')
+        .attr('font-size', '12.5px')
+        .attr('font-weight', '700')
         .style('font-variant-numeric', 'tabular-nums')
         .style('pointer-events', 'none')
         .attr('fill', (d) => textColorForZ(d.row.cells[d.metric.id]?.barrierZ ?? null))
@@ -1044,32 +1045,19 @@ export function D3CorrelationMatrix({
   );
 
   return (
-    <div className="space-y-3.5 p-4 sm:p-5">
-      {/* Row 1: Perspective Switcher + Statistical Controls */}
-      <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 pb-3 border-b border-[#d3e1ed]">
-        {/* 3 Perspectives — single-row scrollable on narrow screens, never splits into 2 rows */}
+    <div className="space-y-3 p-3.5 sm:p-4">
+      {/* Compact Single-Row Matrix Toolbar */}
+      <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2 pb-2.5 border-b border-[#d3e1ed]">
         <div
           role="tablist"
           aria-label={t(lang, 'Correlation matrix perspective', 'Perspective de la matrice')}
-          className="inline-flex items-center gap-1 p-1 bg-[#eaf3fb] border border-[#b9cad8] rounded-md shrink-0 max-w-full overflow-x-auto"
+          className="inline-flex items-center gap-0.5 p-1 bg-[#eaf3fb] border border-[#b9cad8] rounded-md shrink-0 max-w-full overflow-x-auto"
         >
           {(
             [
-              {
-                id: 'datasets',
-                en: 'Datasets × Datasets',
-                fr: 'Jeux × Jeux',
-              },
-              {
-                id: 'groups',
-                en: 'Identity Groups × Groups',
-                fr: 'Groupes d’identité × Groupes',
-              },
-              {
-                id: 'departments',
-                en: 'Departments × Datasets',
-                fr: 'Ministères × Jeux',
-              },
+              { id: 'datasets', en: 'Datasets × Datasets', fr: 'Jeux × Jeux' },
+              { id: 'groups', en: 'Groups × Groups', fr: 'Groupes × Groupes' },
+              { id: 'departments', en: 'Orgs × Datasets', fr: 'Org. × Jeux' },
             ] as const
           ).map((tab) => {
             const active = perspective === tab.id;
@@ -1080,9 +1068,9 @@ export function D3CorrelationMatrix({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onChangePerspective(tab.id)}
-                className={`px-2.5 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-3 py-1.5 text-sm font-semibold rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-[#2D6099] text-white font-semibold'
+                    ? 'bg-[#2D6099] text-white'
                     : 'text-[#2d4d65] hover:text-[#173044]'
                 }`}
               >
@@ -1092,27 +1080,143 @@ export function D3CorrelationMatrix({
           })}
         </div>
 
-        {/* Right Controls: Method, Sort, Threshold, Visual Mode, CSV */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2.5 text-sm">
           {perspective !== 'departments' && (
-            <>
-              <label className="inline-flex items-center gap-1.5 text-[#2d4d65]">
-                <span className="font-medium">{t(lang, 'Method:', 'Méthode :')}</span>
-                <select
-                  aria-label={t(lang, 'Correlation method', 'Méthode de corrélation')}
-                  value={method}
-                  onChange={(e) => onChangeMethod(e.target.value as CorrelationMethod)}
-                  className="bg-white border border-[#b9cad8] rounded px-2 py-1 text-xs font-semibold text-[#173044] cursor-pointer"
-                >
-                  <option value="pearson">
-                    {t(lang, 'Straight-line (Pearson r)', 'Linéaire (Pearson r)')}
-                  </option>
-                  <option value="spearman">
-                    {t(lang, 'Rank order (Spearman ρ)', 'Par rang (Spearman ρ)')}
-                  </option>
-                </select>
-              </label>
+            <div className="inline-flex items-center p-0.5 bg-[#eaf3fb] border border-[#b9cad8] rounded-md">
+              <button
+                type="button"
+                onClick={() => setLabelMode('words')}
+                aria-pressed={labelMode === 'words'}
+                className={`px-2.5 py-1 text-sm font-semibold rounded-xs cursor-pointer whitespace-nowrap ${
+                  labelMode === 'words'
+                    ? 'bg-[#083c6b] text-white'
+                    : 'text-[#2d4d65] hover:text-[#173044]'
+                }`}
+              >
+                {t(lang, 'Plain Words', 'Mots simples')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setLabelMode('numbers')}
+                aria-pressed={labelMode === 'numbers'}
+                className={`px-2.5 py-1 text-sm font-semibold rounded-xs cursor-pointer whitespace-nowrap ${
+                  labelMode === 'numbers'
+                    ? 'bg-[#083c6b] text-white'
+                    : 'text-[#2d4d65] hover:text-[#173044]'
+                }`}
+              >
+                {t(lang, 'Numbers', 'Chiffres')}
+              </button>
+            </div>
+          )}
 
+          {perspective !== 'departments' && (
+            <label className="inline-flex items-center gap-1.5 text-[#2d4d65]">
+              <span className="font-semibold">{t(lang, 'Compare:', 'Calcul :')}</span>
+              <select
+                aria-label={t(lang, 'Comparison calculation style', 'Mode de calcul du lien')}
+                value={method}
+                onChange={(e) => onChangeMethod(e.target.value as CorrelationMethod)}
+                className="h-9 bg-white border border-[#b9cad8] rounded-md px-2.5 text-sm font-semibold text-[#173044] cursor-pointer"
+              >
+                <option value="pearson">{t(lang, 'Standard link', 'Lien standard')}</option>
+                <option value="spearman">{t(lang, 'Rank-order link', 'Lien par rang')}</option>
+              </select>
+            </label>
+          )}
+
+          {perspective === 'groups' && (
+            <label className="inline-flex items-center gap-1.5 text-[#2d4d65]">
+              <span className="font-semibold">{t(lang, 'Measure:', 'Mesure :')}</span>
+              <select
+                id="group-matrix-dataset-select"
+                value={groupMetricId}
+                onChange={(e) => onChangeGroupMetricId(e.target.value)}
+                className="h-9 bg-white border border-[#2D6099] rounded-md px-2.5 text-sm font-semibold text-[#173044] cursor-pointer max-w-[260px]"
+              >
+                {groupMetricOptions.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {lang === 'fr' ? m.shortLabelFr : m.shortLabel}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
+          {perspective === 'departments' && (
+            <>
+              <select
+                aria-label={t(lang, 'Sort departments', 'Trier les ministères')}
+                value={deptSort}
+                onChange={(e) => setDeptSort(e.target.value as DeptProfileSort)}
+                className="h-9 bg-white border border-[#b9cad8] rounded-md px-2.5 text-sm font-semibold text-[#173044] cursor-pointer"
+              >
+                <option value="barrier">{t(lang, 'Steepest barriers', 'Obstacles cumulés')}</option>
+                <option value="best">{t(lang, 'Strongest outcomes', 'Meilleurs résultats')}</option>
+                <option value="employees">{t(lang, 'Largest workforce', 'Plus grand effectif')}</option>
+                <option value="name">{t(lang, 'Alphabetical (A–Z)', 'Alphabétique (A–Z)')}</option>
+              </select>
+
+              <select
+                aria-label={t(lang, 'Number of departments shown', 'Nombre de ministères affichés')}
+                value={deptLimit}
+                onChange={(e) => setDeptLimit(Number(e.target.value))}
+                className="h-9 bg-white border border-[#b9cad8] rounded-md px-2.5 text-sm font-semibold text-[#173044] cursor-pointer"
+              >
+                <option value={15}>15 {t(lang, 'rows', 'lignes')}</option>
+                <option value={20}>20 {t(lang, 'rows', 'lignes')}</option>
+                <option value={35}>35 {t(lang, 'rows', 'lignes')}</option>
+                <option value={75}>{t(lang, 'All 75', 'Tous (75)')}</option>
+              </select>
+            </>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setShowCustomize((v) => !v)}
+            aria-expanded={showCustomize}
+            className={`inline-flex items-center gap-1.5 h-9 px-3 text-sm font-semibold rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+              showCustomize || activeFamilies.length < ALL_DATASET_FAMILIES.length || thresholdMode !== 'all'
+                ? 'bg-[#2D6099] text-white border-[#2D6099]'
+                : 'bg-white text-[#173044] border-[#b9cad8] hover:bg-[#eaf3fb]'
+            }`}
+          >
+            <span>
+              {t(lang, 'Datasets', 'Jeux de données')} ({activeFamilies.length}/{ALL_DATASET_FAMILIES.length})
+            </span>
+            {showCustomize ? (
+              <ChevronUp className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-4 h-4" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowGuide((v) => !v)}
+            aria-expanded={showGuide}
+            className="inline-flex items-center gap-1.5 h-9 px-3 text-sm font-semibold text-[#0a5795] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded-md cursor-pointer whitespace-nowrap"
+          >
+            <HelpCircle className="w-4 h-4" aria-hidden="true" />
+            <span>{t(lang, 'How to read', 'Aide')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleDownloadMatrixCsv}
+            className="inline-flex items-center gap-1.5 h-9 px-3 text-sm font-semibold text-[#0a5795] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded-md cursor-pointer whitespace-nowrap"
+          >
+            <Download className="w-4 h-4" aria-hidden="true" />
+            <span>{t(lang, 'CSV', 'CSV')}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Expandable Customize Drawer (Dataset Families, Sort, Threshold, Display Style) */}
+      {showCustomize && (
+        <div className="space-y-3 bg-[#f7fafd] border border-[#d3e1ed] rounded-lg p-3.5 text-sm">
+          {perspective !== 'departments' && (
+            <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-[#d3e1ed]">
               {perspective === 'datasets' && (
                 <label className="inline-flex items-center gap-1.5 text-[#2d4d65]">
                   <span className="font-medium">{t(lang, 'Order:', 'Tri :')}</span>
@@ -1130,7 +1234,7 @@ export function D3CorrelationMatrix({
               )}
 
               <label className="inline-flex items-center gap-1.5 text-[#2d4d65]">
-                <span className="font-medium">{t(lang, 'Filter:', 'Filtre :')}</span>
+                <span className="font-medium">{t(lang, 'Threshold:', 'Seuil :')}</span>
                 <select
                   aria-label={t(lang, 'Correlation filter threshold', 'Filtre de seuil')}
                   value={thresholdMode}
@@ -1196,184 +1300,88 @@ export function D3CorrelationMatrix({
                   {t(lang, 'Plain Words', 'Mots simples')}
                 </button>
               </div>
-            </>
+            </div>
           )}
 
-          {perspective === 'departments' && (
-            <>
-              <label className="inline-flex items-center gap-1.5 text-[#2d4d65]">
-                <span className="font-medium">{t(lang, 'Sort departments:', 'Trier :')}</span>
-                <select
-                  aria-label={t(lang, 'Sort departments', 'Trier les ministères')}
-                  value={deptSort}
-                  onChange={(e) => setDeptSort(e.target.value as DeptProfileSort)}
-                  className="bg-white border border-[#b9cad8] rounded px-2 py-1 text-xs font-semibold text-[#173044] cursor-pointer"
-                >
-                  <option value="barrier">{t(lang, 'Steepest Combined Barriers', 'Obstacles cumulés (pire)')}</option>
-                  <option value="best">{t(lang, 'Strongest Overall Outcomes', 'Meilleurs résultats')}</option>
-                  <option value="employees">{t(lang, 'Largest Workforce', 'Plus grand effectif')}</option>
-                  <option value="name">{t(lang, 'Alphabetical (A–Z)', 'Alphabétique (A–Z)')}</option>
-                </select>
-              </label>
+          {perspective !== 'groups' && (
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-semibold text-[#173044]">
+                    {t(lang, 'Dataset presets:', 'Ensembles :')}
+                  </span>
+                  {DATASET_PRESETS.map((preset) => {
+                    const isExact =
+                      preset.families.length === activeFamilies.length &&
+                      preset.families.every((f) => activeFamilies.includes(f));
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => onChangeFamilies([...preset.families])}
+                        className={`px-2 py-0.5 text-[11px] font-medium rounded border transition-colors cursor-pointer whitespace-nowrap ${
+                          isExact
+                            ? 'bg-[#083c6b] text-white border-[#083c6b]'
+                            : 'bg-white text-[#2d4d65] border-[#b9cad8] hover:border-[#2D6099]'
+                        }`}
+                      >
+                        {lang === 'fr' ? preset.fr : preset.en}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="text-[#486174] tabular-nums">
+                  {perspective === 'datasets'
+                    ? t(
+                        lang,
+                        `${orderedMetrics.length} metrics · ${summaryCounts.strongPairs} links ≥ 0.30 · ${summaryCounts.sigPairs} reliable`,
+                        `${orderedMetrics.length} indicateurs · ${summaryCounts.strongPairs} liens ≥ 0,30 · ${summaryCounts.sigPairs} fiables`
+                      )
+                    : t(
+                        lang,
+                        `${deptProfileRows.length} orgs × ${orderedMetrics.length} datasets`,
+                        `${deptProfileRows.length} org. × ${orderedMetrics.length} jeux`
+                      )}
+                </div>
+              </div>
 
-              <label className="inline-flex items-center gap-1.5 text-[#2d4d65]">
-                <span className="font-medium">{t(lang, 'Rows:', 'Lignes :')}</span>
-                <select
-                  aria-label={t(lang, 'Number of departments shown', 'Nombre de ministères affichés')}
-                  value={deptLimit}
-                  onChange={(e) => setDeptLimit(Number(e.target.value))}
-                  className="bg-white border border-[#b9cad8] rounded px-2 py-1 text-xs font-semibold text-[#173044] cursor-pointer"
-                >
-                  <option value={15}>15</option>
-                  <option value={20}>20</option>
-                  <option value={35}>35</option>
-                  <option value={75}>{t(lang, 'All', 'Tous')}</option>
-                </select>
-              </label>
-            </>
+              <div className="flex flex-wrap items-center gap-1">
+                {ALL_DATASET_FAMILIES.map((fam) => {
+                  const checked = activeFamilies.includes(fam);
+                  const meta = FAMILY_META[fam];
+                  const metricCount = allMetrics.filter((m) => m.family === fam).length;
+                  return (
+                    <button
+                      key={fam}
+                      type="button"
+                      aria-pressed={checked}
+                      onClick={() => toggleFamily(fam)}
+                      className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] rounded border transition-colors cursor-pointer whitespace-nowrap ${
+                        checked
+                          ? 'bg-white text-[#173044] border-[#2D6099] font-semibold'
+                          : 'bg-[#f1f6f9] text-[#7a91a3] border-[#d3e1ed] hover:text-[#2d4d65]'
+                      }`}
+                    >
+                      <span
+                        className="w-2 h-2 rounded-xs shrink-0"
+                        style={{ backgroundColor: checked ? meta.color : '#b9cad8' }}
+                        aria-hidden="true"
+                      />
+                      <span>{lang === 'fr' ? meta.fr : meta.en}</span>
+                      <span className="text-[10px] text-[#486174] tabular-nums">({metricCount})</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           )}
-
-          <button
-            type="button"
-            onClick={handleDownloadMatrixCsv}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#0a5795] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded cursor-pointer whitespace-nowrap"
-          >
-            <Download className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{t(lang, 'Matrix CSV', 'CSV Matrice')}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Row 2: Dataset Family Selector (for Datasets & Departments) OR Dataset Metric Picker (for Identity Groups) */}
-      {perspective === 'groups' ? (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#f7fafd] border border-[#d3e1ed] rounded-lg px-3.5 py-2.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <label htmlFor="group-matrix-dataset-select" className="text-xs font-semibold text-[#173044]">
-              {t(lang, 'GC Equity Dataset to Cross-Correlate Across Identity Groups:', 'Jeu Équité-GC à corréler entre groupes d’identité :')}
-            </label>
-            <select
-              id="group-matrix-dataset-select"
-              value={groupMetricId}
-              onChange={(e) => onChangeGroupMetricId(e.target.value)}
-              className="bg-white border border-[#2D6099] rounded px-2.5 py-1.5 text-xs font-semibold text-[#173044] cursor-pointer"
-            >
-              {groupMetricOptions.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {FAMILY_META[m.family][lang]} — {lang === 'fr' ? m.labelFr : m.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="text-xs text-[#486174] tabular-nums">
-            {t(
-              lang,
-              `${groupMatrix.groupsWithDataCount}/7 identity groups publish data in this dataset · ${summaryCounts.strongPairs} links with |${method === 'spearman' ? 'ρ' : 'r'}| ≥ 0.30`,
-              `${groupMatrix.groupsWithDataCount}/7 groupes publient des données ici · ${summaryCounts.strongPairs} liens avec |${method === 'spearman' ? 'ρ' : 'r'}| ≥ 0,30`
-            )}
-          </div>
-        </div>
-      ) : (
-        <div className="space-y-2 bg-[#f7fafd] border border-[#d3e1ed] rounded-lg px-3.5 py-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-semibold text-[#173044] mr-1">
-                {t(lang, 'Select GC Equity Datasets:', 'Choisir les jeux Équité-GC :')}
-              </span>
-              {DATASET_PRESETS.map((preset) => {
-                const isExact =
-                  preset.families.length === activeFamilies.length &&
-                  preset.families.every((f) => activeFamilies.includes(f));
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => onChangeFamilies([...preset.families])}
-                    className={`px-2 py-0.5 text-[11px] font-medium rounded border transition-colors cursor-pointer whitespace-nowrap ${
-                      isExact
-                        ? 'bg-[#083c6b] text-white border-[#083c6b]'
-                        : 'bg-white text-[#2d4d65] border-[#b9cad8] hover:border-[#2D6099]'
-                    }`}
-                  >
-                    {lang === 'fr' ? preset.fr : preset.en}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="text-xs text-[#486174] tabular-nums">
-              {perspective === 'datasets'
-                ? t(
-                    lang,
-                    `${orderedMetrics.length} metrics · ${summaryCounts.strongPairs} links ≥ 0.30 · ${summaryCounts.sigPairs} statistically reliable`,
-                    `${orderedMetrics.length} indicateurs · ${summaryCounts.strongPairs} liens ≥ 0,30 · ${summaryCounts.sigPairs} fiables`
-                  )
-                : t(
-                    lang,
-                    `${deptProfileRows.length} organizations × ${orderedMetrics.length} datasets (${getGroupLabel(filters.identityGroup, 'en', true)}, ${filters.year})`,
-                    `${deptProfileRows.length} organismes × ${orderedMetrics.length} jeux (${getGroupLabel(filters.identityGroup, 'fr', true)}, ${filters.year})`
-                  )}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1">
-            {ALL_DATASET_FAMILIES.map((fam) => {
-              const checked = activeFamilies.includes(fam);
-              const meta = FAMILY_META[fam];
-              const metricCount = allMetrics.filter((m) => m.family === fam).length;
-              return (
-                <button
-                  key={fam}
-                  type="button"
-                  aria-pressed={checked}
-                  onClick={() => toggleFamily(fam)}
-                  className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] rounded border transition-colors cursor-pointer whitespace-nowrap ${
-                    checked
-                      ? 'bg-white text-[#173044] border-[#2D6099] font-semibold'
-                      : 'bg-[#f1f6f9] text-[#7a91a3] border-[#d3e1ed] hover:text-[#2d4d65]'
-                  }`}
-                >
-                  <span
-                    className="w-2 h-2 rounded-xs shrink-0"
-                    style={{
-                      backgroundColor: checked ? meta.color : '#b9cad8',
-                    }}
-                    aria-hidden="true"
-                  />
-                  <span>{lang === 'fr' ? meta.fr : meta.en}</span>
-                  <span className="text-[10px] text-[#486174] tabular-nums">({metricCount})</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
       )}
 
-      {/* Plain-Language 10-Second Helper Disclosure */}
-      <div className="border border-[#d3e1ed] rounded-lg bg-[#f7fafd]">
-        <button
-          type="button"
-          onClick={() => setShowGuide((v) => !v)}
-          aria-expanded={showGuide}
-          className="w-full px-3.5 py-2 flex items-center justify-between gap-2 text-left text-xs font-semibold text-[#0a5795] hover:bg-[#eaf3fb] rounded-lg transition-colors cursor-pointer"
-        >
-          <span className="inline-flex items-center gap-1.5">
-            <HelpCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>
-              {t(
-                lang,
-                'How to read this chart in 10 seconds',
-                'Comment lire ce graphique en 10 secondes'
-              )}
-            </span>
-          </span>
-          {showGuide ? (
-            <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />
-          ) : (
-            <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
-          )}
-        </button>
-
-        {showGuide && (
-          <div className="px-3.5 pb-3 pt-1 border-t border-[#d3e1ed] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-[#2d4d65]">
+      {/* Optional 10-Second Helper Disclosure (toggled from inline Help button) */}
+      {showGuide && (
+        <div className="border border-[#d3e1ed] rounded-lg bg-[#f7fafd] p-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-[#2d4d65]">
             <div className="bg-white border border-[#d3e1ed] rounded-md p-2.5">
               <div className="font-bold text-[#083c6b] mb-0.5">
                 {t(lang, 'Blue squares = rise together', 'Cases bleues = montent ensemble')}
@@ -1405,8 +1413,8 @@ export function D3CorrelationMatrix({
               <p className="leading-snug text-[#486174]">
                 {t(
                   lang,
-                  'A dot in the corner means the pattern is very unlikely to be random chance. Switch to Plain Words above if you prefer words over numbers.',
-                  'Un point dans le coin signifie que le lien n’est presque certainement pas dû au hasard. Passez à Mots simples au besoin.'
+                  'A dot in the corner means the pattern is very unlikely to be random chance. Switch to Plain Words in Customize if you prefer words over numbers.',
+                  'Un point dans le coin signifie que le lien n’est presque certainement pas dû au hasard. Passez à Mots simples dans Personnaliser au besoin.'
                 )}
               </p>
             </div>
@@ -1423,8 +1431,8 @@ export function D3CorrelationMatrix({
               </p>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Row 3: Interactive D3.js SVG Matrix Canvas + Dynamic Floating Tooltip */}
       <div
@@ -1450,22 +1458,22 @@ export function D3CorrelationMatrix({
           <div
             role="status"
             aria-live="polite"
-            className="pointer-events-none absolute z-20 w-[272px] bg-[#173044] text-white rounded-lg shadow-lg p-3 text-xs space-y-1 border border-[#2D6099]"
+            className="pointer-events-none absolute z-20 w-[300px] bg-[#173044] text-white rounded-lg shadow-lg p-3.5 text-sm space-y-1.5 border border-[#2D6099]"
             style={{ left: `${tooltip.x}px`, top: `${tooltip.y}px` }}
           >
             <div className="font-bold text-white leading-snug">{tooltip.title}</div>
-            <div className="text-[11px] text-[#d3e3f2] leading-snug">{tooltip.subtitle}</div>
+            <div className="text-xs text-[#d3e3f2] leading-snug">{tooltip.subtitle}</div>
             <div className="pt-1 border-t border-[#2D6099]/60 flex items-center justify-between gap-2 font-semibold tabular-nums">
               <span>{tooltip.primaryStat}</span>
             </div>
-            <div className="text-[11px] text-[#8db1d6] tabular-nums">{tooltip.secondaryStat}</div>
-            <p className="text-[11px] text-[#eaf3fb] leading-snug pt-0.5">{tooltip.plainNote}</p>
+            <div className="text-xs text-[#8db1d6] tabular-nums">{tooltip.secondaryStat}</div>
+            <p className="text-xs text-[#eaf3fb] leading-snug pt-0.5">{tooltip.plainNote}</p>
           </div>
         )}
       </div>
 
       {/* Row 4: Diverging Color Legend & Plain-Language Reading Key */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#486174]">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#385063]">
         <span>
           {perspective === 'departments'
             ? t(

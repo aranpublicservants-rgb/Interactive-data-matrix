@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import { Download, ExternalLink, Search } from 'lucide-react';
 import { GcEquitySnapshot, Language } from '../types/equity';
+import { extractDepartmentMetric } from '../utils/analytics';
 import { t } from '../utils/i18n';
 import {
   AdditionalEvidencePartition,
@@ -32,6 +33,7 @@ interface EvidenceExplorerViewProps {
   snapshot?: GcEquitySnapshot;
   lang: Language;
   requestedTab?: EvidenceTabId;
+  embeddedInTheme?: boolean;
   onTabChange?: (tab: EvidenceTabId) => void;
   onOpenDepartment?: (deptId: string) => void;
 }
@@ -70,8 +72,8 @@ function ReusableBarSvg({
     if (!items.length) return;
 
     const rowH = 30;
-    const margin = { top: 16, right: 76, bottom: 26, left: 185 };
-    const width = 660;
+    const margin = { top: 16, right: 76, bottom: 26, left: 210 };
+    const width = 680;
     const height = margin.top + items.length * rowH + margin.bottom;
 
     svg.attr('viewBox', `0 0 ${width} ${height}`).style('width', '100%').style('height', 'auto');
@@ -152,7 +154,7 @@ function ReusableBarSvg({
       .attr('fill', '#173044')
       .attr('font-size', '11px')
       .attr('font-weight', '500')
-      .text((d) => (d.label.length > 31 ? `${d.label.slice(0, 30)}…` : d.label));
+      .text((d) => (d.label.length > 27 ? `${d.label.slice(0, 26)}…` : d.label));
 
     // Value labels
     g.selectAll('text.val')
@@ -324,6 +326,7 @@ export function EvidenceExplorerView({
   snapshot,
   lang,
   requestedTab,
+  embeddedInTheme = false,
   onTabChange,
   onOpenDepartment,
 }: EvidenceExplorerViewProps) {
@@ -410,9 +413,17 @@ export function EvidenceExplorerView({
       tasks.push(fetchPartition<AdditionalEvidencePartition>('additional-evidence.json').then((d) => { if (!cancelled) setAdditional(d); }));
     }
 
-    Promise.all(tasks)
-      .catch((err) => {
-        if (!cancelled) setError(err instanceof Error ? err.message : String(err));
+    Promise.allSettled(tasks)
+      .then((results) => {
+        if (cancelled) return;
+        const realErr = results.find(
+          (r): r is PromiseRejectedResult =>
+            r.status === 'rejected' &&
+            !(r.reason instanceof Error && r.reason.message.startsWith('PARTITION_UNAVAILABLE'))
+        );
+        if (realErr) {
+          setError(realErr.reason instanceof Error ? realErr.reason.message : String(realErr.reason));
+        }
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -464,55 +475,57 @@ export function EvidenceExplorerView({
 
   return (
     <div className="space-y-5" data-testid="evidence-explorer-view">
-      {/* Clean Plain-Language Header Banner */}
-      <section className="gc-card-accent p-5 space-y-3.5">
-        <div className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold text-[#173044]">
-            {t(
-              lang,
-              'Canada, Staffing, Cuts & Pay Explorer',
-              'Explorer le Canada, la dotation, les coupures et les salaires'
-            )}
-          </h1>
-          <p className="text-xs sm:text-sm text-[#2d4d65] max-w-3xl leading-relaxed">
-            {t(
-              lang,
-              'Pick a topic below to explore where federal jobs and bilingual roles are located, which departments are cutting jobs, how military and separate agencies compare, and what pay, promotions, accommodations, and community experiences look like.',
-              'Choisissez un sujet ci-dessous pour explorer les régions, les postes bilingues, les coupures d’effectifs, les employeurs distincts, la dotation, les salaires, les mesures d’adaptation et les expériences par communauté.'
-            )}
-          </p>
-        </div>
+      {/* Clean Plain-Language Header Banner (shown only when standalone, omitted when embedded inside a top theme) */}
+      {!embeddedInTheme && (
+        <section className="gc-card-accent p-5 space-y-3.5">
+          <div className="space-y-1">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#173044]">
+              {t(
+                lang,
+                'Canada, Staffing, Cuts & Pay Explorer',
+                'Explorer le Canada, la dotation, les coupures et les salaires'
+              )}
+            </h1>
+            <p className="text-xs sm:text-sm text-[#2d4d65] max-w-3xl leading-relaxed">
+              {t(
+                lang,
+                'Pick a topic below to explore where federal jobs and bilingual roles are located, which departments are cutting jobs, how military and separate agencies compare, and what pay, promotions, accommodations, and community experiences look like.',
+                'Choisissez un sujet ci-dessous pour explorer les régions, les postes bilingues, les coupures d’effectifs, les employeurs distincts, la dotation, les salaires, les mesures d’adaptation et les expériences par communauté.'
+              )}
+            </p>
+          </div>
 
-        {/* 7 Plain-Language Topic Tabs */}
-        <div
-          role="tablist"
-          aria-label={t(lang, 'Federal data topics', 'Thèmes des données fédérales')}
-          className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#d3e1ed]"
-        >
-          {TABS.map((tab) => {
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-3.5 py-2 text-xs sm:text-[13px] font-semibold rounded-[0.48rem] border transition-colors cursor-pointer whitespace-nowrap ${
-                  active
-                    ? 'bg-[#2D6099] text-white border-[#083c6b]'
-                    : 'bg-white text-[#2d4d65] border-[#b9cad8] hover:border-[#2D6099] hover:text-[#083c6b]'
-                }`}
-              >
-                {lang === 'fr' ? tab.fr : tab.en}
-              </button>
-            );
-          })}
-        </div>
-      </section>
+          {/* 7 Plain-Language Topic Tabs */}
+          <div
+            role="tablist"
+            aria-label={t(lang, 'Federal data topics', 'Thèmes des données fédérales')}
+            className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#d3e1ed]"
+          >
+            {TABS.map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-3.5 py-2 text-xs sm:text-[13px] font-semibold rounded-[0.48rem] border transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-[#2D6099] text-white border-[#083c6b]'
+                      : 'bg-white text-[#2d4d65] border-[#b9cad8] hover:border-[#2D6099] hover:text-[#083c6b]'
+                  }`}
+                >
+                  {lang === 'fr' ? tab.fr : tab.en}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {error && (
-        <div role="alert" className="gc-card p-4 border-l-4 border-l-[#B23844] bg-[#fbf2f3] text-xs text-[#7f232e]">
+        <div role="alert" className="gc-card p-4 border border-[#d89aa1] bg-[#fbf2f3] text-xs text-[#7f232e]">
           {error}
         </div>
       )}
@@ -526,16 +539,120 @@ export function EvidenceExplorerView({
       {/* ================================================================= */}
       {/* TAB 1: REGIONS, BILINGUALISM, AGE, ORG SIZE & COMMUNITIES         */}
       {/* ================================================================= */}
-      {activeTab === 'canada' && canadaComplete && (
+      {activeTab === 'canada' && (
         <div className="space-y-5">
           {recentUpdates && <RecentUpdatesPanel data={recentUpdates} mode="civilian" lang={lang} />}
-          <CanadaWorkforceInsightsPanel data={canadaComplete} lang={lang} />
+          {canadaComplete ? (
+            <CanadaWorkforceInsightsPanel data={canadaComplete} lang={lang} />
+          ) : snapshot ? (
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+              <section className="gc-card p-4 sm:p-5 space-y-3">
+                <div>
+                  <h2 className="text-base font-bold text-[#173044]">
+                    {t(lang, 'Largest Federal Organizations (2025 CPA Workforce)', 'Plus grandes organisations fédérales (Effectif APC 2025)')}
+                  </h2>
+                  <p className="text-xs text-[#486174]">
+                    {t(lang, 'Employee counts across Canada’s largest Core Public Administration departments.', 'Nombre d’employés dans les plus grands ministères de l’administration centrale.')}
+                  </p>
+                </div>
+                <ReusableBarSvg
+                  items={[...snapshot.departments]
+                    .filter((d) => d.employees !== null && d.employees > 0)
+                    .sort((a, b) => (b.employees ?? 0) - (a.employees ?? 0))
+                    .slice(0, 12)
+                    .map((d) => ({
+                      label: lang === 'fr' ? d.nameFr : d.name,
+                      value: d.employees!,
+                    }))}
+                  unit="count"
+                  lang={lang}
+                  ariaLabel={t(lang, 'Largest federal organizations by headcount', 'Plus grandes organisations fédérales par effectif')}
+                />
+              </section>
+              <section className="gc-card p-4 sm:p-5 space-y-3">
+                <div>
+                  <h2 className="text-base font-bold text-[#173044]">
+                    {t(lang, 'Official Language Discrimination Gaps (2024 PSES)', 'Écarts de discrimination selon la langue officielle (SAFF 2024)')}
+                  </h2>
+                  <p className="text-xs text-[#486174]">
+                    {t(lang, 'Percentage-point gap in reported discrimination between English and French first-official-language staff.', 'Écart en points de pourcentage de discrimination entre employés anglophones et francophones.')}
+                  </p>
+                </div>
+                <ReusableBarSvg
+                  items={snapshot.departments
+                    .map((d) => ({
+                      label: lang === 'fr' ? d.nameFr : d.name,
+                      value: extractDepartmentMetric(d, 'fol_q65_gap', 'all', 2025),
+                    }))
+                    .filter((d): d is { label: string; value: number } => d.value !== null)
+                    .sort((a, b) => Math.abs(b.value) - Math.abs(a.value))
+                    .slice(0, 12)}
+                  unit="pp"
+                  lang={lang}
+                  highlightNegative
+                  ariaLabel={t(lang, 'Official language discrimination gaps by department', 'Écarts linguistiques de discrimination par ministère')}
+                />
+              </section>
+            </div>
+          ) : null}
         </div>
       )}
 
       {/* ================================================================= */}
       {/* TAB 2: WORKFORCE CUTS & PLANNED POSITIONS                         */}
       {/* ================================================================= */}
+      {activeTab === 'austerity' && !austerity && !loading && snapshot && (
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5" data-testid="austerity-visual-charts">
+          <section className="gc-card p-4 sm:p-5 space-y-3">
+            <div>
+              <h2 className="text-base font-bold text-[#173044]">
+                {t(lang, '2021–2025 Departmental Representation Shifts (TBS EE)', 'Évolution ministérielle 2021–2025 (SCT ÉE)')}
+              </h2>
+              <p className="text-xs text-[#486174]">
+                {t(lang, 'Departments with the largest percentage-point representation declines (crimson) and gains (navy) since 2021.', 'Ministères ayant connu les plus fortes baisses (rouge) et hausses (bleu) de représentation depuis 2021.')}
+              </p>
+            </div>
+            <ReusableBarSvg
+              items={snapshot.departments
+                .map((d) => ({
+                  label: lang === 'fr' ? d.nameFr : d.name,
+                  value: extractDepartmentMetric(d, 'cta_rep_chg', 'all', 2025),
+                }))
+                .filter((d): d is { label: string; value: number } => d.value !== null)
+                .sort((a, b) => a.value - b.value)
+                .slice(0, 14)}
+              unit="pp"
+              lang={lang}
+              highlightNegative
+              ariaLabel={t(lang, '2021 to 2025 departmental workforce representation shifts', 'Évolution ministérielle 2021 à 2025')}
+            />
+          </section>
+          <section className="gc-card p-4 sm:p-5 space-y-3">
+            <div>
+              <h2 className="text-base font-bold text-[#173044]">
+                {t(lang, '2025 Labour-Market Representation Shortfalls (WFA Gap)', 'Déficits de représentation par rapport au marché du travail (2025)')}
+              </h2>
+              <p className="text-xs text-[#486174]">
+                {t(lang, 'Crimson bars show organizations furthest below Canadian Workforce Availability benchmarks in 2025.', 'Les barres rouges montrent les organisations les plus sous les repères de disponibilité en 2025.')}
+              </p>
+            </div>
+            <ReusableBarSvg
+              items={snapshot.departments
+                .map((d) => ({
+                  label: lang === 'fr' ? d.nameFr : d.name,
+                  value: extractDepartmentMetric(d, 'wfa_gap', 'rac', 2025),
+                }))
+                .filter((d): d is { label: string; value: number } => d.value !== null)
+                .sort((a, b) => a.value - b.value)
+                .slice(0, 14)}
+              unit="pp"
+              lang={lang}
+              highlightNegative
+              ariaLabel={t(lang, '2025 departmental workforce availability gaps', 'Écarts de disponibilité sur le marché du travail 2025')}
+            />
+          </section>
+        </div>
+      )}
       {activeTab === 'austerity' && austerity && pboSummary && (
         <div className="space-y-5">
           <section className="gc-card p-4 sm:p-5 space-y-4">
@@ -628,7 +745,7 @@ export function EvidenceExplorerView({
           </section>
 
           {/* Departmental 1-Year Changes (PBO) & 3-Year Planned FTEs (InfoBase) */}
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-5" data-testid="austerity-visual-charts">
             <section className="gc-card p-4 sm:p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -636,7 +753,7 @@ export function EvidenceExplorerView({
                     {t(lang, `1-Year Organization Headcount Changes (${austerity.pboLatestQuarter})`, `Variations sur 1 an par organisation (${austerity.pboLatestQuarter})`)}
                   </h3>
                   <p className="text-xs text-[#486174]">
-                    {t(lang, 'Largest federal headcount reductions & gains over 12 months.', 'Plus fortes baisses et hausses d’effectifs sur 12 mois.')}
+                    {t(lang, 'Crimson bars = job reductions over 12 months. Navy bars = gains.', 'Barres rouges = coupures sur 12 mois. Barres bleues = hausses.')}
                   </p>
                 </div>
                 <label className="relative">
@@ -651,38 +768,58 @@ export function EvidenceExplorerView({
                   />
                 </label>
               </div>
-              <div className="overflow-x-auto max-h-80">
-                <table className="w-full text-xs text-left border-collapse">
-                  <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
-                    <tr>
-                      <th className="py-2 px-2 font-semibold">{t(lang, 'Organization', 'Organisation')}</th>
-                      <th className="py-2 px-2 font-semibold text-right">{austerity.pboLatestQuarter}</th>
-                      <th className="py-2 px-2 font-semibold text-right">{t(lang, '1-Yr Change', 'Variation 1 an')}</th>
-                      <th className="py-2 px-2 font-semibold text-right">{t(lang, 'Term Change', 'Déterminés')}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
-                    {filteredPboOrgs.slice(0, 25).map((o) => (
-                      <tr key={o.orgEn} className="hover:bg-[#f7fafd]">
-                        <td className="py-1.5 px-2 font-medium text-[#173044]">
-                          {lang === 'fr' ? o.orgFr : o.orgEn}
-                        </td>
-                        <td className="py-1.5 px-2 text-right text-[#2d4d65]">
-                          {o.latestTotal.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')}
-                        </td>
-                        <td className={`py-1.5 px-2 text-right font-bold ${o.changeCount < 0 ? 'text-[#9c3442]' : 'text-[#083c6b]'}`}>
-                          {o.changeCount > 0 ? '+' : ''}
-                          {o.changeCount.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')} ({o.changePct}%)
-                        </td>
-                        <td className={`py-1.5 px-2 text-right ${o.termChangeCount < 0 ? 'text-[#9c3442]' : 'text-[#2d4d65]'}`}>
-                          {o.termChangeCount > 0 ? '+' : ''}
-                          {o.termChangeCount.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')}
-                        </td>
+
+              <ReusableBarSvg
+                items={[...filteredPboOrgs]
+                  .sort((a, b) => a.changeCount - b.changeCount)
+                  .slice(0, 12)
+                  .map((o) => ({
+                    label: lang === 'fr' ? o.orgFr : o.orgEn,
+                    value: o.changeCount,
+                  }))}
+                unit="count"
+                lang={lang}
+                highlightNegative
+                ariaLabel={t(lang, '1-Year federal organization headcount changes', 'Variations sur 1 an des effectifs par organisation')}
+              />
+
+              <details open={Boolean(pboSearch.trim())} className="border-t border-[#d3e1ed] pt-2.5">
+                <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                  {t(lang, `View exact figures table (${filteredPboOrgs.length} organizations)`, `Voir le tableau complet (${filteredPboOrgs.length} organisations)`)}
+                </summary>
+                <div className="overflow-x-auto max-h-72 mt-2">
+                  <table className="w-full text-xs text-left border-collapse">
+                    <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
+                      <tr>
+                        <th className="py-2 px-2 font-semibold">{t(lang, 'Organization', 'Organisation')}</th>
+                        <th className="py-2 px-2 font-semibold text-right">{austerity.pboLatestQuarter}</th>
+                        <th className="py-2 px-2 font-semibold text-right">{t(lang, '1-Yr Change', 'Variation 1 an')}</th>
+                        <th className="py-2 px-2 font-semibold text-right">{t(lang, 'Term Change', 'Déterminés')}</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
+                      {filteredPboOrgs.slice(0, 25).map((o) => (
+                        <tr key={o.orgEn} className="hover:bg-[#f7fafd]">
+                          <td className="py-1.5 px-2 font-medium text-[#173044]">
+                            {lang === 'fr' ? o.orgFr : o.orgEn}
+                          </td>
+                          <td className="py-1.5 px-2 text-right text-[#2d4d65]">
+                            {o.latestTotal.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')}
+                          </td>
+                          <td className={`py-1.5 px-2 text-right font-bold ${o.changeCount < 0 ? 'text-[#9c3442]' : 'text-[#083c6b]'}`}>
+                            {o.changeCount > 0 ? '+' : ''}
+                            {o.changeCount.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')} ({o.changePct}%)
+                          </td>
+                          <td className={`py-1.5 px-2 text-right ${o.termChangeCount < 0 ? 'text-[#9c3442]' : 'text-[#2d4d65]'}`}>
+                            {o.termChangeCount > 0 ? '+' : ''}
+                            {o.termChangeCount.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </section>
 
             <section className="gc-card p-4 sm:p-5 space-y-3">
@@ -698,8 +835,8 @@ export function EvidenceExplorerView({
                   <p className="text-xs text-[#486174]">
                     {t(
                       lang,
-                      `Actual ${austerity.infobaseLatestYear} full-time equivalent positions compared with Year-3 departmental plans.`,
-                      `Postes équivalents temps plein réels (${austerity.infobaseLatestYear}) comparés aux prévisions à l’an 3.`
+                      `Biggest projected FTE reductions & gains from ${austerity.infobaseLatestYear} to Year-3 plans.`,
+                      `Plus fortes réductions et hausses d’ETP prévues de ${austerity.infobaseLatestYear} à l’an 3.`
                     )}
                   </p>
                 </div>
@@ -729,37 +866,57 @@ export function EvidenceExplorerView({
                   <span>CSV</span>
                 </button>
               </div>
-              <div className="overflow-x-auto max-h-80">
-                <table className="w-full text-xs text-left border-collapse">
-                  <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
-                    <tr>
-                      <th className="py-2 px-2 font-semibold">{t(lang, 'Organization', 'Organisation')}</th>
-                      <th className="py-2 px-2 font-semibold text-right">{t(lang, 'Actual FTE', 'ETP réels')}</th>
-                      <th className="py-2 px-2 font-semibold text-right">{t(lang, 'Planned Yr 3', 'Prévus an 3')}</th>
-                      <th className="py-2 px-2 font-semibold text-right">{t(lang, '3-Yr Shift', 'Écart 3 ans')}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
-                    {austerity.infobaseOrgForecasts.slice(0, 25).map((o) => (
-                      <tr key={o.orgEn} className="hover:bg-[#f7fafd]">
-                        <td className="py-1.5 px-2 font-medium text-[#173044]">
-                          {lang === 'fr' ? o.orgFr : o.orgEn}
-                        </td>
-                        <td className="py-1.5 px-2 text-right text-[#2d4d65]">
-                          {o.actualFte.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')}
-                        </td>
-                        <td className="py-1.5 px-2 text-right text-[#2d4d65]">
-                          {o.plannedYr3.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')}
-                        </td>
-                        <td className={`py-1.5 px-2 text-right font-bold ${o.plannedDeltaFte < 0 ? 'text-[#9c3442]' : 'text-[#083c6b]'}`}>
-                          {o.plannedDeltaFte > 0 ? '+' : ''}
-                          {o.plannedDeltaFte.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')} ({o.plannedDeltaPct}%)
-                        </td>
+
+              <ReusableBarSvg
+                items={[...austerity.infobaseOrgForecasts]
+                  .sort((a, b) => a.plannedDeltaFte - b.plannedDeltaFte)
+                  .slice(0, 12)
+                  .map((o) => ({
+                    label: lang === 'fr' ? o.orgFr : o.orgEn,
+                    value: o.plannedDeltaFte,
+                  }))}
+                unit="count"
+                lang={lang}
+                highlightNegative
+                ariaLabel={t(lang, '3-Year planned federal FTE shifts', 'Variations prévues des ETP sur 3 ans')}
+              />
+
+              <details className="border-t border-[#d3e1ed] pt-2.5">
+                <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                  {t(lang, `View exact planned FTEs table (${austerity.infobaseOrgForecasts.length} organizations)`, `Voir le tableau des ETP prévus (${austerity.infobaseOrgForecasts.length} organisations)`)}
+                </summary>
+                <div className="overflow-x-auto max-h-72 mt-2">
+                  <table className="w-full text-xs text-left border-collapse">
+                    <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
+                      <tr>
+                        <th className="py-2 px-2 font-semibold">{t(lang, 'Organization', 'Organisation')}</th>
+                        <th className="py-2 px-2 font-semibold text-right">{t(lang, 'Actual FTE', 'ETP réels')}</th>
+                        <th className="py-2 px-2 font-semibold text-right">{t(lang, 'Planned Yr 3', 'Prévus an 3')}</th>
+                        <th className="py-2 px-2 font-semibold text-right">{t(lang, '3-Yr Shift', 'Écart 3 ans')}</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
+                      {austerity.infobaseOrgForecasts.slice(0, 25).map((o) => (
+                        <tr key={o.orgEn} className="hover:bg-[#f7fafd]">
+                          <td className="py-1.5 px-2 font-medium text-[#173044]">
+                            {lang === 'fr' ? o.orgFr : o.orgEn}
+                          </td>
+                          <td className="py-1.5 px-2 text-right text-[#2d4d65]">
+                            {o.actualFte.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')}
+                          </td>
+                          <td className="py-1.5 px-2 text-right text-[#2d4d65]">
+                            {o.plannedYr3.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')}
+                          </td>
+                          <td className={`py-1.5 px-2 text-right font-bold ${o.plannedDeltaFte < 0 ? 'text-[#9c3442]' : 'text-[#083c6b]'}`}>
+                            {o.plannedDeltaFte > 0 ? '+' : ''}
+                            {o.plannedDeltaFte.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')} ({o.plannedDeltaPct}%)
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </section>
           </div>
         </div>
@@ -882,10 +1039,87 @@ export function EvidenceExplorerView({
       {activeTab === 'employers' && recentUpdates && (
         <RecentUpdatesPanel data={recentUpdates} mode="military" lang={lang} />
       )}
+      {activeTab === 'employers' && !employers && !loading && snapshot && (
+        <section className="gc-card p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 className="text-base font-bold text-[#173044]">
+              {t(lang, 'Federal Workforce Headcount by Sector (2025 CPA)', 'Effectif fédéral par secteur (APC 2025)')}
+            </h2>
+            <p className="text-xs text-[#486174]">
+              {t(lang, 'Total published Core Public Administration headcount grouped by federal portfolio sector (kept separate from military CAF figures above).', 'Effectif publié de l’administration centrale regroupé par secteur fédéral (séparé des données militaires des FAC ci-dessus).')}
+            </p>
+          </div>
+          <ReusableBarSvg
+            items={(() => {
+              const totals = new Map<string, number>();
+              for (const d of snapshot.departments) {
+                if (!d.employees) continue;
+                totals.set(d.sector, (totals.get(d.sector) ?? 0) + d.employees);
+              }
+              return [...totals.entries()]
+                .sort((a, b) => b[1] - a[1])
+                .map(([label, value]) => ({ label, value }));
+            })()}
+            unit="count"
+            lang={lang}
+            ariaLabel={t(lang, 'Federal workforce headcount by sector', 'Effectif fédéral par secteur')}
+          />
+        </section>
+      )}
 
       {/* ================================================================= */}
       {/* TAB 3: ACTUAL STAFFING OUTCOMES & MOBILITY (PSC Administrative)   */}
       {/* ================================================================= */}
+      {activeTab === 'staffing' && !staffing && !loading && snapshot && (
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <section className="gc-card p-4 sm:p-5 space-y-3">
+            <div>
+              <h2 className="text-base font-bold text-[#173044]">
+                {t(lang, 'Highest Perceived Bias & Barriers in Hiring (2025 SNPS)', 'Préjugés et obstacles à l’embauche les plus élevés (SDNP 2025)')}
+              </h2>
+              <p className="text-xs text-[#486174]">
+                {t(lang, 'Share of respondents reporting bias or barriers affecting hiring in their department (PSC Staffing & Non-Partisanship Survey 2025).', 'Part des répondants signalant des préjugés ou obstacles dans l’embauche (Sondage sur la dotation 2025 de la CFP).')}
+              </p>
+            </div>
+            <ReusableBarSvg
+              items={snapshot.departments
+                .map((d) => ({
+                  label: lang === 'fr' ? d.nameFr : d.name,
+                  value: extractDepartmentMetric(d, 'snps_sta14a', 'all', 2025),
+                }))
+                .filter((d): d is { label: string; value: number } => d.value !== null)
+                .sort((a, b) => b.value - a.value)
+                .slice(0, 14)}
+              unit="%"
+              lang={lang}
+              ariaLabel={t(lang, 'Departments with highest perceived hiring bias in 2025', 'Ministères aux préjugés d’embauche les plus élevés en 2025')}
+            />
+          </section>
+          <section className="gc-card p-4 sm:p-5 space-y-3">
+            <div>
+              <h2 className="text-base font-bold text-[#173044]">
+                {t(lang, 'Lowest Fair Promotion Access (2024 PSES Q45)', 'Accès équitable aux promotions le plus bas (SAFF 2024 Q45)')}
+              </h2>
+              <p className="text-xs text-[#486174]">
+                {t(lang, 'Departments where the fewest employees believe they have opportunities for promotion based on merit.', 'Ministères où le moins d’employés estiment avoir des possibilités équitables de promotion.')}
+              </p>
+            </div>
+            <ReusableBarSvg
+              items={snapshot.departments
+                .map((d) => ({
+                  label: lang === 'fr' ? d.nameFr : d.name,
+                  value: extractDepartmentMetric(d, 'pses_q45', 'all', 2025),
+                }))
+                .filter((d): d is { label: string; value: number } => d.value !== null)
+                .sort((a, b) => a.value - b.value)
+                .slice(0, 14)}
+              unit="%"
+              lang={lang}
+              ariaLabel={t(lang, 'Departments with lowest fair promotion access in 2024', 'Ministères ayant le plus faible accès aux promotions en 2024')}
+            />
+          </section>
+        </div>
+      )}
       {activeTab === 'staffing' && staffing && (
         <section className="gc-card p-4 sm:p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -993,57 +1227,97 @@ export function EvidenceExplorerView({
             );
           })()}
 
-          {staffingLens === 'studies' && (
-            <div className="overflow-x-auto max-h-96 border border-[#d3e1ed] rounded-md">
-              <table className="w-full text-xs text-left border-collapse">
-                <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
-                  <tr>
-                    <th className="py-2 px-2.5 font-semibold">{t(lang, 'Public Service Commission Study', 'Étude de la CFP')}</th>
-                    <th className="py-2 px-2.5 font-semibold">{t(lang, 'Group / Row', 'Groupe')}</th>
-                    <th className="py-2 px-2.5 font-semibold text-right">{t(lang, 'Earlier Period', 'Période initiale')}</th>
-                    <th className="py-2 px-2.5 font-semibold text-right">{t(lang, 'Latest', 'Récent')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
-                  {staffing.specialStudies.slice(0, 80).map((s, idx) => (
-                    <tr key={`${s.sourceId}-${idx}`} className="hover:bg-[#f7fafd]">
-                      <td className="py-1.5 px-2.5 text-[#173044]">{lang === 'fr' ? s.studyFr : s.studyEn}</td>
-                      <td className="py-1.5 px-2.5 text-[#2d4d65]">{lang === 'fr' ? s.groupFr : s.groupEn}</td>
-                      <td className="py-1.5 px-2.5 text-right text-[#486174]">
-                        {s.metric1Value !== null ? `${s.metric1Value}${s.unit === '%' ? '%' : ''}` : '—'}
-                      </td>
-                      <td className="py-1.5 px-2.5 text-right font-bold text-[#173044]">
-                        {s.metricLastValue !== null ? `${s.metricLastValue}${s.unit === '%' ? '%' : ''}` : '—'}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+          {staffingLens === 'studies' && (() => {
+            const pctStudies = staffing.specialStudies
+              .filter((s) => s.unit === '%' && s.metricLastValue !== null)
+              .slice(0, 12);
+            return (
+              <div className="space-y-3">
+                {pctStudies.length > 0 && (
+                  <ReusableBarSvg
+                    items={pctStudies.map((s) => ({
+                      label: `${lang === 'fr' ? s.groupFr : s.groupEn} · ${(lang === 'fr' ? s.studyFr : s.studyEn).slice(0, 16)}`,
+                      value: s.metricLastValue!,
+                      benchmark: s.metric1Value,
+                    }))}
+                    unit="%"
+                    lang={lang}
+                    ariaLabel={t(lang, 'Public Service Commission promotion and separation study rates', 'Taux des études de la CFP sur les promotions et départs')}
+                  />
+                )}
+                <details className="border-t border-[#d3e1ed] pt-2.5">
+                  <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                    {t(lang, `View full PSC special studies table (${staffing.specialStudies.length} rows)`, `Voir le tableau complet des études de la CFP (${staffing.specialStudies.length} lignes)`)}
+                  </summary>
+                  <div className="overflow-x-auto max-h-96 border border-[#d3e1ed] rounded-md mt-2">
+                    <table className="w-full text-xs text-left border-collapse">
+                      <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
+                        <tr>
+                          <th className="py-2 px-2.5 font-semibold">{t(lang, 'Public Service Commission Study', 'Étude de la CFP')}</th>
+                          <th className="py-2 px-2.5 font-semibold">{t(lang, 'Group / Row', 'Groupe')}</th>
+                          <th className="py-2 px-2.5 font-semibold text-right">{t(lang, 'Earlier Period', 'Période initiale')}</th>
+                          <th className="py-2 px-2.5 font-semibold text-right">{t(lang, 'Latest', 'Récent')}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
+                        {staffing.specialStudies.slice(0, 80).map((s, idx) => (
+                          <tr key={`${s.sourceId}-${idx}`} className="hover:bg-[#f7fafd]">
+                            <td className="py-1.5 px-2.5 text-[#173044]">{lang === 'fr' ? s.studyFr : s.studyEn}</td>
+                            <td className="py-1.5 px-2.5 text-[#2d4d65]">{lang === 'fr' ? s.groupFr : s.groupEn}</td>
+                            <td className="py-1.5 px-2.5 text-right text-[#486174]">
+                              {s.metric1Value !== null ? `${s.metric1Value}${s.unit === '%' ? '%' : ''}` : '—'}
+                            </td>
+                            <td className="py-1.5 px-2.5 text-right font-bold text-[#173044]">
+                              {s.metricLastValue !== null ? `${s.metricLastValue}${s.unit === '%' ? '%' : ''}` : '—'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </div>
+            );
+          })()}
 
           {staffingLens === 'mobility' && (
-            <div className="overflow-x-auto border border-[#d3e1ed] rounded-md">
-              <table className="w-full text-xs text-left border-collapse">
-                <thead className="bg-[#f7fafd] text-[#2d4d65] border-b border-[#b9cad8]">
-                  <tr>
-                    <th className="py-2 px-2.5 font-semibold">{t(lang, 'Fiscal Year', 'Exercice')}</th>
-                    <th className="py-2 px-2.5 font-semibold">{t(lang, 'Mobility Activity', 'Activité de mobilité')}</th>
-                    <th className="py-2 px-2.5 font-semibold">{t(lang, 'Scope', 'Portée')}</th>
-                    <th className="py-2 px-2.5 font-semibold text-right">{t(lang, 'Count', 'Nombre')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
-                  {staffing.internalMobility.map((m, idx) => (
-                    <tr key={idx} className="hover:bg-[#f7fafd]">
-                      <td className="py-1.5 px-2.5 font-medium text-[#173044]">{m.fiscalYear}</td>
-                      <td className="py-1.5 px-2.5 text-[#2d4d65]">{m.activity}</td>
-                      <td className="py-1.5 px-2.5 text-[#486174]">{m.scope}</td>
-                      <td className="py-1.5 px-2.5 text-right font-bold text-[#083c6b]">{m.count.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="space-y-3">
+              <ReusableBarSvg
+                items={staffing.internalMobility.slice(0, 14).map((m) => ({
+                  label: `${m.fiscalYear} · ${m.activity}`,
+                  value: m.count,
+                }))}
+                unit="count"
+                lang={lang}
+                ariaLabel={t(lang, 'Internal public service mobility counts', 'Volume de mobilité interne dans la fonction publique')}
+              />
+              <details className="border-t border-[#d3e1ed] pt-2.5">
+                <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                  {t(lang, `View exact mobility counts table (${staffing.internalMobility.length} rows)`, `Voir le tableau des mouvements (${staffing.internalMobility.length} lignes)`)}
+                </summary>
+                <div className="overflow-x-auto border border-[#d3e1ed] rounded-md mt-2">
+                  <table className="w-full text-xs text-left border-collapse">
+                    <thead className="bg-[#f7fafd] text-[#2d4d65] border-b border-[#b9cad8]">
+                      <tr>
+                        <th className="py-2 px-2.5 font-semibold">{t(lang, 'Fiscal Year', 'Exercice')}</th>
+                        <th className="py-2 px-2.5 font-semibold">{t(lang, 'Mobility Activity', 'Activité de mobilité')}</th>
+                        <th className="py-2 px-2.5 font-semibold">{t(lang, 'Scope', 'Portée')}</th>
+                        <th className="py-2 px-2.5 font-semibold text-right">{t(lang, 'Count', 'Nombre')}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
+                      {staffing.internalMobility.map((m, idx) => (
+                        <tr key={idx} className="hover:bg-[#f7fafd]">
+                          <td className="py-1.5 px-2.5 font-medium text-[#173044]">{m.fiscalYear}</td>
+                          <td className="py-1.5 px-2.5 text-[#2d4d65]">{m.activity}</td>
+                          <td className="py-1.5 px-2.5 text-[#486174]">{m.scope}</td>
+                          <td className="py-1.5 px-2.5 text-right font-bold text-[#083c6b]">{m.count.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </div>
           )}
 
@@ -1197,55 +1471,83 @@ export function EvidenceExplorerView({
 
           {surveyLens === 'salary' && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="border border-[#d3e1ed] rounded-md p-3 space-y-2">
+              <div className="border border-[#d3e1ed] rounded-md p-3.5 space-y-3">
                 <h3 className="text-xs font-bold text-[#173044]">
                   {t(lang, 'Executive Representation by Level (2024–25 CPA — Figure 3)', 'Représentation des cadres par niveau (2024–2025 — Figure 3)')}
                 </h3>
-                <div className="overflow-x-auto max-h-72">
-                  <table className="w-full text-xs text-left border-collapse">
-                    <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
-                      <tr>
-                        <th className="py-1.5 px-2">{t(lang, 'Group', 'Groupe')}</th>
-                        <th className="py-1.5 px-2">{t(lang, 'Executive Level', 'Niveau EX')}</th>
-                        <th className="py-1.5 px-2 text-right">%</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
-                      {workforce.executiveByLevelRep.slice(0, 40).map((r, i) => (
-                        <tr key={i}>
-                          <td className="py-1.5 px-2 font-medium text-[#173044]">{r.group}</td>
-                          <td className="py-1.5 px-2 text-[#2d4d65]">{r.level}</td>
-                          <td className="py-1.5 px-2 text-right font-bold text-[#083c6b]">{r.pct}%</td>
+                <ReusableBarSvg
+                  items={workforce.executiveByLevelRep.slice(0, 12).map((r) => ({
+                    label: `${r.group} · ${r.level}`,
+                    value: r.pct,
+                  }))}
+                  unit="%"
+                  lang={lang}
+                  ariaLabel={t(lang, 'Executive representation by level', 'Représentation des cadres par niveau')}
+                />
+                <details className="border-t border-[#d3e1ed] pt-2">
+                  <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                    {t(lang, `View full executive table (${workforce.executiveByLevelRep.length} rows)`, `Voir le tableau complet (${workforce.executiveByLevelRep.length} lignes)`)}
+                  </summary>
+                  <div className="overflow-x-auto max-h-64 mt-2">
+                    <table className="w-full text-xs text-left border-collapse">
+                      <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
+                        <tr>
+                          <th className="py-1.5 px-2">{t(lang, 'Group', 'Groupe')}</th>
+                          <th className="py-1.5 px-2">{t(lang, 'Executive Level', 'Niveau EX')}</th>
+                          <th className="py-1.5 px-2 text-right">%</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
+                        {workforce.executiveByLevelRep.slice(0, 40).map((r, i) => (
+                          <tr key={i}>
+                            <td className="py-1.5 px-2 font-medium text-[#173044]">{r.group}</td>
+                            <td className="py-1.5 px-2 text-[#2d4d65]">{r.level}</td>
+                            <td className="py-1.5 px-2 text-right font-bold text-[#083c6b]">{r.pct}%</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
               </div>
-              <div className="border border-[#d3e1ed] rounded-md p-3 space-y-2">
+              <div className="border border-[#d3e1ed] rounded-md p-3.5 space-y-3">
                 <h3 className="text-xs font-bold text-[#173044]">
                   {t(lang, 'Salary Range Distribution by Equity Group (2024–25 CPA)', 'Répartition par tranche salariale et groupe (2024–2025)')}
                 </h3>
-                <div className="overflow-x-auto max-h-72">
-                  <table className="w-full text-xs text-left border-collapse">
-                    <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
-                      <tr>
-                        <th className="py-1.5 px-2">{t(lang, 'Group / Band', 'Groupe / Tranche')}</th>
-                        <th className="py-1.5 px-2">{t(lang, 'Salary Range', 'Échelle')}</th>
-                        <th className="py-1.5 px-2 text-right">%</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
-                      {workforce.salaryDistributions.slice(0, 50).map((r, i) => (
-                        <tr key={i}>
-                          <td className="py-1.5 px-2 font-medium text-[#173044]">{r.groupOrBand}</td>
-                          <td className="py-1.5 px-2 text-[#2d4d65]">{r.column}</td>
-                          <td className="py-1.5 px-2 text-right font-bold text-[#083c6b]">{r.pct}%</td>
+                <ReusableBarSvg
+                  items={workforce.salaryDistributions.slice(0, 12).map((r) => ({
+                    label: `${r.groupOrBand} · ${r.column}`,
+                    value: r.pct,
+                  }))}
+                  unit="%"
+                  lang={lang}
+                  ariaLabel={t(lang, 'Salary range distribution by equity group', 'Répartition salariale par groupe')}
+                />
+                <details className="border-t border-[#d3e1ed] pt-2">
+                  <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                    {t(lang, `View full salary table (${workforce.salaryDistributions.length} rows)`, `Voir le tableau salarial complet (${workforce.salaryDistributions.length} lignes)`)}
+                  </summary>
+                  <div className="overflow-x-auto max-h-64 mt-2">
+                    <table className="w-full text-xs text-left border-collapse">
+                      <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
+                        <tr>
+                          <th className="py-1.5 px-2">{t(lang, 'Group / Band', 'Groupe / Tranche')}</th>
+                          <th className="py-1.5 px-2">{t(lang, 'Salary Range', 'Échelle')}</th>
+                          <th className="py-1.5 px-2 text-right">%</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
+                        {workforce.salaryDistributions.slice(0, 50).map((r, i) => (
+                          <tr key={i}>
+                            <td className="py-1.5 px-2 font-medium text-[#173044]">{r.groupOrBand}</td>
+                            <td className="py-1.5 px-2 text-[#2d4d65]">{r.column}</td>
+                            <td className="py-1.5 px-2 text-right font-bold text-[#083c6b]">{r.pct}%</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
               </div>
             </div>
           )}
@@ -1260,57 +1562,90 @@ export function EvidenceExplorerView({
                   `Dans ${psesHist.branchTotalOrganizations} organismes (${psesHist.branchTotalUnits.toLocaleString('fr-CA')} directions), seulement ${psesHist.suppressionSummary.branchPublishedComparisons.toLocaleString('fr-CA')} des ${psesHist.suppressionSummary.branchPossibleComparisons.toLocaleString('fr-CA')} comparaisons possibles sont publiables sans enfreindre les règles fédérales de confidentialité.`
                 )}
               </div>
-              <div className="overflow-x-auto max-h-80 border border-[#d3e1ed] rounded-md">
-                <table className="w-full text-xs text-left border-collapse">
-                  <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
-                    <tr>
-                      <th className="py-2 px-2.5">{t(lang, 'Organization', 'Organisation')}</th>
-                      <th className="py-2 px-2.5 text-right">{t(lang, 'Branches', 'Directions')}</th>
-                      <th className="py-2 px-2.5 text-right">{t(lang, 'Published / Possible', 'Publiées / Possibles')}</th>
-                      <th className="py-2 px-2.5 text-right">{t(lang, 'Publishable %', '% publiable')}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
-                    {psesHist.branchCoverage.map((b) => (
-                      <tr key={b.orgEn} className="hover:bg-[#f7fafd]">
-                        <td className="py-1.5 px-2.5 font-medium text-[#173044]">{lang === 'fr' ? b.orgFr : b.orgEn}</td>
-                        <td className="py-1.5 px-2.5 text-right text-[#2d4d65]">{b.branchesCount}</td>
-                        <td className="py-1.5 px-2.5 text-right text-[#486174]">
-                          {b.publishedComparisons} / {b.possibleComparisons}
-                        </td>
-                        <td className="py-1.5 px-2.5 text-right font-bold text-[#083c6b]">{b.coveragePct.toFixed(1)}%</td>
+              <ReusableBarSvg
+                items={[...psesHist.branchCoverage]
+                  .sort((a, b) => b.coveragePct - a.coveragePct)
+                  .slice(0, 14)
+                  .map((b) => ({
+                    label: `${lang === 'fr' ? b.orgFr : b.orgEn} (${b.branchesCount})`,
+                    value: Number(b.coveragePct.toFixed(1)),
+                  }))}
+                unit="%"
+                lang={lang}
+                ariaLabel={t(lang, 'Publishable branch equity data coverage by organization', 'Couverture publiable par direction et organisation')}
+              />
+              <details className="border-t border-[#d3e1ed] pt-2.5">
+                <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                  {t(lang, `View all ${psesHist.branchCoverage.length} organizations branch coverage table`, `Voir le tableau des ${psesHist.branchCoverage.length} organisations`)}
+                </summary>
+                <div className="overflow-x-auto max-h-80 border border-[#d3e1ed] rounded-md mt-2">
+                  <table className="w-full text-xs text-left border-collapse">
+                    <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
+                      <tr>
+                        <th className="py-2 px-2.5">{t(lang, 'Organization', 'Organisation')}</th>
+                        <th className="py-2 px-2.5 text-right">{t(lang, 'Branches', 'Directions')}</th>
+                        <th className="py-2 px-2.5 text-right">{t(lang, 'Published / Possible', 'Publiées / Possibles')}</th>
+                        <th className="py-2 px-2.5 text-right">{t(lang, 'Publishable %', '% publiable')}</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
+                      {psesHist.branchCoverage.map((b) => (
+                        <tr key={b.orgEn} className="hover:bg-[#f7fafd]">
+                          <td className="py-1.5 px-2.5 font-medium text-[#173044]">{lang === 'fr' ? b.orgFr : b.orgEn}</td>
+                          <td className="py-1.5 px-2.5 text-right text-[#2d4d65]">{b.branchesCount}</td>
+                          <td className="py-1.5 px-2.5 text-right text-[#486174]">
+                            {b.publishedComparisons} / {b.possibleComparisons}
+                          </td>
+                          <td className="py-1.5 px-2.5 text-right font-bold text-[#083c6b]">{b.coveragePct.toFixed(1)}%</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </div>
           )}
 
           {surveyLens === 'snps_context' && (
-            <div className="overflow-x-auto max-h-96 border border-[#d3e1ed] rounded-md">
-              <table className="w-full text-xs text-left border-collapse">
-                <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
-                  <tr>
-                    <th className="py-2 px-2.5">{t(lang, 'Category', 'Catégorie')}</th>
-                    <th className="py-2 px-2.5">{t(lang, 'Group', 'Groupe')}</th>
-                    <th className="py-2 px-2.5">{t(lang, '2025 Staffing Survey Measure', 'Mesure du sondage sur la dotation 2025')}</th>
-                    <th className="py-2 px-2.5 text-right">%</th>
-                    <th className="py-2 px-2.5 text-right">{t(lang, 'Respondents', 'Répondants')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
-                  {snpsComplete.contextualDemographics2025.slice(0, 90).map((r, idx) => (
-                    <tr key={idx} className="hover:bg-[#f7fafd]">
-                      <td className="py-1.5 px-2.5 text-[#486174]">{lang === 'fr' ? r.dimensionFr : r.dimensionEn}</td>
-                      <td className="py-1.5 px-2.5 font-medium text-[#173044]">{lang === 'fr' ? r.groupFr : r.groupEn}</td>
-                      <td className="py-1.5 px-2.5 text-[#2d4d65]">{lang === 'fr' ? r.measureFr : r.measureEn}</td>
-                      <td className="py-1.5 px-2.5 text-right font-bold text-[#083c6b]">{r.value}%</td>
-                      <td className="py-1.5 px-2.5 text-right text-[#486174]">{formatCellValue(r.weightedN, 'count', lang)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="space-y-3">
+              <ReusableBarSvg
+                items={snpsComplete.contextualDemographics2025.slice(0, 14).map((r) => ({
+                  label: `${lang === 'fr' ? r.groupFr : r.groupEn} · ${(lang === 'fr' ? r.measureFr : r.measureEn).slice(0, 16)}`,
+                  value: r.value,
+                }))}
+                unit="%"
+                lang={lang}
+                ariaLabel={t(lang, '2025 Staffing Survey contextual demographic results', 'Résultats contextuels du Sondage sur la dotation 2025')}
+              />
+              <details className="border-t border-[#d3e1ed] pt-2.5">
+                <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                  {t(lang, `View full 2025 staffing contextual table (${snpsComplete.contextualDemographics2025.length} rows)`, `Voir le tableau complet (${snpsComplete.contextualDemographics2025.length} lignes)`)}
+                </summary>
+                <div className="overflow-x-auto max-h-96 border border-[#d3e1ed] rounded-md mt-2">
+                  <table className="w-full text-xs text-left border-collapse">
+                    <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
+                      <tr>
+                        <th className="py-2 px-2.5">{t(lang, 'Category', 'Catégorie')}</th>
+                        <th className="py-2 px-2.5">{t(lang, 'Group', 'Groupe')}</th>
+                        <th className="py-2 px-2.5">{t(lang, '2025 Staffing Survey Measure', 'Mesure du sondage sur la dotation 2025')}</th>
+                        <th className="py-2 px-2.5 text-right">%</th>
+                        <th className="py-2 px-2.5 text-right">{t(lang, 'Respondents', 'Répondants')}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#d3e1ed] tabular-nums">
+                      {snpsComplete.contextualDemographics2025.slice(0, 90).map((r, idx) => (
+                        <tr key={idx} className="hover:bg-[#f7fafd]">
+                          <td className="py-1.5 px-2.5 text-[#486174]">{lang === 'fr' ? r.dimensionFr : r.dimensionEn}</td>
+                          <td className="py-1.5 px-2.5 font-medium text-[#173044]">{lang === 'fr' ? r.groupFr : r.groupEn}</td>
+                          <td className="py-1.5 px-2.5 text-[#2d4d65]">{lang === 'fr' ? r.measureFr : r.measureEn}</td>
+                          <td className="py-1.5 px-2.5 text-right font-bold text-[#083c6b]">{r.value}%</td>
+                          <td className="py-1.5 px-2.5 text-right text-[#486174]">{formatCellValue(r.weightedN, 'count', lang)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </div>
           )}
 
@@ -1463,125 +1798,404 @@ export function EvidenceExplorerView({
             </div>
           )}
 
-          {justiceLens === 'networks' && (
-            <div className="space-y-3">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                <div className="bg-[#f7fafd] border border-[#b9cad8] rounded-md p-3">
-                  <div className="text-[#486174]">{t(lang, 'Organizations Reviewed', 'Organisations examinées')}</div>
-                  <div className="text-lg font-bold text-[#083c6b] tabular-nums">{justice.employeeNetworkTracker.totals.organizationsAudited}</div>
-                </div>
-                <div className="bg-[#fbf2f3] border border-[#d89aa1] rounded-md p-3">
-                  <div className="text-[#7f232e]">{t(lang, 'Publicly Documented Network Funding', 'Financement des réseaux documenté')}</div>
-                  <div className="text-lg font-bold text-[#9c3442] tabular-nums">
-                    {justice.employeeNetworkTracker.totals.withFundingDocumented} / {justice.employeeNetworkTracker.totals.organizationsAudited}
+          {justiceLens === 'networks' && (() => {
+            const totalOrgs = Math.max(1, justice.employeeNetworkTracker.totals.organizationsAudited);
+            const withFund = justice.employeeNetworkTracker.totals.withFundingDocumented;
+            const withConsult = justice.employeeNetworkTracker.totals.withConsultationDocumented;
+            const withLater = justice.employeeNetworkTracker.organizations.filter((o) => o.hasLaterReport).length;
+            const bars = [
+              {
+                label: t(lang, 'Publicly Documented Network Funding', 'Financement des réseaux documenté'),
+                count: withFund,
+                pct: Math.round((withFund / totalOrgs) * 100),
+                color: '#B23844',
+              },
+              {
+                label: t(lang, 'Documented Network Consultation', 'Consultation des réseaux documentée'),
+                count: withConsult,
+                pct: Math.round((withConsult / totalOrgs) * 100),
+                color: '#2D6099',
+              },
+              {
+                label: t(lang, '2024–26 Follow-Up Report Reviewed', 'Rapport de suivi 2024–2026 examiné'),
+                count: withLater,
+                pct: Math.round((withLater / totalOrgs) * 100),
+                color: '#083c6b',
+              },
+            ];
+            return (
+              <div className="space-y-4">
+                <div className="space-y-3 bg-[#f7fafd] border border-[#d3e1ed] rounded-lg p-4">
+                  <div className="text-xs font-bold text-[#173044]">
+                    {t(
+                      lang,
+                      `Share of ${totalOrgs} Reviewed Federal Organizations With Documented Support`,
+                      `Part des ${totalOrgs} organisations fédérales examinées ayant un soutien documenté`
+                    )}
                   </div>
+                  {bars.map((b) => (
+                    <div key={b.label} className="space-y-1">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-medium text-[#173044]">{b.label}</span>
+                        <span className="font-mono font-bold tabular-nums text-[#083c6b]">
+                          {b.count} / {totalOrgs} ({b.pct}%)
+                        </span>
+                      </div>
+                      <div className="h-3.5 rounded bg-[#e4edf5] overflow-hidden">
+                        <div
+                          className="h-full rounded transition-all"
+                          style={{ width: `${Math.max(2, b.pct)}%`, backgroundColor: b.color }}
+                        />
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div className="bg-[#f7fafd] border border-[#b9cad8] rounded-md p-3">
-                  <div className="text-[#486174]">{t(lang, 'Documented Network Consultation', 'Consultation des réseaux documentée')}</div>
-                  <div className="text-lg font-bold text-[#083c6b] tabular-nums">
-                    {justice.employeeNetworkTracker.totals.withConsultationDocumented} / {justice.employeeNetworkTracker.totals.organizationsAudited}
-                  </div>
-                </div>
-              </div>
-              <div className="overflow-x-auto max-h-80 border border-[#d3e1ed] rounded-md">
-                <table className="w-full text-xs text-left border-collapse">
-                  <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
-                    <tr>
-                      <th className="py-2 px-2.5">{t(lang, 'Federal Organization', 'Organisation fédérale')}</th>
-                      <th className="py-2 px-2.5 text-center">{t(lang, 'Network Funding', 'Financement')}</th>
-                      <th className="py-2 px-2.5 text-center">{t(lang, 'Consultation', 'Consultation')}</th>
-                      <th className="py-2 px-2.5 text-center">{t(lang, '2024–26 Report', 'Rapport 2024–26')}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#d3e1ed]">
-                    {justice.employeeNetworkTracker.organizations
-                      .filter((o) => !justiceSearch.trim() || `${o.organizationEn} ${o.organizationFr}`.toLowerCase().includes(justiceSearch.toLowerCase()))
-                      .map((o) => (
-                        <tr key={o.organizationEn} className="hover:bg-[#f7fafd]">
-                          <td className="py-1.5 px-2.5 font-medium text-[#173044]">{lang === 'fr' ? o.organizationFr : o.organizationEn}</td>
-                          <td className={`py-1.5 px-2.5 text-center font-semibold ${o.hasFunding ? 'text-[#083c6b]' : 'text-[#9c3442]'}`}>
-                            {o.hasFunding ? t(lang, 'Documented', 'Documenté') : t(lang, 'Insufficient evidence', 'Preuves insuffisantes')}
-                          </td>
-                          <td className={`py-1.5 px-2.5 text-center ${o.hasConsultation ? 'text-[#083c6b] font-semibold' : 'text-[#7a91a3]'}`}>
-                            {o.hasConsultation ? t(lang, 'Documented', 'Documenté') : t(lang, 'Not documented', 'Non documenté')}
-                          </td>
-                          <td className="py-1.5 px-2.5 text-center text-[#486174]">
-                            {o.hasLaterReport ? t(lang, 'Reviewed', 'Examiné') : '—'}
-                          </td>
+
+                <details open={Boolean(justiceSearch.trim())} className="border-t border-[#d3e1ed] pt-2.5">
+                  <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                    {t(lang, `View organization-by-organization tracker (${totalOrgs} organizations)`, `Voir le registre par organisation (${totalOrgs} organisations)`)}
+                  </summary>
+                  <div className="overflow-x-auto max-h-80 border border-[#d3e1ed] rounded-md mt-2">
+                    <table className="w-full text-xs text-left border-collapse">
+                      <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
+                        <tr>
+                          <th className="py-2 px-2.5">{t(lang, 'Federal Organization', 'Organisation fédérale')}</th>
+                          <th className="py-2 px-2.5 text-center">{t(lang, 'Network Funding', 'Financement')}</th>
+                          <th className="py-2 px-2.5 text-center">{t(lang, 'Consultation', 'Consultation')}</th>
+                          <th className="py-2 px-2.5 text-center">{t(lang, '2024–26 Report', 'Rapport 2024–26')}</th>
                         </tr>
-                      ))}
-                  </tbody>
-                </table>
+                      </thead>
+                      <tbody className="divide-y divide-[#d3e1ed]">
+                        {justice.employeeNetworkTracker.organizations
+                          .filter((o) => !justiceSearch.trim() || `${o.organizationEn} ${o.organizationFr}`.toLowerCase().includes(justiceSearch.toLowerCase()))
+                          .map((o) => (
+                            <tr key={o.organizationEn} className="hover:bg-[#f7fafd]">
+                              <td className="py-1.5 px-2.5 font-medium text-[#173044]">{lang === 'fr' ? o.organizationFr : o.organizationEn}</td>
+                              <td className={`py-1.5 px-2.5 text-center font-semibold ${o.hasFunding ? 'text-[#083c6b]' : 'text-[#9c3442]'}`}>
+                                {o.hasFunding ? t(lang, 'Documented', 'Documenté') : t(lang, 'Insufficient evidence', 'Preuves insuffisantes')}
+                              </td>
+                              <td className={`py-1.5 px-2.5 text-center ${o.hasConsultation ? 'text-[#083c6b] font-semibold' : 'text-[#7a91a3]'}`}>
+                                {o.hasConsultation ? t(lang, 'Documented', 'Documenté') : t(lang, 'Not documented', 'Non documenté')}
+                              </td>
+                              <td className="py-1.5 px-2.5 text-center text-[#486174]">
+                                {o.hasLaterReport ? t(lang, 'Reviewed', 'Examiné') : '—'}
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
-          {justiceLens === 'recourse' && (
-            <div className="overflow-x-auto max-h-96 border border-[#d3e1ed] rounded-md">
-              <table className="w-full text-xs text-left border-collapse">
-                <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
-                  <tr>
-                    <th className="py-2 px-2.5">{t(lang, 'Case / Citation', 'Décision / Référence')}</th>
-                    <th className="py-2 px-2.5">{t(lang, 'Forum', 'Tribunal')}</th>
-                    <th className="py-2 px-2.5">{t(lang, 'Year', 'Année')}</th>
-                    <th className="py-2 px-2.5">{t(lang, 'Outcome / Summary', 'Résultat / Résumé')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#d3e1ed]">
-                  {justice.recourseCases
-                    .filter((c) => !justiceSearch.trim() || `${c.citation} ${c.forum} ${c.summaryEn} ${c.grounds.join(' ')}`.toLowerCase().includes(justiceSearch.toLowerCase()))
-                    .slice(0, 80)
-                    .map((c, idx) => (
-                      <tr key={c.id || idx} className="hover:bg-[#f7fafd]">
-                        <td className="py-1.5 px-2.5 font-medium text-[#173044]">
-                          {c.url ? (
-                            <a href={c.url} target="_blank" rel="noreferrer" className="text-[#0a5795] underline inline-flex items-center gap-1">
-                              <span>{c.citation || c.id}</span>
-                              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                            </a>
-                          ) : (
-                            c.citation || c.id
-                          )}
-                        </td>
-                        <td className="py-1.5 px-2.5 text-[#486174]">{c.forum}</td>
-                        <td className="py-1.5 px-2.5 text-[#486174] tabular-nums">{c.year}</td>
-                        <td className="py-1.5 px-2.5 text-[#2d4d65] max-w-md">{c.outcome || c.summaryEn.slice(0, 140)}</td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+          {justiceLens === 'recourse' && (() => {
+            const filteredCases = justice.recourseCases.filter(
+              (c) => !justiceSearch.trim() || `${c.citation} ${c.forum} ${c.summaryEn} ${c.grounds.join(' ')}`.toLowerCase().includes(justiceSearch.toLowerCase())
+            );
+            const forumCounts = new Map<string, number>();
+            for (const c of filteredCases) {
+              const key = c.forum || 'Other';
+              forumCounts.set(key, (forumCounts.get(key) ?? 0) + 1);
+            }
+            const forumBars = [...forumCounts.entries()]
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 10)
+              .map(([label, value]) => ({ label, value }));
+            return (
+              <div className="space-y-3">
+                {forumBars.length > 0 && (
+                  <ReusableBarSvg
+                    items={forumBars}
+                    unit="count"
+                    lang={lang}
+                    ariaLabel={t(lang, 'Tribunal and court decisions by forum', 'Décisions des tribunaux par instance')}
+                  />
+                )}
+                <details open={Boolean(justiceSearch.trim())} className="border-t border-[#d3e1ed] pt-2.5">
+                  <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                    {t(lang, `View searchable decisions register (${filteredCases.length} decisions)`, `Voir le registre des décisions (${filteredCases.length} décisions)`)}
+                  </summary>
+                  <div className="overflow-x-auto max-h-96 border border-[#d3e1ed] rounded-md mt-2">
+                    <table className="w-full text-xs text-left border-collapse">
+                      <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
+                        <tr>
+                          <th className="py-2 px-2.5">{t(lang, 'Case / Citation', 'Décision / Référence')}</th>
+                          <th className="py-2 px-2.5">{t(lang, 'Forum', 'Tribunal')}</th>
+                          <th className="py-2 px-2.5">{t(lang, 'Year', 'Année')}</th>
+                          <th className="py-2 px-2.5">{t(lang, 'Outcome / Summary', 'Résultat / Résumé')}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#d3e1ed]">
+                        {filteredCases.slice(0, 80).map((c, idx) => (
+                          <tr key={c.id || idx} className="hover:bg-[#f7fafd]">
+                            <td className="py-1.5 px-2.5 font-medium text-[#173044]">
+                              {c.url ? (
+                                <a href={c.url} target="_blank" rel="noreferrer" className="text-[#0a5795] underline inline-flex items-center gap-1">
+                                  <span>{c.citation || c.id}</span>
+                                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                </a>
+                              ) : (
+                                c.citation || c.id
+                              )}
+                            </td>
+                            <td className="py-1.5 px-2.5 text-[#486174]">{c.forum}</td>
+                            <td className="py-1.5 px-2.5 text-[#486174] tabular-nums">{c.year}</td>
+                            <td className="py-1.5 px-2.5 text-[#2d4d65] max-w-md">{c.outcome || c.summaryEn.slice(0, 140)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </div>
+            );
+          })()}
 
-          {justiceLens === 'audits' && (
-            <div className="overflow-x-auto max-h-96 border border-[#d3e1ed] rounded-md">
-              <table className="w-full text-xs text-left border-collapse">
-                <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
-                  <tr>
-                    <th className="py-2 px-2.5">{t(lang, 'Audit / Report', 'Audit / Rapport')}</th>
-                    <th className="py-2 px-2.5">{t(lang, 'Published Finding / Excerpt', 'Constatation publiée')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#d3e1ed]">
-                  {justice.auditFindings
-                    .filter((a) => !justiceSearch.trim() || `${a.reportEn} ${a.reportFr} ${a.excerpt}`.toLowerCase().includes(justiceSearch.toLowerCase()))
-                    .slice(0, 80)
-                    .map((a, idx) => (
-                      <tr key={idx} className="hover:bg-[#f7fafd]">
-                        <td className="py-1.5 px-2.5 font-medium text-[#173044]">{lang === 'fr' ? a.reportFr : a.reportEn} ({a.section})</td>
-                        <td className="py-1.5 px-2.5 text-[#2d4d65] max-w-lg">{a.excerpt}</td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+          {justiceLens === 'audits' && (() => {
+            const filteredAudits = justice.auditFindings.filter(
+              (a) => !justiceSearch.trim() || `${a.reportEn} ${a.reportFr} ${a.excerpt}`.toLowerCase().includes(justiceSearch.toLowerCase())
+            );
+            const reportCounts = new Map<string, number>();
+            for (const a of filteredAudits) {
+              const key = lang === 'fr' ? a.reportFr : a.reportEn;
+              reportCounts.set(key, (reportCounts.get(key) ?? 0) + 1);
+            }
+            const reportBars = [...reportCounts.entries()]
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 10)
+              .map(([label, value]) => ({ label, value }));
+            return (
+              <div className="space-y-3">
+                {reportBars.length > 0 && (
+                  <ReusableBarSvg
+                    items={reportBars}
+                    unit="count"
+                    lang={lang}
+                    ariaLabel={t(lang, 'OAG and PSC audit findings by report', 'Constatations d’audit par rapport')}
+                  />
+                )}
+                <details open={Boolean(justiceSearch.trim())} className="border-t border-[#d3e1ed] pt-2.5">
+                  <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                    {t(lang, `View published audit excerpts (${filteredAudits.length} findings)`, `Voir les extraits publiés (${filteredAudits.length} constatations)`)}
+                  </summary>
+                  <div className="overflow-x-auto max-h-96 border border-[#d3e1ed] rounded-md mt-2">
+                    <table className="w-full text-xs text-left border-collapse">
+                      <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
+                        <tr>
+                          <th className="py-2 px-2.5">{t(lang, 'Audit / Report', 'Audit / Rapport')}</th>
+                          <th className="py-2 px-2.5">{t(lang, 'Published Finding / Excerpt', 'Constatation publiée')}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#d3e1ed]">
+                        {filteredAudits.slice(0, 80).map((a, idx) => (
+                          <tr key={idx} className="hover:bg-[#f7fafd]">
+                            <td className="py-1.5 px-2.5 font-medium text-[#173044]">{lang === 'fr' ? a.reportFr : a.reportEn} ({a.section})</td>
+                            <td className="py-1.5 px-2.5 text-[#2d4d65] max-w-lg">{a.excerpt}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </div>
+            );
+          })()}
         </section>
+      )}
+
+      {activeTab === 'surveys' && !(psesHist && snpsComplete && workforce) && !loading && snapshot && (
+        <div className="space-y-5">
+          <HistoricSurveyPanel
+            snapshot={snapshot}
+            lang={lang}
+            onOpenDepartment={onOpenDepartment}
+            compact
+          />
+          <section className="gc-card p-4 sm:p-5 space-y-3">
+            <div>
+              <h2 className="text-base font-bold text-[#173044]">
+                {t(lang, 'Widest Internal Branch Discrimination Gaps (2024 PSES)', 'Plus grands écarts internes entre directions (SAFF 2024)')}
+              </h2>
+              <p className="text-xs text-[#486174]">
+                {t(lang, 'Percentage-point spread between the highest-barrier branch and departmental average inside each organization.', 'Écart en points de pourcentage entre la direction la plus touchée et la moyenne ministérielle.')}
+              </p>
+            </div>
+            <ReusableBarSvg
+              items={snapshot.departments
+                .map((d) => ({
+                  label: lang === 'fr' ? d.nameFr : d.name,
+                  value: extractDepartmentMetric(d, 'branch_max_gap', 'all', 2025),
+                }))
+                .filter((d): d is { label: string; value: number } => d.value !== null)
+                .sort((a, b) => b.value - a.value)
+                .slice(0, 14)}
+              unit="pp"
+              lang={lang}
+              ariaLabel={t(lang, 'Widest internal branch discrimination gaps by department', 'Plus grands écarts internes par ministère')}
+            />
+          </section>
+        </div>
+      )}
+
+      {activeTab === 'justice' && !justice && !loading && snapshot && (
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5" data-testid="accommodations-visual-charts">
+          <section className="gc-card p-4 sm:p-5 space-y-3">
+            <div>
+              <h2 className="text-base font-bold text-[#173044]">
+                {t(
+                  lang,
+                  'Satisfaction With Accommodation Process by Group (2024 PSES Q85)',
+                  'Satisfaction envers le processus d’adaptation par groupe (SAFF 2024 Q85)'
+                )}
+              </h2>
+              <p className="text-xs text-[#486174]">
+                {t(
+                  lang,
+                  'Sorted lowest to highest. Shows share of employees satisfied with how their Duty to Accommodate request was handled.',
+                  'Classé du plus bas au plus élevé. Part des employés satisfaits du traitement de leur demande d’adaptation.'
+                )}
+              </p>
+            </div>
+            <ReusableBarSvg
+              items={[...(snapshot.dtaGroupSummary ?? [])]
+                .filter((g) => g.satisfiedQ85 !== null)
+                .sort((a, b) => (a.satisfiedQ85 ?? 100) - (b.satisfiedQ85 ?? 100))
+                .map((g) => ({
+                  label: lang === 'fr' ? g.groupFr : g.groupEn,
+                  value: g.satisfiedQ85!,
+                }))}
+              unit="%"
+              lang={lang}
+              ariaLabel={t(lang, 'Workplace accommodation process satisfaction by equity group', 'Satisfaction envers le processus d’adaptation par groupe')}
+            />
+          </section>
+          <section className="gc-card p-4 sm:p-5 space-y-3">
+            <div>
+              <h2 className="text-base font-bold text-[#173044]">
+                {t(
+                  lang,
+                  'Why Staff Do Not File Discrimination Complaints (2024 PSES Q69)',
+                  'Pourquoi les employés ne déposent pas de plainte (SAFF 2024 Q69)'
+                )}
+              </h2>
+              <p className="text-xs text-[#486174]">
+                {t(
+                  lang,
+                  'Top barriers cited by racialized employees who experienced discrimination but did not file a formal complaint.',
+                  'Principaux obstacles cités par les employés racisés ayant vécu de la discrimination sans déposer de plainte.'
+                )}
+              </p>
+            </div>
+            <ReusableBarSvg
+              items={[...(snapshot.reasonsNotFiling ?? [])]
+                .filter((r) => r.racializedPct !== null && r.racializedPct !== undefined)
+                .sort((a, b) => (b.racializedPct ?? 0) - (a.racializedPct ?? 0))
+                .slice(0, 10)
+                .map((r) => ({
+                  label: lang === 'fr' ? r.reasonFr : r.reasonEn,
+                  value: r.racializedPct!,
+                }))}
+              unit="%"
+              lang={lang}
+              ariaLabel={t(lang, 'Reasons federal employees do not file discrimination complaints', 'Raisons pour lesquelles les employés ne déposent pas de plainte')}
+            />
+          </section>
+        </div>
       )}
 
       {activeTab === 'additional' && additional && (
         <AdditionalEvidencePanel data={additional} lang={lang} />
       )}
+
+      {activeTab === 'additional' && !additional && !loading && snapshot && (() => {
+        const catalogue = snapshot.datasetCatalogue ?? [];
+        const counts = new Map<string, number>();
+        for (const ds of catalogue) {
+          const key = ds.domain || 'Government of Canada';
+          counts.set(key, (counts.get(key) ?? 0) + 1);
+        }
+        const domainBars = [...counts.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 10)
+          .map(([label, value]) => ({ label, value }));
+        return (
+          <section className="gc-card p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-[#173044]">
+                  {t(
+                    lang,
+                    `Published Federal Dataset Directory (${catalogue.length} Verified Sources)`,
+                    `Répertoire des jeux de données fédéraux (${catalogue.length} sources vérifiées)`
+                  )}
+                </h2>
+                <p className="text-xs text-[#486174]">
+                  {t(
+                    lang,
+                    'Every Government of Canada source driving the visualizations across this platform, grouped visually by domain.',
+                    'Chaque source du gouvernement du Canada alimentant les graphiques de la plateforme, regroupée visuellement par domaine.'
+                  )}
+                </p>
+              </div>
+            </div>
+
+            {domainBars.length > 0 && (
+              <ReusableBarSvg
+                items={domainBars}
+                unit="count"
+                lang={lang}
+                ariaLabel={t(lang, 'Published federal datasets by domain', 'Jeux de données fédéraux publiés par domaine')}
+              />
+            )}
+
+            <details open className="border-t border-[#d3e1ed] pt-3">
+              <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
+                {t(lang, `Browse all ${catalogue.length} verified source records`, `Parcourir les ${catalogue.length} sources vérifiées`)}
+              </summary>
+              <div className="overflow-x-auto max-h-96 border border-[#d3e1ed] rounded-md mt-2">
+                <table className="w-full text-xs text-left border-collapse">
+                  <thead className="bg-[#f7fafd] text-[#2d4d65] sticky top-0 border-b border-[#b9cad8]">
+                    <tr>
+                      <th className="py-2 px-2.5">{t(lang, 'Dataset', 'Jeu de données')}</th>
+                      <th className="py-2 px-2.5">{t(lang, 'Domain', 'Domaine')}</th>
+                      <th className="py-2 px-2.5">{t(lang, 'Period', 'Période')}</th>
+                      <th className="py-2 px-2.5 text-right">{t(lang, 'Source', 'Source')}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#d3e1ed]">
+                    {catalogue.map((ds) => (
+                      <tr key={ds.id} className="hover:bg-[#f7fafd]">
+                        <td className="py-1.5 px-2.5 font-medium text-[#173044]">
+                          {lang === 'fr' ? ds.titleFr : ds.titleEn}
+                        </td>
+                        <td className="py-1.5 px-2.5 text-[#486174]">{ds.domain}</td>
+                        <td className="py-1.5 px-2.5 text-[#486174] tabular-nums">{ds.period}</td>
+                        <td className="py-1.5 px-2.5 text-right">
+                          {ds.url ? (
+                            <a
+                              href={ds.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-semibold text-[#0a5795] hover:underline"
+                            >
+                              <span>{t(lang, 'Open', 'Ouvrir')}</span>
+                              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                            </a>
+                          ) : (
+                            '—'
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+        );
+      })()}
     </div>
   );
 }

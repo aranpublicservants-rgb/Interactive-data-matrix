@@ -115,6 +115,7 @@ export function SystemicBarriersView({
   onInsightAction,
 }: SystemicBarriersViewProps) {
   const [subTab, setSubTab] = useState<InvestigationTab>('convergence');
+  const [dossierTab, setDossierTab] = useState<'findings' | 'questions' | 'gaps'>('findings');
   const [heatmapSort, setHeatmapSort] = useState<'barriers' | 'employees'>('barriers');
   const [heatmapLimit, setHeatmapLimit] = useState<number>(18);
   const [copiedDeepLink, setCopiedDeepLink] = useState(false);
@@ -214,102 +215,85 @@ export function SystemicBarriersView({
             <h1 className="font-display text-xl sm:text-2xl font-bold text-[#173044]">
               {lang === 'fr' ? theme.titleFr : theme.titleEn}
             </h1>
-            <p className="text-sm text-[#486174] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#486174] leading-relaxed">
               {lang === 'fr' ? theme.summaryFr : theme.summaryEn}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <label className="inline-flex items-center gap-1.5 text-xs text-[#2d4d65]">
+              <span className="font-semibold whitespace-nowrap">
+                {t(lang, 'Topic:', 'Enjeu :')}
+              </span>
+              <select
+                aria-label={t(lang, 'Choose a workplace barrier theme', 'Choisir un thème d’obstacle')}
+                value={activeThemeId}
+                onChange={(e) => {
+                  onSelectTheme(e.target.value as SystemicBarrierThemeId);
+                  if (subTab !== 'convergence' && subTab !== 'heatmap') {
+                    setSubTab('convergence');
+                  }
+                }}
+                className="h-8 px-2.5 text-xs font-semibold text-[#173044] bg-white border border-[#2D6099] rounded-md cursor-pointer"
+              >
+                {SYSTEMIC_BARRIER_THEMES.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {lang === 'fr' ? item.titleFr : item.titleEn}
+                  </option>
+                ))}
+              </select>
+            </label>
+
             <button
               type="button"
               onClick={() => onExploreMatrixPair(theme.defaultPair.xId, theme.defaultPair.yId)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#2D6099] hover:bg-[#083c6b] rounded-md cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-white bg-[#2D6099] hover:bg-[#083c6b] rounded-md cursor-pointer whitespace-nowrap"
             >
-              <span>{t(lang, 'Open pair in Full Matrix', 'Ouvrir dans la Matrice')}</span>
+              <span>{t(lang, 'Open in Matrix', 'Ouvrir dans la Matrice')}</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => onNavigateView(theme.relatedView, theme.relatedEvidenceTab)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#083c6b] bg-[#eaf3fb] hover:bg-[#dceaf8] border border-[#b9cad8] rounded-md cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-[#083c6b] bg-[#eaf3fb] hover:bg-[#dceaf8] border border-[#b9cad8] rounded-md cursor-pointer whitespace-nowrap"
             >
-              <span>{t(lang, 'Related dataset view', 'Vue de données connexe')}</span>
+              <span>{t(lang, 'Related data', 'Données connexes')}</span>
             </button>
           </div>
         </div>
 
-        {/* 12 Recognizable Workplace Issues Picker */}
-        <div className="pt-3 border-t border-[#d3e1ed] space-y-2">
-          <div className="text-xs font-semibold text-[#2d4d65]">
-            {t(
-              lang,
-              'Choose a workplace barrier theme (12 federal equity topics):',
-              'Choisissez un thème d’obstacle au travail (12 dossiers d’équité fédéraux) :'
-            )}
-          </div>
-          <div
-            role="list"
-            aria-label={t(lang, 'Workplace barrier themes', 'Thèmes d’obstacles au travail')}
-            className="flex flex-wrap gap-1.5"
-          >
-            {SYSTEMIC_BARRIER_THEMES.map((item) => {
-              const active = item.id === activeThemeId;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => {
-                    onSelectTheme(item.id);
-                    if (subTab !== 'convergence' && subTab !== 'heatmap') {
-                      setSubTab('convergence');
-                    }
-                  }}
-                  className={`px-3 py-1.5 text-xs rounded-md border transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#083c6b] text-white border-[#083c6b] font-semibold'
-                      : 'bg-white text-[#173044] border-[#b9cad8] hover:border-[#2D6099] hover:bg-[#eaf3fb]'
-                  }`}
-                >
-                  {lang === 'fr' ? item.titleFr : item.titleEn}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Sub-workspace Switcher (Consolidating barrier tools without losing anything) */}
+        {/* Clean Single-Row Sub-Workspace Switcher */}
         <div
           role="tablist"
           aria-label={t(lang, 'Systemic barrier analysis views', 'Vues d’analyse des obstacles systémiques')}
-          className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#d3e1ed]"
+          className="flex items-center gap-1.5 pt-2.5 border-t border-[#d3e1ed] overflow-x-auto max-w-full"
         >
           {(
             [
               {
                 id: 'convergence',
-                en: '1. Evidence Convergence (5-Part Dossier)',
-                fr: '1. Convergence des preuves (5 volets)',
+                en: '1. Evidence Summary',
+                fr: '1. Synthèse des preuves',
               },
               {
                 id: 'heatmap',
-                en: '2. Systemic Barrier Heatmap',
-                fr: '2. Carte thermique des obstacles',
+                en: '2. Barrier Heatmap',
+                fr: '2. Carte thermique',
               },
               {
                 id: 'funnel',
-                en: '3. Staffing Funnel & Barrier Stack',
-                fr: '3. Entonnoir de dotation et cumul',
+                en: '3. Staffing Funnel',
+                fr: '3. Entonnoir de dotation',
               },
               {
                 id: 'silencing',
-                en: '4. Complaint Safety & Hidden Bias',
-                fr: '4. Sécurité des plaintes et biais cachés',
+                en: '4. Complaint Safety',
+                fr: '4. Sécurité des plaintes',
               },
               {
                 id: 'findings',
-                en: '5. Plain-Language Findings Atlas',
-                fr: '5. Atlas des constats clairs',
+                en: '5. Key Takeaways',
+                fr: '5. Constats clés',
               },
             ] as Array<{ id: InvestigationTab; en: string; fr: string }>
           ).map((tab) => {
@@ -321,7 +305,7 @@ export function SystemicBarriersView({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSubTab(tab.id)}
-                className={`px-3.5 py-2 text-xs rounded-md transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 text-xs rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-[#2D6099] text-white font-semibold'
                     : 'bg-[#f7fafd] text-[#2d4d65] border border-[#d3e1ed] hover:border-[#2D6099] hover:text-[#083c6b]'
@@ -336,27 +320,24 @@ export function SystemicBarriersView({
 
       {/* TAB 1: 5-PART EPISTEMIC EVIDENCE CONVERGENCE */}
       {subTab === 'convergence' && (
-        <div className="space-y-5" data-testid="evidence-convergence-dossier">
-          {/* Epistemic framing banner */}
-          <div className="bg-[#f7fafd] border border-[#b9cad8] border-l-4 border-l-[#2D6099] rounded-lg px-4 py-3 text-xs text-[#2d4d65] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div className="space-y-4" data-testid="evidence-convergence-dossier">
+          {/* Clean Epistemic Framing Strip */}
+          <div className="bg-[#f7fafd] border border-[#d3e1ed] rounded-lg px-3.5 py-2.5 text-xs text-[#2d4d65] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <strong className="text-[#173044]">
-                {t(
-                  lang,
-                  'Evidence discipline — five distinct analytical categories:',
-                  'Rigueur analytique — cinq catégories distinctes :'
-                )}
+                {t(lang, 'Active lens:', 'Filtre actif :')}
               </strong>{' '}
+              {groupLabel} · {formatInt(departments.length, lang)}{' '}
               {t(
                 lang,
-                `Active lens: ${groupLabel} · ${formatInt(departments.length, 'en')} filtered federal organizations. Statistical associations are reported separately from documented findings and evidence gaps.`,
-                `Filtre actif : ${groupLabel} · ${formatInt(departments.length, 'fr')} organisations fédérales filtrées. Les corrélations statistiques sont séparées des constats documentés et des lacunes.`
+                'orgs. Statistical associations are kept separate from documented findings and evidence gaps.',
+                'org. Les corrélations sont séparées des constats documentés et des lacunes.'
               )}
             </div>
             <button
               type="button"
               onClick={handleCopyDeepLink}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#083c6b] bg-white border border-[#b9cad8] hover:border-[#2D6099] rounded-md shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-[#083c6b] bg-white border border-[#b9cad8] hover:border-[#2D6099] rounded-md shrink-0 cursor-pointer whitespace-nowrap"
             >
               {copiedDeepLink ? (
                 <Check className="w-3.5 h-3.5 text-[#083c6b]" aria-hidden="true" />
@@ -395,12 +376,30 @@ export function SystemicBarriersView({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3" data-testid="converging-evidence-bars">
               {dossier.convergingEvidence.map((item) => {
                 const displayVal = item.weightedValue ?? item.unweightedOrgMean;
                 const isAdverseGap =
                   item.gapVsBenchmarkPP !== null &&
                   (item.higherIsBarrier ? item.gapVsBenchmarkPP > 1 : item.gapVsBenchmarkPP < -1);
+                const barFill = isAdverseGap ? '#B23844' : '#2D6099';
+                const maxPctScale =
+                  item.unit === '%'
+                    ? Math.max(40, Math.ceil(Math.max(displayVal ?? 0, item.benchmarkAll ?? 0) / 10) * 10 + 10)
+                    : 30;
+                const valPctWidth =
+                  displayVal !== null
+                    ? item.unit === '%'
+                      ? Math.min(100, Math.max(2, (Math.max(0, displayVal) / maxPctScale) * 100))
+                      : Math.min(50, (Math.abs(displayVal) / maxPctScale) * 50)
+                    : 0;
+                const benchPctPos =
+                  item.benchmarkAll !== null
+                    ? item.unit === '%'
+                      ? Math.min(98, Math.max(2, (Math.max(0, item.benchmarkAll) / maxPctScale) * 100))
+                      : Math.min(98, Math.max(2, 50 + (item.benchmarkAll / maxPctScale) * 50))
+                    : null;
+
                 return (
                   <article
                     key={item.metricId}
@@ -416,36 +415,72 @@ export function SystemicBarriersView({
                       </h3>
                     </div>
 
-                    <div className="space-y-1">
-                      <div className="text-2xl font-display font-bold text-[#083c6b] tabular-nums">
-                        {displayVal !== null
-                          ? item.unit === 'pp'
-                            ? formatPP(displayVal, lang)
-                            : formatPct(displayVal, lang, 1)
-                          : t(lang, 'Not reported', 'Non publié')}
-                      </div>
-                      <div className="text-xs text-[#486174] tabular-nums">
-                        {item.benchmarkAll !== null && (
-                          <span>
-                            {t(lang, 'Public service benchmark:', 'Repère fédéral :')}{' '}
-                            <strong className="text-[#173044]">
-                              {item.unit === 'pp'
-                                ? formatPP(item.benchmarkAll, lang)
-                                : formatPct(item.benchmarkAll, lang, 1)}
-                            </strong>
-                          </span>
-                        )}
+                    <div className="space-y-2">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <div className="text-2xl font-display font-bold text-[#083c6b] tabular-nums">
+                          {displayVal !== null
+                            ? item.unit === 'pp'
+                              ? formatPP(displayVal, lang)
+                              : formatPct(displayVal, lang, 1)
+                            : t(lang, 'Not reported', 'Non publié')}
+                        </div>
                         {item.gapVsBenchmarkPP !== null && filters.identityGroup !== 'all' && (
                           <span
-                            className={`block mt-0.5 font-semibold ${
+                            className={`text-xs font-bold tabular-nums ${
                               isAdverseGap ? 'text-[#9c3442]' : 'text-[#083c6b]'
                             }`}
                           >
-                            {t(lang, 'Equity gap:', 'Écart d’équité :')}{' '}
                             {formatPP(item.gapVsBenchmarkPP, lang)}
                           </span>
                         )}
                       </div>
+
+                      {/* Visual Gauge Bar with Federal Benchmark Tick */}
+                      {displayVal !== null && (
+                        <div className="space-y-1">
+                          <div
+                            className="relative h-3 rounded bg-[#e4edf5] overflow-hidden"
+                            aria-hidden="true"
+                          >
+                            {item.unit === '%' ? (
+                              <div
+                                className="h-full rounded transition-all"
+                                style={{ width: `${valPctWidth}%`, backgroundColor: barFill }}
+                              />
+                            ) : (
+                              <>
+                                <div className="absolute inset-y-0 left-1/2 w-[1px] bg-[#62788a]" />
+                                <div
+                                  className="absolute inset-y-0 rounded-sm"
+                                  style={{
+                                    left: displayVal >= 0 ? '50%' : `${50 - valPctWidth}%`,
+                                    width: `${valPctWidth}%`,
+                                    backgroundColor: barFill,
+                                  }}
+                                />
+                              </>
+                            )}
+                            {benchPctPos !== null && (
+                              <div
+                                className="absolute top-0 bottom-0 w-0.5 bg-[#173044]"
+                                style={{ left: `${benchPctPos}%` }}
+                              />
+                            )}
+                          </div>
+                          <div className="flex items-center justify-between text-[11px] text-[#486174] tabular-nums">
+                            <span>
+                              {item.benchmarkAll !== null
+                                ? `${t(lang, 'Benchmark:', 'Repère :')} ${
+                                    item.unit === 'pp'
+                                      ? formatPP(item.benchmarkAll, lang)
+                                      : formatPct(item.benchmarkAll, lang, 1)
+                                  }`
+                                : ''}
+                            </span>
+                            {item.unit === '%' && <span>0–{maxPctScale}%</span>}
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     <div className="pt-2 border-t border-[#d3e1ed] flex items-center justify-between gap-2 text-[11px] text-[#486174]">
@@ -466,25 +501,40 @@ export function SystemicBarriersView({
             </div>
           </section>
 
-          {/* Grid for Categories 2, 3, 4, 5 */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {/* Section 2: Quantitative Correlations (Association ≠ Causation) */}
-            <section className="gc-card p-5 space-y-3">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#083c6b]">
-                <GitBranch className="w-4 h-4 text-[#2D6099]" aria-hidden="true" />
-                <span>
-                  {t(
-                    lang,
-                    '2. Quantitative Correlations (Association ≠ Causation)',
-                    '2. Corrélations quantitatives (association ≠ causalité)'
-                  )}
-                </span>
+          {/* Visual Correlation Chart + Tabbed Context Reader */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {/* Section 2: Visual Diverging Correlation Bar Chart */}
+            <section
+              className="gc-card p-5 space-y-3 lg:col-span-7"
+              data-testid="barrier-correlations-visual"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#083c6b]">
+                  <GitBranch className="w-4 h-4 text-[#2D6099]" aria-hidden="true" />
+                  <span>
+                    {t(
+                      lang,
+                      '2. How These Datasets Move Together (r = -1 to +1)',
+                      '2. Comment ces jeux de données évoluent ensemble (r = -1 à +1)'
+                    )}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3 text-[11px] text-[#486174]">
+                  <span className="inline-flex items-center gap-1">
+                    <span className="w-2.5 h-2.5 rounded-xs bg-[#2D6099] inline-block" aria-hidden="true" />
+                    {t(lang, 'Move together (+)', 'Évoluent ensemble (+)')}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <span className="w-2.5 h-2.5 rounded-xs bg-[#B23844] inline-block" aria-hidden="true" />
+                    {t(lang, 'Opposite (-)', 'Sens opposé (-)')}
+                  </span>
+                </div>
               </div>
               <p className="text-xs text-[#486174]">
                 {t(
                   lang,
-                  'Organization-level Pearson correlations (r) across filtered federal departments, screened for Benjamini-Hochberg false discovery rate (FDR ≤ 0.05). Ecological correlations describe departmental patterns, not individual causation.',
-                  'Corrélations de Pearson (r) au niveau organisationnel filtrées par taux de fausse découverte (FDR ≤ 0,05). Ces corrélations écologiques décrivent des tendances ministérielles, non une causalité individuelle.'
+                  'Longer bars mean a stronger pattern across federal departments. Click any bar to inspect the scatter plot. Organization patterns show association, not individual causation.',
+                  'Des barres plus longues indiquent un lien plus fort entre ministères. Cliquez sur une barre pour ouvrir le nuage de points. Association ≠ causalité.'
                 )}
               </p>
 
@@ -497,105 +547,181 @@ export function SystemicBarriersView({
                   )}
                 </p>
               ) : (
-                <ul className="space-y-2">
-                  {dossier.quantitativeCorrelations.map((c) => (
-                    <li
-                      key={`${c.xId}-${c.yId}`}
-                      className="p-3 rounded-lg border border-[#d3e1ed] bg-[#f7fafd] flex flex-wrap items-center justify-between gap-2"
-                    >
-                      <div className="min-w-0 space-y-0.5">
-                        <div className="text-xs font-bold text-[#173044]">
-                          {c.xLabel} × {c.yLabel}
-                        </div>
-                        <div className="text-[11px] font-mono text-[#486174] tabular-nums">
-                          r = {c.r >= 0 ? '+' : ''}
-                          {c.r.toFixed(2)} · n = {c.n}{' '}
-                          {c.passesFdr
-                            ? t(lang, '· Passes FDR (q ≤ 0.05)', '· Valide FDR (q ≤ 0,05)')
-                            : t(lang, '· Exploratory (does not pass FDR)', '· Exploratoire (hors FDR)')}
-                        </div>
-                      </div>
+                <div className="space-y-2.5">
+                  {dossier.quantitativeCorrelations.map((c) => {
+                    const absR = Math.min(1, Math.abs(c.r));
+                    const halfBarPct = Math.max(4, absR * 50);
+                    const isNeg = c.r < 0;
+                    const strength =
+                      absR >= 0.5
+                        ? t(lang, 'Strong link', 'Lien fort')
+                        : absR >= 0.3
+                        ? t(lang, 'Moderate link', 'Lien modéré')
+                        : t(lang, 'Weak link', 'Lien faible');
+                    return (
                       <button
+                        key={`${c.xId}-${c.yId}`}
                         type="button"
                         onClick={() => onExploreMatrixPair(c.xId, c.yId)}
-                        className="px-2.5 py-1 text-xs font-semibold text-[#0a5795] bg-white border border-[#b9cad8] hover:border-[#2D6099] rounded-md cursor-pointer shrink-0"
+                        className="w-full text-left p-3 rounded-lg border border-[#d3e1ed] bg-[#f7fafd] hover:border-[#2D6099] hover:bg-white transition-colors cursor-pointer space-y-1.5"
                       >
-                        {t(lang, 'Inspect scatter', 'Voir le nuage')}
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-[#173044]">
+                            {c.xLabel} × {c.yLabel}
+                          </span>
+                          <span className="text-[11px] font-mono font-bold tabular-nums text-[#083c6b]">
+                            r = {c.r >= 0 ? '+' : ''}
+                            {c.r.toFixed(2)} · {strength} · n = {c.n}
+                          </span>
+                        </div>
+                        {/* Visual Diverging Bar centered at 0 */}
+                        <div className="relative h-3.5 rounded bg-[#e4edf5] overflow-hidden" aria-hidden="true">
+                          <div className="absolute inset-y-0 left-1/2 w-[1.5px] bg-[#173044] z-10" />
+                          <div
+                            className="absolute inset-y-0.5 rounded-xs"
+                            style={{
+                              left: isNeg ? `${50 - halfBarPct}%` : '50%',
+                              width: `${halfBarPct}%`,
+                              backgroundColor: isNeg ? '#B23844' : '#2D6099',
+                            }}
+                          />
+                        </div>
+                        <div className="flex items-center justify-between text-[11px] text-[#486174]">
+                          <span>
+                            {c.passesFdr
+                              ? t(lang, 'Verified across departments (passes FDR)', 'Vérifié entre ministères (valide FDR)')
+                              : t(lang, 'Exploratory signal (does not pass FDR)', 'Signal exploratoire (hors FDR)')}
+                          </span>
+                          <span className="font-semibold text-[#0a5795]">
+                            {t(lang, 'Open scatter plot →', 'Voir le nuage →')}
+                          </span>
+                        </div>
                       </button>
-                    </li>
-                  ))}
-                </ul>
+                    );
+                  })}
+                </div>
               )}
             </section>
 
-            {/* Section 3: Documented Systemic Barrier Findings */}
-            <section className="gc-card p-5 space-y-3">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#083c6b]">
-                <Scale className="w-4 h-4 text-[#2D6099]" aria-hidden="true" />
-                <span>
-                  {t(
-                    lang,
-                    '3. Documented Systemic Barrier Findings',
-                    '3. Constats documentés d’obstacles systémiques'
-                  )}
-                </span>
+            {/* Sections 3–5 Unified Tabbed Reader (Audit Findings / Questions / Data Gaps) */}
+            <section className="gc-card p-5 space-y-3 lg:col-span-5 flex flex-col">
+              <div
+                role="tablist"
+                aria-label={t(lang, 'Context and evidence gaps', 'Contexte et lacunes')}
+                className="flex items-center gap-1.5 pb-2.5 border-b border-[#d3e1ed] overflow-x-auto"
+              >
+                {(
+                  [
+                    {
+                      id: 'findings',
+                      icon: Scale,
+                      en: `Audits (${dossier.documentedFindings.length})`,
+                      fr: `Audits (${dossier.documentedFindings.length})`,
+                    },
+                    {
+                      id: 'questions',
+                      icon: HelpCircle,
+                      en: `Questions (${dossier.questionsToInvestigate.length})`,
+                      fr: `Questions (${dossier.questionsToInvestigate.length})`,
+                    },
+                    {
+                      id: 'gaps',
+                      icon: AlertTriangle,
+                      en: `Data Gaps (${dossier.evidenceGaps.length})`,
+                      fr: `Lacunes (${dossier.evidenceGaps.length})`,
+                    },
+                  ] as const
+                ).map((tab) => {
+                  const Icon = tab.icon;
+                  const active = dossierTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setDossierTab(tab.id)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                        active
+                          ? tab.id === 'gaps'
+                            ? 'bg-[#9c3442] text-white font-semibold'
+                            : 'bg-[#083c6b] text-white font-semibold'
+                          : 'bg-[#f7fafd] text-[#2d4d65] border border-[#d3e1ed] hover:border-[#2D6099]'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{lang === 'fr' ? tab.fr : tab.en}</span>
+                    </button>
+                  );
+                })}
               </div>
-              <p className="text-xs text-[#486174]">
-                {t(
-                  lang,
-                  'Published audits, institutional reviews, and federal equity reports linked to this theme.',
-                  'Vérifications publiées, examens institutionnels et rapports fédéraux liés à ce thème.'
-                )}
-              </p>
-              <ul className="space-y-2.5">
-                {dossier.documentedFindings.map((finding, idx) => (
-                  <li
-                    key={idx}
-                    className="p-3 rounded-lg border border-[#d3e1ed] bg-white space-y-1"
-                  >
-                    <div className="text-xs font-bold text-[#083c6b]">{finding.source}</div>
-                    <p className="text-xs text-[#2d4d65] leading-relaxed">{finding.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
 
-            {/* Section 4: Questions Requiring Investigation */}
-            <section className="gc-card p-5 space-y-3">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#083c6b]">
-                <HelpCircle className="w-4 h-4 text-[#2D6099]" aria-hidden="true" />
-                <span>
-                  {t(
-                    lang,
-                    '4. Questions Requiring Further Investigation',
-                    '4. Questions nécessitant une enquête approfondie'
-                  )}
-                </span>
-              </div>
-              <ul className="space-y-2 list-disc pl-5 text-xs text-[#173044] leading-relaxed">
-                {dossier.questionsToInvestigate.map((q, idx) => (
-                  <li key={idx}>{q}</li>
-                ))}
-              </ul>
-            </section>
+              {dossierTab === 'findings' && (
+                <div className="space-y-2.5">
+                  <p className="text-xs text-[#486174]">
+                    {t(
+                      lang,
+                      'Published audits, institutional reviews, and federal equity reports linked to this barrier.',
+                      'Vérifications publiées, examens institutionnels et rapports fédéraux liés à cet obstacle.'
+                    )}
+                  </p>
+                  <ul className="space-y-2">
+                    {dossier.documentedFindings.map((finding, idx) => (
+                      <li
+                        key={idx}
+                        className="p-3 rounded-lg border border-[#d3e1ed] bg-[#f7fafd] space-y-1"
+                      >
+                        <div className="text-xs font-bold text-[#083c6b]">{finding.source}</div>
+                        <p className="text-xs text-[#2d4d65] leading-relaxed">{finding.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-            {/* Section 5: Evidence Gaps & Methodological Limitations */}
-            <section className="gc-card p-5 space-y-3 border-l-4 border-l-[#9c3442]">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7c1f29]">
-                <AlertTriangle className="w-4 h-4 text-[#9c3442]" aria-hidden="true" />
-                <span>
-                  {t(
-                    lang,
-                    '5. Evidence Gaps & Methodological Limitations',
-                    '5. Lacunes dans les données et limites méthodologiques'
-                  )}
-                </span>
-              </div>
-              <ul className="space-y-2 list-disc pl-5 text-xs text-[#2d4d65] leading-relaxed">
-                {dossier.evidenceGaps.map((gap, idx) => (
-                  <li key={idx}>{gap}</li>
-                ))}
-              </ul>
+              {dossierTab === 'questions' && (
+                <div className="space-y-2.5">
+                  <p className="text-xs text-[#486174]">
+                    {t(
+                      lang,
+                      'Key questions public servants and unions can ask departments using these indicators.',
+                      'Questions clés à poser aux ministères à partir de ces indicateurs.'
+                    )}
+                  </p>
+                  <ul className="space-y-2">
+                    {dossier.questionsToInvestigate.map((q, idx) => (
+                      <li
+                        key={idx}
+                        className="p-3 rounded-lg border border-[#d3e1ed] bg-[#f7fafd] text-xs text-[#173044] leading-relaxed"
+                      >
+                        {q}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {dossierTab === 'gaps' && (
+                <div className="space-y-2.5">
+                  <p className="text-xs text-[#7c1f29] font-medium">
+                    {t(
+                      lang,
+                      'What federal public data still does not measure or hides through aggregation:',
+                      'Ce que les données fédérales publiques ne mesurent pas encore ou masquent :'
+                    )}
+                  </p>
+                  <ul className="space-y-2">
+                    {dossier.evidenceGaps.map((gap, idx) => (
+                      <li
+                        key={idx}
+                        className="p-3 rounded-lg border border-[#e3c0c5] bg-[#fbf2f3] text-xs text-[#2d4d65] leading-relaxed"
+                      >
+                        {gap}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </section>
           </div>
         </div>
@@ -774,7 +900,7 @@ export function SystemicBarriersView({
       {/* TAB 3: STAFFING FUNNEL & MULTI-SOURCE BARRIER STACK */}
       {subTab === 'funnel' && (
         <div className="space-y-4">
-          <div className="bg-[#f7fafd] border border-[#b9cad8] border-l-4 border-l-[#083c6b] rounded-lg px-4 py-3 text-xs text-[#2d4d65]">
+          <div className="bg-[#f7fafd] border border-[#b9cad8] rounded-lg px-4 py-3 text-xs text-[#2d4d65]">
             <strong className="text-[#173044]">
               {t(lang, 'Methodological note:', 'Note méthodologique :')}
             </strong>{' '}

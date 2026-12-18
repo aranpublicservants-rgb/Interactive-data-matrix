@@ -1033,7 +1033,10 @@ export function fetchPartition<T>(file: PartitionFile): Promise<T> {
     const req = importer
       ? importer().then((mod) => mod.default as T)
       : fetch(getPartitionUrl(file)).then((res) => {
-          if (!res.ok) throw new Error(`Unable to load partition ${file} (HTTP ${res.status})`);
+          const contentType = res.headers.get('content-type') || '';
+          if (!res.ok || !contentType.includes('application/json')) {
+            throw new Error(`PARTITION_UNAVAILABLE:${file}`);
+          }
           return res.json() as Promise<T>;
         });
     partitionCache.set(file, req);

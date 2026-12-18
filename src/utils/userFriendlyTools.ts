@@ -199,6 +199,15 @@ export const GUIDED_QUESTIONS: GuidedQuestionItem[] = [
     keywords: ['historic', 'history', 'pses', 'survey', 'over time', '2011', '2017', '2019', '2020', '2022', '2024', 'trend', 'historique', 'sondage', 'évolution'],
     targetView: 'timelines',
   },
+  {
+    id: 'q-salary-di',
+    questionEn: 'How are salaries and the Disproportionality Index (DI) distributed across equity groups (2017–2025)?',
+    questionFr: 'Comment les salaires et l’indice de disproportionnalité (ID) se répartissent-ils par groupe (2017–2025)?',
+    answerHintEn: 'Opens the 5-part CPA Salary Distribution, DI Heatmap, Historical Median Trends, Compatibility Checker & Evidence Gaps suite.',
+    answerHintFr: 'Ouvre la suite complète Distribution salariale APC, Carte thermique ID, Tendances 2017–2025, Compatibilité et Lacunes.',
+    keywords: ['salary', 'pay', 'di', 'disproportionality', 'quintile', 'median', 'income', 'career', 'salaire', 'rémunération', 'disproportionnalité', 'médian'],
+    targetView: 'salary-di',
+  },
 ];
 
 const VIEW_DIRECTORY: Array<{
@@ -264,6 +273,14 @@ const VIEW_DIRECTORY: Array<{
     descEn: 'See which indicators move together across 75 organizations.',
     descFr: 'Voyez quels indicateurs évoluent ensemble dans 75 organisations.',
     keywords: ['matrix', 'correlation', 'scatter', 'd3', 'pearson', 'spearman', 'corrélation'],
+  },
+  {
+    id: 'salary-di',
+    en: 'Salary Disproportionality Index (DI) & Career Equity',
+    fr: 'Indice de disproportionnalité salariale (ID) et équité de carrière',
+    descEn: 'CPA 2017–2025 salary bands, DI heatmap, median trends, compatibility checker, and 9-stage career lifecycle.',
+    descFr: 'Tranches salariales APC 2017–2025, carte thermique ID, tendances médianes, compatibilité et cycle de carrière.',
+    keywords: ['salary', 'pay', 'di', 'disproportionality', 'median', 'quintile', 'career', 'salaire', 'disproportionnalité'],
   },
   {
     id: 'conclusions',
@@ -652,6 +669,7 @@ const VALID_VIEWS: ViewTab[] = [
   'spatial',
   'predictive',
   'matrix',
+  'salary-di',
   'barriers',
   'timelines',
   'branches',

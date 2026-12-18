@@ -44,9 +44,16 @@ import { BriefingPinboardModal } from './components/BriefingPinboardModal';
 import { DepartmentCompareModal } from './components/DepartmentCompareModal';
 import { HomeLandingView } from './components/HomeLandingView';
 import { SystemicBarriersView } from './components/SystemicBarriersView';
+import { DisproportionalityIndexView } from './components/DisproportionalityIndexView';
 import { SourcesFooter } from './components/SourcesFooter';
 import { getGroupLabel, t, VIEW_PAGE_TITLES } from './utils/i18n';
 import { resolveGcEquityDeepLink } from './utils/systemicBarriers';
+import {
+  getSectionForView,
+  isSubTabActive,
+  shouldShowGlobalFilterBar,
+  shouldShowMatrixKpiSummary,
+} from './utils/navigation';
 import {
   buildShareableUrl,
   EvidenceTabId,
@@ -486,29 +493,26 @@ export default function App() {
     setActiveView(link.targetView);
   };
 
-  const isFullWidthStage =
-    activeView === 'home' ||
-    activeView === 'investigate' ||
-    activeView === 'overview' ||
-    activeView === 'stories' ||
-    activeView === 'datasets' ||
-    activeView === 'builder' ||
-    activeView === 'spatial' ||
-    activeView === 'predictive' ||
-    activeView === 'bias' ||
-    activeView === 'matrix' ||
-    activeView === 'timelines';
-  const isPatternsView =
-    activeView === 'bias' || activeView === 'conclusions';
-  const isSpatialGroupView = activeView === 'spatial' || activeView === 'predictive';
-  const isDeepDiveView =
-    activeView === 'barriers' || activeView === 'timelines' || activeView === 'branches';
-  const showGlobalFilterBar =
-    activeView !== 'home' &&
-    activeView !== 'overview' &&
-    activeView !== 'datasets' &&
-    activeView !== 'stories' &&
-    activeView !== 'timelines';
+  const handleNavigateView = (view: ViewTab, evTab?: EvidenceTabId) => {
+    if (evTab) setEvidenceTab(evTab);
+    setActiveView(view);
+  };
+
+  const activeSection = getSectionForView(activeView, evidenceTab);
+  const showGlobalFilterBar = shouldShowGlobalFilterBar(activeView);
+  const showMatrixKpi = shouldShowMatrixKpiSummary(activeView);
+  const isFullWidthStage = activeView !== 'conclusions';
+  const hasDepartmentFilter =
+    filters.sector !== 'All' ||
+    filters.sizeBand !== 'All' ||
+    filters.search.trim().length > 0;
+  const activeFilterSummary = [
+    filters.sector !== 'All' ? filters.sector : null,
+    filters.sizeBand !== 'All' ? filters.sizeBand : null,
+    filters.search.trim() ? `"${filters.search.trim()}"` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <div
@@ -517,12 +521,17 @@ export default function App() {
     >
       <TopBar
         activeView={activeView}
-        onSelectView={setActiveView}
+        activeEvidenceTab={evidenceTab}
+        onSelectView={handleNavigateView}
         onExportCsv={handleExportCsv}
         onToggleLang={() => setLang((prev) => (prev === 'en' ? 'fr' : 'en'))}
         onOpenGuide={() => setGuideOpen(true)}
         onOpenQuickFinder={() => setQuickFinderOpen(true)}
         onOpenBriefing={() => setBriefingOpen(true)}
+        onOpenCompare={() => {
+          setCompareInitialDeptId(null);
+          setCompareModalOpen(true);
+        }}
         onStartTour={() => {
           setTourOpen(true);
           handleGoToTourStep(0);
@@ -556,7 +565,7 @@ export default function App() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-5 focus:outline-none"
+        className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 focus:outline-none"
       >
         <GuidedTourBanner
           open={tourOpen}
@@ -566,7 +575,75 @@ export default function App() {
           onClose={() => setTourOpen(false)}
         />
 
-        {showGlobalFilterBar && (
+        {/* Unified Theme Sub-Dataset Strip (one clean level — no nested mazes) */}
+        {activeSection.subTabs.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#d3e1ed]">
+            <div
+              role="tablist"
+              aria-label={t(
+                lang,
+                `${activeSection.en} datasets`,
+                `Jeux de données — ${activeSection.fr}`
+              )}
+              className="flex items-center gap-1 overflow-x-auto max-w-full"
+            >
+              {activeSection.subTabs.map((sub) => {
+                const active = isSubTabActive(sub, activeView, evidenceTab);
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleNavigateView(sub.view, sub.evidenceTab)}
+                    className={`px-3 py-1.5 text-xs sm:text-[13px] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      active
+                        ? 'bg-[#2D6099] text-white font-semibold'
+                        : 'text-[#2d4d65] font-medium hover:text-[#083c6b] hover:bg-white'
+                    }`}
+                  >
+                    {lang === 'fr' ? sub.fr : sub.en}
+                  </button>
+                );
+              })}
+            </div>
+
+            {activeSection.id === 'organizations' && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCompareInitialDeptId(null);
+                  setCompareModalOpen(true);
+                }}
+                className="px-3 py-1.5 text-xs font-semibold text-[#083c6b] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {t(lang, 'Compare 2–4 departments', 'Comparer 2 à 4 ministères')}
+              </button>
+            )}
+
+            {(activeView === 'spatial' || activeView === 'predictive') && (
+              <span className="text-[11px] text-[#486174]">
+                {t(
+                  lang,
+                  'Exploratory models — all core findings are in the primary 2D charts.',
+                  'Modèles exploratoires — tous les constats clés sont dans les graphiques 2D.'
+                )}
+              </span>
+            )}
+
+            {(activeView === 'bias' || activeView === 'conclusions') && (
+              <button
+                type="button"
+                onClick={() => setActiveView('investigate')}
+                className="text-xs font-semibold text-[#0a5795] hover:underline cursor-pointer whitespace-nowrap"
+              >
+                {t(lang, '← Back to 12 Workplace Barriers', '← Retour aux 12 enjeux')}
+              </button>
+            )}
+          </div>
+        )}
+
+        {showMatrixKpi && (
           <KpiStrip
             departments={filteredDepartments}
             filters={filters}
@@ -577,152 +654,10 @@ export default function App() {
           />
         )}
 
-        {isPatternsView && (
-          <div
-            role="tablist"
-            aria-label={t(lang, 'Pattern exploration tools', 'Outils d’exploration des tendances')}
-            className="flex flex-wrap items-center gap-1.5 gc-card p-1.5"
-          >
-            {(
-              [
-                { id: 'matrix', en: 'How measures connect (Matrix)', fr: 'Liens entre indicateurs (Matrice)' },
-                { id: 'bias', en: 'Hidden barriers & complaint safety', fr: 'Obstacles cachés et sécurité des plaintes' },
-                { id: 'conclusions', en: 'Plain-language takeaways', fr: 'Constats en langage clair' },
-              ] as Array<{ id: ViewTab; en: string; fr: string }>
-            ).map((sub) => {
-              const active = activeView === sub.id;
-              return (
-                <button
-                  key={sub.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveView(sub.id)}
-                  className={`px-3.5 py-1.5 text-xs font-medium rounded-[0.48rem] transition-colors cursor-pointer whitespace-nowrap ${
-                    active
-                      ? 'bg-[#2D6099] text-white font-semibold'
-                      : 'text-[#2d4d65] hover:text-[#083c6b] hover:bg-[#eaf3fb]'
-                  }`}
-                >
-                  {lang === 'fr' ? sub.fr : sub.en}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {isSpatialGroupView && (
-          <div className="gc-card p-3 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#2d4d65]">
-              <div>
-                <strong className="text-[#173044]">
-                  {t(lang, 'Advanced Analysis (Optional)', 'Analyse avancée (facultatif)')}
-                </strong>{' '}
-                —{' '}
-                {t(
-                  lang,
-                  'Exploratory 4D spatial views and illustrative policy sensitivity models. All core findings are available in the primary 2D views.',
-                  'Vues spatiales 4D exploratoires et modèles illustratifs de sensibilité. Tous les constats clés sont accessibles dans les vues principales.'
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveView('home')}
-                className="text-xs font-semibold text-[#0a5795] hover:underline cursor-pointer"
-              >
-                {t(lang, '← Back to Matrix home', '← Retour à l’accueil')}
-              </button>
-            </div>
-            <div
-              role="tablist"
-              aria-label={t(lang, 'Advanced analysis tools', 'Outils d’analyse avancée')}
-              className="flex flex-wrap items-center gap-1.5"
-            >
-              {(
-                [
-                  {
-                    id: 'spatial',
-                    en: '4D Spatial Observatory & 2017–2025 trails',
-                    fr: 'Observatoire spatial 4D et trajectoires 2017–2025',
-                  },
-                  {
-                    id: 'predictive',
-                    en: 'Illustrative policy sensitivity simulator (2025–2035)',
-                    fr: 'Simulateur illustratif de sensibilité (2025–2035)',
-                  },
-                ] as Array<{ id: ViewTab; en: string; fr: string }>
-              ).map((sub) => {
-                const active = activeView === sub.id;
-                return (
-                  <button
-                    key={sub.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveView(sub.id)}
-                    className={`px-3.5 py-1.5 text-xs font-medium rounded-[0.48rem] transition-colors cursor-pointer whitespace-nowrap ${
-                      active
-                        ? 'bg-[#2D6099] text-white font-semibold'
-                        : 'text-[#2d4d65] hover:text-[#083c6b] hover:bg-[#eaf3fb]'
-                    }`}
-                  >
-                    {lang === 'fr' ? sub.fr : sub.en}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {isDeepDiveView && (
-          <div
-            role="tablist"
-            aria-label={t(lang, 'Detailed deep dive sections', 'Sections d’analyse détaillée')}
-            className="flex flex-wrap items-center gap-1.5 gc-card p-1.5"
-          >
-            {(
-              [
-                {
-                  id: 'timelines',
-                  en: 'Historic survey & timelines (2011–2025)',
-                  fr: 'Historique du sondage et tendances (2011–2025)',
-                },
-                {
-                  id: 'branches',
-                  en: 'Branches to watch out for & sectors',
-                  fr: 'Directions à surveiller et secteurs',
-                },
-                {
-                  id: 'barriers',
-                  en: 'Identity & intersectional groups (68+)',
-                  fr: 'Identités et groupes intersectionnels (68+)',
-                },
-              ] as Array<{ id: ViewTab; en: string; fr: string }>
-            ).map((sub) => {
-              const active = activeView === sub.id;
-              return (
-                <button
-                  key={sub.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveView(sub.id)}
-                  className={`px-3.5 py-1.5 text-xs font-medium rounded-[0.48rem] transition-colors cursor-pointer whitespace-nowrap ${
-                    active
-                      ? 'bg-[#2D6099] text-white font-semibold'
-                      : 'text-[#2d4d65] hover:text-[#083c6b] hover:bg-[#eaf3fb]'
-                  }`}
-                >
-                  {lang === 'fr' ? sub.fr : sub.en}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
         {filteredDepartments.length === 0 &&
         activeView !== 'home' &&
         activeView !== 'datasets' &&
+        activeView !== 'salary-di' &&
         activeView !== 'stories' ? (
           <section className="gc-card p-10 text-center space-y-3">
             <h2 className="font-display text-base font-bold text-[#153b59]">
@@ -749,15 +684,17 @@ export default function App() {
               <HomeLandingView
                 snapshot={snapshot}
                 departments={snapshot.departments}
+                matrix={matrix}
                 lang={lang}
                 pinnedCount={pins.length}
-                onSelectView={(view, evTab) => {
-                  if (evTab) setEvidenceTab(evTab);
-                  setActiveView(view);
-                }}
+                onSelectView={handleNavigateView}
                 onSelectTheme={(themeId) => {
                   setActiveThemeId(themeId);
                   setActiveView('investigate');
+                }}
+                onExploreMatrixPair={(xId, yId) => {
+                  setSelectedPair({ xId, yId });
+                  setActiveView('matrix');
                 }}
                 onQuickFinderSelect={handleQuickFinderSelect}
                 onOpenGuide={() => setGuideOpen(true)}
@@ -874,6 +811,7 @@ export default function App() {
                 snapshot={snapshot}
                 lang={lang}
                 requestedTab={evidenceTab}
+                embeddedInTheme
                 onTabChange={setEvidenceTab}
                 onOpenDepartment={setActiveDeptId}
               />
@@ -889,6 +827,7 @@ export default function App() {
                 lang={lang}
                 onChangeFilters={handleChangeFilters}
                 onOpenDepartment={setActiveDeptId}
+                onOpenSalaryDi={() => setActiveView('salary-di')}
               />
             )}
 
@@ -902,6 +841,17 @@ export default function App() {
                 lang={lang}
                 onSelectPair={(xId, yId) => setSelectedPair({ xId, yId })}
                 onOpenDepartment={setActiveDeptId}
+                onOpenSalaryDi={() => setActiveView('salary-di')}
+              />
+            )}
+
+            {activeView === 'salary-di' && (
+              <DisproportionalityIndexView
+                snapshot={snapshot}
+                lang={lang}
+                hasDepartmentFilter={hasDepartmentFilter}
+                activeFilterSummary={activeFilterSummary}
+                onNavigateView={setActiveView}
               />
             )}
 
@@ -913,6 +863,30 @@ export default function App() {
                 identityGroup={filters.identityGroup}
                 lang={lang}
                 onSelectYear={(yr) => handleChangeFilters({ year: yr })}
+                onOpenDepartment={setActiveDeptId}
+              />
+            )}
+
+            {activeView === 'barriers' && (
+              <IdentityBarriersView
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                year={filters.year}
+                lang={lang}
+                onOpenDepartment={setActiveDeptId}
+              />
+            )}
+
+            {activeView === 'branches' && (
+              <BranchesSectorsView
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                allDepartments={snapshot.departments}
+                identityGroup={filters.identityGroup}
+                activeSector={filters.sector}
+                year={filters.year}
+                lang={lang}
+                onSelectSector={(sector) => handleChangeFilters({ sector })}
                 onOpenDepartment={setActiveDeptId}
               />
             )}
@@ -928,30 +902,6 @@ export default function App() {
                   identityGroup={filters.identityGroup}
                   lang={lang}
                   onAction={handleInsightAction}
-                  onOpenDepartment={setActiveDeptId}
-                />
-              )}
-
-              {activeView === 'barriers' && (
-                <IdentityBarriersView
-                  snapshot={snapshot}
-                  departments={filteredDepartments}
-                  year={filters.year}
-                  lang={lang}
-                  onOpenDepartment={setActiveDeptId}
-                />
-              )}
-
-              {activeView === 'branches' && (
-                <BranchesSectorsView
-                  snapshot={snapshot}
-                  departments={filteredDepartments}
-                  allDepartments={snapshot.departments}
-                  identityGroup={filters.identityGroup}
-                  activeSector={filters.sector}
-                  year={filters.year}
-                  lang={lang}
-                  onSelectSector={(sector) => handleChangeFilters({ sector })}
                   onOpenDepartment={setActiveDeptId}
                 />
               )}

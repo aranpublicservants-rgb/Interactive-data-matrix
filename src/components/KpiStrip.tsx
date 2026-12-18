@@ -83,15 +83,15 @@ export function KpiStrip({
       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gc-card overflow-hidden"
     >
       {/* Tile 1: Explicit Universe & Survey Years (never blended invisibly) */}
-      <div className="p-3 sm:p-4 border-b sm:border-r lg:border-b-0 border-[#d3e1ed] min-w-0">
-        <div className="text-[11px] sm:text-xs font-semibold text-[#486174] leading-snug">
+      <div className="p-2.5 sm:p-3 border-b sm:border-r lg:border-b-0 border-[#d3e1ed] min-w-0">
+        <div className="text-[11px] font-semibold text-[#486174] leading-snug">
           {t(lang, 'Organizations & universes', 'Organisations et univers')}
         </div>
-        <div className="mt-1 flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
-          <span className="text-xl sm:text-2xl font-bold text-[#173044] tabular-nums">
+        <div className="mt-0.5 flex items-baseline gap-1.5 flex-wrap">
+          <span className="text-lg sm:text-xl font-bold text-[#173044] tabular-nums">
             {formatInt(departments.length, lang)}
           </span>
-          <span className="text-[11px] sm:text-xs text-[#486174] tabular-nums">
+          <span className="text-[11px] text-[#486174] tabular-nums">
             {t(
               lang,
               `${formatInt(totalEmployees, 'en')} CPA staff (${cpaDepts.length} orgs)`,
@@ -109,13 +109,13 @@ export function KpiStrip({
       </div>
 
       {/* Tile 2: Strongest Matrix Pattern (aligned with matrix, with FDR status & cross-survey note) */}
-      <div className="p-3 sm:p-4 border-b lg:border-b-0 lg:border-r border-[#d3e1ed] min-w-0">
-        <div className="text-[11px] sm:text-xs font-semibold text-[#486174] leading-snug">
+      <div className="p-2.5 sm:p-3 border-b lg:border-b-0 lg:border-r border-[#d3e1ed] min-w-0">
+        <div className="text-[11px] font-semibold text-[#486174] leading-snug">
           {t(lang, 'Strongest matrix association (org-level)', 'Lien le plus fort de la matrice')}
         </div>
-        <div className="mt-1 flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
+        <div className="mt-0.5 flex items-baseline gap-1.5 flex-wrap">
           <span
-            className={`text-lg sm:text-xl font-bold ${
+            className={`text-base sm:text-lg font-bold ${
               overallPeak && Math.abs(overallPeak.r) >= 0.45 ? 'text-[#0a5795]' : 'text-[#173044]'
             }`}
           >
@@ -148,12 +148,12 @@ export function KpiStrip({
       </div>
 
       {/* Tile 3: Employee-Weighted vs Unweighted Department Distribution + Small-Org 0% Disclosure */}
-      <div className="p-3 sm:p-4 border-b sm:border-b-0 sm:border-r border-[#d3e1ed] min-w-0">
-        <div className="text-[11px] sm:text-xs font-semibold text-[#486174] leading-snug">
+      <div className="p-2.5 sm:p-3 border-b sm:border-b-0 sm:border-r border-[#d3e1ed] min-w-0">
+        <div className="text-[11px] font-semibold text-[#486174] leading-snug">
           {t(lang, 'Discrimination (PSES 2024) & Hiring (SNPS 2025)', 'Discrimination (SAFF 2024) et dotation (SDNP 2025)')}
         </div>
-        <div className="mt-1 flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
-          <span className="text-xl sm:text-2xl font-bold text-[#9c3442] tabular-nums">
+        <div className="mt-0.5 flex items-baseline gap-1.5 flex-wrap">
+          <span className="text-lg sm:text-xl font-bold text-[#9c3442] tabular-nums">
             {publishedOverallQ65 !== null
               ? formatPct(publishedOverallQ65, lang, 0)
               : q65Dist.weightedMean !== null
@@ -162,7 +162,7 @@ export function KpiStrip({
               ? formatPct(q65Dist.unweightedMean, lang, 1)
               : '—'}
           </span>
-          <span className="text-[11px] sm:text-xs text-[#486174] tabular-nums">
+          <span className="text-[11px] text-[#486174] tabular-nums">
             {publishedOverallQ65 !== null
               ? t(lang, 'weighted overall', 'global pondéré')
               : q65Dist.weightedMean !== null
@@ -173,7 +173,7 @@ export function KpiStrip({
               : ''}
           </span>
         </div>
-        <div className="mt-1 text-[11px] text-[#486174] leading-snug tabular-nums">
+        <div className="mt-0.5 text-[11px] text-[#486174] leading-snug tabular-nums">
           {q65Dist.unweightedMean !== null
             ? t(
                 lang,
@@ -185,21 +185,21 @@ export function KpiStrip({
       </div>
 
       {/* Tile 4: Signals & Active Equity Group */}
-      <div className="p-3 sm:p-4 min-w-0">
-        <div className="text-[11px] sm:text-xs font-semibold text-[#486174] leading-snug">
+      <div className="p-2.5 sm:p-3 min-w-0">
+        <div className="text-[11px] font-semibold text-[#486174] leading-snug">
           {t(lang, 'Key barrier signals', 'Signaux d’obstacles relevés')} · {grpShort}
         </div>
-        <div className="mt-1 flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
-          <span className="text-xl sm:text-2xl font-bold text-[#173044] tabular-nums">
+        <div className="mt-0.5 flex items-baseline gap-1.5 flex-wrap">
+          <span className="text-lg sm:text-xl font-bold text-[#173044] tabular-nums">
             {formatInt(insights.length, lang)}
           </span>
-          <span className="text-[11px] sm:text-xs text-[#9c3442] font-semibold tabular-nums">
+          <span className="text-[11px] text-[#9c3442] font-semibold tabular-nums">
             {criticalCount > 0
               ? t(lang, `${criticalCount} high priority`, `${criticalCount} prioritaires`)
               : t(lang, 'reviewed', 'analysés')}
           </span>
         </div>
-        <div className="mt-1 text-[11px] text-[#486174] leading-snug">
+        <div className="mt-0.5 text-[11px] text-[#486174] leading-snug">
           {t(
             lang,
             'PSES 2024 (52.1% resp.) · SNPS 2025 (26.8% resp.)',

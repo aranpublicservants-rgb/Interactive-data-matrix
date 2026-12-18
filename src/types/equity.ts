@@ -21,6 +21,7 @@ export type ViewTab =
   | 'spatial'
   | 'predictive'
   | 'matrix'
+  | 'salary-di'
   | 'barriers'
   | 'timelines'
   | 'branches';

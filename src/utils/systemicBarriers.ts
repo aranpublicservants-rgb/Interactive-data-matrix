@@ -1089,10 +1089,14 @@ export function resolveGcEquityDeepLink(searchString: string): GcEquityDeepLinkR
   const rawView = (params.get('view') || '').toLowerCase();
   if (rawView === 'advanced') {
     res.view = 'spatial';
+  } else if (rawView === 'salary-di' || rawView === 'di' || rawView === 'salary') {
+    res.view = 'salary-di';
   }
 
   const rawTheme = (params.get('theme') || params.get('barrier') || '').toLowerCase().trim();
-  if (rawTheme) {
+  if (rawTheme === 'salary' || rawTheme === 'di' || rawTheme === 'pay') {
+    if (!rawView) res.view = 'salary-di';
+  } else if (rawTheme) {
     const matchedTheme = SYSTEMIC_BARRIER_THEMES.find(
       (th) => th.id === rawTheme || th.slugs.includes(rawTheme)
     );

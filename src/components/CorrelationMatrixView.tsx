@@ -33,6 +33,7 @@ interface CorrelationMatrixViewProps {
   lang: Language;
   onSelectPair: (xId: string, yId: string) => void;
   onOpenDepartment: (deptId: string) => void;
+  onOpenSalaryDi?: () => void;
 }
 
 const PRESET_PAIRS: Array<{ xId: string; yId: string; en: string; fr: string }> = [
@@ -113,6 +114,7 @@ export function CorrelationMatrixView({
   lang,
   onSelectPair,
   onOpenDepartment,
+  onOpenSalaryDi,
 }: CorrelationMatrixViewProps) {
   const [displayMode, setDisplayMode] = useState<'matrix' | 'table' | 'network' | 'parallel' | 'compare'>('matrix');
   const [activeFamilies, setActiveFamilies] = useState<DatasetFamily[]>([...ALL_DATASET_FAMILIES]);
@@ -314,129 +316,135 @@ export function CorrelationMatrixView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Main Interactive Correlation Matrix & Multi-Layer Explorer */}
       <section className="gc-card-accent overflow-hidden">
-        <div className="p-4 sm:p-5 border-b border-[#d3e1ed] space-y-3 bg-[#f7fafd]">
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
+        <div className="px-4 py-3.5 sm:px-5 border-b border-[#d3e1ed] space-y-2.5 bg-[#f7fafd]">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
             <div className="min-w-0">
-              <h2 className="text-base sm:text-lg font-bold text-[#173044]">
+              <h1 className="text-base sm:text-lg font-bold text-[#173044]">
                 {displayMode === 'matrix'
                   ? t(
                       lang,
-                      'Interactive D3.js Correlation Matrix (GC Equity Datasets)',
-                      'Matrice interactive de corrélation D3.js (Jeux Équité-GC)'
+                      'Correlation Matrix (75 Federal Organizations)',
+                      'Matrice de corrélation (75 organisations fédérales)'
                     )
                   : displayMode === 'table'
                   ? t(
                       lang,
-                      'Accessible Correlation Summary Table (Keyboard-Friendly)',
-                      'Tableau accessible des corrélations (navigable au clavier)'
+                      'Accessible Correlation Table',
+                      'Tableau accessible des corrélations'
                     )
                   : displayMode === 'network'
                   ? t(
                       lang,
-                      'Interactive Barrier Network Web (Connected Datasets)',
-                      'Réseau interactif des obstacles liés'
+                      'Barrier Network Web',
+                      'Réseau des obstacles liés'
                     )
                   : displayMode === 'parallel'
                   ? t(
                       lang,
-                      'Multi-Layer Parallel Explorer (6 Simultaneous Equity Layers)',
-                      'Explorateur parallèle multi-couches (6 couches simultanées)'
+                      'Multi-Layer Parallel Explorer (6 Layers)',
+                      'Explorateur parallèle multi-couches (6 couches)'
                     )
                   : t(
                       lang,
-                      'Head-to-Head Multi-Layer Organization Comparator',
-                      'Comparateur multi-couches d’organisations'
+                      'Organization Side-by-Side Comparator',
+                      'Comparateur d’organisations'
                     )}
-              </h2>
-              <p className="mt-0.5 text-xs text-[#486174]">
+              </h1>
+              <p className="mt-1 text-sm text-[#385063] leading-relaxed">
                 {displayMode === 'matrix'
                   ? t(
                       lang,
-                      `Select any combination of GC Equity datasets to visualize Pearson r or Spearman ρ correlations across identity groups and ${departments.length} federal departments (${getGroupLabel(filters.identityGroup, 'en')}, ${filters.year}).`,
-                      `Sélectionnez n’importe quels jeux Équité-GC pour visualiser les corrélations Pearson r ou Spearman ρ entre groupes d’identité et ${departments.length} ministères (${getGroupLabel(filters.identityGroup, 'fr')}, ${filters.year}).`
+                      `Blue squares mean two measures rise together; red squares mean they move in opposite directions. Click any square to see every department (${departments.length} orgs · ${getGroupLabel(filters.identityGroup, 'en')}).`,
+                      `Les cases bleues indiquent deux mesures qui montent ensemble; les cases rouges, deux mesures en sens opposé. Cliquez une case pour voir chaque ministère (${departments.length} org. · ${getGroupLabel(filters.identityGroup, 'fr')}).`
                     )
                   : displayMode === 'table'
                   ? t(
                       lang,
-                      'Keyboard-navigable table of organization-level associations with employee-weighted sensitivity checks and Benjamini–Hochberg FDR q-values.',
-                      'Tableau navigable au clavier des associations par organisation avec vérifications pondérées par effectif et valeurs q FDR de Benjamini–Hochberg.'
+                      'Keyboard-friendly list of the strongest patterns across organizations. Click any row to view every department below.',
+                      'Liste accessible au clavier des liens les plus forts entre organisations. Cliquez une ligne pour inspecter les ministères ci-dessous.'
                     )
                   : displayMode === 'network'
                   ? t(
                       lang,
-                      'Curved arcs connect metrics that move together (blue) or in opposite directions (crimson) with |r| ≥ 0.30. Hover any node to trace its connections or click a link to plot it below.',
-                      'Les arcs relient les indicateurs qui évoluent ensemble (bleu) ou en sens inverse (rouge) dès |r| ≥ 0,30. Survolez un nœud ou cliquez sur un lien.'
+                      'Lines connect measures moving together (blue) or in opposite directions (red). Click any line to plot every department below.',
+                      'Les courbes relient les mesures allant dans le même sens (bleu) ou en sens opposé (rouge). Cliquez un lien pour voir le graphique.'
                     )
                   : displayMode === 'parallel'
                   ? t(
                       lang,
-                      'Follow every department simultaneously across workforce share, hiring bias, discrimination, safe recourse, accommodations, and worst branch spikes.',
-                      'Suivez chaque ministère sur 6 couches d’équité à la fois pour repérer les obstacles cumulatifs.'
+                      'Follow departments simultaneously across 6 independent workplace & hiring equity layers.',
+                      'Suivez les ministères sur 6 couches d’équité à la fois.'
                     )
                   : t(
                       lang,
-                      'Compare up to 3 federal organizations side-by-side across 6 independent barrier dimensions and view plain-language contrasts.',
+                      'Compare up to 3 organizations side-by-side across 6 independent barrier dimensions.',
                       'Comparez jusqu’à 3 organisations côte à côte sur 6 dimensions d’obstacles.'
                     )}
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:flex sm:flex-nowrap items-center gap-1 p-1 bg-[#eaf3fb] border border-[#b9cad8] rounded-md w-full lg:w-auto lg:shrink-0">
-              {(
-                [
-                  { id: 'matrix', en: 'D3 Matrix', fr: 'Matrice D3' },
-                  { id: 'table', en: 'Accessible Table', fr: 'Tableau accessible' },
-                  { id: 'network', en: 'Barrier Web', fr: 'Réseau' },
-                  { id: 'parallel', en: 'Parallel Layers', fr: 'Couches parallèles' },
-                  { id: 'compare', en: 'Comparator', fr: 'Comparateur' },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setDisplayMode(tab.id)}
-                  className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer transition-colors whitespace-nowrap text-center ${
-                    displayMode === tab.id
-                      ? 'bg-[#2D6099] text-white font-semibold'
-                      : 'text-[#2d4d65] hover:text-[#173044]'
-                  }`}
-                >
-                  {lang === 'fr' ? tab.fr : tab.en}
-                </button>
-              ))}
-            </div>
-          </div>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              {((displayMode === 'matrix' && perspective === 'datasets') || displayMode === 'network') && (
+                <label className="inline-flex items-center gap-2 text-sm text-[#2d4d65]">
+                  <span className="font-semibold whitespace-nowrap">
+                    {t(lang, 'Key link:', 'Lien clé :')}
+                  </span>
+                  <select
+                    aria-label={t(lang, 'Jump to key correlation link', 'Choisir un lien clé')}
+                    value={`${selectedPair.xId}__${selectedPair.yId}`}
+                    onChange={(e) => {
+                      const [xId, yId] = e.target.value.split('__');
+                      if (xId && yId) handleSelectPresetPair(xId, yId);
+                    }}
+                    className="h-9 bg-white border border-[#b9cad8] rounded-md px-2.5 text-sm font-semibold text-[#173044] cursor-pointer max-w-[260px]"
+                  >
+                    {!PRESET_PAIRS.some(
+                      (p) =>
+                        (p.xId === selectedPair.xId && p.yId === selectedPair.yId) ||
+                        (p.xId === selectedPair.yId && p.yId === selectedPair.xId)
+                    ) && (
+                      <option value={`${selectedPair.xId}__${selectedPair.yId}`}>
+                        {t(lang, 'Custom selected pair', 'Paire sélectionnée')}
+                      </option>
+                    )}
+                    {PRESET_PAIRS.map((preset) => (
+                      <option key={`${preset.xId}-${preset.yId}`} value={`${preset.xId}__${preset.yId}`}>
+                        {lang === 'fr' ? preset.fr : preset.en}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
 
-          {/* Preset correlation lenses (shown for Datasets Matrix & Barrier Web) */}
-          {((displayMode === 'matrix' && perspective === 'datasets') || displayMode === 'network') && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs text-[#486174] mr-1">
-                {t(lang, 'Explore key links:', 'Liens clés :')}
-              </span>
-              {PRESET_PAIRS.map((preset) => {
-                const isSelected =
-                  (selectedPair.xId === preset.xId && selectedPair.yId === preset.yId) ||
-                  (selectedPair.xId === preset.yId && selectedPair.yId === preset.xId);
-                return (
+              <div className="inline-flex items-center gap-0.5 p-1 bg-[#eaf3fb] border border-[#b9cad8] rounded-md overflow-x-auto max-w-full">
+                {(
+                  [
+                    { id: 'matrix', en: 'Matrix', fr: 'Matrice' },
+                    { id: 'table', en: 'Table', fr: 'Tableau' },
+                    { id: 'network', en: 'Network', fr: 'Réseau' },
+                    { id: 'parallel', en: 'Parallel', fr: 'Parallèle' },
+                    { id: 'compare', en: 'Compare', fr: 'Comparer' },
+                  ] as const
+                ).map((tab) => (
                   <button
-                    key={`${preset.xId}-${preset.yId}`}
+                    key={tab.id}
                     type="button"
-                    onClick={() => handleSelectPresetPair(preset.xId, preset.yId)}
-                    className={`px-2.5 py-1 text-xs font-medium rounded border transition-colors whitespace-nowrap cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#2D6099] text-white border-[#2D6099]'
-                        : 'bg-white text-[#2d4d65] border-[#b9cad8] hover:border-[#2D6099]'
+                    onClick={() => setDisplayMode(tab.id)}
+                    className={`px-3 py-1.5 text-sm font-semibold rounded cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
+                      displayMode === tab.id
+                        ? 'bg-[#2D6099] text-white'
+                        : 'text-[#2d4d65] hover:text-[#173044]'
                     }`}
                   >
-                    {lang === 'fr' ? preset.fr : preset.en}
+                    {lang === 'fr' ? tab.fr : tab.en}
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
-          )}
+          </div>
         </div>
 
         {displayMode === 'parallel' ? (
@@ -486,26 +494,26 @@ export function CorrelationMatrixView({
               )}
             </div>
             <div className="overflow-x-auto border border-[#d3e1ed] rounded-lg">
-              <table className="w-full text-xs border-collapse">
+              <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="bg-[#eaf3fb] border-b border-[#b9cad8] text-[#173044]">
-                    <th scope="col" className="text-left py-2.5 px-3 font-bold">
+                    <th scope="col" className="text-left py-3 px-3.5 font-bold">
                       {t(lang, 'Measure Pair (click to inspect)', 'Paire de mesures (cliquer pour inspecter)')}
                     </th>
-                    <th scope="col" className="text-left py-2.5 px-3 font-bold whitespace-nowrap">
+                    <th scope="col" className="text-left py-3 px-3.5 font-bold whitespace-nowrap">
                       {t(lang, 'Direction', 'Direction')}
                     </th>
-                    <th scope="col" className="text-right py-2.5 px-3 font-bold whitespace-nowrap">
-                      {method === 'spearman' ? 'Spearman ρ' : 'Pearson r'}
+                    <th scope="col" className="text-right py-3 px-3.5 font-bold whitespace-nowrap">
+                      {t(lang, 'Link Strength', 'Force du lien')}
                     </th>
-                    <th scope="col" className="text-right py-2.5 px-3 font-bold whitespace-nowrap">
-                      {t(lang, 'Weighted r', 'r pondéré')}
+                    <th scope="col" className="text-right py-3 px-3.5 font-bold whitespace-nowrap">
+                      {t(lang, 'Size-Adjusted', 'Ajusté (taille)')}
                     </th>
-                    <th scope="col" className="text-right py-2.5 px-3 font-bold whitespace-nowrap">
+                    <th scope="col" className="text-right py-3 px-3.5 font-bold whitespace-nowrap">
                       {t(lang, 'Orgs (n)', 'Org. (n)')}
                     </th>
-                    <th scope="col" className="text-left py-2.5 px-3 font-bold whitespace-nowrap">
-                      {t(lang, 'FDR Check (BH)', 'Test FDR (BH)')}
+                    <th scope="col" className="text-left py-3 px-3.5 font-bold whitespace-nowrap">
+                      {t(lang, 'Reliability', 'Fiabilité')}
                     </th>
                   </tr>
                 </thead>
@@ -651,12 +659,12 @@ export function CorrelationMatrixView({
                           />
                           <text
                             x={node.lx}
-                            y={node.ly + 3.5}
+                            y={node.ly + 4}
                             textAnchor={anchor}
-                            className={`text-[10px] ${
+                            className={`text-xs ${
                               isHover || isSel
                                 ? 'fill-[#173044] font-bold'
-                                : 'fill-[#486174] font-medium'
+                                : 'fill-[#385063] font-semibold'
                             }`}
                           >
                             {COMPACT_COL_LABELS[node.metric.id]?.[lang] || node.metric.shortLabel}
@@ -668,7 +676,7 @@ export function CorrelationMatrixView({
                 );
               })()}
             </svg>
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#486174] pt-2 border-t border-[#d3e1ed]">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm text-[#385063] pt-2.5 border-t border-[#d3e1ed]">
               <span>
                 {t(
                   lang,
@@ -676,7 +684,7 @@ export function CorrelationMatrixView({
                   `${networkEdges.length} liens modérés à forts affichés. Les courbes plus épaisses indiquent un lien plus fort entre organisations.`
                 )}
               </span>
-              <span className="text-[#486174]">
+              <span className="text-[#385063]">
                 <span className="text-[#0a5795] font-semibold">— {t(lang, 'Rise together', 'Même sens')}</span>
                 {' · '}
                 <span className="text-[#9c3442] font-semibold">— {t(lang, 'Move oppositely', 'Sens opposé')}</span>
@@ -692,12 +700,12 @@ export function CorrelationMatrixView({
           <div className="p-4 sm:p-5 border-b border-[#d3e1ed] space-y-2.5 bg-[#f7fafd]">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-medium text-[#486174]">
+                <div className="text-sm font-semibold text-[#486174]">
                   {isGroupScatter
                     ? `${t(lang, 'Identity Group Pair Drill-Down', 'Analyse détaillée de la paire de groupes')} · ${lang === 'fr' ? groupDatasetMetric.labelFr : groupDatasetMetric.label}`
                     : `${t(lang, 'Selected Dataset Pair Drill-Down', 'Analyse détaillée de la paire sélectionnée')} · ${FAMILY_META[xMetric.family][lang]} × ${FAMILY_META[yMetric.family][lang]}`}
                 </div>
-                <h3 className="mt-0.5 text-base font-bold text-[#173044]">
+                <h3 className="mt-1 text-lg font-bold text-[#173044]">
                   {isGroupScatter
                     ? `${getGroupLabel(selectedGroupPair.xId, lang)} ${lang === 'fr' ? 'c.' : 'vs.'} ${getGroupLabel(selectedGroupPair.yId, lang)}`
                     : lang === 'fr'
@@ -706,21 +714,13 @@ export function CorrelationMatrixView({
                 </h3>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 text-xs tabular-nums text-[#2d4d65]">
+              <div className="flex flex-wrap items-center gap-4 text-sm tabular-nums text-[#2d4d65]">
                 <div>
                   <span className="text-[#486174]">
-                    {method === 'spearman' ? 'Spearman ρ:' : 'Pearson r:'}{' '}
+                    {t(lang, 'Link strength:', 'Force du lien :')}{' '}
                   </span>
                   <span className="font-bold text-[#173044]">
                     {formatCorr(activeScatterCell.r, lang)}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[#486174]">R²: </span>
-                  <span className="font-bold text-[#173044]">
-                    {activeScatterCell.rSquared !== null
-                      ? formatPct(activeScatterCell.rSquared * 100, lang, 0)
-                      : '—'}
                   </span>
                 </div>
                 <div>
@@ -733,12 +733,12 @@ export function CorrelationMatrixView({
               </div>
             </div>
 
-            <p className="text-xs text-[#173044] bg-white border border-[#b9cad8] rounded-md px-3 py-2">
+            <p className="text-base leading-relaxed text-[#173044] bg-white border border-[#b9cad8] rounded-lg px-4 py-3">
               {plainSummary}
             </p>
 
             {/* Methodological Check Strip: Multiple Comparisons (FDR), Weighting, Outliers & Ecological Fallacy */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-sm">
               <div className="bg-white border border-[#d3e1ed] rounded-md px-2.5 py-1.5">
                 <div className="font-semibold text-[#173044]">
                   {t(lang, 'Multiple-comparison (BH FDR)', 'Comparaisons multiples (FDR)')}

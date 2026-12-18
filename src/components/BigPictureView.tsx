@@ -928,34 +928,6 @@ export function BigPictureView({
 
   return (
     <div className="space-y-6">
-      {/* Slim Invitation to Guided Storytelling Mode */}
-      <section
-        aria-label={t(lang, 'Guided Storytelling Mode', 'Mode parcours narratif')}
-        className="gc-card px-4 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 bg-[#f7fafd]"
-      >
-        <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-          <BookOpen className="w-4 h-4 text-[#0a5795] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-          <p className="text-xs sm:text-[13px] text-[#173044] leading-snug">
-            <strong className="text-[#083c6b]">
-              {t(lang, 'Prefer a guided walkthrough?', 'Vous préférez un parcours guidé ?')}
-            </strong>{' '}
-            {t(
-              lang,
-              'Step through 5 plain-language stories explaining key correlations, branch gaps, and newly published career & military datasets.',
-              'Parcourez 5 récits en langage clair expliquant les corrélations clés, les écarts internes et les nouveaux jeux de données.'
-            )}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => onSelectView('stories')}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#2D6099] hover:bg-[#083c6b] rounded-[0.48rem] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          <span>{t(lang, 'Open Guided Stories', 'Ouvrir les parcours narratifs')}</span>
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-        </button>
-      </section>
-
       {/* STEP 1: ACROSS THE FEDERAL PUBLIC SERVICE — SIMPLE 4-QUADRANT ORGANIZATION MAP */}
       <PublicServiceQuadrantMap
         departments={allDepartments}
