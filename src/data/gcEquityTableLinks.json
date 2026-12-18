@@ -528,6 +528,15 @@
       "path": "natural-resources-canada/",
       "anchor": "experience",
       "anchorFr": "experience-fr"
+    },
+    {
+      "en": "PSC: Moves and departures by organization, Q2 of 2025–26 and 2026–27",
+      "fr": "CFP : Mouvements et départs par organisation, T2 de 2025-2026 et de 2026-2027",
+      "ids": [
+        "GC-0236"
+      ],
+      "path": "staffing.html",
+      "anchor": "psc-outflow-quarter"
     }
   ]
 }
