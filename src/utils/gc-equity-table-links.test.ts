@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { findLinkedGcTables, linkedGcTableHref, linkedGcSourceCount, linkedGcTables } from './gc-equity-table-links';
 
-test('linked-table bridge has 48 distinct canonical mounts and 73 in-scope source IDs', () => {
-  assert.equal(linkedGcTables.length, 48);
-  assert.equal(linkedGcSourceCount, 73);
+test('linked-table bridge has 51 distinct canonical mounts and 74 in-scope source IDs', () => {
+  assert.equal(linkedGcTables.length, 51);
+  assert.equal(linkedGcSourceCount, 74);
   const targets = new Set<string>();
   const frTargets = new Set<string>();
   for (const row of linkedGcTables) {
@@ -13,9 +13,12 @@ test('linked-table bridge has 48 distinct canonical mounts and 73 in-scope sourc
     if (row.anchorFr) assert.match(row.anchorFr, /^[a-z0-9-]+$/);
     assert.ok(row.en && row.fr);
     if (!row.ids.length) {
-      assert.equal(row.anchor, 'second-language-testing');
-      assert.equal(row.publisherEn, 'Public Service Commission of Canada');
-      assert.equal(row.publisherFr, 'Commission de la fonction publique du Canada');
+      const publishers = new Map([
+        ['second-language-testing', ['Public Service Commission of Canada', 'Commission de la fonction publique du Canada']],
+        ['dnd-sub-13', ['National Defence', 'Défense nationale']],
+        ['dnd-sub-14', ['National Defence', 'Défense nationale']],
+      ]);
+      assert.deepEqual([row.publisherEn, row.publisherFr], publishers.get(row.anchor));
     }
     for (const id of row.ids) {
       assert.match(id, /^GC-[0-9]{4}$/);
@@ -33,13 +36,13 @@ test('linked-table bridge has 48 distinct canonical mounts and 73 in-scope sourc
     targets.add(en.pathname + en.hash);
     frTargets.add(fr.pathname + fr.hash);
   }
-  assert.equal(targets.size, 48);
-  assert.equal(frTargets.size, 48);
-  assert.equal(linkedGcTables.filter(r => r.ids.length === 0).length, 1);
+  assert.equal(targets.size, 51);
+  assert.equal(frTargets.size, 51);
+  assert.equal(linkedGcTables.filter(r => r.ids.length === 0).length, 3);
 });
 
 test('search matches both languages, ignores accents, and supports exact GC register IDs', () => {
-  assert.equal(findLinkedGcTables('  ').length, 48);
+  assert.equal(findLinkedGcTables('  ').length, 51);
   const match = findLinkedGcTables('gc-0075');
   assert.equal(match.length, 1);
   assert.equal(linkedGcTableHref(match[0], 'fr'),
@@ -59,4 +62,26 @@ test('new targets retain distinct scopes, official publisher, and locale-specifi
   const sogi = findLinkedGcTables('gc-0161')[0];
   assert.equal(linkedGcTableHref(sogi, 'en'), 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/?lang=en#isc-staffing-sogi-2025-en');
   assert.equal(linkedGcTableHref(sogi, 'fr'), 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/?lang=fr#isc-staffing-sogi-2025-fr');
+});
+
+test('DND links preserve military and civilian scopes without pointing to invalid files', () => {
+  const rows = linkedGcTables.filter(row => row.path === 'dnd/');
+  assert.equal(rows.length, 3);
+  assert.deepEqual(rows.map(row => row.anchor), [
+    'dnd-sub-13', 'dnd-sub-14', 'dnd-civilian-results-2019-2022-en',
+  ]);
+  assert.deepEqual(rows.map(row => row.anchorFr), [
+    'dnd-sub-38', 'dnd-sub-39', 'dnd-civilian-results-2019-2022-fr',
+  ]);
+  assert.deepEqual(rows.map(row => row.ids), [[], [], ['GC-0409']]);
+  assert.deepEqual(findLinkedGcTables('gc-0409'), [rows[2]]);
+  for (const row of rows) {
+    for (const lang of ['en', 'fr'] as const) {
+      const linked = new URL(linkedGcTableHref(row, lang));
+      assert.equal(linked.pathname, '/GC-Equity-Equite-GC/dnd/');
+      assert.equal(linked.searchParams.get('lang'), lang);
+      assert.equal(linked.hash, '#' + (lang === 'fr' ? row.anchorFr : row.anchor));
+      assert.ok(!['#caf-files', '#caf-fr'].includes(linked.hash));
+    }
+  }
 });

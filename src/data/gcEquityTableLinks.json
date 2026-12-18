@@ -477,6 +477,36 @@
       "path": "isc/",
       "anchor": "isc-staffing-sogi-2025-en",
       "anchorFr": "isc-staffing-sogi-2025-fr"
+    },
+    {
+      "en": "Canadian Armed Forces: representation and published goals",
+      "fr": "Forces armées canadiennes : représentation et objectifs publiés",
+      "ids": [],
+      "publisherEn": "National Defence",
+      "publisherFr": "Défense nationale",
+      "path": "dnd/",
+      "anchor": "dnd-sub-13",
+      "anchorFr": "dnd-sub-38"
+    },
+    {
+      "en": "Canadian Armed Forces: military surveys and workplace experiences",
+      "fr": "Forces armées canadiennes : sondages militaires et expériences au travail",
+      "ids": [],
+      "publisherEn": "National Defence",
+      "publisherFr": "Défense nationale",
+      "path": "dnd/",
+      "anchor": "dnd-sub-14",
+      "anchorFr": "dnd-sub-39"
+    },
+    {
+      "en": "National Defence civilian representation, 2019–20 to 2021–22",
+      "fr": "Défense nationale : représentation du personnel civil, 2019-2020 à 2021-2022",
+      "ids": [
+        "GC-0409"
+      ],
+      "path": "dnd/",
+      "anchor": "dnd-civilian-results-2019-2022-en",
+      "anchorFr": "dnd-civilian-results-2019-2022-fr"
     }
   ]
 }
