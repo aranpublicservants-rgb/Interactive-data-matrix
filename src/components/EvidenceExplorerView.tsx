@@ -28,6 +28,7 @@ import { AdditionalEvidencePanel } from './AdditionalEvidencePanel';
 import { AverageAgeReader } from './AverageAgeReader';
 import { CanadaWorkforceInsightsPanel } from './CanadaWorkforceInsightsPanel';
 import { CareerByServiceReader } from './CareerByServiceReader';
+import { SlePassRatesReader } from './SlePassRatesReader';
 import { HistoricSurveyPanel } from './HistoricSurveyPanel';
 import { LinkedGcEquityTables } from './LinkedGcEquityTables';
 import { RecentUpdatesPanel } from './RecentUpdatesPanel';
@@ -1078,6 +1079,8 @@ export function EvidenceExplorerView({
       {/* ================================================================= */}
       {/* TAB 3: ACTUAL STAFFING OUTCOMES & MOBILITY (PSC Administrative)   */}
       {/* ================================================================= */}
+      {activeTab === 'staffing' && <SlePassRatesReader lang={lang} />}
+
       {activeTab === 'staffing' && !staffing && !loading && snapshot && (
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <section className="gc-card p-4 sm:p-5 space-y-3">
