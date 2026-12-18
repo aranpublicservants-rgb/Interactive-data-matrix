@@ -15,7 +15,7 @@ test('linked-table bridge has 51 distinct canonical mounts and 74 in-scope sourc
     if (!row.ids.length) {
       const publishers = new Map([
         ['second-language-testing', ['Public Service Commission of Canada', 'Commission de la fonction publique du Canada']],
-        ['dnd-sub-13', ['National Defence', 'Défense nationale']],
+        ['caf', ['National Defence', 'Défense nationale']],
         ['dnd-sub-14', ['National Defence', 'Défense nationale']],
       ]);
       assert.deepEqual([row.publisherEn, row.publisherFr], publishers.get(row.anchor));
@@ -68,10 +68,10 @@ test('DND links preserve military and civilian scopes without pointing to invali
   const rows = linkedGcTables.filter(row => row.path === 'dnd/');
   assert.equal(rows.length, 3);
   assert.deepEqual(rows.map(row => row.anchor), [
-    'dnd-sub-13', 'dnd-sub-14', 'dnd-civilian-results-2019-2022-en',
+    'caf', 'dnd-sub-14', 'dnd-civilian-results-2019-2022-en',
   ]);
   assert.deepEqual(rows.map(row => row.anchorFr), [
-    'dnd-sub-38', 'dnd-sub-39', 'dnd-civilian-results-2019-2022-fr',
+    'fac', 'dnd-sub-39', 'dnd-civilian-results-2019-2022-fr',
   ]);
   assert.deepEqual(rows.map(row => row.ids), [[], [], ['GC-0409']]);
   assert.deepEqual(findLinkedGcTables('gc-0409'), [rows[2]]);
