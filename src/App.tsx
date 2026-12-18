@@ -44,6 +44,7 @@ import { BriefingPinboardModal } from './components/BriefingPinboardModal';
 import { DepartmentCompareModal } from './components/DepartmentCompareModal';
 import { HomeLandingView } from './components/HomeLandingView';
 import { SystemicBarriersView } from './components/SystemicBarriersView';
+import { IscBlackMatchedReader } from './components/IscBlackMatchedReader';
 import { DisproportionalityIndexView } from './components/DisproportionalityIndexView';
 import { SourcesFooter } from './components/SourcesFooter';
 import { getGroupLabel, t, VIEW_PAGE_TITLES } from './utils/i18n';
@@ -730,6 +731,8 @@ export default function App() {
                 onInsightAction={handleInsightAction}
               />
             )}
+
+            {activeView === 'investigate' && <IscBlackMatchedReader lang={lang} />}
 
             {activeView === 'bias' && (
               <HiddenBiasExplorerView
