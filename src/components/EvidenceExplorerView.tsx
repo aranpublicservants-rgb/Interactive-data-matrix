@@ -26,6 +26,7 @@ import {
 import { EvidenceTabId } from '../utils/userFriendlyTools';
 import { AdditionalEvidencePanel } from './AdditionalEvidencePanel';
 import { CanadaWorkforceInsightsPanel } from './CanadaWorkforceInsightsPanel';
+import { CareerByServiceReader } from './CareerByServiceReader';
 import { HistoricSurveyPanel } from './HistoricSurveyPanel';
 import { RecentUpdatesPanel } from './RecentUpdatesPanel';
 import { WorkplaceAccommodationReader } from './WorkplaceAccommodationReader';
@@ -1393,6 +1394,7 @@ export function EvidenceExplorerView({
       {/* ================================================================= */}
       {/* TAB 4: HISTORICAL PSES / SNPS, BRANCHES & 2024-25 SALARIES        */}
       {/* ================================================================= */}
+      {activeTab === 'surveys' && <CareerByServiceReader lang={lang} />}
       {activeTab === 'surveys' && psesHist && snpsComplete && workforce && (
         <section className="gc-card p-4 sm:p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
