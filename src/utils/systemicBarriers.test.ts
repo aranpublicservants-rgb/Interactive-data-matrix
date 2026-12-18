@@ -182,3 +182,24 @@ test('buildInvestigationSummarySentence renders clear EN and FR descriptions', (
   assert.ok(fr.includes('Discrimination au travail'));
   assert.ok(fr.includes('comparés'));
 });
+
+test('heatmap uses fixed published periods and a selected-organization reference', () => {
+  const nrcan = snapshot.departments.find(d => d.id === 'natural-resources-canada')!;
+  assert.equal(nrcan.psesYoy?.Q65?.a, 6);
+  for (const selectedYear of [2022, 2025]) {
+    const h = buildSystemicBarrierHeatmap([nrcan], 'all', selectedYear);
+    assert.equal(h.columns.find(c => c.id === 'pses_q65')?.sourceYear, 2024);
+    assert.equal(h.columns.find(c => c.id === 'snps_sta14a')?.sourceYear, 2025);
+    assert.equal(h.rows[0].cells.find(c => c.columnId === 'pses_q65')?.value, 10);
+    assert.equal(h.benchmarks.pses_q65, 10);
+  }
+  const other = {...nrcan,id:'test-organization',employees:1000000,psesAll:{...nrcan.psesAll,Q65:30}};
+  const absent = {...nrcan.psesAll}; delete absent.Q65;
+  const suppressed = {...nrcan,id:'unavailable-test',psesAll:absent};
+  const h = buildSystemicBarrierHeatmap([nrcan,other,suppressed], 'all', 2022, 'employees', 1);
+  assert.equal(h.rows.length,1);
+  assert.equal(h.benchmarks.pses_q65,20, 'reference ignores row limit, workforce weights, and missing values');
+  const blank = buildSystemicBarrierHeatmap([suppressed], 'all', 2025);
+  assert.equal(blank.benchmarks.pses_q65,null);
+  assert.equal(blank.rows[0].cells.find(c=>c.columnId==='pses_q65')?.value,null);
+});

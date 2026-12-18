@@ -190,12 +190,12 @@ export function SystemicBarriersView({
       ...row.cells.map((c) => (c.value === null ? 'suppressed_or_not_reported' : c.value)),
     ]);
     const headerNote = [
-      `# Source: GC Equity Interactive Data Matrix — Systemic Barrier Heatmap (${filters.identityGroup}, workforce ${filters.year})`,
-      '# Note: Missing or suppressed values are encoded explicitly and never converted to zero.',
+      `# Source: GC Equity Interactive Data Matrix — Systemic Barrier Heatmap (${filters.identityGroup}; published periods appear in column headings)`,
+      '# Note: Reference is a simple mean across selected organizations with available results, not a national result. This file contains the displayed rows only. Missing or suppressed values are not zero.',
     ].join('\n');
     const csv = `${headerNote}\n${buildCsvFromRows(headers, rows)}`;
     triggerCsvDownload(
-      `gc-equity-systemic-barrier-heatmap-${filters.identityGroup}-${filters.year}.csv`,
+      `gc-equity-systemic-barrier-heatmap-${filters.identityGroup}-pses2024-snps2025.csv`,
       csv
     );
   };
@@ -742,8 +742,8 @@ export function SystemicBarriersView({
               <p className="text-xs text-[#486174]">
                 {t(
                   lang,
-                  'Departments across six independent workplace barrier indicators compared against the public service benchmark. Missing or suppressed cells are marked "—" and never replaced with zero.',
-                  'Ministères selon six indicateurs indépendants d’obstacles comparés au repère fédéral. Les cellules non publiées ou supprimées sont marquées « — » et jamais remplacées par zéro.'
+                  'These indicators use the published periods shown in the headings. The reference is the simple average of available results across selected organizations, including those below the display limit. It is not a public-service-wide result. Missing or suppressed values are never zero.',
+                  'Ces indicateurs utilisent les périodes publiées indiquées dans les en-têtes. Le repère est la moyenne simple des résultats disponibles des organisations sélectionnées, même celles qui ne sont pas affichées. Ce n’est pas un résultat pour toute la fonction publique. Les valeurs manquantes ou supprimées ne sont jamais des zéros.'
                 )}
               </p>
             </div>
@@ -784,7 +784,7 @@ export function SystemicBarriersView({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#083c6b] bg-[#eaf3fb] hover:bg-[#dceaf8] border border-[#b9cad8] rounded-md cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{t(lang, 'Export CSV', 'Exporter CSV')}</span>
+                <span>{t(lang, 'Export displayed rows (CSV)', 'Exporter les lignes affichées (CSV)')}</span>
               </button>
             </div>
           </div>
@@ -827,7 +827,7 @@ export function SystemicBarriersView({
                 {/* Public Service Benchmark Reference Row */}
                 <tr className="bg-[#f7fafd] border-b-2 border-[#2D6099] text-[#083c6b] font-semibold">
                   <td className="py-2 px-3">
-                    {t(lang, 'Public Service Benchmark (weighted)', 'Repère fonction publique (pondéré)')}
+                    {t(lang, 'Average of selected organizations', 'Moyenne des organisations sélectionnées')}
                   </td>
                   <td className="py-2 px-2 text-center font-mono">—</td>
                   {heatmap.columns.map((col) => {

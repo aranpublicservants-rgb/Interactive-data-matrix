@@ -716,6 +716,7 @@ export interface HeatmapBarrierColumn {
   unit: '%' | 'pp';
   higherIsBarrier: boolean;
   year: string;
+  sourceYear: 2024 | 2025;
 }
 
 export const HEATMAP_BARRIER_COLUMNS: HeatmapBarrierColumn[] = [
@@ -726,6 +727,7 @@ export const HEATMAP_BARRIER_COLUMNS: HeatmapBarrierColumn[] = [
     unit: '%',
     higherIsBarrier: true,
     year: 'PSES 2024',
+    sourceYear: 2024,
   },
   {
     id: 'pses_q58',
@@ -734,6 +736,7 @@ export const HEATMAP_BARRIER_COLUMNS: HeatmapBarrierColumn[] = [
     unit: '%',
     higherIsBarrier: true,
     year: 'PSES 2024',
+    sourceYear: 2024,
   },
   {
     id: 'pses_q42',
@@ -742,6 +745,7 @@ export const HEATMAP_BARRIER_COLUMNS: HeatmapBarrierColumn[] = [
     unit: '%',
     higherIsBarrier: false,
     year: 'PSES 2024',
+    sourceYear: 2024,
   },
   {
     id: 'snps_sta14a',
@@ -750,6 +754,7 @@ export const HEATMAP_BARRIER_COLUMNS: HeatmapBarrierColumn[] = [
     unit: '%',
     higherIsBarrier: true,
     year: 'SNPS 2025',
+    sourceYear: 2025,
   },
   {
     id: 'branch_max_gap',
@@ -758,14 +763,16 @@ export const HEATMAP_BARRIER_COLUMNS: HeatmapBarrierColumn[] = [
     unit: 'pp',
     higherIsBarrier: true,
     year: 'PSES 2024',
+    sourceYear: 2024,
   },
   {
     id: 'pses_q24',
-    labelEn: 'Workplace Respect',
-    labelFr: 'Respect au travail',
+    labelEn: 'Safe to speak about racism',
+    labelFr: 'À l’aise de parler de racisme',
     unit: '%',
     higherIsBarrier: false,
     year: 'PSES 2024',
+    sourceYear: 2024,
   },
 ];
 
@@ -795,7 +802,7 @@ export interface SystemicHeatmapRow {
 export function buildSystemicBarrierHeatmap(
   departments: DepartmentRecord[],
   identityGroup: IdentityGroupKey,
-  year: number,
+  _year: number,
   sortBy: 'barriers' | 'employees' = 'barriers',
   limit = 18
 ): {
@@ -807,13 +814,10 @@ export function buildSystemicBarrierHeatmap(
   const stdDevs: Record<string, number> = {};
 
   for (const col of HEATMAP_BARRIER_COLUMNS) {
-    const dist = summarizeOrganizationDistribution(departments, (d) =>
-      extractDepartmentMetric(d, col.id, identityGroup, year)
-    );
-    benchmarks[col.id] = dist.weightedMean ?? dist.unweightedMean;
     const vals = departments
-      .map((d) => extractDepartmentMetric(d, col.id, identityGroup, year))
-      .filter((v): v is number => v !== null);
+      .map((d) => extractDepartmentMetric(d, col.id, identityGroup, col.sourceYear))
+      .filter((v): v is number => v !== null && Number.isFinite(v));
+    benchmarks[col.id] = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
     if (vals.length >= 2) {
       const m = vals.reduce((a, b) => a + b, 0) / vals.length;
       const variance = vals.reduce((a, b) => a + (b - m) ** 2, 0) / (vals.length - 1);
@@ -828,7 +832,7 @@ export function buildSystemicBarrierHeatmap(
     let measuredCount = 0;
 
     const cells: SystemicHeatmapCell[] = HEATMAP_BARRIER_COLUMNS.map((col) => {
-      const val = extractDepartmentMetric(dept, col.id, identityGroup, year);
+      const val = extractDepartmentMetric(dept, col.id, identityGroup, col.sourceYear);
       const bench = benchmarks[col.id];
       if (val === null) {
         return {
