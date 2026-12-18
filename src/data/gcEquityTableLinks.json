@@ -1,0 +1,443 @@
+{
+  "upstreamCommit": "948ef9ae354717c9694cd36448a2de69231fbb41",
+  "tables": [
+    {
+      "en": "PSC AR1: Staffing activities by organization (promotions, acting, external appointments, deployments)",
+      "fr": "RA1 de la CFP : activités de dotation par organisme (promotions, intérims, embauches externes, mutations)",
+      "ids": [
+        "GC-0204",
+        "GC-0215"
+      ],
+      "path": "staffing.html",
+      "anchor": "wave3-psc"
+    },
+    {
+      "en": "SNPS 2025 Contextual Cuts: Official language, region, age, years of service, tenure, education, marital/family status & religion",
+      "fr": "Ventilations contextuelles du SDIP 2025 : langue officielle, région, âge, années de service, durée d'emploi, études, famille et religion",
+      "ids": [
+        "GC-0148",
+        "GC-0149",
+        "GC-0151",
+        "GC-0152",
+        "GC-0153",
+        "GC-0159",
+        "GC-0160",
+        "GC-0163",
+        "GC-0164"
+      ],
+      "path": "staffing.html",
+      "anchor": "wave6-hist"
+    },
+    {
+      "en": "SNPS 2025: Survey results by visible minority subgroup and type of disability",
+      "fr": "SDIP 2025 : résultats du sondage par sous-groupe des minorités visibles et type de handicap",
+      "ids": [
+        "GC-0165",
+        "GC-0167"
+      ],
+      "path": "staffing.html",
+      "anchor": "wave8-pses-data"
+    },
+    {
+      "en": "PSC AR4: Applicants, appointments and student hiring by employment equity group",
+      "fr": "RA4 de la CFP : candidatures, nominations et embauches étudiantes par groupe d’équité",
+      "ids": [
+        "GC-0223",
+        "GC-0224",
+        "GC-0225"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-staffing-equity-funnel"
+    },
+    {
+      "en": "Hiring activities by tenure, public service",
+      "fr": "Activités d’embauche selon la durée d’emploi, fonction publique",
+      "ids": [
+        "GC-0184"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-staffing-psc-hiring-series"
+    },
+    {
+      "en": "Staffing activities within the public service, to 2017-2018",
+      "fr": "Activités de dotation au sein de la fonction publique, jusqu’en 2017-2018",
+      "ids": [
+        "GC-0187"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-staffing-psc-internal-moves-language"
+    },
+    {
+      "en": "Share of appointments by employment equity group and sex",
+      "fr": "Part des nominations selon le groupe visé par l’équité en matière d’emploi et le sexe",
+      "ids": [
+        "GC-0226"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-staffing-psc-appointment-shares"
+    },
+    {
+      "en": "Staffing and Non-Partisanship Survey 2025: answers by gender, federal public service",
+      "fr": "Sondage sur la dotation et l’impartialité politique 2025 : réponses selon le genre, fonction publique fédérale",
+      "ids": [
+        "GC-0144",
+        "GC-0157",
+        "GC-0158"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-staffing-snps-2023-2025-by-characteristic-2025"
+    },
+    {
+      "en": "Staffing and Non-Partisanship Survey 2023: answers by gender, federal public service",
+      "fr": "Sondage sur la dotation et l’impartialité politique 2023 : réponses selon le genre, fonction publique fédérale",
+      "ids": [
+        "GC-0122",
+        "GC-0134",
+        "GC-0135"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-staffing-snps-2023-2025-by-characteristic-2023"
+    },
+    {
+      "en": "Staffing and Non-Partisanship Survey 2023: answers by first official language, federal public service",
+      "fr": "Sondage sur la dotation et l’impartialité politique 2023 : réponses selon la première langue officielle, fonction publique fédérale",
+      "ids": [
+        "GC-0126",
+        "GC-0134",
+        "GC-0135"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-staffing-snps-2023-2025-by-characteristic-2023b"
+    },
+    {
+      "en": "2024-25 snapshot: Hires, promotions and separations by group - number and share",
+      "fr": "Instantané 2024-2025 : Embauches, promotions et départs selon le groupe, nombre et part",
+      "ids": [
+        "GC-0355"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-staffing-ee-snapshot-actions"
+    },
+    {
+      "en": "Survey of Staffing, 2011 to 2013 cycles: results by organization",
+      "fr": "Sondage sur la dotation, cycles 2011 à 2013 : résultats selon l’organisme",
+      "ids": [
+        "GC-0172"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-staffing-sos2017-organizations"
+    },
+    {
+      "en": "Survey of Staffing, 2011 to 2013 cycles: public service and organization size averages",
+      "fr": "Sondage sur la dotation, cycles 2011 à 2013 : fonction publique et moyennes selon la taille des organismes",
+      "ids": [
+        "GC-0172"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-staffing-sos2017-snps-ee"
+    },
+    {
+      "en": "Staffing and Non-Partisanship Survey 2023: department results on biases, barriers, merit and fairness",
+      "fr": "Sondage sur la dotation et l’impartialité politique 2023 : résultats des ministères sur les préjugés, les obstacles, le mérite et l’équité",
+      "ids": [
+        "GC-0128",
+        "GC-0134"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-staffing-snps2023-departments"
+    },
+    {
+      "en": "Review of the Priority Entitlements Program: data tables (2015-2016 to 2020-2021 and 2022 survey)",
+      "fr": "Examen du Programme des droits de priorité : tableaux de données (2015-2016 à 2020-2021 et sondage de 2022)",
+      "ids": [
+        "GC-0322"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-psc-priority-entitlements-review"
+    },
+    {
+      "en": "Appointment Delegation and Accountability Instrument, Annex D: 2018-2019 organizational reporting results",
+      "fr": "Instrument de délégation et de responsabilisation en matière de nomination, annexe D : résultats des rapports organisationnels 2018-2019",
+      "ids": [
+        "GC-0315"
+      ],
+      "path": "staffing.html",
+      "anchor": "gce-placed-psc-adai-annex-d-2018-2019"
+    },
+    {
+      "en": "TBS 2013-14 Employment Equity Baseline by Department (March 31, 2014)",
+      "fr": "Repère d'équité en emploi du SCT par ministère en 2013-2014 (31 mars 2014)",
+      "ids": [
+        "GC-0330"
+      ],
+      "path": "organizations.html",
+      "anchor": "wave7-reports"
+    },
+    {
+      "en": "PSES 2024: Organization-level results for executives, middle managers and non-executives",
+      "fr": "SAFF 2024 : résultats ministériels pour les cadres supérieurs, gestionnaires intermédiaires et non-cadres",
+      "ids": [
+        "GC-0080"
+      ],
+      "path": "organizations.html",
+      "anchor": "gce-placed-orgs-pses"
+    },
+    {
+      "en": "PSES 2022-23: Departmental Equity & Intersectional Benchmarks Across 68 Organizations",
+      "fr": "SAFF 2022-2023 : repères ministériels d'équité et d'intersectionnalité (68 organismes)",
+      "ids": [
+        "GC-0061",
+        "GC-0062"
+      ],
+      "path": "organizations.html",
+      "anchor": "gce-placed-orgs-pses-2022"
+    },
+    {
+      "en": "Duty to Accommodate (PSES 2024): Intersectional departmental results (Racialized Women, Racialized & Black)",
+      "fr": "Obligation de prendre des mesures d'adaptation (SAFF 2024) : résultats ministériels intersectionnels (femmes racisées, personnes racisées et noires)",
+      "ids": [
+        "GC-0068"
+      ],
+      "path": "organizations.html",
+      "anchor": "gce-placed-orgs-accommodation"
+    },
+    {
+      "en": "PSES 2024: First Official Language & Bilingual/Unilingual Region Results Across 71 Organizations",
+      "fr": "SAFF 2024 : résultats selon la première langue officielle et la région bilingue ou unilingue (71 organismes)",
+      "ids": [
+        "GC-0081"
+      ],
+      "path": "organizations.html",
+      "anchor": "gce-placed-orgs-official-languages"
+    },
+    {
+      "en": "Historical Staffing Surveys (SoS 2017, SNPS 2018, SNPS 2021 & SNPS 2023 Age)",
+      "fr": "Sondages historiques sur la dotation (SD 2017, SDIP 2018, SDIP 2021 et SDIP 2023 Âge)",
+      "ids": [
+        "GC-0084",
+        "GC-0089",
+        "GC-0105",
+        "GC-0113",
+        "GC-0129",
+        "GC-0173"
+      ],
+      "path": "organizations.html",
+      "anchor": "gce-placed-orgs-snps-history"
+    },
+    {
+      "en": "Federal public service population by province or territory of work, March 2010 to March 2026",
+      "fr": "Effectif de la fonction publique fédérale par province ou territoire de travail, mars 2010 à mars 2026",
+      "ids": [
+        "GC-0285",
+        "GC-0286"
+      ],
+      "path": "organizations.html",
+      "anchor": "gce-placed-organizations-fps-population-national"
+    },
+    {
+      "en": "2024-25 snapshot: Distribution of employees by group and first official language",
+      "fr": "Instantané 2024-2025 : Répartition des employés selon le groupe et la première langue officielle",
+      "ids": [
+        "GC-0355"
+      ],
+      "path": "organizations.html",
+      "anchor": "gce-placed-organizations-ee-snapshot-workforce"
+    },
+    {
+      "en": "PSES 2022-23: Equity, Subgroup & Intersectional Baselines (Federal Public Service)",
+      "fr": "SAFF 2022-2023 : repères d'équité, sous-groupes et intersectionnalité (Fonction publique fédérale)",
+      "ids": [
+        "GC-0061",
+        "GC-0062"
+      ],
+      "path": "public-service-employee-survey/",
+      "anchor": "pses-2022-23-equity"
+    },
+    {
+      "en": "PSES 2024: Intersectional, equity-subgroup, religion, disability-type and 2SLGBTQIA+ results",
+      "fr": "SAFF 2024 : résultats intersectionnels et par sous-groupe d'équité, religion, handicap et 2ELGBTQIA+",
+      "ids": [
+        "GC-0075"
+      ],
+      "path": "public-service-employee-survey/",
+      "anchor": "gce-placed-survey-explorer-2024"
+    },
+    {
+      "en": "PSES 2019 to 2024: Departmental four-cycle trends across key equity and workplace questions",
+      "fr": "SAFF 2019 à 2024 : tendances ministérielles sur quatre cycles pour les questions clés d'équité et de milieu de travail",
+      "ids": [
+        "GC-0064"
+      ],
+      "path": "public-service-employee-survey/",
+      "anchor": "gce-placed-survey-explorer-trends"
+    },
+    {
+      "en": "Historical PSES Long-Run Baselines (2008, 2011 & 2017)",
+      "fr": "Repères historiques à long terme du SAFF (2008, 2011 et 2017)",
+      "ids": [
+        "GC-0002",
+        "GC-0003",
+        "GC-0018"
+      ],
+      "path": "public-service-employee-survey/",
+      "anchor": "gce-placed-survey-explorer-history"
+    },
+    {
+      "en": "Historical PSES 2011 Departmental Baselines Across Federal Organizations",
+      "fr": "Repères ministériels historiques du SAFF 2011 dans les organismes fédéraux",
+      "ids": [
+        "GC-0004"
+      ],
+      "path": "public-service-employee-survey/",
+      "anchor": "gce-placed-survey-explorer-2011"
+    },
+    {
+      "en": "PSES 2024 release: department results over time on respect, harassment, discrimination, inclusion and career",
+      "fr": "SAFF, diffusion 2024 : résultats des ministères au fil du temps sur le respect, le harcèlement, la discrimination, l’inclusion et la carrière",
+      "ids": [
+        "GC-0079"
+      ],
+      "path": "public-service-employee-survey/",
+      "anchor": "gce-placed-pses-departments-2019-2024"
+    },
+    {
+      "en": "SNPS 2021 EE/Disability Reports & ADAI Annex D Organizational Accountability Findings (2017 to 2021)",
+      "fr": "Rapports EE/handicap du SDIP 2021 et constats organisationnels Annexe D de l'IDRN (2017 à 2021)",
+      "ids": [
+        "GC-0177",
+        "GC-0178",
+        "GC-0179",
+        "GC-0181",
+        "GC-0313",
+        "GC-0314",
+        "GC-0316"
+      ],
+      "path": "accessibility-inclusion/disability-data.html",
+      "anchor": "wave6-hist"
+    },
+    {
+      "en": "TBS Executives: 2025 equity representation by EX level (EX-01 to EX-05) & 2019 WFA estimates",
+      "fr": "Cadres supérieurs du SCT : représentation d'équité 2025 par niveau EX (EX-01 à EX-05) et DMO 2019",
+      "ids": [
+        "GC-0344"
+      ],
+      "path": "accessibility-inclusion/disability-data.html",
+      "anchor": "gce-placed-groups-ex-levels-2025"
+    },
+    {
+      "en": "Staffing and Non-Partisanship Survey 2025: answers by disability status, federal public service",
+      "fr": "Sondage sur la dotation et l’impartialité politique 2025 : réponses selon la situation de handicap, fonction publique fédérale",
+      "ids": [
+        "GC-0145",
+        "GC-0157",
+        "GC-0158"
+      ],
+      "path": "accessibility-inclusion/disability-data.html",
+      "anchor": "gce-placed-disability-snps-2023-2025-2025"
+    },
+    {
+      "en": "Staffing and Non-Partisanship Survey 2023: answers by disability status, federal public service",
+      "fr": "Sondage sur la dotation et l’impartialité politique 2023 : réponses selon la situation de handicap, fonction publique fédérale",
+      "ids": [
+        "GC-0123",
+        "GC-0134",
+        "GC-0135"
+      ],
+      "path": "accessibility-inclusion/disability-data.html",
+      "anchor": "gce-placed-disability-snps-2023-2025-2023"
+    },
+    {
+      "en": "2024-25 snapshot: Representation of persons with disabilities by subgroup - overall and executives",
+      "fr": "Instantané 2024-2025 : Représentation des personnes en situation de handicap par sous-groupe, ensemble des employés et cadres",
+      "ids": [
+        "GC-0355"
+      ],
+      "path": "accessibility-inclusion/disability-data.html",
+      "anchor": "gce-placed-disability-ee-snapshot"
+    },
+    {
+      "en": "Racialized & Black Executives (2025): Subgroup representation, EX-level pipeline & CHRC audit barriers",
+      "fr": "Cadres supérieurs racisés et noirs (2025) : sous-groupes, niveaux EX et obstacles relevés par la CCDP",
+      "ids": [
+        "GC-0341"
+      ],
+      "path": "communities/black/",
+      "anchor": "wave5-silos"
+    },
+    {
+      "en": "2024-25 snapshot: Representation trends for Black employees - percentage",
+      "fr": "Instantané 2024-2025 : Tendances de la représentation des employés noirs, pourcentage",
+      "ids": [
+        "GC-0355"
+      ],
+      "path": "communities/black/",
+      "anchor": "gce-placed-black-ee-snapshot"
+    },
+    {
+      "en": "Staffing and Non-Partisanship Survey 2023: answers by members of visible minorities status, federal public service",
+      "fr": "Sondage sur la dotation et l’impartialité politique 2023 : réponses selon le statut de membre des minorités visibles, fonction publique fédérale",
+      "ids": [
+        "GC-0132"
+      ],
+      "path": "communities/black/",
+      "anchor": "gce-placed-racialized-snps2023"
+    },
+    {
+      "en": "Share of appointments by employment equity group and province or territory",
+      "fr": "Part des nominations selon le groupe visé par l’équité en matière d’emploi et la province ou le territoire",
+      "ids": [
+        "GC-0227"
+      ],
+      "path": "women-femmes/",
+      "anchor": "gce-placed-women-psc-appointment-shares"
+    },
+    {
+      "en": "2024-25 snapshot: Representation trends for women - percentage",
+      "fr": "Instantané 2024-2025 : Tendances de la représentation des femmes, pourcentage",
+      "ids": [
+        "GC-0355"
+      ],
+      "path": "women-femmes/",
+      "anchor": "gce-placed-women-ee-snapshot"
+    },
+    {
+      "en": "2024-25 snapshot: Representation of members of visible minorities by subgroup - overall and executives",
+      "fr": "Instantané 2024-2025 : Représentation des membres des minorités visibles par sous-groupe, ensemble des employés et cadres",
+      "ids": [
+        "GC-0355"
+      ],
+      "path": "racialized-racises/",
+      "anchor": "gce-placed-racialized-ee-snapshot"
+    },
+    {
+      "en": "2024-25 snapshot: Representation of Indigenous Peoples by subgroup - overall and executives",
+      "fr": "Instantané 2024-2025 : Représentation des Autochtones par sous-groupe, ensemble des employés et cadres",
+      "ids": [
+        "GC-0355"
+      ],
+      "path": "communities/indigenous/",
+      "anchor": "gce-placed-indigenous-ee-snapshot"
+    },
+    {
+      "en": "Staffing and Non-Partisanship Survey 2023: answers by Indigenous status, federal public service",
+      "fr": "Sondage sur la dotation et l’impartialité politique 2023 : réponses selon le statut d’Autochtone, fonction publique fédérale",
+      "ids": [
+        "GC-0132"
+      ],
+      "path": "communities/indigenous/",
+      "anchor": "gce-placed-indigenous-snps2023"
+    },
+    {
+      "en": "PSC AR1: Separations, advertised vs non-advertised processes, and executive language requirements",
+      "fr": "RA1 de la CFP : cessations d'emploi, processus annoncés contre non annoncés et exigences linguistiques des cadres",
+      "ids": [
+        "GC-0188",
+        "GC-0192",
+        "GC-0205",
+        "GC-0206"
+      ],
+      "path": "systemic-change/equity-under-austerity/",
+      "anchor": "wave3-psc"
+    }
+  ]
+}

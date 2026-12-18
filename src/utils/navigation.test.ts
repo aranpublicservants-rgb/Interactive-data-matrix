@@ -94,7 +94,7 @@ test('every EvidenceTabId is routed to exactly one natural theme without burying
   assert.equal(getSectionForView('datasets', 'additional').id, 'rights-data');
 });
 
-test('Barriers & Links is the first theme and All Datasets (50) is strictly last', () => {
+test('Barriers & Links is the first theme and Dataset directory is strictly last', () => {
   const themes = getThemeSections();
   assert.equal(themes[0]?.id, 'connect');
   const lastTheme = themes[themes.length - 1];
@@ -103,6 +103,8 @@ test('Barriers & Links is the first theme and All Datasets (50) is strictly last
   assert.equal(lastSubTab?.id, 'additional');
   assert.equal(lastSubTab?.view, 'datasets');
   assert.equal(lastSubTab?.evidenceTab, 'additional');
+  assert.equal(lastSubTab?.en, 'Dataset directory');
+  assert.equal(lastSubTab?.fr, 'Répertoire des jeux de données');
 });
 
 test('isSubTabActive distinguishes dataset sub-tabs cleanly', () => {
