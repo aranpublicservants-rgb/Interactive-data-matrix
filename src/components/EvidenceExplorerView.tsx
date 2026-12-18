@@ -28,6 +28,7 @@ import { AdditionalEvidencePanel } from './AdditionalEvidencePanel';
 import { CanadaWorkforceInsightsPanel } from './CanadaWorkforceInsightsPanel';
 import { CareerByServiceReader } from './CareerByServiceReader';
 import { HistoricSurveyPanel } from './HistoricSurveyPanel';
+import { LinkedGcEquityTables } from './LinkedGcEquityTables';
 import { RecentUpdatesPanel } from './RecentUpdatesPanel';
 import { WorkplaceAccommodationReader } from './WorkplaceAccommodationReader';
 import type { MatrixOrganization } from '../utils/q87-model';
@@ -2118,11 +2119,7 @@ export function EvidenceExplorerView({
         </div>
       )}
 
-      {activeTab === 'additional' && additional && (
-        <AdditionalEvidencePanel data={additional} lang={lang} />
-      )}
-
-      {activeTab === 'additional' && !additional && !loading && snapshot && (() => {
+      {activeTab === 'additional' && snapshot && (() => {
         const catalogue = snapshot.datasetCatalogue ?? [];
         const counts = new Map<string, number>();
         for (const ds of catalogue) {
@@ -2140,19 +2137,21 @@ export function EvidenceExplorerView({
                 <h2 className="text-base font-bold text-[#173044]">
                   {t(
                     lang,
-                    `Published Federal Dataset Directory (${catalogue.length} Verified Sources)`,
-                    `Répertoire des jeux de données fédéraux (${catalogue.length} sources vérifiées)`
+                    'Dataset directory',
+                    'Répertoire des jeux de données'
                   )}
                 </h2>
                 <p className="text-xs text-[#486174]">
                   {t(
                     lang,
-                    'Every Government of Canada source driving the visualizations across this platform, grouped visually by domain.',
-                    'Chaque source du gouvernement du Canada alimentant les graphiques de la plateforme, regroupée visuellement par domaine.'
+                    'Open an existing GC Equity table or check the sources used in the Matrix.',
+                    'Ouvrez un tableau d’Équité-GC ou consultez les sources de la Matrice.'
                   )}
                 </p>
               </div>
             </div>
+
+            <LinkedGcEquityTables lang={lang} />
 
             {domainBars.length > 0 && (
               <ReusableBarSvg
@@ -2165,7 +2164,7 @@ export function EvidenceExplorerView({
 
             <details open className="border-t border-[#d3e1ed] pt-3">
               <summary className="text-xs font-semibold text-[#0a5795] cursor-pointer hover:underline">
-                {t(lang, `Browse all ${catalogue.length} verified source records`, `Parcourir les ${catalogue.length} sources vérifiées`)}
+                {t(lang, `Browse ${catalogue.length} Matrix source records`, `Parcourir les ${catalogue.length} références de la Matrice`)}
               </summary>
               <div className="overflow-x-auto max-h-96 border border-[#d3e1ed] rounded-md mt-2">
                 <table className="w-full text-xs text-left border-collapse">
@@ -2209,6 +2208,10 @@ export function EvidenceExplorerView({
           </section>
         );
       })()}
+
+      {activeTab === 'additional' && additional && (
+        <AdditionalEvidencePanel data={additional} lang={lang} />
+      )}
     </div>
   );
 }

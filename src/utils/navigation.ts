@@ -39,7 +39,7 @@ export interface NavSectionDefinition {
  * Single source of truth for the Theme-First Navigation Architecture.
  * Every ViewTab AND every EvidenceTabId belongs to exactly one thematic section
  * so the most compelling cross-dataset evidence sits first, sub-datasets live
- * directly under their natural theme, and All Datasets (50) remains strictly last.
+ * directly under their natural theme, and Dataset directory remains strictly last.
  */
 export const NAV_SECTIONS: NavSectionDefinition[] = [
   {
@@ -274,8 +274,8 @@ export const NAV_SECTIONS: NavSectionDefinition[] = [
         id: 'additional',
         view: 'datasets',
         evidenceTab: 'additional',
-        en: 'All Datasets (50)',
-        fr: 'Tous les jeux (50)',
+        en: 'Dataset directory',
+        fr: 'Répertoire des jeux de données',
         shortDescEn: 'Full directory of every published source & dataset',
         shortDescFr: 'Répertoire complet de toutes les sources publiées',
       },
