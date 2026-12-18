@@ -42,15 +42,21 @@
 
   html {
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: 17px;
     color: var(--ink);
     background-color: var(--cream);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  @media (min-width: 640px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
   html[data-text-size="large"] {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   body {
@@ -65,8 +71,9 @@
   h3,
   h4 {
     font-family: var(--font-sans);
-    line-height: 1.23;
+    line-height: 1.24;
     letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 
   :is(a, button, input, select, textarea, summary):focus-visible {
@@ -147,6 +154,17 @@ html[data-contrast="on"] a {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+html[data-reduced-motion="on"] {
+  scroll-behavior: auto !important;
+}
+
+html[data-reduced-motion="on"] *,
+html[data-reduced-motion="on"] *::before,
+html[data-reduced-motion="on"] *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
 }
 
 @media print {

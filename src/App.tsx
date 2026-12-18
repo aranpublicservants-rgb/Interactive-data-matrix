@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ArrowUp } from 'lucide-react';
 import rawSnapshot from './data/gcEquitySnapshot.json';
 import {
   DashboardFilters,
+  DepartmentRecord,
   GcEquitySnapshot,
   Language,
   SmartInsight,
+  SystemicBarrierThemeId,
   ViewTab,
 } from './types/equity';
 import {
@@ -23,34 +26,43 @@ import { ConclusionsAtlasView } from './components/ConclusionsAtlasView';
 import { HiddenBiasExplorerView } from './components/HiddenBiasExplorerView';
 import { SpatialObservatory3D } from './components/SpatialObservatory3D';
 import { PredictiveLabView } from './components/PredictiveLabView';
-import { WorkplaceAccommodationReader } from './components/WorkplaceAccommodationReader';
-import { ThemeOverview } from './components/ThemeOverview';
 import { CorrelationMatrixView } from './components/CorrelationMatrixView';
+import { BigPictureView } from './components/BigPictureView';
+import { GuidedStorytellingView } from './components/GuidedStorytellingView';
+import { EvidenceExplorerView } from './components/EvidenceExplorerView';
+import { CreateVisualisationView } from './components/CreateVisualisationView';
 import { IdentityBarriersView } from './components/IdentityBarriersView';
 import { TimelinesView } from './components/TimelinesView';
 import { BranchesSectorsView } from './components/BranchesSectorsView';
+import { StoryExploreLink } from './utils/storytelling';
 import { SmartInsightsPanel } from './components/SmartInsightsPanel';
 import { DepartmentDossierModal } from './components/DepartmentDossierModal';
 import { PlainLanguageGuide } from './components/PlainLanguageGuide';
+import { QuickFinderModal } from './components/QuickFinderModal';
+import { GUIDED_TOUR_STEPS, GuidedTourBanner } from './components/GuidedTourBanner';
+import { BriefingPinboardModal } from './components/BriefingPinboardModal';
+import { DepartmentCompareModal } from './components/DepartmentCompareModal';
+import { HomeLandingView } from './components/HomeLandingView';
+import { SystemicBarriersView } from './components/SystemicBarriersView';
+import { DisproportionalityIndexView } from './components/DisproportionalityIndexView';
 import { SourcesFooter } from './components/SourcesFooter';
-import { IDENTITY_GROUPS, t } from './utils/i18n';
+import { getGroupLabel, t, VIEW_PAGE_TITLES } from './utils/i18n';
+import { resolveGcEquityDeepLink } from './utils/systemicBarriers';
+import {
+  getSectionForView,
+  isSubTabActive,
+  shouldShowGlobalFilterBar,
+  shouldShowMatrixKpiSummary,
+} from './utils/navigation';
+import {
+  buildShareableUrl,
+  EvidenceTabId,
+  parseUrlState,
+  PinnedNoteItem,
+  QuickFinderResult,
+} from './utils/userFriendlyTools';
 
-const originalSnapshot = rawSnapshot as unknown as GcEquitySnapshot;
-// The source uses English for these four nameFr fields. Keep the original
-// records and use the organizations' published French names at the app boundary.
-const officialFrenchNames: Readonly<Partial<Record<string, string>>> = {
-  'canada-revenue-agency': 'Agence du revenu du Canada',
-  'canadian-food-inspection-agency': 'Agence canadienne d’inspection des aliments',
-  'parks-canada': 'Parcs Canada',
-  'national-research-council-canada': 'Conseil national de recherches Canada',
-};
-const snapshot: GcEquitySnapshot = {
-  ...originalSnapshot,
-  departments: originalSnapshot.departments.map((department) => {
-    const nameFr = officialFrenchNames[department.id];
-    return nameFr ? { ...department, nameFr } : department;
-  }),
-};
+const snapshot = rawSnapshot as unknown as GcEquitySnapshot;
 
 const INITIAL_FILTERS: DashboardFilters = {
   identityGroup: 'all',
@@ -60,49 +72,94 @@ const INITIAL_FILTERS: DashboardFilters = {
   search: '',
 };
 
-function getInitialFilters(): DashboardFilters {
-  if (typeof window === 'undefined') return INITIAL_FILTERS;
-  const params = new URLSearchParams(window.location.search);
-  const groups = params.getAll('group');
-  const years = params.getAll('year');
-  const group = groups.length === 1
-    ? IDENTITY_GROUPS.find(({ key }) => key === groups[0])
-    : undefined;
-  const year = years.length === 1
-    ? AVAILABLE_YEARS.find((candidate) => String(candidate) === years[0])
-    : undefined;
-  return {
-    ...INITIAL_FILTERS,
-    identityGroup: group?.key ?? INITIAL_FILTERS.identityGroup,
-    year: year ?? INITIAL_FILTERS.year,
-  };
+const PINS_STORAGE_KEY = 'gc_equity_briefing_pins_v1';
+const A11Y_STORAGE_KEY = 'gc_equity_a11y_v1';
+
+function readInitialUrlState() {
+  if (typeof window === 'undefined') return { parsed: {}, deepLink: {} as ReturnType<typeof resolveGcEquityDeepLink> };
+  const parsed = parseUrlState(window.location.search);
+  const deepLink = resolveGcEquityDeepLink(window.location.search);
+  return { parsed, deepLink };
 }
 
-function getInitialLang(): Language {
-  if (typeof window === 'undefined') return 'en';
-  const params = new URLSearchParams(window.location.search);
-  return params.get('lang') === 'fr' ? 'fr' : 'en';
+function readStoredPins(): PinnedNoteItem[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(PINS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function readStoredA11y(): { textSize: 'standard' | 'large'; highContrast: boolean; reducedMotion: boolean } {
+  if (typeof window === 'undefined') {
+    return { textSize: 'standard', highContrast: false, reducedMotion: false };
+  }
+  try {
+    const raw = window.localStorage.getItem(A11Y_STORAGE_KEY);
+    if (!raw) return { textSize: 'standard', highContrast: false, reducedMotion: false };
+    const parsed = JSON.parse(raw);
+    return {
+      textSize: parsed.textSize === 'large' ? 'large' : 'standard',
+      highContrast: Boolean(parsed.highContrast),
+      reducedMotion: Boolean(parsed.reducedMotion),
+    };
+  } catch {
+    return { textSize: 'standard', highContrast: false, reducedMotion: false };
+  }
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Language>(getInitialLang);
-  const [matrixMode, setMatrixMode] = useState<'theme' | 'advanced' | 'accommodation'>(() => {
-    const view = new URLSearchParams(window.location.search).get('view');
-    return view === 'matrix' ? 'advanced' : view === 'accommodation' ? 'accommodation' : 'theme';
-  });
-  const [activeView, setActiveView] = useState<ViewTab>('matrix');
-  const [filters, setFilters] = useState<DashboardFilters>(getInitialFilters);
-  const [isPlayingTimeline, setIsPlayingTimeline] = useState<boolean>(false);
-  const [selectedPair, setSelectedPair] = useState<{ xId: string; yId: string }>({
-    xId: 'snps_sta14a',
-    yId: 'pses_q65',
-  });
-  const [activeDeptId, setActiveDeptId] = useState<string | null>(null);
-  const [guideOpen, setGuideOpen] = useState<boolean>(false);
-  const [textSize, setTextSize] = useState<'standard' | 'large'>('standard');
-  const [highContrast, setHighContrast] = useState<boolean>(false);
+  const { parsed: initialUrl, deepLink: initialDeepLink } = useMemo(() => readInitialUrlState(), []);
+  const initialA11y = useMemo(() => readStoredA11y(), []);
 
-  // Sync ARAN accessibility preferences to <html>
+  const [lang, setLang] = useState<Language>(initialUrl.lang || 'en');
+  const [activeView, setActiveView] = useState<ViewTab>(
+    initialUrl.view || initialDeepLink.view || 'home'
+  );
+  const [activeThemeId, setActiveThemeId] = useState<SystemicBarrierThemeId>(
+    initialUrl.theme || initialDeepLink.theme || 'career'
+  );
+  const [evidenceTab, setEvidenceTab] = useState<EvidenceTabId>(initialUrl.evidenceTab || 'canada');
+  const [activeStoryId, setActiveStoryId] = useState<string>(initialUrl.storyId || 'safety-and-silence');
+  const [activeStoryStep, setActiveStoryStep] = useState<number>(initialUrl.storyStep ?? 0);
+  const [filters, setFilters] = useState<DashboardFilters>({
+    ...INITIAL_FILTERS,
+    identityGroup:
+      initialUrl.identityGroup || initialDeepLink.identityGroup || INITIAL_FILTERS.identityGroup,
+    sector: initialUrl.sector || INITIAL_FILTERS.sector,
+    sizeBand: initialUrl.sizeBand || INITIAL_FILTERS.sizeBand,
+    year: initialUrl.year || INITIAL_FILTERS.year,
+    search: initialUrl.search || INITIAL_FILTERS.search,
+  });
+  const [isPlayingTimeline, setIsPlayingTimeline] = useState<boolean>(false);
+  const [selectedPair, setSelectedPair] = useState<{ xId: string; yId: string }>(
+    initialDeepLink.pair || {
+      xId: initialUrl.xMetric || 'snps_sta14a',
+      yId: initialUrl.yMetric || 'pses_q65',
+    }
+  );
+  const [activeDeptId, setActiveDeptId] = useState<string | null>(
+    initialUrl.deptId || initialDeepLink.deptId || null
+  );
+  const [guideOpen, setGuideOpen] = useState<boolean>(false);
+  const [quickFinderOpen, setQuickFinderOpen] = useState<boolean>(false);
+  const [briefingOpen, setBriefingOpen] = useState<boolean>(false);
+  const [compareModalOpen, setCompareModalOpen] = useState<boolean>(false);
+  const [compareInitialDeptId, setCompareInitialDeptId] = useState<string | null>(null);
+  const [tourOpen, setTourOpen] = useState<boolean>(false);
+  const [tourStep, setTourStep] = useState<number>(0);
+  const [pins, setPins] = useState<PinnedNoteItem[]>(readStoredPins);
+  const [shareLinkCopied, setShareLinkCopied] = useState<boolean>(false);
+  const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
+  const [textSize, setTextSize] = useState<'standard' | 'large'>(initialA11y.textSize);
+  const [highContrast, setHighContrast] = useState<boolean>(initialA11y.highContrast);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(initialA11y.reducedMotion);
+
+  // Sync ARAN accessibility preferences to <html> and persist locally
   useEffect(() => {
     if (typeof document === 'undefined') return;
     if (textSize === 'large') {
@@ -115,26 +172,95 @@ export default function App() {
     } else {
       delete document.documentElement.dataset.contrast;
     }
-  }, [textSize, highContrast]);
+    if (reducedMotion) {
+      document.documentElement.dataset.reducedMotion = 'on';
+    } else {
+      delete document.documentElement.dataset.reducedMotion;
+    }
+    try {
+      window.localStorage.setItem(
+        A11Y_STORAGE_KEY,
+        JSON.stringify({ textSize, highContrast, reducedMotion })
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [textSize, highContrast, reducedMotion]);
 
-  // Keep document title, language, and ?lang= query parameter synced for GC Equity GitHub Pages linking
+  // Persist pinned briefing notes locally
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(pins));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [pins]);
+
+  // Keyboard shortcuts: "/" or Ctrl/Cmd+K opens Quick Finder
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isInput =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setQuickFinderOpen(true);
+      } else if (!isInput && e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setQuickFinderOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Show Back-to-Top helper after scrolling down
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 520);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Reset scroll position to top when navigating between major views
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeView]);
+
+  // Keep document title, language, and shareable URL parameters synced for GC Equity GitHub Pages linking
   useEffect(() => {
     if (typeof window === 'undefined') return;
     document.documentElement.lang = lang;
-    document.title =
-      lang === 'fr'
-        ? 'Carrefour interactif de visualisation des données — Équité-GC'
-        : 'Interactive Data Visualisation Hub — GC Equity';
+    const viewTitle = VIEW_PAGE_TITLES[activeView];
+    document.title = viewTitle
+      ? lang === 'fr'
+        ? viewTitle.fr
+        : viewTitle.en
+      : lang === 'fr'
+      ? 'Carrefour interactif de visualisation des données — Équité-GC'
+      : 'Interactive Data Visualisation Hub — GC Equity';
     try {
-      const url = new URL(window.location.href);
-      if (url.searchParams.get('lang') !== lang) {
-        url.searchParams.set('lang', lang);
-        window.history.replaceState({}, '', url.toString());
+      const nextHref = buildShareableUrl(window.location.href, {
+        lang,
+        view: activeView,
+        evidenceTab,
+        filters,
+        deptId: activeDeptId,
+        storyId: activeStoryId,
+        storyStep: activeStoryStep,
+        theme: activeThemeId,
+      });
+      if (nextHref !== window.location.href) {
+        window.history.replaceState({}, '', nextHref);
       }
     } catch {
       // Ignore history errors inside restricted sandboxes
     }
-  }, [lang]);
+  }, [lang, activeView, activeThemeId, evidenceTab, filters, activeDeptId, activeStoryId, activeStoryStep]);
 
   // 4D Timeline playback (cycles smoothly 2017 -> 2025)
   useEffect(() => {
@@ -221,7 +347,6 @@ export default function App() {
   const handleInsightAction = (action: NonNullable<SmartInsight['action']>) => {
     if (action.type === 'select_pair' && action.xMetricId && action.yMetricId) {
       setSelectedPair({ xId: action.xMetricId, yId: action.yMetricId });
-      setMatrixMode('advanced');
       setActiveView('matrix');
     } else if (action.type === 'open_dept' && action.deptId) {
       setActiveDeptId(action.deptId);
@@ -247,26 +372,147 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
-  const isFullWidthStage =
-    activeView === 'spatial' || activeView === 'predictive' || activeView === 'bias';
-  const isDeepDiveView =
-    activeView === 'barriers' || activeView === 'timelines' || activeView === 'branches';
+  const handleCopyShareLink = async () => {
+    const href = buildShareableUrl(window.location.href, {
+      lang,
+      view: activeView,
+      evidenceTab,
+      filters,
+      deptId: activeDeptId,
+      storyId: activeStoryId,
+      storyStep: activeStoryStep,
+      theme: activeThemeId,
+    });
+    try {
+      await navigator.clipboard.writeText(href);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = href;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setShareLinkCopied(true);
+    window.setTimeout(() => setShareLinkCopied(false), 2200);
+  };
 
-  const themeOpening = activeView === 'matrix' && matrixMode === 'theme';
-  const scopeFilters = (
-    <FilterToolbar
-      controlsOnly={themeOpening}
-      filters={filters}
-      sectors={sectors}
-      lang={lang}
-      filteredCount={filteredDepartments.length}
-      totalCount={snapshot.departments.length}
-      isPlayingTimeline={isPlayingTimeline}
-      onTogglePlayTimeline={() => setIsPlayingTimeline((p) => !p)}
-      onChangeFilters={handleChangeFilters}
-      onResetFilters={handleResetFilters}
-    />
-  );
+  const handleQuickFinderSelect = (result: QuickFinderResult) => {
+    if (result.deptId) {
+      setActiveDeptId(result.deptId);
+      return;
+    }
+    if (result.targetGroup) {
+      setFilters((prev) => ({ ...prev, identityGroup: result.targetGroup! }));
+    }
+    if (result.targetPair) {
+      setSelectedPair(result.targetPair);
+    }
+    if (result.targetEvidenceTab) {
+      setEvidenceTab(result.targetEvidenceTab);
+    }
+    if (result.targetView) {
+      setActiveView(result.targetView);
+    }
+  };
+
+  const handleGoToTourStep = (nextIdx: number) => {
+    const bounded = Math.max(0, Math.min(GUIDED_TOUR_STEPS.length - 1, nextIdx));
+    setTourStep(bounded);
+    const step = GUIDED_TOUR_STEPS[bounded];
+    if (step) {
+      if (step.targetEvidenceTab) setEvidenceTab(step.targetEvidenceTab);
+      setActiveView(step.targetView);
+    }
+  };
+
+  const handleTogglePinDepartment = (
+    dept: DepartmentRecord,
+    summaryEn: string,
+    summaryFr: string
+  ) => {
+    const id = `dept-${dept.id}`;
+    setPins((prev) => {
+      if (prev.some((p) => p.id === id)) {
+        return prev.filter((p) => p.id !== id);
+      }
+      return [
+        {
+          id,
+          kind: 'department',
+          titleEn: dept.name,
+          titleFr: dept.nameFr,
+          summaryEn,
+          summaryFr,
+          deptId: dept.id,
+          pinnedAt: new Date().toISOString(),
+        },
+        ...prev,
+      ];
+    });
+  };
+
+  const handlePinCurrentView = () => {
+    const grpEn = getGroupLabel(filters.identityGroup, 'en', true);
+    const grpFr = getGroupLabel(filters.identityGroup, 'fr', true);
+    const id = `snap-${activeView}-${filters.identityGroup}-${filters.year}-${Date.now()}`;
+    const topConclusion = conclusions[0];
+    setPins((prev) => [
+      {
+        id,
+        kind: 'snapshot',
+        titleEn: `Saved View (${activeView}) · ${grpEn} (${filters.year})`,
+        titleFr: `Vue enregistrée (${activeView}) · ${grpFr} (${filters.year})`,
+        summaryEn:
+          topConclusion?.title ||
+          `${filteredDepartments.length} organizations in scope for ${grpEn} (${filters.year}).`,
+        summaryFr:
+          topConclusion?.titleFr ||
+          `${filteredDepartments.length} organisations analysées pour ${grpFr} (${filters.year}).`,
+        view: activeView,
+        pinnedAt: new Date().toISOString(),
+      },
+      ...prev,
+    ]);
+  };
+
+  const handleStoryExploreLink = (link: StoryExploreLink) => {
+    if (link.deptId) {
+      setActiveDeptId(link.deptId);
+      return;
+    }
+    if (link.targetGroup) {
+      setFilters((prev) => ({ ...prev, identityGroup: link.targetGroup! }));
+    }
+    if (link.targetPair) {
+      setSelectedPair(link.targetPair);
+    }
+    if (link.targetEvidenceTab) {
+      setEvidenceTab(link.targetEvidenceTab);
+    }
+    setActiveView(link.targetView);
+  };
+
+  const handleNavigateView = (view: ViewTab, evTab?: EvidenceTabId) => {
+    if (evTab) setEvidenceTab(evTab);
+    setActiveView(view);
+  };
+
+  const activeSection = getSectionForView(activeView, evidenceTab);
+  const showGlobalFilterBar = shouldShowGlobalFilterBar(activeView);
+  const showMatrixKpi = shouldShowMatrixKpiSummary(activeView);
+  const isFullWidthStage = activeView !== 'conclusions';
+  const hasDepartmentFilter =
+    filters.sector !== 'All' ||
+    filters.sizeBand !== 'All' ||
+    filters.search.trim().length > 0;
+  const activeFilterSummary = [
+    filters.sector !== 'All' ? filters.sector : null,
+    filters.sizeBand !== 'All' ? filters.sizeBand : null,
+    filters.search.trim() ? `"${filters.search.trim()}"` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <div
@@ -275,102 +521,144 @@ export default function App() {
     >
       <TopBar
         activeView={activeView}
-        onSelectView={setActiveView}
+        activeEvidenceTab={evidenceTab}
+        onSelectView={handleNavigateView}
         onExportCsv={handleExportCsv}
         onToggleLang={() => setLang((prev) => (prev === 'en' ? 'fr' : 'en'))}
         onOpenGuide={() => setGuideOpen(true)}
+        onOpenQuickFinder={() => setQuickFinderOpen(true)}
+        onOpenBriefing={() => setBriefingOpen(true)}
+        onOpenCompare={() => {
+          setCompareInitialDeptId(null);
+          setCompareModalOpen(true);
+        }}
+        onStartTour={() => {
+          setTourOpen(true);
+          handleGoToTourStep(0);
+        }}
+        onCopyShareLink={handleCopyShareLink}
+        shareLinkCopied={shareLinkCopied}
+        pinnedCount={pins.length}
         textSize={textSize}
         onChangeTextSize={setTextSize}
         highContrast={highContrast}
         onToggleHighContrast={() => setHighContrast((v) => !v)}
+        reducedMotion={reducedMotion}
+        onToggleReducedMotion={() => setReducedMotion((v) => !v)}
         lang={lang}
       />
 
-      {!themeOpening && scopeFilters}
-
-      <main className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
-        {activeView === 'matrix' && (
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t(lang, 'Comparison view', 'Vue de comparaison')}>
-            <button type="button" aria-pressed={matrixMode === 'theme'} onClick={() => setMatrixMode('theme')}
-              className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
-              {t(lang, 'Compare by theme', 'Comparer par thème')}
-            </button>
-            <button type="button" aria-pressed={matrixMode === 'accommodation'} onClick={() => setMatrixMode('accommodation')}
-              className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
-              {t(lang, 'Workplace accommodation', 'Adaptation au travail')}
-            </button>
-            <button type="button" aria-pressed={matrixMode === 'advanced'} onClick={() => setMatrixMode('advanced')}
-              className="min-h-11 rounded-md px-3 py-2 border border-[#b9cad8] aria-pressed:bg-[#245E94] aria-pressed:text-white text-sm font-semibold">
-              {t(lang, 'Advanced matrix', 'Matrice avancée')}
-            </button>
-          </div>
-        )}
-        {activeView === 'matrix' && matrixMode === 'theme' && (
-          <ThemeOverview departments={filteredDepartments} filters={filters} lang={lang} onOpenDepartment={setActiveDeptId} scopeFilters={scopeFilters} />
-        )}
-        {activeView === 'matrix' && matrixMode === 'accommodation' && (
-          <WorkplaceAccommodationReader lang={lang} organizations={filteredDepartments} onOpenDepartment={setActiveDeptId} />
-        )}
-        {!(activeView === 'matrix' && matrixMode !== 'advanced') && <>
-        <p className="border-s-[3px] border-[#B23844] ps-3 text-sm leading-relaxed text-[#486174]">
-          {t(lang, 'Correlations compare organizations. They do not show that one measure caused another. The scenario tools show what might happen under the assumptions you select, not a prediction of actual results.', 'Les corrélations comparent les organismes. Elles ne montrent pas qu’une mesure en cause une autre. Les outils de scénarios illustrent ce qui pourrait se produire selon les hypothèses choisies, sans prédire les résultats réels.')}
-        </p>
-        <KpiStrip
-          departments={filteredDepartments}
+      {showGlobalFilterBar && (
+        <FilterToolbar
           filters={filters}
-          matrix={matrix}
-          metrics={metrics}
-          insights={insights}
+          sectors={sectors}
           lang={lang}
+          filteredCount={filteredDepartments.length}
+          totalCount={snapshot.departments.length}
+          isPlayingTimeline={isPlayingTimeline}
+          onTogglePlayTimeline={() => setIsPlayingTimeline((p) => !p)}
+          onChangeFilters={handleChangeFilters}
+          onResetFilters={handleResetFilters}
+        />
+      )}
+
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 max-w-[1260px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 focus:outline-none"
+      >
+        <GuidedTourBanner
+          open={tourOpen}
+          stepIndex={tourStep}
+          lang={lang}
+          onGoToStep={handleGoToTourStep}
+          onClose={() => setTourOpen(false)}
         />
 
-        {isDeepDiveView && (
-          <div
-            role="tablist"
-            aria-label={t(lang, 'Detailed deep dive sections', 'Sections d’analyse détaillée')}
-            className="flex flex-wrap items-center gap-1.5 gc-card p-1.5"
-          >
-            {(
-              [
-                {
-                  id: 'branches',
-                  en: 'Branches to Watch Out For & Sectors',
-                  fr: 'Directions à surveiller et secteurs',
-                },
-                {
-                  id: 'barriers',
-                  en: 'Identity & Intersectional Groups (68+)',
-                  fr: 'Identités et groupes intersectionnels (68+)',
-                },
-                {
-                  id: 'timelines',
-                  en: 'Timelines, Pay & Career Pipelines',
-                  fr: 'Tendances, salaires et filières',
-                },
-              ] as Array<{ id: ViewTab; en: string; fr: string }>
-            ).map((sub) => {
-              const active = activeView === sub.id;
-              return (
-                <button
-                  key={sub.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveView(sub.id)}
-                  className={`px-3.5 py-1.5 text-xs font-medium rounded-[0.48rem] transition-colors cursor-pointer whitespace-nowrap ${
-                    active
-                      ? 'bg-[#2D6099] text-white font-semibold'
-                      : 'text-[#2d4d65] hover:text-[#083c6b] hover:bg-[#eaf3fb]'
-                  }`}
-                >
-                  {lang === 'fr' ? sub.fr : sub.en}
-                </button>
-              );
-            })}
+        {/* Unified Theme Sub-Dataset Strip (one clean level — no nested mazes) */}
+        {activeSection.subTabs.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#d3e1ed]">
+            <div
+              role="tablist"
+              aria-label={t(
+                lang,
+                `${activeSection.en} datasets`,
+                `Jeux de données — ${activeSection.fr}`
+              )}
+              className="flex items-center gap-1 overflow-x-auto max-w-full"
+            >
+              {activeSection.subTabs.map((sub) => {
+                const active = isSubTabActive(sub, activeView, evidenceTab);
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleNavigateView(sub.view, sub.evidenceTab)}
+                    className={`px-3 py-1.5 text-xs sm:text-[13px] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      active
+                        ? 'bg-[#2D6099] text-white font-semibold'
+                        : 'text-[#2d4d65] font-medium hover:text-[#083c6b] hover:bg-white'
+                    }`}
+                  >
+                    {lang === 'fr' ? sub.fr : sub.en}
+                  </button>
+                );
+              })}
+            </div>
+
+            {activeSection.id === 'organizations' && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCompareInitialDeptId(null);
+                  setCompareModalOpen(true);
+                }}
+                className="px-3 py-1.5 text-xs font-semibold text-[#083c6b] bg-white hover:bg-[#eaf3fb] border border-[#b9cad8] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {t(lang, 'Compare 2–4 departments', 'Comparer 2 à 4 ministères')}
+              </button>
+            )}
+
+            {(activeView === 'spatial' || activeView === 'predictive') && (
+              <span className="text-[11px] text-[#486174]">
+                {t(
+                  lang,
+                  'Exploratory models — all core findings are in the primary 2D charts.',
+                  'Modèles exploratoires — tous les constats clés sont dans les graphiques 2D.'
+                )}
+              </span>
+            )}
+
+            {(activeView === 'bias' || activeView === 'conclusions') && (
+              <button
+                type="button"
+                onClick={() => setActiveView('investigate')}
+                className="text-xs font-semibold text-[#0a5795] hover:underline cursor-pointer whitespace-nowrap"
+              >
+                {t(lang, '← Back to 12 Workplace Barriers', '← Retour aux 12 enjeux')}
+              </button>
+            )}
           </div>
         )}
 
-        {filteredDepartments.length === 0 ? (
+        {showMatrixKpi && (
+          <KpiStrip
+            departments={filteredDepartments}
+            filters={filters}
+            matrix={matrix}
+            metrics={metrics}
+            insights={insights}
+            lang={lang}
+          />
+        )}
+
+        {filteredDepartments.length === 0 &&
+        activeView !== 'home' &&
+        activeView !== 'datasets' &&
+        activeView !== 'salary-di' &&
+        activeView !== 'stories' ? (
           <section className="gc-card p-10 text-center space-y-3">
             <h2 className="font-display text-base font-bold text-[#153b59]">
               {t(lang, 'No organizations match your filters', 'Aucune organisation ne correspond à vos filtres')}
@@ -392,6 +680,57 @@ export default function App() {
           </section>
         ) : isFullWidthStage ? (
           <div className="space-y-6">
+            {activeView === 'home' && (
+              <HomeLandingView
+                snapshot={snapshot}
+                departments={snapshot.departments}
+                matrix={matrix}
+                lang={lang}
+                pinnedCount={pins.length}
+                onSelectView={handleNavigateView}
+                onSelectTheme={(themeId) => {
+                  setActiveThemeId(themeId);
+                  setActiveView('investigate');
+                }}
+                onExploreMatrixPair={(xId, yId) => {
+                  setSelectedPair({ xId, yId });
+                  setActiveView('matrix');
+                }}
+                onQuickFinderSelect={handleQuickFinderSelect}
+                onOpenGuide={() => setGuideOpen(true)}
+                onOpenBriefing={() => setBriefingOpen(true)}
+                onOpenCompare={() => {
+                  setCompareInitialDeptId(null);
+                  setCompareModalOpen(true);
+                }}
+              />
+            )}
+
+            {activeView === 'investigate' && (
+              <SystemicBarriersView
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                allDepartments={snapshot.departments}
+                metrics={metrics}
+                matrix={matrix}
+                conclusions={conclusions}
+                filters={filters}
+                activeThemeId={activeThemeId}
+                lang={lang}
+                onSelectTheme={setActiveThemeId}
+                onOpenDepartment={setActiveDeptId}
+                onExploreMatrixPair={(xId, yId) => {
+                  setSelectedPair({ xId, yId });
+                  setActiveView('matrix');
+                }}
+                onNavigateView={(view, evTab) => {
+                  if (evTab) setEvidenceTab(evTab);
+                  setActiveView(view);
+                }}
+                onInsightAction={handleInsightAction}
+              />
+            )}
+
             {activeView === 'bias' && (
               <HiddenBiasExplorerView
                 departments={snapshot.departments}
@@ -425,6 +764,133 @@ export default function App() {
                 onOpenDepartment={setActiveDeptId}
               />
             )}
+
+            {activeView === 'overview' && (
+              <BigPictureView
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                allDepartments={snapshot.departments}
+                sectors={sectors}
+                metrics={metrics}
+                filters={filters}
+                lang={lang}
+                onChangeFilters={handleChangeFilters}
+                onSelectView={(view, evTab) => {
+                  if (evTab) setEvidenceTab(evTab);
+                  setActiveView(view);
+                }}
+                onOpenDepartment={setActiveDeptId}
+                onOpenCompare={(deptAId) => {
+                  setCompareInitialDeptId(deptAId || null);
+                  setCompareModalOpen(true);
+                }}
+                onOpenBriefing={() => setBriefingOpen(true)}
+              />
+            )}
+
+            {activeView === 'stories' && (
+              <GuidedStorytellingView
+                snapshot={snapshot}
+                lang={lang}
+                reducedMotion={reducedMotion}
+                initialStoryId={activeStoryId}
+                initialStepIndex={activeStoryStep}
+                onStoryStateChange={(storyId, stepIndex) => {
+                  setActiveStoryId(storyId);
+                  setActiveStoryStep(stepIndex);
+                }}
+                onExploreLink={handleStoryExploreLink}
+                onOpenDepartment={setActiveDeptId}
+                onCopyShareLink={handleCopyShareLink}
+                shareLinkCopied={shareLinkCopied}
+              />
+            )}
+
+            {activeView === 'datasets' && (
+              <EvidenceExplorerView
+                snapshot={snapshot}
+                organizations={filteredDepartments}
+                lang={lang}
+                requestedTab={evidenceTab}
+                embeddedInTheme
+                onTabChange={setEvidenceTab}
+                onOpenDepartment={setActiveDeptId}
+              />
+            )}
+
+            {activeView === 'builder' && (
+              <CreateVisualisationView
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                allDepartments={snapshot.departments}
+                metrics={metrics}
+                filters={filters}
+                lang={lang}
+                onChangeFilters={handleChangeFilters}
+                onOpenDepartment={setActiveDeptId}
+                onOpenSalaryDi={() => setActiveView('salary-di')}
+              />
+            )}
+
+            {activeView === 'matrix' && (
+              <CorrelationMatrixView
+                departments={filteredDepartments}
+                metrics={metrics}
+                matrix={matrix}
+                selectedPair={selectedPair}
+                filters={filters}
+                lang={lang}
+                onSelectPair={(xId, yId) => setSelectedPair({ xId, yId })}
+                onOpenDepartment={setActiveDeptId}
+                onOpenSalaryDi={() => setActiveView('salary-di')}
+              />
+            )}
+
+            {activeView === 'salary-di' && (
+              <DisproportionalityIndexView
+                snapshot={snapshot}
+                lang={lang}
+                hasDepartmentFilter={hasDepartmentFilter}
+                activeFilterSummary={activeFilterSummary}
+                onNavigateView={setActiveView}
+              />
+            )}
+
+            {activeView === 'timelines' && (
+              <TimelinesView
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                activeYear={filters.year}
+                identityGroup={filters.identityGroup}
+                lang={lang}
+                onSelectYear={(yr) => handleChangeFilters({ year: yr })}
+                onOpenDepartment={setActiveDeptId}
+              />
+            )}
+
+            {activeView === 'barriers' && (
+              <IdentityBarriersView
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                year={filters.year}
+                lang={lang}
+                onOpenDepartment={setActiveDeptId}
+              />
+            )}
+
+            {activeView === 'branches' && (
+              <BranchesSectorsView
+                snapshot={snapshot}
+                departments={filteredDepartments}
+                allDepartments={snapshot.departments}
+                identityGroup={filters.identityGroup}
+                activeSector={filters.sector}
+                year={filters.year}
+                lang={lang}
+                onSelectSector={(sector) => handleChangeFilters({ sector })}
+                onOpenDepartment={setActiveDeptId}
+              />
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
@@ -440,54 +906,6 @@ export default function App() {
                   onOpenDepartment={setActiveDeptId}
                 />
               )}
-
-              {activeView === 'matrix' && (
-                <CorrelationMatrixView
-                  departments={filteredDepartments}
-                  metrics={metrics}
-                  matrix={matrix}
-                  selectedPair={selectedPair}
-                  filters={filters}
-                  lang={lang}
-                  onSelectPair={(xId, yId) => setSelectedPair({ xId, yId })}
-                  onOpenDepartment={setActiveDeptId}
-                />
-              )}
-
-              {activeView === 'barriers' && (
-                <IdentityBarriersView
-                  snapshot={snapshot}
-                  departments={filteredDepartments}
-                  year={filters.year}
-                  lang={lang}
-                  onOpenDepartment={setActiveDeptId}
-                />
-              )}
-
-              {activeView === 'timelines' && (
-                <TimelinesView
-                  snapshot={snapshot}
-                  departments={filteredDepartments}
-                  activeYear={filters.year}
-                  identityGroup={filters.identityGroup}
-                  lang={lang}
-                  onSelectYear={(yr) => handleChangeFilters({ year: yr })}
-                />
-              )}
-
-              {activeView === 'branches' && (
-                <BranchesSectorsView
-                  snapshot={snapshot}
-                  departments={filteredDepartments}
-                  allDepartments={snapshot.departments}
-                  identityGroup={filters.identityGroup}
-                  activeSector={filters.sector}
-                  year={filters.year}
-                  lang={lang}
-                  onSelectSector={(sector) => handleChangeFilters({ sector })}
-                  onOpenDepartment={setActiveDeptId}
-                />
-              )}
             </div>
 
             <div className="xl:col-span-4 xl:sticky xl:top-20">
@@ -499,15 +917,32 @@ export default function App() {
             </div>
           </div>
         )}
-        </>}
       </main>
 
       <SourcesFooter snapshot={snapshot} lang={lang} />
 
       <DepartmentDossierModal
         department={activeDepartment}
+        allDepartments={snapshot.departments}
+        isPinned={Boolean(activeDepartment && pins.some((p) => p.id === `dept-${activeDepartment.id}`))}
+        onTogglePin={handleTogglePinDepartment}
+        onCompareDepartment={(deptId) => {
+          setActiveDeptId(null);
+          setCompareInitialDeptId(deptId);
+          setCompareModalOpen(true);
+        }}
         lang={lang}
         onClose={() => setActiveDeptId(null)}
+      />
+
+      <DepartmentCompareModal
+        open={compareModalOpen}
+        departments={snapshot.departments}
+        initialDeptAId={compareInitialDeptId}
+        lang={lang}
+        onClose={() => setCompareModalOpen(false)}
+        onPinDepartment={handleTogglePinDepartment}
+        onOpenDossier={(deptId) => setActiveDeptId(deptId)}
       />
 
       <PlainLanguageGuide
@@ -515,6 +950,40 @@ export default function App() {
         lang={lang}
         onClose={() => setGuideOpen(false)}
       />
+
+      <QuickFinderModal
+        open={quickFinderOpen}
+        departments={snapshot.departments}
+        lang={lang}
+        onClose={() => setQuickFinderOpen(false)}
+        onSelectResult={handleQuickFinderSelect}
+      />
+
+      <BriefingPinboardModal
+        open={briefingOpen}
+        pins={pins}
+        departments={snapshot.departments}
+        lang={lang}
+        onClose={() => setBriefingOpen(false)}
+        onPinCurrentView={handlePinCurrentView}
+        onRemovePin={(id) => setPins((prev) => prev.filter((p) => p.id !== id))}
+        onClearAll={() => setPins([])}
+        onOpenDepartment={setActiveDeptId}
+      />
+
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={() =>
+            window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
+          }
+          aria-label={t(lang, 'Back to top', 'Retour en haut')}
+          className="no-print fixed bottom-4 right-4 z-30 inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#2D6099] hover:bg-[#083c6b] border border-white/25 rounded-lg shadow-md cursor-pointer"
+        >
+          <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="hidden sm:inline">{t(lang, 'Top', 'Haut')}</span>
+        </button>
+      )}
     </div>
   );
 }

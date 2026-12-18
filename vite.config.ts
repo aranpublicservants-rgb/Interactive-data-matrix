@@ -4,9 +4,10 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig, type UserConfig} from 'vite';
 
-export default defineConfig((): UserConfig => {
+export default defineConfig(({command}): UserConfig => {
+  const rootDir = import.meta.dirname;
   return {
-    base: './',
+    base: command === 'build' ? './' : '/',
     // Do not copy unused AI Studio drafts and attachments to the public site.
     publicDir: false,
     plugins: [
@@ -22,8 +23,8 @@ export default defineConfig((): UserConfig => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -33,15 +34,23 @@ export default defineConfig((): UserConfig => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     server: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    },
+    preview: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true,
     },
   };
 });

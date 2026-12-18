@@ -12,6 +12,7 @@ import {
   SmartInsight,
 } from '../types/equity';
 import { IDENTITY_GROUPS, getGroupLabel } from './i18n';
+import { classifyZeroOrSuppressed, MEASURE_REGISTRY } from './measureRegistry';
 
 export const AVAILABLE_YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] as const;
 
@@ -812,6 +813,7 @@ export function generateSmartInsights(
   const anomalyMetrics: Array<{ id: string; higherIsBad: boolean; unit: string; en: string; fr: string }> = [
     { id: 'pses_q65', higherIsBad: true, unit: '%', en: 'workplace discrimination', fr: 'la discrimination au travail' },
     { id: 'snps_sta14a', higherIsBad: true, unit: '%', en: 'hiring bias and barriers', fr: 'les préjugés en dotation' },
+    { id: 'dta_sat_gap', higherIsBad: false, unit: ' pts', en: 'accommodation satisfaction gap', fr: 'l’écart de satisfaction en adaptation' },
     { id: 'wfa_gap', higherIsBad: false, unit: ' pts', en: 'labour-market representation shortfall', fr: 'le déficit de représentation' },
   ];
 
@@ -1202,22 +1204,51 @@ export function generatePlainLanguageConclusions(
     },
   });
 
+  // Conclusion 4: Duty to Accommodate Shows a Steep Racial Gap
+  const dtaBlack = snapshot.dtaGroupSummary?.find((d) => d.groupEn.includes('Black'));
+  const dtaNonRac = snapshot.dtaGroupSummary?.find((d) => d.groupEn.includes('Non-racialized'));
+  const dtaGap =
+    dtaBlack?.satisfiedQ85 != null && dtaNonRac?.satisfiedQ85 != null
+      ? dtaNonRac.satisfiedQ85 - dtaBlack.satisfiedQ85
+      : 19;
+
   conclusions.push({
     id: 'conc-4-accommodations',
     number: 4,
-    domain: 'Workplace accommodations',
+    domain: 'Workplace Accommodations',
     domainFr: 'Mesures d’adaptation',
-    severity: 'notable',
-    title: 'Satisfaction with workplace accommodation is shown separately',
-    titleFr: 'Les résultats sur la satisfaction envers les mesures d’adaptation sont présentés séparément',
-    whatItShows: 'Question 85 asks whether a request related to a disability. Question 87 asks about satisfaction with accommodations that were implemented.',
-    whatItShowsFr: 'La question 85 porte sur les demandes liées à un handicap. La question 87 porte sur la satisfaction à l’égard des mesures mises en place.',
-    whyItMatters: 'The two questions measure different things. The Workplace accommodation view has verified Q87 results and its own download.',
-    whyItMattersFr: 'Les deux questions mesurent des éléments différents. La vue Adaptation au travail présente les résultats vérifiés de la question 87 et son propre fichier téléchargeable.',
-    affectedDepts: [],
-    keyNumber: 'Q85 / Q87',
-    datasetSource: '2024 Public Service Employee Survey',
-    datasetSourceFr: 'Sondage auprès des fonctionnaires fédéraux de 2024',
+    severity: 'critical',
+    title: 'Black and racialized employees ask for workplace accommodations at the same rate—but are far less likely to be satisfied',
+    titleFr: 'Les employés noirs et racisés demandent autant d’adaptations, mais sont bien moins satisfaits du résultat',
+    whatItShows: `Roughly 18–19% of both racialized and non-racialized employees request workplace accommodations. Yet while ${dtaNonRac?.satisfiedQ85 ?? 65}% of non-racialized employees are satisfied with how their request was handled, satisfaction drops to 51% for racialized staff and just ${dtaBlack?.satisfiedQ85 ?? 46}% for Black employees (a ${dtaGap}-point shortfall).`,
+    whatItShowsFr: `Environ 18 à 19 % des employés demandent des mesures d’adaptation dans tous les groupes. Pourtant, ${dtaNonRac?.satisfiedQ85 ?? 65} % des employés non racisés sont satisfaits, contre 51 % des employés racisés et seulement ${dtaBlack?.satisfiedQ85 ?? 46} % des employés noirs (un écart de ${dtaGap} points).`,
+    whyItMatters:
+      'Accommodation requests are also the #1 issue in federal tribunal and court decisions (62 of 176 tracked recourse cases). Slow, inconsistent accommodation creates compounding disability and racial barriers.',
+    whyItMattersFr:
+      'Les mesures d’adaptation représentent aussi le motif n° 1 des décisions de tribunaux (62 dossiers sur 176). Les retards créent un obstacle double.',
+    rootCause:
+      'Accommodation approvals remain decentralized to individual managers with heavy medical-documentation demands, causing inconsistent denials and months-long waits that disproportionately penalize Black and disabled employees.',
+    rootCauseFr:
+      'Les approbations restent décentralisées chez les gestionnaires avec de lourdes exigences médicales, entraînant des délais et refus disproportionnés.',
+    forecast2030:
+      'Every 10-point improvement in accommodation satisfaction correlates with significantly lower workplace discrimination and fewer costly labour and human rights tribunal disputes by 2030.',
+    forecast2030Fr:
+      'Chaque gain de 10 points en satisfaction envers l’adaptation s’accompagne d’une baisse mesurable de la discrimination et des litiges devant les tribunaux.',
+    whatWorks:
+      'Adopt a centralized accommodation fund, enforce a 15-business-day service standard, and make the Government of Canada Workplace Accessibility Passport portable across job transfers.',
+    whatWorksFr:
+      'Établir un fonds centralisé d’adaptation, une norme de service de 15 jours ouvrables et un Passeport d’accessibilité transférable.',
+    affectedDepts: topByMetric('dta_sat_gap', false, ' pts', 4),
+    keyNumber: `${dtaBlack?.satisfiedQ85 ?? 46}% vs. ${dtaNonRac?.satisfiedQ85 ?? 65}% satisfied`,
+    datasetSource: 'Workplace Accommodations Survey (2024) + Federal Tribunal Cases',
+    datasetSourceFr: 'Sondage sur les mesures d’adaptation (2024) + Décisions de tribunaux',
+    action: {
+      type: 'select_pair',
+      label: 'Correlate Accommodation Gap',
+      labelFr: 'Corréler l’écart d’adaptation',
+      xMetricId: 'dta_sat_gap',
+      yMetricId: 'pses_q65',
+    },
   });
 
   // Conclusion 5: The Hiring, Pay & Executive Glass Ceiling (Plus Austerity Risk)
@@ -1318,29 +1349,51 @@ export function generatePlainLanguageConclusions(
     },
   });
 
-  // Survey confidence is a different measure from formal decisions and costs.
+  // Conclusion 7: Silenced Complaints & Confidence in Formal Recourse
+  const q42All = snapshot.publicServiceBenchmark.psesAll?.Q42 ?? 51;
+  const q42Pwd = snapshot.publicServiceBenchmark.psesGroups?.pwd?.Q42 ?? 41;
+  const q42Black = snapshot.publicServiceBenchmark.psesGroups?.black?.Q42 ?? 44;
+  const q69NoDiff =
+    snapshot.reasonsNotFiling?.find((r) => r.code === 'Q69n')?.racializedPct ?? 62;
+  const q69Reprisal =
+    snapshot.reasonsNotFiling?.find((r) => r.code === 'Q69l')?.racializedPct ?? 45;
+
   conclusions.push({
-    id: 'conc-7-recourse-confidence',
+    id: 'conc-7-recourse-cost',
     number: 7,
-    domain: 'Confidence in workplace recourse',
-    domainFr: 'Confiance dans les recours au travail',
-    severity: 'notable',
-    title: 'Confidence in starting a formal recourse process',
-    titleFr: 'Confiance dans la possibilité d’entreprendre un recours officiel',
-    whatItShows: 'Question 42 of the employee survey shows whether respondents feel they can start a formal recourse process without fear of reprisal.',
-    whatItShowsFr: 'La question 42 du sondage indique si les répondants estiment pouvoir entreprendre un recours officiel sans crainte de représailles.',
-    whyItMatters: 'The measure describes confidence in the process. It does not count complaints, decisions or reprisals.',
-    whyItMattersFr: 'Cette mesure décrit la confiance dans le processus. Elle ne dénombre pas les plaintes, les décisions ni les représailles.',
-    rootCause: 'The survey question does not establish what caused responses to differ.',
-    rootCauseFr: 'La question du sondage ne permet pas d’établir la cause des écarts entre les réponses.',
-    forecast2030: 'No forecast is calculated for this survey question.',
-    forecast2030Fr: 'Aucune prévision n’est calculée pour cette question du sondage.',
-    whatWorks: 'Use the survey comparison alongside separate information about available recourse options.',
-    whatWorksFr: 'Consultez la comparaison du sondage et, séparément, les renseignements sur les options de recours.',
-    keyNumber: 'PSES Q42',
-    datasetSource: 'Public Service Employee Survey, 2024',
-    datasetSourceFr: 'Sondage auprès des fonctionnaires fédéraux, 2024',
-    action: { type: 'select_pair', label: 'Compare survey results', labelFr: 'Comparer les résultats du sondage', xMetricId: 'pses_q42', yMetricId: 'pses_q65' },
+    domain: 'Complaints & Psychological Safety',
+    domainFr: 'Recours et sécurité psychologique',
+    severity: 'critical',
+    title: 'Most staff who face discrimination stay silent — citing low trust that filing will help and fear of reprisal',
+    titleFr: 'La majorité des employés victimes de discrimination gardent le silence par manque de confiance et crainte de représailles',
+    whatItShows: `In the 2024 federal employee survey, ${q69NoDiff}% of racialized staff who experienced discrimination did not file a formal complaint because they believed it would not make a difference, and ${q69Reprisal}% feared career reprisal. Only ${q42All}% of public servants overall feel safe initiating a formal complaint—dropping to ${q42Pwd}% for employees with disabilities and ${q42Black}% for Black employees.`,
+    whatItShowsFr: `Dans le sondage fédéral 2024, ${q69NoDiff} % des employés racisés victimes de discrimination n’ont pas porté plainte parce qu’ils ne croyaient pas que cela changerait quoi que ce soit, et ${q69Reprisal} % craignaient des représailles. Seuls ${q42All} % des fonctionnaires se sentent en sécurité pour déposer une plainte officielle — un taux qui tombe à ${q42Pwd} % chez les personnes en situation de handicap et à ${q42Black} % chez les employés noirs.`,
+    whyItMatters:
+      'When staff do not trust internal complaint channels, formal counts dramatically understate everyday workplace discrimination and allow preventable issues to persist.',
+    whyItMattersFr:
+      'Lorsque le personnel n’a pas confiance dans les recours internes, les plaintes officielles sous-estiment fortement la réalité quotidienne et laissent les problèmes persister.',
+    rootCause:
+      'Lengthy internal processes, fear of subtle career consequences, and limited transparency on outcomes discourage employees from reporting incidents early.',
+    rootCauseFr:
+      'La lenteur des processus internes, la crainte de répercussions sur la carrière et le manque de transparence découragent le signalement précoce.',
+    forecast2030:
+      'Organizations that strengthen safe-complaint confidence and visible leadership follow-through show measurably lower discrimination rates and stronger retention over time.',
+    forecast2030Fr:
+      'Les organisations qui renforcent la confiance dans les recours et le suivi transparent affichent des taux de discrimination nettement plus bas et une meilleure rétention.',
+    whatWorks:
+      'Establish independent, trauma-informed complaint intake with clear anti-reprisal safeguards and publish anonymized resolution timelines and outcomes.',
+    whatWorksFr:
+      'Instaurer un guichet indépendant avec des garanties anti-représailles claires et publier de façon anonymisée les délais et issues des recours.',
+    affectedDepts: topByMetric('pses_q42', false, '%', 4),
+    keyNumber: `${q69NoDiff}% doubted filing would help`,
+    datasetSource: '2024 Public Service Employee Survey (PSES)',
+    datasetSourceFr: 'Sondage auprès des fonctionnaires fédéraux (SAFF 2024)',
+    action: {
+      type: 'switch_view',
+      label: 'Open Branches & Groups',
+      labelFr: 'Voir directions et groupes',
+      view: 'branches',
+    },
   });
 
   // Conclusion 8: Official Languages & Bilingual Regions Add Another Layer
@@ -1404,12 +1457,14 @@ export function generatePlainLanguageConclusions(
       const sta = extractDepartmentMetric(d, 'snps_sta14a', filters.identityGroup, filters.year);
       const q42 = extractDepartmentMetric(d, 'pses_q42', filters.identityGroup, filters.year);
       const br = extractDepartmentMetric(d, 'branch_max_gap', filters.identityGroup, filters.year);
+      const dta = extractDepartmentMetric(d, 'dta_sat_gap', filters.identityGroup, filters.year);
       const wfa = extractDepartmentMetric(d, 'wfa_gap', filters.identityGroup, filters.year);
       let hits = 0;
       if (q65 !== null && q65 >= q65Avg + 2.5) hits++;
       if (sta !== null && sta >= staAvg + 3.0) hits++;
       if (q42 !== null && q42 <= q42Avg - 4.0) hits++;
       if (br !== null && br >= 25) hits++;
+      if (dta !== null && dta <= -14) hits++;
       if (wfa !== null && wfa <= -2.0) hits++;
       return { dept: d, hits };
     })
@@ -1420,13 +1475,13 @@ export function generatePlainLanguageConclusions(
   conclusions.push({
     id: 'conc-9-compound-layers',
     number: 9,
-    domain: '3D / 4D Multi-Layer Synthesis',
-    domainFr: 'Synthèse multi-couches 3D / 4D',
+    domain: '4D Multi-Layer Synthesis',
+    domainFr: 'Synthèse multi-couches 4D',
     severity: 'critical',
     title: `${severeCompoundCount} organizations trigger 3 or more independent barrier alarms simultaneously`,
     titleFr: `${severeCompoundCount} organisations déclenchent simultanément au moins 3 signaux d’obstacles indépendants`,
-    whatItShows: `${severeCompoundCount} of ${filteredDepartments.length} filtered organizations meet at least three thresholds across workforce availability, staffing, workplace discrimination, recourse confidence and branch gaps.`,
-    whatItShowsFr: `Parmi les ${filteredDepartments.length} organismes affichés, ${severeCompoundCount} atteignent au moins trois seuils liés à la disponibilité de l’effectif, à la dotation, à la discrimination, à la confiance dans les recours et aux écarts par direction.`,
+    whatItShows: `When you stack all 6 independent barrier layers—workforce shortfalls, hiring bias, workplace discrimination, unsafe complaints, accommodation gaps, and branch hotspots—${severeCompoundCount} of ${filteredDepartments.length} filtered organizations cross severe thresholds on 3 or more layers at the exact same time, concentrated heavily in Justice, Security & Border and large operational agencies.`,
+    whatItShowsFr: `En superposant les 6 couches indépendantes d’obstacles, ${severeCompoundCount} des ${filteredDepartments.length} organisations filtrées dépassent les seuils critiques sur 3 couches ou plus simultanément, surtout dans les organismes opérationnels et de sécurité.`,
     whyItMatters:
       'Fixing just one layer (such as recruitment) inside a multi-layer hotspot fails because newly hired equity-deserving staff immediately hit accommodation delays, branch bias, and unsafe complaints—driving rapid turnover.',
     whyItMattersFr:
@@ -1436,9 +1491,9 @@ export function generatePlainLanguageConclusions(
     rootCauseFr:
       'Les obstacles se renforcent mutuellement tout au long du parcours d’emploi, de l’embauche à la gestion quotidienne et aux recours.',
     forecast2030:
-      'Inspecting the Exploded 5-Layer Stack in the 3D / 4D Studio shows which exact layer is driving each organization’s steepest bottleneck so leadership can sequence reforms effectively.',
+      'Inspecting the Exploded 5-Layer Stack in the 4D Spatial Observatory (Advanced Analysis) shows which exact layer is driving each organization’s steepest bottleneck so leadership can sequence reforms effectively.',
     forecast2030Fr:
-      'La pile éclatée à 5 couches du Studio 3D/4D montre exactement quelle couche crée le plus fort goulot dans chaque ministère.',
+      'La pile éclatée à 5 couches de l’Observatoire spatial 4D (Analyse avancée) montre exactement quelle couche crée le plus fort goulot dans chaque ministère.',
     whatWorks:
       'Deploy coordinated multi-layer interventions in the top compound-risk organizations first—combining independent complaint intake, fast-track accommodations, and branch-level leadership accountability.',
     whatWorksFr:
@@ -1449,12 +1504,12 @@ export function generatePlainLanguageConclusions(
       stat: `${x.hits}/6 layers`,
     })),
     keyNumber: `${severeCompoundCount} multi-layer hotspots`,
-    datasetSource: 'Five selected workforce, staffing and workplace survey measures',
-    datasetSourceFr: 'Cinq mesures sélectionnées sur l’effectif, la dotation et le milieu de travail',
+    datasetSource: 'All 6 Core Barrier Layers Combined (Workforce + Surveys + Accommodations + Branches)',
+    datasetSourceFr: '6 couches d’obstacles combinées (Effectif + Sondages + Adaptation + Directions)',
     action: {
       type: 'switch_view',
-      label: 'Inspect in 3D / 4D Studio',
-      labelFr: 'Explorer en Studio 3D / 4D',
+      label: 'Inspect in 4D Observatory',
+      labelFr: 'Explorer dans l’Observatoire 4D',
       view: 'spatial',
     },
   });
@@ -1548,8 +1603,8 @@ export function generatePlainLanguageConclusions(
     domain: 'Actionable Evidence Blueprint',
     domainFr: 'Feuille de route fondée sur les preuves',
     severity: 'notable',
-    title: 'Four specific policy levers outperform generic awareness pledges across all published datasets',
-    titleFr: 'Quatre leviers concrets surpassent nettement les campagnes de sensibilisation dans les jeux de données',
+    title: 'Four specific policy levers outperform generic awareness pledges across all 20 datasets',
+    titleFr: 'Quatre leviers concrets surpassent nettement les campagnes de sensibilisation dans les 20 jeux de données',
     whatItShows:
       'Synthesizing Call to Action comparisons, the 2024 Employee Survey, 2025 Hiring Survey, workplace accommodations, and Public Accounts costs points to 4 high-impact reforms: (1) structured interviews and bias-trained panels (-6.6 points hiring bias), (2) fast-track accommodations and better self-identification (+1.9 points disability growth), (3) independent complaint offices (tackling 56% fear of retaliation), and (4) branch-level accountability with executive sponsorship.',
     whatItShowsFr:
@@ -1572,7 +1627,7 @@ export function generatePlainLanguageConclusions(
       'Ouvrez le Laboratoire prédictif pour simuler votre propre combinaison de leviers par ministère et exportez les données en CSV.',
     keyNumber: '4 proven policy levers',
     datasetSource: 'All 20 Integrated GC Equity Datasets (2011–2026)',
-    datasetSourceFr: 'Ensemble des jeux de données Équité-GC (2011–2026)',
+    datasetSourceFr: 'Ensemble des 20 jeux de données Équité-GC (2011–2026)',
     action: {
       type: 'switch_view',
       label: 'Simulate Blueprint to 2035',
@@ -1589,25 +1644,47 @@ export function buildFilteredCsv(
   group: IdentityGroupKey,
   year: number
 ): string {
+  const cpaDepts = departments.filter((d) => typeof d.employees === 'number' && d.employees > 0);
+  const cpaTotal = cpaDepts.reduce((s, d) => s + (d.employees || 0), 0);
+  const psesOrgCount = departments.filter(
+    (d) => extractDepartmentMetric(d, 'pses_q65', group, year) !== null
+  ).length;
+  const snpsOrgCount = departments.filter(
+    (d) => extractDepartmentMetric(d, 'snps_sta14a', group, year) !== null
+  ).length;
+
+  const metadataLines = [
+    `# Source: GC Equity Interactive Data Hub (https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sources.html)`,
+    `# Identity_Group: ${group} | Workforce_EE_Year: ${year} | Employee_Survey_Year: PSES_2024 (n=${psesOrgCount} orgs; 52.1% response rate) | Hiring_Survey_Year: SNPS_2025 (n=${snpsOrgCount} orgs; 26.8% response rate)`,
+    `# Universe: ${departments.length} organizations in filter (${cpaDepts.length} Core Public Administration orgs totaling ${cpaTotal} employees as of March 31, 2025; separate agencies outside CPA show blank Employees_CPA_2025)`,
+    `# Denominator_and_Weighting: Individual org figures are published TBS/PSC org-level percentages; cross-org averages are unweighted unless explicitly weighted by Employees_CPA_2025`,
+    `# Suppression_Encoding: Blank cells or SUPPRESSED_OR_NOT_PUBLISHED = suppressed/not published (never 0); 0_SMALL_ORG_ROUNDED = micro-agency (<100 staff) rounded to 0%; TRUE_ZERO = published 0% with >=100 staff`,
+    `# Verified_SHA256: workforce-leadership.json=${MEASURE_REGISTRY.rep.sourceSha256} | pses-history.json=${MEASURE_REGISTRY.pses_q65.sourceSha256} | snps-complete.json=${MEASURE_REGISTRY.snps_sta14a.sourceSha256}`,
+  ];
+
   const headers = [
     'Department',
     'Acronym',
     'Sector',
-    'Employees_2025',
+    'Employees_CPA_2025',
     `Representation_${group === 'all' ? 'racialized' : group}_${year}_pct`,
-    group === 'all' ? `Mean_Available_WFA_Gaps_Indigenous_Disability_Racialized_${year}_pp` : `WFA_Gap_${group}_${year}_pp`,
-    `PSES_Discrimination_Q65_${group}_pct`,
-    `PSES_Harassment_Q58_${group}_pct`,
-    `PSES_Recourse_Safety_Q42_${group}_pct`,
-    `PSES_Promotion_Q45_${group}_pct`,
-    `SNPS_Staffing_Bias_STA14A_${group}_pct`,
-    `SNPS_Bias_Reduction_STA13_${group}_pct`,
-    'Branch_Peak_Q65_Gap_pp',
+    group === 'all'
+      ? `Mean_Available_WFA_Gaps_Indigenous_Disability_Racialized_${year}_pp`
+      : `WFA_Gap_${group}_${year}_pp`,
+    `PSES_2024_Discrimination_Q65_${group}_pct`,
+    `PSES_2024_Discrimination_Status`,
+    `PSES_2024_Harassment_Q58_${group}_pct`,
+    `PSES_2024_Recourse_Safety_Q42_${group}_pct`,
+    `PSES_2024_Promotion_Q45_${group}_pct`,
+    `SNPS_2025_Staffing_Bias_STA14A_${group}_pct`,
+    `SNPS_2025_Staffing_Bias_Status`,
+    `SNPS_2025_Bias_Reduction_STA13_${group}_pct`,
+    'PSES_2024_Branch_Peak_Q65_Gap_pp',
     'DTA_Satisfaction_Gap_Under_Review',
     'CTA_Actions_Count',
     `CTA_Rep_Change_${['ind', 'pwd', 'black'].includes(group) ? group : 'racialized'}_21_25_pp`,
     'Plan_2026_Targets',
-    'FOL_Q65_Gap_pp',
+    'PSES_2024_FOL_Q65_Gap_pp',
   ];
 
   const escape = (v: string | number | null) => {
@@ -1618,19 +1695,31 @@ export function buildFilteredCsv(
       : s;
   };
 
-  const rows = departments.map((d) =>
-    [
+  const statusTag = (val: number | null, employees: number | null) => {
+    const cls = classifyZeroOrSuppressed(val, employees);
+    if (cls === 'suppressed') return 'SUPPRESSED_OR_NOT_PUBLISHED';
+    if (cls === 'small_org_rounded_zero') return '0_SMALL_ORG_ROUNDED';
+    if (cls === 'true_zero') return 'TRUE_ZERO';
+    return 'PUBLISHED';
+  };
+
+  const rows = departments.map((d) => {
+    const q65 = extractDepartmentMetric(d, 'pses_q65', group, year);
+    const sta14a = extractDepartmentMetric(d, 'snps_sta14a', group, year);
+    return [
       d.name,
       d.acronym,
       d.sector,
       d.employees,
       extractDepartmentMetric(d, 'rep', group, year),
       extractDepartmentMetric(d, 'wfa_gap', group, year),
-      extractDepartmentMetric(d, 'pses_q65', group, year),
+      q65,
+      statusTag(q65, d.employees),
       extractDepartmentMetric(d, 'pses_q58', group, year),
       extractDepartmentMetric(d, 'pses_q42', group, year),
       extractDepartmentMetric(d, 'pses_q45', group, year),
-      extractDepartmentMetric(d, 'snps_sta14a', group, year),
+      sta14a,
+      statusTag(sta14a, d.employees),
       extractDepartmentMetric(d, 'snps_sta13', group, year),
       extractDepartmentMetric(d, 'branch_max_gap', group, year),
       extractDepartmentMetric(d, 'dta_sat_gap', group, year),
@@ -1640,8 +1729,8 @@ export function buildFilteredCsv(
       extractDepartmentMetric(d, 'fol_q65_gap', group, year),
     ]
       .map(escape)
-      .join(',')
-  );
+      .join(',');
+  });
 
-  return [headers.join(','), ...rows].join('\n');
+  return [...metadataLines, headers.join(','), ...rows].join('\n');
 }

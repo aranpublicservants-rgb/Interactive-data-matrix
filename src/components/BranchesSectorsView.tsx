@@ -7,7 +7,9 @@ import {
   Language,
 } from '../types/equity';
 import { buildSectorRollups } from '../utils/analytics';
-import { getSectorLabel, t } from '../utils/i18n';
+import { formatDec, formatInt, formatPct, getSectorLabel, t } from '../utils/i18n';
+import { computeBranchProportionInterval } from '../utils/measureRegistry';
+import { MeasureProvenanceStrip } from './MeasureProvenanceStrip';
 
 interface BranchesSectorsViewProps {
   snapshot: GcEquitySnapshot;
@@ -54,6 +56,7 @@ export function BranchesSectorsView({
   const [branchDeptFilter, setBranchDeptFilter] = useState<string>('ALL');
   const [branchSearch, setBranchSearch] = useState<string>('');
   const [minGapPP, setMinGapPP] = useState<number>(10);
+  const [minGroupN, setMinGroupN] = useState<number>(20);
   const [visibleLimit, setVisibleLimit] = useState<number>(60);
   const [notFileGroup, setNotFileGroup] = useState<'racialized' | 'black' | 'lgbt' | 'trans'>('racialized');
 
@@ -100,6 +103,7 @@ export function BranchesSectorsView({
           continue;
         }
         if (r.gapPP < minGapPP) continue;
+        if (r.groupN < minGroupN) continue;
         if (
           q &&
           !`${r.branchEn} ${r.branchFr} ${d.name} ${d.nameFr} ${cleanGroup}`
@@ -126,8 +130,8 @@ export function BranchesSectorsView({
       }
     }
 
-    return out.sort((a, b) => b.gapPP - a.gapPP || b.groupPct - a.groupPct);
-  }, [departments, branchDeptFilter, branchGroupFilter, branchSearch, minGapPP]);
+    return out.sort((a, b) => b.gapPP - a.gapPP || b.groupN - a.groupN);
+  }, [departments, branchDeptFilter, branchGroupFilter, branchSearch, minGapPP, minGroupN]);
 
   const branchStats = useMemo(() => {
     const orgsAffected = new Set(branchRows.map((r) => r.deptId)).size;
@@ -198,7 +202,38 @@ export function BranchesSectorsView({
                 {lang === 'fr' ? preset.fr : preset.en}
               </button>
             ))}
+
+            <span className="text-xs font-semibold text-[#173044] ml-2 mr-1">
+              {t(lang, 'Min sample:', 'Échantillon min. :')}
+            </span>
+            {[
+              { n: 20, en: 'n ≥ 20 (recommended)', fr: 'n ≥ 20 (recommandé)' },
+              { n: 50, en: 'n ≥ 50 (stable)', fr: 'n ≥ 50 (stable)' },
+              { n: 10, en: 'n ≥ 10 (incl. small cells)', fr: 'n ≥ 10 (incl. petits)' },
+            ].map((opt) => (
+              <button
+                key={opt.n}
+                type="button"
+                onClick={() => {
+                  setMinGroupN(opt.n);
+                  setVisibleLimit(60);
+                }}
+                className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
+                  minGroupN === opt.n
+                    ? 'bg-[#083c6b] text-white border-[#083c6b]'
+                    : 'bg-white text-[#173044] border-[#b9cad8] hover:border-[#083c6b]'
+                }`}
+              >
+                {lang === 'fr' ? opt.fr : opt.en}
+              </button>
+            ))}
           </div>
+
+          <MeasureProvenanceStrip
+            metricId="branch_max_gap"
+            lang={lang}
+            orgCount={branchStats.orgsAffected}
+          />
 
           {/* Search, Department, Group, and Gap Controls */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
@@ -327,8 +362,12 @@ export function BranchesSectorsView({
                     <th className="text-right py-2.5 px-3 font-semibold whitespace-nowrap">
                       {t(lang, 'Dept Overall Avg', 'Moy. du ministère')}
                     </th>
-                    <th className="text-left py-2.5 px-4 font-semibold min-w-[205px]">
-                      {t(lang, 'Coworkers → Group Discrimination Rate', 'Collègues → taux du groupe')}
+                    <th className="text-left py-2.5 px-4 font-semibold min-w-[235px]">
+                      {t(
+                        lang,
+                        'Same-Branch Other Staff → Group Rate (95% CI)',
+                        'Autres collègues de la direction → taux du groupe (IC 95 %)'
+                      )}
                     </th>
                     <th className="text-right py-2.5 px-4 font-semibold whitespace-nowrap">
                       {t(lang, 'Gap (percentage points)', 'Écart (points)')}
@@ -336,48 +375,61 @@ export function BranchesSectorsView({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#d3e1ed]">
-                  {branchRows.slice(0, visibleLimit).map((row) => (
-                    <tr
-                      key={`${row.deptId}-${row.branchId}-${row.group}`}
-                      onClick={() => onOpenDepartment(row.deptId)}
-                      className="hover:bg-[#f1f6f9] cursor-pointer transition-colors"
-                    >
-                      <td className="py-2.5 px-4">
-                        <div className="font-semibold text-[#173044] leading-snug">
-                          {lang === 'fr' ? row.branchFr : row.branchEn}
-                        </div>
-                        <div className="text-[11px] text-[#486174]">
-                          {lang === 'fr' ? row.deptNameFr : row.deptName} · ~{row.groupN}{' '}
-                          {t(lang, 'respondents', 'répondants')}
-                        </div>
-                      </td>
-                      <td className="py-2.5 px-3 text-[#173044] whitespace-nowrap font-medium">
-                        {cleanGroupDisplay(row.group, lang)}
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#486174]">
-                        {row.deptDisc !== null ? `${row.deptDisc}%` : '—'}
-                      </td>
-                      <td className="py-2.5 px-4">
-                        <div className="flex items-center gap-2">
-                          <div className="relative flex-1 h-2 bg-[#eaf3fb] rounded-xs">
-                            <div
-                              className="absolute top-0 bottom-0 bg-[#B23844] rounded-xs"
-                              style={{
-                                left: `${Math.min(100, row.otherPct)}%`,
-                                width: `${Math.max(2, Math.min(100 - row.otherPct, row.groupPct - row.otherPct))}%`,
-                              }}
-                            />
+                  {branchRows.slice(0, visibleLimit).map((row) => {
+                    const ci = computeBranchProportionInterval(row.groupPct, row.groupN);
+                    return (
+                      <tr
+                        key={`${row.deptId}-${row.branchId}-${row.group}`}
+                        onClick={() => onOpenDepartment(row.deptId)}
+                        className="hover:bg-[#f1f6f9] cursor-pointer transition-colors"
+                      >
+                        <td className="py-2.5 px-4">
+                          <div className="font-semibold text-[#173044] leading-snug">
+                            {lang === 'fr' ? row.branchFr : row.branchEn}
                           </div>
-                          <span className="font-mono text-[11px] tabular-nums text-[#173044] whitespace-nowrap">
-                            {row.otherPct}% → <strong>{row.groupPct}%</strong>
-                          </span>
-                        </div>
-                      </td>
-                      <td className="py-2.5 px-4 text-right font-mono font-bold tabular-nums text-[#9c3442] whitespace-nowrap">
-                        +{row.gapPP} {t(lang, 'pts', 'pts')}
-                      </td>
-                    </tr>
-                  ))}
+                          <div className="text-[11px] text-[#486174] flex flex-wrap items-center gap-1.5 mt-0.5">
+                            <span>
+                              {lang === 'fr' ? row.deptNameFr : row.deptName} · n ≈ {formatInt(row.groupN, lang)}
+                            </span>
+                            {ci.reliabilityTier === 'caution_small' && (
+                              <span className="font-semibold text-[#9c3442]">
+                                ⚠ {t(lang, 'Small n (wide CI)', 'Petit n (IC large)')}
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="py-2.5 px-3 text-[#173044] whitespace-nowrap font-medium">
+                          {cleanGroupDisplay(row.group, lang)}
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#486174]">
+                          {row.deptDisc !== null ? formatPct(row.deptDisc, lang, 0) : '—'}
+                        </td>
+                        <td className="py-2.5 px-4">
+                          <div className="flex items-center gap-2">
+                            <div className="relative flex-1 h-2 bg-[#eaf3fb] rounded-xs min-w-[60px]">
+                              <div
+                                className="absolute top-0 bottom-0 bg-[#B23844] rounded-xs"
+                                style={{
+                                  left: `${Math.min(100, row.otherPct)}%`,
+                                  width: `${Math.max(2, Math.min(100 - row.otherPct, row.groupPct - row.otherPct))}%`,
+                                }}
+                              />
+                            </div>
+                            <span className="font-mono text-[11px] tabular-nums text-[#173044] whitespace-nowrap">
+                              {formatPct(row.otherPct, lang, 0)} → <strong>{formatPct(row.groupPct, lang, 0)}</strong>
+                            </span>
+                          </div>
+                          <div className="text-[10px] font-mono text-[#486174] tabular-nums mt-0.5">
+                            {t(lang, '95% Wilson CI:', 'IC 95 % Wilson :')} [{formatPct(ci.lowPct, lang, 1)}–
+                            {formatPct(ci.highPct, lang, 1)}] (±{formatDec(ci.moePP, lang, 1)})
+                          </div>
+                        </td>
+                        <td className="py-2.5 px-4 text-right font-mono font-bold tabular-nums text-[#9c3442] whitespace-nowrap">
+                          ▲ +{formatDec(row.gapPP, lang, 0)} {t(lang, 'pts', 'pts')}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
 

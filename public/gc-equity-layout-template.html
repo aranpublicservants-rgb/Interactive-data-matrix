@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Data Visualisation Hub — GC Equity / Équité-GC</title>
+    <meta
+      name="description"
+      content="Standalone HTML5 + CSS3 + JS blueprint of the GC Equity / ARAN Interactive Data Visualisation Hub (50 verified federal datasets, 9 interactive tools, 75 organizations)."
+    />
+    <style>
+      /* STRICT ARAN / GC EQUITY DESIGN SYSTEM */
+      :root {
+        --font-sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+        --ink: #173044;
+        --body: #2d4d65;
+        --muted: #486174;
+        --blue: #0a5795;
+        --primary: #2d6099;
+        --primary-dark: #083c6b;
+        --crimson: #b23844;
+        --copper: #9c3442;
+        --cream: #f1f6f9;
+        --soft: #eaf3fb;
+        --card: #ffffff;
+        --line: #b9cad8;
+        --line-soft: #d3e1ed;
+        --focus: #ffbf47;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { font-family: var(--font-sans); font-size: 16px; color: var(--ink); background: var(--cream); }
+      html[data-text-size="large"] { font-size: 18px; }
+      html[data-contrast="on"] { --ink:#000; --body:#000; --muted:#111; --cream:#fff; --soft:#fff; --line:#000; --line-soft:#000; }
+      body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; line-height: 1.55; }
+      :is(a, button, input, select):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+      .container { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 20px; }
+      .tabular { font-variant-numeric: tabular-nums; }
+
+      /* Sticky Header & ARAN Bar */
+      .site-header { position: sticky; top: 0; z-index: 30; background: var(--card); border-bottom: 1px solid var(--line); }
+      .utility-bar { background: var(--primary); border-top: 5px solid var(--crimson); color: #fff; font-size: 12px; }
+      .utility-inner { min-height: 36px; padding: 4px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+      .utility-bar button, .utility-bar a { background: none; border: none; color: #fff; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+      .brand-row { min-height: 54px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
+      .site-title { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); }
+      .site-sub { font-size: 12px; color: var(--muted); }
+      .nav-tabs { display: flex; gap: 4px; overflow-x: auto; border-top: 1px solid var(--line-soft); }
+      .nav-tab { padding: 10px 12px; font-size: 13px; font-weight: 600; color: var(--body); background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+      .nav-tab[aria-selected="true"] { color: var(--primary-dark); border-bottom-color: var(--blue); font-weight: 700; }
+
+      /* Always-Visible Quick Tools Strip (HubDockBar) */
+      .quick-dock { background: var(--soft); border-bottom: 1px solid var(--line); padding: 8px 0; }
+      .quick-dock-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .dock-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-dark); margin-right: 4px; }
+      .btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 3px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; }
+      .btn:hover { background: var(--soft); border-color: var(--blue); }
+      .btn-primary { background: var(--blue); border-color: var(--primary-dark); color: #fff; }
+      .btn-primary:hover { background: var(--primary-dark); }
+      .btn-accent { background: var(--card); border-color: var(--blue); color: var(--primary-dark); }
+
+      /* Main Layout & Cards */
+      main { flex: 1; padding: 20px 0 40px; }
+      .section { margin-bottom: 24px; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 20px; }
+      .card-accent { border-top: 4px solid var(--blue); }
+      .card-crimson { border-left: 4px solid var(--crimson); }
+      .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 4px; }
+      h2 { margin: 0 0 6px; font-size: 20px; color: var(--ink); }
+      h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
+      p { margin: 0 0 10px; font-size: 14px; color: var(--body); }
+      .muted { color: var(--muted); font-size: 12.5px; }
+
+      /* KPI Strip */
+      .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .kpi { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 4px; padding: 14px 16px; }
+      .kpi.alert { border-top-color: var(--crimson); }
+      .kpi-val { font-size: 24px; font-weight: 800; color: var(--primary-dark); line-height: 1.15; }
+      .kpi.alert .kpi-val { color: var(--copper); }
+      .kpi-lbl { font-size: 12px; font-weight: 700; color: var(--ink); margin-top: 4px; }
+      .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+      /* Directory Tabs & Tool / Dataset Grids */
+      .dir-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; border-bottom: 1px solid var(--line-soft); padding-bottom: 12px; }
+      .dir-tab { padding: 7px 14px; font-size: 13px; font-weight: 700; border: 1px solid var(--line); border-radius: 3px; background: var(--cream); color: var(--ink); cursor: pointer; }
+      .dir-tab[aria-selected="true"] { background: var(--blue); color: #fff; border-color: var(--primary-dark); }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .tool-card { border: 1px solid var(--line-soft); border-radius: 4px; padding: 14px; background: var(--cream); display: flex; flex-direction: column; justify-content: space-between; }
+      .tool-tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+      .badge-new { display: inline-block; background: var(--crimson); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 2px; text-transform: uppercase; margin-left: 6px; }
+
+      /* Comparator Table & Bars */
+      .compare-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+      select, input[type="search"] { padding: 7px 10px; border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: 13px; color: var(--ink); background: #fff; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line-soft); }
+      th { background: var(--soft); color: var(--primary-dark); font-size: 12px; font-weight: 700; }
+      .bar-track { height: 8px; background: var(--line-soft); border-radius: 2px; overflow: hidden; margin-top: 4px; }
+      .bar-fill { height: 100%; background: var(--blue); }
+      .bar-fill.crimson { background: var(--crimson); }
+      .win { font-weight: 700; color: var(--primary-dark); }
+      .warn { font-weight: 700; color: var(--copper); }
+
+      /* Footer */
+      footer { background: var(--primary-dark); color: #d3e1ed; padding: 24px 0; font-size: 12.5px; margin-top: auto; }
+      footer a { color: #ffffff; }
+      .hidden { display: none !important; }
+      @media (max-width: 900px) {
+        .kpi-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="utility-bar">
+        <div class="container utility-inner">
+          <div>
+            <strong>ARAN / RAAR</strong> · GC Equity / Équité-GC · Open Federal Public Service Evidence
+          </div>
+          <div style="display:flex;gap:14px;align-items:center;">
+            <button id="btn-text" type="button">A+ Larger Text</button>
+            <button id="btn-contrast" type="button">High Contrast</button>
+            <button id="btn-lang" type="button" style="font-weight:700;">Français</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="brand-row">
+          <div>
+            <h1 class="site-title">Interactive Data Visualisation Hub</h1>
+            <div class="site-sub">
+              50 verified Government of Canada datasets · 75 core departments · 99 PBO organizations · 266,935 employees
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-primary" href="#directory">All 9 Tools &amp; 50 Datasets</a>
+            <a class="btn btn-accent" href="#compare">Compare 2 Depts</a>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Main Hub Views">
+          <button class="nav-tab" aria-selected="true" data-scroll="#directory">Start Here</button>
+          <button class="nav-tab" aria-selected="false" data-scroll="#new-datasets">All Datasets (50)</button>
+          <button class="nav-tab" aria-selected="false" data-scroll="#compare">Compare 2 Depts</button>
+          <button class="nav-tab" aria-selected="false" data-scroll="#journey">Career Journey</button>
+          <button class="nav-tab" aria-selected="false" data-scroll="#sources">Sources &amp; Audit</button>
+        </nav>
+      </div>
+
+      <!-- Always-Visible Quick Tools Strip -->
+      <div class="quick-dock" role="region" aria-label="Quick Tools">
+        <div class="container quick-dock-inner">
+          <span class="dock-label">Quick Tools:</span>
+          <a class="btn btn-primary" href="#directory">All Tools &amp; 50 Datasets</a>
+          <a class="btn btn-accent" href="#compare">Compare 2 Depts</a>
+          <a class="btn" href="#new-datasets">New Deep Evidence (8)</a>
+          <a class="btn" href="#journey">Career Funnel &amp; Gaps</a>
+          <a class="btn" href="#sources">382-Source Register</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPI Strip -->
+      <section class="section kpi-grid" aria-label="Verified Hub Scope">
+        <div class="kpi">
+          <div class="kpi-val tabular">50</div>
+          <div class="kpi-lbl">Verified GC Datasets</div>
+          <div class="kpi-sub">Across 9 normalized partitions (no mock data)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val tabular">75 / 99</div>
+          <div class="kpi-lbl">Federal Organizations</div>
+          <div class="kpi-sub">75 CPA matrix orgs · 99 PBO quarterly orgs</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val tabular">266,935</div>
+          <div class="kpi-lbl">Core Public Servants (2025)</div>
+          <div class="kpi-sub">344,970 total PBO headcount (2026Q2)</div>
+        </div>
+        <div class="kpi alert">
+          <div class="kpi-val tabular">33 / 1,187</div>
+          <div class="kpi-lbl">Converging Cross-Source Links</div>
+          <div class="kpi-sub">Independent survey + HR tests passing FDR q ≤ 0.10</div>
+        </div>
+      </section>
+
+      <!-- Feature & 50-Dataset Directory -->
+      <section id="directory" class="section card card-accent">
+        <div class="eyebrow">Visible Navigation &amp; Dataset Transparency</div>
+        <h2>Everything You Can Do Here — and Every Dataset Included</h2>
+        <p>
+          Designed for readers with no data background: every interactive tool and every verified federal dataset is
+          visible upfront in plain language.
+        </p>
+
+        <div class="dir-tabs" role="tablist">
+          <button class="dir-tab" role="tab" aria-selected="true" data-panel="panel-tools">
+            What You Can Do (9 Tools)
+          </button>
+          <button class="dir-tab" role="tab" aria-selected="false" data-panel="panel-new">
+            Newly Added Datasets (8)
+          </button>
+          <button class="dir-tab" role="tab" aria-selected="false" data-panel="panel-domains">
+            All 50 Datasets by Domain (9)
+          </button>
+        </div>
+
+        <!-- Panel 1: 9 Tools -->
+        <div id="panel-tools" class="grid-3">
+          <div class="tool-card">
+            <div>
+              <span class="tool-tag">New · Instant Comparison</span>
+              <h3>1. Compare 2 Departments Side-by-Side</h3>
+              <p class="muted">Compare any two of 75 federal departments across 10 shared metrics + CSV export.</p>
+            </div>
+            <a class="btn btn-accent" href="#compare">Try Below</a>
+          </div>
+          <div class="tool-card">
+            <div>
+              <span class="tool-tag">50 Verified Datasets</span>
+              <h3>2. New Deep Evidence (8 Added Datasets)</h3>
+              <p class="muted">36 racialized subgroups, 15 disability types, 113 occupations, youth hiring, NRC, converging links.</p>
+            </div>
+            <a class="btn btn-accent" href="#new-datasets">Explore 8 Datasets</a>
+          </div>
+          <div class="tool-card">
+            <div>
+              <span class="tool-tag">3-Step Guided Builder</span>
+              <h3>3. Custom Chart Builder</h3>
+              <p class="muted">Pick a plain question, choose bar/scatter/ranking layout, filter by group, export CSV.</p>
+            </div>
+            <span class="muted">In full interactive React app</span>
+          </div>
+          <div class="tool-card">
+            <div>
+              <span class="tool-tag">PBO Quarterly + InfoBase</span>
+              <h3>4. Job Cuts, Term Reductions &amp; FTEs</h3>
+              <p class="muted">Track quarterly headcount (99 orgs, 2015–2026) and 3-year planned FTEs (no spending columns).</p>
+            </div>
+            <span class="muted">13,966 InfoBase FTE rows</span>
+          </div>
+          <div class="tool-card">
+            <div>
+              <span class="tool-tag">21 × 21 Pattern Explorer</span>
+              <h3>5. Correlation Matrix</h3>
+              <p class="muted">Click any cell to see how psychological health, discrimination (r = −0.80), and bias move together.</p>
+            </div>
+            <span class="muted">75 federal organizations</span>
+          </div>
+          <div class="tool-card">
+            <div>
+              <span class="tool-tag">1,297 Branch Comparisons</span>
+              <h3>6. Hidden Branch Hotspots</h3>
+              <p class="muted">Spot internal branches with steep discrimination spikes hidden behind calm department averages.</p>
+            </div>
+            <span class="muted">66 orgs with published branches</span>
+          </div>
+          <div class="tool-card">
+            <div>
+              <span class="tool-tag">Multi-Factor Lens</span>
+              <h3>7. Hidden Bias &amp; Silencing Detector</h3>
+              <p class="muted">Identify Representation Illusions and pinpoint where fear of reprisal suppresses complaints.</p>
+            </div>
+            <span class="muted">PSES Q42 + SNPS STA_14A</span>
+          </div>
+          <div class="tool-card">
+            <div>
+              <span class="tool-tag">2017–2035 Modeling</span>
+              <h3>8. Policy Simulator &amp; 3D Observatory</h3>
+              <p class="muted">Test workplace levers through 2035 and inspect 2017–2025 departmental trajectories in 3D.</p>
+            </div>
+            <span class="muted">Three.js + predictive engine</span>
+          </div>
+          <div class="tool-card">
+            <div>
+              <span class="tool-tag">Save, Copy &amp; Print</span>
+              <h3>9. My Briefing Notebook</h3>
+              <p class="muted">Pin departments and findings as you browse, copy plain bullets, export CSV, or print to PDF.</p>
+            </div>
+            <span class="muted">Persistent local notebook</span>
+          </div>
+        </div>
+
+        <!-- Panel 2: Newly Added 8 Datasets -->
+        <div id="panel-new" class="hidden">
+          <div class="grid-2" id="new-datasets">
+            <div class="tool-card">
+              <h3>PSES 2024: 36 Racialized Origin Subgroups <span class="badge-new">New</span></h3>
+              <p class="muted">Source: GC-0068 (D115) · 35 published, 1 privacy-suppressed. Highest Q65 discrimination: Another Ethnic/Cultural Origin (18%), Africa – NOS (17%), Southern Africa (16%).</p>
+            </div>
+            <div class="tool-card">
+              <h3>PSES 2024: 15 Disability Types × 4 Measures <span class="badge-new">New</span></h3>
+              <p class="muted">Source: GC-0068 (D112) · Q65, Q58, Q42, Q24. Highest discrimination: Speech/Communication (34% Q65, 29% Q58) and Memory disability (33% Q65, 31% Q58, 33% safe to complain).</p>
+            </div>
+            <div class="tool-card">
+              <h3>PSES 2022–23: 113 Occupational Groups <span class="badge-new">New</span></h3>
+              <p class="muted">Source: GC-0056 · 84 published occupational discrimination rates + 29 privacy-suppressed codes preserved transparently (never zeroed).</p>
+            </div>
+            <div class="tool-card">
+              <h3>2025–26 Federal Youth Hiring (&lt;35 vs. 35+) <span class="badge-new">New</span></h3>
+              <p class="muted">Source: GC-0230 · Under-35 hires concentrate in temporary roles: 4,795 Casual &amp; 4,103 New Term vs. 2,350 New Indeterminate.</p>
+            </div>
+            <div class="tool-card">
+              <h3>TBS Historical Age &amp; Tenure (2017–2022) <span class="badge-new">New</span></h3>
+              <p class="muted">Source: TBS CPA · 6 annual snapshots across 13 age bands comparing Indeterminate vs. Term equity shares (2025 withheld by TBS).</p>
+            </div>
+            <div class="tool-card">
+              <h3>PSES 2024 Official Language Freedom (GC-0072) <span class="badge-new">New</span></h3>
+              <p class="muted">Source: GC-0072 · 5 position language profiles comparing Q02 meeting language freedom and Q42 complaint safety.</p>
+            </div>
+            <div class="tool-card">
+              <h3>NRC Separate Agency (2022–2025) <span class="badge-new">New</span></h3>
+              <p class="muted">Source: NRC · 16 representation rows vs. labour market availability + 24 hires/promotions/separations rows kept separate from CPA.</p>
+            </div>
+            <div class="tool-card">
+              <h3>Converging Cross-Dataset Evidence <span class="badge-new">New</span></h3>
+              <p class="muted">Source: where-data-agree.json · 1,187 statistical tests across independent surveys &amp; HR databases; 33 clear converging links (FDR q ≤ 0.10).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: All 50 Datasets Summary across 9 Domains -->
+        <div id="panel-domains" class="hidden">
+          <table>
+            <thead>
+              <tr><th>Domain</th><th>Verified Datasets</th><th>Key Federal Publishers &amp; Years</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Workforce &amp; Pay</td><td class="tabular">6</td><td>TBS CPA, EX-01–EX-05, Salary Bands, Age &amp; Tenure (2010–2025)</td></tr>
+              <tr><td>2. Employee Surveys (PSES)</td><td class="tabular">9</td><td>TBS PSES 2008–2024, Well-being, EX Blind Spot, 113 Occupations, Languages</td></tr>
+              <tr><td>3. Identity &amp; Intersectional</td><td class="tabular">6</td><td>68 Intersectional Profiles, 36 Racialized Origins, 15 Disability Types, DTA, 2SLGBTQIA+</td></tr>
+              <tr><td>4. Hiring &amp; Mobility (PSC/SNPS)</td><td class="tabular">10</td><td>SNPS 2018–2025, 9 Hiring Stages, PSC Recruitment Funnel, Mobility, 2025–26 Youth Hiring</td></tr>
+              <tr><td>5. Job Cuts &amp; Planned FTEs</td><td class="tabular">3</td><td>PBO Quarterly (99 orgs, 2015Q1–2026Q2), InfoBase 13,966 Program FTE rows, TBS Flows</td></tr>
+              <tr><td>6. Military &amp; Separate Agencies</td><td class="tabular">5</td><td>CAF Military, DND Civilian, CSE, CSIS, CSPS, NRC (strictly separated regimes)</td></tr>
+              <tr><td>7. Accommodations, Justice &amp; Networks</td><td class="tabular">5</td><td>PSES DTA Gaps, Labour Program Incidents, 100-Org Network Tracker, 176 Tribunal Cases, 103 Audits</td></tr>
+              <tr><td>8. Branches &amp; Accountability</td><td class="tabular">4</td><td>1,297 Branch Comparisons, Suppression Audit, Call to Action Reports, 2026–27 Plans</td></tr>
+              <tr><td>9. Converging Evidence &amp; Register</td><td class="tabular">2</td><td>Where Data Agree (1,187 tests / 33 links), 382-Source / 178-Requirement Audit Ledger</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Live Interactive Head-to-Head Department Comparator -->
+      <section id="compare" class="section card">
+        <div class="eyebrow">Interactive Tool · Verified 2024–2025 Data</div>
+        <h2>Compare 2 Federal Departments Side-by-Side</h2>
+        <div class="compare-controls">
+          <label>Department A:
+            <select id="deptA"></select>
+          </label>
+          <label>Department B:
+            <select id="deptB"></select>
+          </label>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Verified Indicator</th>
+                <th id="thA">Department A</th>
+                <th id="thB">Department B</th>
+                <th>Difference (A − B)</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Career Journey Summary -->
+      <section id="journey" class="section card card-crimson">
+        <div class="eyebrow">Plain-Language Synthesis</div>
+        <h2>Where Barriers Compound Across a Federal Career</h2>
+        <div class="grid-3">
+          <div class="tool-card">
+            <h3>1. Getting In (SNPS 2025)</h3>
+            <p class="muted">Race is the #1 reported ground of staffing discrimination (32.5%, GC-0143). Under-35 hires rely heavily on temporary Casual (4,795) and Term (4,103) roles.</p>
+          </div>
+          <div class="tool-card">
+            <h3>2. Daily Workplace Climate (PSES 2024)</h3>
+            <p class="muted">Public Service psychological health sits at 59% (Q81, GC-0080) and tracks closely with discrimination across 75 departments (r = −0.80).</p>
+          </div>
+          <div class="tool-card">
+            <h3>3. Reaching Leadership (TBS 2025)</h3>
+            <p class="muted">Racialized representation drops steeply from external applicant pools to core staff and senior executive ranks, while internal branch spikes reach +25 to +30 percentage points.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="sources">
+      <div class="container">
+        <strong>GC Equity / Équité-GC · ARAN / RAAR</strong> — Built from 50 verified Government of Canada datasets across
+        9 normalized static partitions (7,799 records; 382 eligible source entries tracked; 178 requirements tracked: 88 Full,
+        73 Partial, 3 Held for quality review, 14 Acquisition Required). Missing or privacy-suppressed cells are never converted to 0.
+      </div>
+    </footer>
+
+    <script>
+      // Verified sample federal organizations from src/data/gcEquitySnapshot.json
+      const DEPTS = [
+        { id: "CBSA", name: "Canada Border Services Agency", employees: 16235, q65: 16, q58: 20, q42: 39, q53: 62, snps14a: 16, rac: 24.6, branchGap: 25 },
+        { id: "HC", name: "Health Canada", employees: 9173, q65: 9, q58: 11, q42: 47, q53: 74, snps14a: 18, rac: 34.2, branchGap: 30 },
+        { id: "PS_AVG", name: "Core Public Administration (Benchmark)", employees: 266935, q65: 10, q58: 13, q42: 47, q53: 73, snps14a: 15, rac: 23.9, branchGap: null }
+      ];
+
+      const METRICS = [
+        { key: "employees", label: "2025 Federal Staff Count", unit: "", higherBetter: null, max: 30000 },
+        { key: "q65", label: "Workplace Discrimination (PSES 2024 Q65)", unit: "%", higherBetter: false, max: 30 },
+        { key: "q58", label: "Workplace Harassment (PSES 2024 Q58)", unit: "%", higherBetter: false, max: 30 },
+        { key: "q42", label: "Feel Safe Filing a Complaint (PSES 2024 Q42)", unit: "%", higherBetter: true, max: 100 },
+        { key: "q53", label: "Treated with Respect at Work (PSES 2024 Q53)", unit: "%", higherBetter: true, max: 100 },
+        { key: "snps14a", label: "Experienced Hiring Bias (SNPS 2025 STA_14A)", unit: "%", higherBetter: false, max: 40 },
+        { key: "rac", label: "Racialized Workforce Share (TBS 2025)", unit: "%", higherBetter: true, max: 50 },
+        { key: "branchGap", label: "Worst Internal Branch Gap (pts)", unit: " pts", higherBetter: false, max: 40 }
+      ];
+
+      // Accessibility controls
+      document.getElementById("btn-text").onclick = () => {
+        const isLg = document.documentElement.dataset.textSize === "large";
+        document.documentElement.dataset.textSize = isLg ? "" : "large";
+      };
+      document.getElementById("btn-contrast").onclick = () => {
+        const isHi = document.documentElement.dataset.contrast === "on";
+        document.documentElement.dataset.contrast = isHi ? "" : "on";
+      };
+
+      // Directory tabs
+      document.querySelectorAll(".dir-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".dir-tab").forEach((b) => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          ["panel-tools", "panel-new", "panel-domains"].forEach((id) => {
+            document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.panel);
+          });
+        });
+      });
+
+      // Nav tab smooth scroll
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-tab").forEach((b) => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          const target = document.querySelector(btn.dataset.scroll);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Populate & render Department Comparator
+      const selA = document.getElementById("deptA");
+      const selB = document.getElementById("deptB");
+      DEPTS.forEach((d, i) => {
+        selA.add(new Option(d.name, d.id, i === 0, i === 0));
+        selB.add(new Option(d.name, d.id, i === 1, i === 1));
+      });
+
+      function renderCompare() {
+        const a = DEPTS.find((d) => d.id === selA.value);
+        const b = DEPTS.find((d) => d.id === selB.value);
+        document.getElementById("thA").textContent = a.name;
+        document.getElementById("thB").textContent = b.name;
+        const tbody = document.getElementById("compareBody");
+        tbody.innerHTML = METRICS.map((m) => {
+          const va = a[m.key], vb = b[m.key];
+          const fmt = (v) => v === null ? "Not published" : (m.unit === "" ? v.toLocaleString() : `${v}${m.unit}`);
+          const diff = (va !== null && vb !== null) ? Number((va - vb).toFixed(1)) : null;
+          const diffStr = diff === null ? "—" : `${diff > 0 ? "+" : ""}${m.unit === "" ? diff.toLocaleString() : diff + m.unit}`;
+          const bar = (v, isWarn) => v === null ? "" : `<div class="bar-track"><div class="bar-fill ${isWarn ? "crimson" : ""}" style="width:${Math.min(100, (v / m.max) * 100)}%"></div></div>`;
+          return `<tr>
+            <td><strong>${m.label}</strong></td>
+            <td class="tabular">${fmt(va)}${bar(va, m.higherBetter === false)}</td>
+            <td class="tabular">${fmt(vb)}${bar(vb, m.higherBetter === false)}</td>
+            <td class="tabular ${m.higherBetter === false && diff > 0 ? "warn" : "win"}">${diffStr}</td>
+          </tr>`;
+        }).join("");
+      }
+      selA.onchange = renderCompare;
+      selB.onchange = renderCompare;
+      renderCompare();
+    </script>
+  </body>
+</html>

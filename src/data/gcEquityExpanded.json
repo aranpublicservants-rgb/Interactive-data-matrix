@@ -1,0 +1,5105 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-15",
+    "sourceRepo": "https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC",
+    "deptClimateMatchedCount": 55,
+    "priorityAreasCovered": 7
+  },
+  "workplaceWellbeingTimeline": [
+    {
+      "code": "Q22",
+      "labelEn": "Respectful behaviour in work unit",
+      "labelFr": "Comportement respectueux dans l’équipe",
+      "category": "respect",
+      "byYear": {
+        "2019": {
+          "pct": 82,
+          "n": 181130
+        },
+        "2020": {
+          "pct": 85,
+          "n": 187250
+        },
+        "2022": {
+          "pct": 87,
+          "n": 189215
+        },
+        "2024": {
+          "pct": 84,
+          "n": 186340
+        }
+      }
+    },
+    {
+      "code": "Q45",
+      "labelEn": "Fair opportunities for promotion",
+      "labelFr": "Possibilités équitables de promotion",
+      "category": "career",
+      "byYear": {
+        "2019": {
+          "pct": 52,
+          "n": 181670
+        },
+        "2020": {
+          "pct": 55,
+          "n": 188225
+        },
+        "2022": {
+          "pct": 60,
+          "n": 189315
+        },
+        "2024": {
+          "pct": 51,
+          "n": 186315
+        }
+      }
+    },
+    {
+      "code": "Q47",
+      "labelEn": "Department respects individual differences",
+      "labelFr": "Respect des différences individuelles",
+      "category": "respect",
+      "byYear": {
+        "2019": {
+          "pct": 75,
+          "n": 180695
+        },
+        "2020": {
+          "pct": 77,
+          "n": 187245
+        },
+        "2022": {
+          "pct": 75,
+          "n": 189310
+        },
+        "2024": {
+          "pct": 69,
+          "n": 186330
+        }
+      }
+    },
+    {
+      "code": "Q52",
+      "labelEn": "Call to Action had positive impact",
+      "labelFr": "Impact positif de l’Appel à l’action",
+      "category": "trust",
+      "byYear": {
+        "2022": {
+          "pct": 49,
+          "n": 189150
+        },
+        "2024": {
+          "pct": 43,
+          "n": 186180
+        }
+      }
+    },
+    {
+      "code": "Q53",
+      "labelEn": "Overall treated with respect",
+      "labelFr": "Traité avec respect dans l’ensemble",
+      "category": "respect",
+      "byYear": {
+        "2019": {
+          "pct": 82,
+          "n": 181340
+        },
+        "2020": {
+          "pct": 85,
+          "n": 187705
+        },
+        "2022": {
+          "pct": 84,
+          "n": 189395
+        },
+        "2024": {
+          "pct": 78,
+          "n": 186445
+        }
+      }
+    },
+    {
+      "code": "Q63",
+      "labelEn": "Satisfied with harassment resolution",
+      "labelFr": "Satisfait du règlement du harcèlement",
+      "category": "recourse",
+      "byYear": {
+        "2019": {
+          "pct": 51,
+          "n": 181570
+        },
+        "2020": {
+          "pct": 56,
+          "n": 188040
+        },
+        "2022": {
+          "pct": 54,
+          "n": 189180
+        },
+        "2024": {
+          "pct": 50,
+          "n": 186300
+        }
+      }
+    },
+    {
+      "code": "Q70",
+      "labelEn": "Satisfied with discrimination resolution",
+      "labelFr": "Satisfait du règlement de la discrimination",
+      "category": "recourse",
+      "byYear": {
+        "2019": {
+          "pct": 55,
+          "n": 181335
+        },
+        "2020": {
+          "pct": 60,
+          "n": 187795
+        },
+        "2022": {
+          "pct": 58,
+          "n": 189260
+        },
+        "2024": {
+          "pct": 52,
+          "n": 186300
+        }
+      }
+    },
+    {
+      "code": "Q72",
+      "labelEn": "Satisfied with racism complaint resolution",
+      "labelFr": "Satisfait du règlement des plaintes de racisme",
+      "category": "recourse",
+      "byYear": {
+        "2020": {
+          "pct": 10,
+          "n": 3415
+        },
+        "2022": {
+          "pct": 11,
+          "n": 3610
+        },
+        "2024": {
+          "pct": 11,
+          "n": 5110
+        }
+      }
+    },
+    {
+      "code": "Q76",
+      "labelEn": "Good job raising mental health awareness",
+      "labelFr": "Sensibilisation à la santé mentale",
+      "category": "wellbeing",
+      "byYear": {
+        "2019": {
+          "pct": 73,
+          "n": 181160
+        },
+        "2020": {
+          "pct": 81,
+          "n": 187950
+        },
+        "2022": {
+          "pct": 72,
+          "n": 189260
+        },
+        "2024": {
+          "pct": 65,
+          "n": 186305
+        }
+      }
+    },
+    {
+      "code": "Q77",
+      "labelEn": "Good or better self-rated mental health",
+      "labelFr": "Bonne santé mentale autoévaluée",
+      "category": "wellbeing",
+      "byYear": {
+        "2022": {
+          "pct": 39,
+          "n": 189320
+        },
+        "2024": {
+          "pct": 35,
+          "n": 186365
+        }
+      }
+    },
+    {
+      "code": "Q78",
+      "labelEn": "Supervisor supports mental health",
+      "labelFr": "Le superviseur soutient la santé mentale",
+      "category": "wellbeing",
+      "byYear": {
+        "2020": {
+          "pct": 79,
+          "n": 187225
+        },
+        "2022": {
+          "pct": 83,
+          "n": 189380
+        },
+        "2024": {
+          "pct": 81,
+          "n": 186440
+        }
+      }
+    },
+    {
+      "code": "Q79",
+      "labelEn": "Comfortable sharing mental health concerns",
+      "labelFr": "À l’aise de parler de santé mentale",
+      "category": "wellbeing",
+      "byYear": {
+        "2020": {
+          "pct": 69,
+          "n": 187730
+        },
+        "2022": {
+          "pct": 73,
+          "n": 189330
+        },
+        "2024": {
+          "pct": 72,
+          "n": 186425
+        }
+      }
+    },
+    {
+      "code": "Q81",
+      "labelEn": "Psychologically healthy workplace",
+      "labelFr": "Milieu de travail sain sur le plan psychologique",
+      "category": "wellbeing",
+      "byYear": {
+        "2019": {
+          "pct": 61,
+          "n": 181480
+        },
+        "2020": {
+          "pct": 68,
+          "n": 188060
+        },
+        "2022": {
+          "pct": 68,
+          "n": 189260
+        },
+        "2024": {
+          "pct": 59,
+          "n": 186380
+        }
+      }
+    },
+    {
+      "code": "Q87",
+      "labelEn": "Satisfied with implemented accommodations",
+      "labelFr": "Satisfait des mesures d’adaptation reçues",
+      "category": "accommodation",
+      "byYear": {
+        "2019": {
+          "pct": 80,
+          "n": 23400
+        },
+        "2020": {
+          "pct": 82,
+          "n": 19150
+        },
+        "2022": {
+          "pct": 80,
+          "n": 17915
+        },
+        "2024": {
+          "pct": 77,
+          "n": 26610
+        }
+      }
+    },
+    {
+      "code": "Q88",
+      "labelEn": "Comfortable requesting accommodations",
+      "labelFr": "À l’aise de demander une adaptation",
+      "category": "accommodation",
+      "byYear": {
+        "2020": {
+          "pct": 82,
+          "n": 187985
+        },
+        "2022": {
+          "pct": 83,
+          "n": 189205
+        },
+        "2024": {
+          "pct": 79,
+          "n": 186325
+        }
+      }
+    }
+  ],
+  "byManagementLevel": [
+    {
+      "code": "Q24",
+      "labelEn": "Feeling safe speaking about racism",
+      "labelFr": "Aisance à parler de racisme sans crainte",
+      "execPct": 85,
+      "execN": 5605,
+      "managerPct": 76.9,
+      "managerN": 40045,
+      "employeePct": 70.9,
+      "employeeN": 137720,
+      "reportingOrgs": 62,
+      "gapPP": 14.1
+    },
+    {
+      "code": "Q52",
+      "labelEn": "Perceived impact of the Call to Action",
+      "labelFr": "Impact perçu de l’Appel à l’action",
+      "execPct": 57.1,
+      "execN": 5600,
+      "managerPct": 40.6,
+      "managerN": 40010,
+      "employeePct": 44.1,
+      "employeeN": 137530,
+      "reportingOrgs": 62,
+      "gapPP": 13
+    },
+    {
+      "code": "Q08",
+      "labelEn": "Job satisfaction",
+      "labelFr": "Satisfaction au travail",
+      "execPct": 83.5,
+      "execN": 5610,
+      "managerPct": 74.6,
+      "managerN": 40060,
+      "employeePct": 71.7,
+      "employeeN": 137700,
+      "reportingOrgs": 62,
+      "gapPP": 11.8
+    },
+    {
+      "code": "Q47",
+      "labelEn": "Respect for individual differences",
+      "labelFr": "Respect des différences individuelles",
+      "execPct": 77.5,
+      "execN": 5605,
+      "managerPct": 70.4,
+      "managerN": 40050,
+      "employeePct": 69.8,
+      "employeeN": 137630,
+      "reportingOrgs": 62,
+      "gapPP": 7.7
+    },
+    {
+      "code": "Q42",
+      "labelEn": "Starting a formal recourse process",
+      "labelFr": "Amorcer un recours officiel",
+      "execPct": 58.5,
+      "execN": 5605,
+      "managerPct": 49.4,
+      "managerN": 40040,
+      "employeePct": 51.7,
+      "employeeN": 137640,
+      "reportingOrgs": 62,
+      "gapPP": 6.8
+    },
+    {
+      "code": "Q88",
+      "labelEn": "Feeling comfortable asking for accommodation",
+      "labelFr": "Aisance à demander des mesures d’adaptation",
+      "execPct": 85.1,
+      "execN": 5610,
+      "managerPct": 80.5,
+      "managerN": 40045,
+      "employeePct": 78.8,
+      "employeeN": 137645,
+      "reportingOrgs": 62,
+      "gapPP": 6.3
+    },
+    {
+      "code": "Q81",
+      "labelEn": "A psychologically healthy workplace",
+      "labelFr": "Un milieu de travail sain sur le plan psychologique",
+      "execPct": 65.6,
+      "execN": 5600,
+      "managerPct": 57.4,
+      "managerN": 40065,
+      "employeePct": 60.2,
+      "employeeN": 137675,
+      "reportingOrgs": 62,
+      "gapPP": 5.4
+    },
+    {
+      "code": "Q53",
+      "labelEn": "Being treated with respect",
+      "labelFr": "Se sentir traité avec respect",
+      "execPct": 83.3,
+      "execN": 5590,
+      "managerPct": 77.5,
+      "managerN": 40055,
+      "employeePct": 79,
+      "employeeN": 137745,
+      "reportingOrgs": 62,
+      "gapPP": 4.3
+    },
+    {
+      "code": "Q49",
+      "labelEn": "Initiatives against racism at work",
+      "labelFr": "Initiatives de lutte contre le racisme au travail",
+      "execPct": 69.9,
+      "execN": 5595,
+      "managerPct": 65.4,
+      "managerN": 40055,
+      "employeePct": 65.8,
+      "employeeN": 137665,
+      "reportingOrgs": 62,
+      "gapPP": 4.1
+    }
+  ],
+  "deptClimateExtra": {
+    "canada-revenue-agency": {
+      "Q22": 89,
+      "Q45": 54,
+      "Q47": 72,
+      "Q52": 47,
+      "Q53": 79,
+      "Q63": 60,
+      "Q70": 60,
+      "Q72": 13,
+      "Q76": 67,
+      "Q77": 36,
+      "Q78": 84,
+      "Q79": 74,
+      "Q81": 61,
+      "Q87": 75,
+      "Q88": 81,
+      "execGap_Q42": 15,
+      "execGap_Q81": 11,
+      "Q08_emp": 73,
+      "execGap_Q08": 15
+    },
+    "employment-and-social-development-canada": {
+      "Q22": 88,
+      "Q45": 56,
+      "Q47": 72,
+      "Q52": 52,
+      "Q53": 82,
+      "Q63": 57,
+      "Q70": 58,
+      "Q72": 17,
+      "Q76": 70,
+      "Q77": 35,
+      "Q78": 83,
+      "Q79": 74,
+      "Q81": 61,
+      "Q87": 77,
+      "Q88": 78,
+      "execGap_Q42": 2,
+      "execGap_Q81": 5,
+      "Q08_emp": 73,
+      "execGap_Q08": 8
+    },
+    "national-defence": {
+      "Q22": 78,
+      "Q45": 46,
+      "Q47": 69,
+      "Q52": 38,
+      "Q53": 81,
+      "Q63": 50,
+      "Q70": 54,
+      "Q72": 14,
+      "Q76": 64,
+      "Q77": 39,
+      "Q78": 79,
+      "Q79": 71,
+      "Q81": 60,
+      "Q87": 78,
+      "Q88": 79,
+      "execGap_Q42": 4,
+      "execGap_Q81": 12,
+      "Q08_emp": 72,
+      "execGap_Q08": 13
+    },
+    "correctional-service-canada": {
+      "Q22": 63,
+      "Q45": 48,
+      "Q47": 50,
+      "Q52": 28,
+      "Q53": 58,
+      "Q63": 30,
+      "Q70": 34,
+      "Q72": 6,
+      "Q76": 51,
+      "Q77": 29,
+      "Q78": 66,
+      "Q79": 60,
+      "Q81": 32,
+      "Q87": 68,
+      "Q88": 63,
+      "execGap_Q42": 29,
+      "execGap_Q81": 19,
+      "Q08_emp": 53,
+      "execGap_Q08": 31
+    },
+    "fisheries-and-oceans-canada": {
+      "Q22": 82,
+      "Q45": 50,
+      "Q47": 67,
+      "Q52": 35,
+      "Q53": 76,
+      "Q63": 44,
+      "Q70": 47,
+      "Q72": 11,
+      "Q76": 64,
+      "Q77": 35,
+      "Q78": 81,
+      "Q79": 71,
+      "Q81": 59,
+      "Q87": 77,
+      "Q88": 77,
+      "execGap_Q42": 15,
+      "execGap_Q81": 1,
+      "Q08_emp": 73,
+      "execGap_Q08": 13
+    },
+    "health-canada": {
+      "Q22": 86,
+      "Q45": 42,
+      "Q47": 68,
+      "Q52": 41,
+      "Q53": 74,
+      "Q63": 49,
+      "Q70": 49,
+      "Q72": 12,
+      "Q76": 65,
+      "Q77": 32,
+      "Q78": 83,
+      "Q79": 74,
+      "Q81": 58,
+      "Q87": 79,
+      "Q88": 81,
+      "execGap_Q42": 22,
+      "execGap_Q81": 9,
+      "Q08_emp": 68,
+      "execGap_Q08": 12
+    },
+    "public-services-and-procurement-canada": {
+      "Q22": 88,
+      "Q45": 57,
+      "Q47": 74,
+      "Q52": 49,
+      "Q53": 83,
+      "Q63": 58,
+      "Q70": 60,
+      "Q72": 16,
+      "Q76": 72,
+      "Q77": 36,
+      "Q78": 85,
+      "Q79": 76,
+      "Q81": 64,
+      "Q87": 79,
+      "Q88": 81,
+      "execGap_Q42": -9,
+      "execGap_Q81": -4,
+      "Q08_emp": 73,
+      "execGap_Q08": 7
+    },
+    "statistics-canada": {
+      "Q22": 89,
+      "Q45": 52,
+      "Q47": 72,
+      "Q52": 41,
+      "Q53": 78,
+      "Q63": 55,
+      "Q70": 57,
+      "Q72": 14,
+      "Q76": 66,
+      "Q77": 42,
+      "Q78": 84,
+      "Q79": 72,
+      "Q81": 62,
+      "Q87": 74,
+      "Q88": 82,
+      "execGap_Q42": 22,
+      "execGap_Q81": 20,
+      "Q08_emp": 72,
+      "execGap_Q08": 21
+    },
+    "agriculture-and-agri-food-canada": {
+      "Q22": 83,
+      "Q45": 44,
+      "Q47": 70,
+      "Q52": 42,
+      "Q53": 80,
+      "Q63": 46,
+      "Q70": 53,
+      "Q72": 11,
+      "Q76": 71,
+      "Q77": 34,
+      "Q78": 83,
+      "Q79": 72,
+      "Q81": 63,
+      "Q87": 77,
+      "Q88": 81,
+      "execGap_Q42": 4,
+      "execGap_Q81": 14,
+      "Q08_emp": 73,
+      "execGap_Q08": 6
+    },
+    "innovation-science-and-economic-development-canada": {
+      "Q22": 87,
+      "Q45": 53,
+      "Q47": 71,
+      "Q52": 45,
+      "Q53": 81,
+      "Q63": 53,
+      "Q70": 54,
+      "Q72": 11,
+      "Q76": 67,
+      "Q77": 35,
+      "Q78": 82,
+      "Q79": 71,
+      "Q81": 63,
+      "Q87": 71,
+      "Q88": 79,
+      "execGap_Q42": 0,
+      "execGap_Q81": 4,
+      "Q08_emp": 69,
+      "execGap_Q08": 13
+    },
+    "environment-and-climate-change-canada": {
+      "Q22": 88,
+      "Q45": 51,
+      "Q47": 72,
+      "Q52": 40,
+      "Q53": 80,
+      "Q63": 52,
+      "Q70": 54,
+      "Q72": 12,
+      "Q76": 69,
+      "Q77": 33,
+      "Q78": 83,
+      "Q79": 73,
+      "Q81": 63,
+      "Q87": 82,
+      "Q88": 81,
+      "execGap_Q42": 11,
+      "execGap_Q81": 8,
+      "Q08_emp": 73,
+      "execGap_Q08": 7
+    },
+    "transport-canada": {
+      "Q22": 85,
+      "Q45": 50,
+      "Q47": 71,
+      "Q52": 40,
+      "Q53": 78,
+      "Q63": 52,
+      "Q70": 56,
+      "Q72": 13,
+      "Q76": 63,
+      "Q77": 36,
+      "Q78": 83,
+      "Q79": 74,
+      "Q81": 63,
+      "Q87": 74,
+      "Q88": 78,
+      "execGap_Q42": 6,
+      "execGap_Q81": 8,
+      "Q08_emp": 69,
+      "execGap_Q08": 14
+    },
+    "immigration-refugees-and-citizenship-canada": {
+      "Q22": 88,
+      "Q45": 52,
+      "Q47": 71,
+      "Q52": 51,
+      "Q53": 80,
+      "Q63": 54,
+      "Q70": 54,
+      "Q72": 17,
+      "Q76": 63,
+      "Q77": 33,
+      "Q78": 82,
+      "Q79": 72,
+      "Q81": 60,
+      "Q87": 76,
+      "Q88": 79,
+      "execGap_Q42": -1,
+      "execGap_Q81": 5,
+      "Q08_emp": 70,
+      "execGap_Q08": 9
+    },
+    "global-affairs-canada": {
+      "Q22": 86,
+      "Q45": 43,
+      "Q47": 59,
+      "Q52": 49,
+      "Q53": 69,
+      "Q63": 37,
+      "Q70": 40,
+      "Q72": 4,
+      "Q76": 49,
+      "Q77": 33,
+      "Q78": 77,
+      "Q79": 65,
+      "Q81": 51,
+      "Q87": 75,
+      "Q88": 76,
+      "execGap_Q42": 17,
+      "execGap_Q81": 8,
+      "Q08_emp": 72,
+      "execGap_Q08": 12
+    },
+    "natural-resources-canada": {
+      "Q22": 85,
+      "Q45": 51,
+      "Q47": 73,
+      "Q52": 44,
+      "Q53": 80,
+      "Q63": 48,
+      "Q70": 50,
+      "Q72": 13,
+      "Q76": 64,
+      "Q77": 37,
+      "Q78": 83,
+      "Q79": 74,
+      "Q81": 65,
+      "Q87": 75,
+      "Q88": 81,
+      "execGap_Q42": 1,
+      "execGap_Q81": 1,
+      "Q08_emp": 76,
+      "execGap_Q08": 11
+    },
+    "royal-canadian-mounted-police": {
+      "Q22": 81,
+      "Q45": 54,
+      "Q47": 72,
+      "Q52": 40,
+      "Q53": 83,
+      "Q63": 49,
+      "Q70": 55,
+      "Q72": 18,
+      "Q76": 69,
+      "Q77": 36,
+      "Q78": 82,
+      "Q79": 71,
+      "Q81": 62,
+      "Q87": 81,
+      "Q88": 80,
+      "execGap_Q42": -2,
+      "execGap_Q81": 4,
+      "Q08_emp": 77,
+      "execGap_Q08": 10
+    },
+    "indigenous-services-canada": {
+      "Q22": 82,
+      "Q45": 51,
+      "Q47": 68,
+      "Q52": 41,
+      "Q53": 76,
+      "Q63": 44,
+      "Q70": 47,
+      "Q72": 11,
+      "Q76": 59,
+      "Q77": 32,
+      "Q78": 81,
+      "Q79": 71,
+      "Q81": 54,
+      "Q87": 70,
+      "Q88": 77,
+      "execGap_Q42": 5,
+      "execGap_Q81": 4,
+      "Q08_emp": 72,
+      "execGap_Q08": 14
+    },
+    "veterans-affairs-canada": {
+      "Q22": 87,
+      "Q45": 53,
+      "Q47": 73,
+      "Q52": 47,
+      "Q53": 80,
+      "Q63": 55,
+      "Q70": 58,
+      "Q72": 10,
+      "Q76": 78,
+      "Q77": 36,
+      "Q78": 85,
+      "Q79": 76,
+      "Q81": 64,
+      "Q87": 80,
+      "Q88": 81,
+      "execGap_Q42": 10,
+      "execGap_Q81": -8,
+      "Q08_emp": 73,
+      "execGap_Q08": 14
+    },
+    "department-of-justice-canada": {
+      "Q22": 86,
+      "Q45": 49,
+      "Q47": 68,
+      "Q52": 44,
+      "Q53": 80,
+      "Q63": 47,
+      "Q70": 50,
+      "Q72": 7,
+      "Q76": 64,
+      "Q77": 31,
+      "Q78": 80,
+      "Q79": 70,
+      "Q81": 59,
+      "Q87": 71,
+      "Q88": 77,
+      "execGap_Q42": 20,
+      "execGap_Q81": 0,
+      "Q08_emp": 78,
+      "execGap_Q08": 9
+    },
+    "canadian-heritage": {
+      "Q22": 90,
+      "Q45": 51,
+      "Q47": 73,
+      "Q52": 53,
+      "Q53": 80,
+      "Q63": 51,
+      "Q70": 50,
+      "Q72": 9,
+      "Q76": 65,
+      "Q77": 32,
+      "Q78": 86,
+      "Q79": 79,
+      "Q81": 62,
+      "Q87": 83,
+      "Q88": 83,
+      "execGap_Q42": 13,
+      "execGap_Q81": 7,
+      "Q08_emp": 70,
+      "execGap_Q08": 19
+    },
+    "public-service-commission-of-canada": {
+      "Q22": 86,
+      "Q45": 43,
+      "Q47": 70,
+      "Q52": 49,
+      "Q53": 77,
+      "Q63": 49,
+      "Q70": 54,
+      "Q72": 9,
+      "Q76": 63,
+      "Q77": 30,
+      "Q78": 83,
+      "Q79": 77,
+      "Q81": 56,
+      "Q87": 83,
+      "Q88": 81,
+      "execGap_Q42": 4,
+      "execGap_Q81": -15,
+      "Q08_emp": 71,
+      "execGap_Q08": 3
+    },
+    "crown-indigenous-relations-and-northern-affairs-canada": {
+      "Q22": 86,
+      "Q45": 50,
+      "Q47": 69,
+      "Q52": 44,
+      "Q53": 77,
+      "Q63": 45,
+      "Q70": 48,
+      "Q72": 3,
+      "Q76": 62,
+      "Q77": 33,
+      "Q78": 83,
+      "Q79": 74,
+      "Q81": 57,
+      "Q87": 75,
+      "Q88": 79,
+      "execGap_Q42": 12,
+      "execGap_Q81": 8,
+      "Q08_emp": 69,
+      "execGap_Q08": 20
+    },
+    "immigration-and-refugee-board-of-canada": {
+      "Q22": 88,
+      "Q45": 43,
+      "Q47": 65,
+      "Q52": 40,
+      "Q53": 76,
+      "Q63": 52,
+      "Q70": 50,
+      "Q72": 3,
+      "Q76": 55,
+      "Q77": 33,
+      "Q78": 80,
+      "Q79": 72,
+      "Q81": 53,
+      "Q87": 75,
+      "Q88": 80,
+      "execGap_Q42": 15,
+      "execGap_Q81": 8,
+      "Q08_emp": 70,
+      "execGap_Q08": 9
+    },
+    "department-of-finance-canada": {
+      "Q22": 92,
+      "Q45": 57,
+      "Q47": 70,
+      "Q52": 40,
+      "Q53": 85,
+      "Q63": 55,
+      "Q70": 57,
+      "Q72": 0,
+      "Q76": 64,
+      "Q77": 39,
+      "Q78": 85,
+      "Q79": 70,
+      "Q81": 65,
+      "Q87": 92,
+      "Q88": 80,
+      "execGap_Q42": 8,
+      "execGap_Q81": -4,
+      "Q08_emp": 68,
+      "execGap_Q08": 15
+    },
+    "canadian-grain-commission": {
+      "Q22": 84,
+      "Q45": 49,
+      "Q47": 76,
+      "Q52": 44,
+      "Q53": 85,
+      "Q63": 57,
+      "Q70": 62,
+      "Q76": 78,
+      "Q77": 39,
+      "Q78": 80,
+      "Q79": 71,
+      "Q81": 69,
+      "Q87": 87,
+      "Q88": 85,
+      "Q08_emp": 79
+    },
+    "treasury-board-of-canada-secretariat": {
+      "Q22": 86,
+      "Q45": 51,
+      "Q47": 71,
+      "Q52": 44,
+      "Q53": 79,
+      "Q63": 48,
+      "Q70": 53,
+      "Q72": 14,
+      "Q76": 59,
+      "Q77": 33,
+      "Q78": 83,
+      "Q79": 73,
+      "Q81": 62,
+      "Q87": 76,
+      "Q88": 81,
+      "execGap_Q42": 5,
+      "execGap_Q81": 5,
+      "Q08_emp": 70,
+      "execGap_Q08": 12
+    },
+    "privy-council-office": {
+      "Q22": 84,
+      "Q45": 42,
+      "Q47": 72,
+      "Q52": 56,
+      "Q53": 84,
+      "Q63": 50,
+      "Q70": 54,
+      "Q72": 3,
+      "Q76": 58,
+      "Q77": 38,
+      "Q78": 84,
+      "Q79": 76,
+      "Q81": 62,
+      "Q87": 77,
+      "Q88": 83,
+      "execGap_Q42": 1,
+      "execGap_Q81": 3,
+      "Q08_emp": 76,
+      "execGap_Q08": 6
+    },
+    "courts-administration-service": {
+      "Q22": 82,
+      "Q45": 40,
+      "Q47": 66,
+      "Q52": 41,
+      "Q53": 82,
+      "Q63": 56,
+      "Q70": 56,
+      "Q72": 7,
+      "Q76": 60,
+      "Q77": 33,
+      "Q78": 80,
+      "Q79": 69,
+      "Q81": 52,
+      "Q87": 86,
+      "Q88": 77,
+      "execGap_Q42": 8,
+      "execGap_Q81": -24,
+      "Q08_emp": 67,
+      "execGap_Q08": 8
+    },
+    "canadian-radio-television-and-telecommunications-commission": {
+      "Q22": 87,
+      "Q45": 50,
+      "Q47": 66,
+      "Q52": 49,
+      "Q53": 74,
+      "Q63": 48,
+      "Q70": 50,
+      "Q76": 74,
+      "Q77": 37,
+      "Q78": 87,
+      "Q79": 80,
+      "Q81": 53,
+      "Q87": 82,
+      "Q88": 83,
+      "execGap_Q42": 15,
+      "execGap_Q81": 1,
+      "Q08_emp": 72,
+      "execGap_Q08": 0
+    },
+    "atlantic-canada-opportunities-agency": {
+      "Q22": 92,
+      "Q45": 50,
+      "Q47": 84,
+      "Q52": 53,
+      "Q53": 91,
+      "Q63": 55,
+      "Q70": 63,
+      "Q72": 27,
+      "Q76": 83,
+      "Q77": 41,
+      "Q78": 90,
+      "Q79": 80,
+      "Q81": 76,
+      "Q87": 80,
+      "Q88": 88,
+      "execGap_Q42": 37,
+      "execGap_Q81": 14,
+      "Q08_emp": 85,
+      "execGap_Q08": 11
+    },
+    "canadian-space-agency": {
+      "Q22": 89,
+      "Q45": 51,
+      "Q47": 74,
+      "Q52": 48,
+      "Q53": 83,
+      "Q63": 44,
+      "Q70": 57,
+      "Q72": 7,
+      "Q76": 75,
+      "Q77": 37,
+      "Q78": 84,
+      "Q79": 75,
+      "Q81": 63,
+      "Q87": 76,
+      "Q88": 83,
+      "execGap_Q42": 14,
+      "execGap_Q81": -13,
+      "Q08_emp": 75,
+      "execGap_Q08": 4
+    },
+    "canada-economic-development-for-quebec-regions": {
+      "Q22": 90,
+      "Q45": 50,
+      "Q47": 78,
+      "Q52": 50,
+      "Q53": 89,
+      "Q63": 56,
+      "Q70": 58,
+      "Q76": 75,
+      "Q77": 39,
+      "Q78": 85,
+      "Q79": 75,
+      "Q81": 69,
+      "Q87": 96,
+      "Q88": 83,
+      "execGap_Q42": 17,
+      "execGap_Q81": 5,
+      "Q08_emp": 83,
+      "execGap_Q08": -9
+    },
+    "parole-board-of-canada": {
+      "Q22": 85,
+      "Q45": 49,
+      "Q47": 74,
+      "Q52": 48,
+      "Q53": 83,
+      "Q63": 51,
+      "Q70": 57,
+      "Q76": 69,
+      "Q77": 36,
+      "Q78": 79,
+      "Q79": 73,
+      "Q81": 57,
+      "Q87": 65,
+      "Q88": 78,
+      "execGap_Q42": 26,
+      "execGap_Q81": 22,
+      "Q08_emp": 77,
+      "execGap_Q08": 23
+    },
+    "shared-services-canada": {
+      "Q22": 88,
+      "Q45": 53,
+      "Q47": 75,
+      "Q52": 44,
+      "Q53": 82,
+      "Q63": 55,
+      "Q70": 55,
+      "Q72": 9,
+      "Q76": 71,
+      "Q77": 40,
+      "Q78": 85,
+      "Q79": 77,
+      "Q81": 65,
+      "Q87": 87,
+      "Q88": 83,
+      "execGap_Q42": -8,
+      "execGap_Q81": -2,
+      "Q08_emp": 71,
+      "execGap_Q08": 5
+    },
+    "transportation-safety-board-of-canada": {
+      "Q22": 85,
+      "Q45": 30,
+      "Q47": 76,
+      "Q52": 30,
+      "Q53": 85,
+      "Q63": 46,
+      "Q70": 55,
+      "Q76": 79,
+      "Q77": 52,
+      "Q78": 87,
+      "Q79": 74,
+      "Q81": 68,
+      "Q87": 100,
+      "Q88": 82,
+      "Q08_emp": 75
+    },
+    "canadian-human-rights-commission": {
+      "Q22": 95,
+      "Q45": 51,
+      "Q47": 85,
+      "Q52": 75,
+      "Q53": 94,
+      "Q63": 68,
+      "Q70": 73,
+      "Q76": 74,
+      "Q77": 39,
+      "Q78": 92,
+      "Q79": 80,
+      "Q81": 74,
+      "Q87": 94,
+      "Q88": 90,
+      "execGap_Q42": 32,
+      "execGap_Q81": 21,
+      "Q08_emp": 76,
+      "execGap_Q08": 19
+    },
+    "office-of-the-commissioner-of-official-languages": {
+      "Q22": 93,
+      "Q45": 49,
+      "Q47": 86,
+      "Q52": 51,
+      "Q53": 92,
+      "Q63": 74,
+      "Q70": 80,
+      "Q76": 67,
+      "Q77": 40,
+      "Q78": 88,
+      "Q79": 81,
+      "Q81": 72,
+      "Q87": 88,
+      "Q88": 88,
+      "execGap_Q42": 35,
+      "execGap_Q81": 8,
+      "Q08_emp": 81,
+      "execGap_Q08": 19
+    },
+    "registrar-of-the-supreme-court-of-canada": {
+      "Q22": 90,
+      "Q45": 48,
+      "Q47": 83,
+      "Q52": 51,
+      "Q53": 92,
+      "Q63": 72,
+      "Q70": 76,
+      "Q76": 78,
+      "Q77": 54,
+      "Q78": 80,
+      "Q79": 73,
+      "Q81": 71,
+      "Q87": 100,
+      "Q88": 87,
+      "Q08_emp": 77
+    },
+    "public-prosecution-service-of-canada": {
+      "Q22": 80,
+      "Q45": 46,
+      "Q47": 67,
+      "Q52": 46,
+      "Q53": 80,
+      "Q63": 42,
+      "Q70": 46,
+      "Q72": 5,
+      "Q76": 67,
+      "Q77": 29,
+      "Q78": 80,
+      "Q79": 69,
+      "Q81": 52,
+      "Q87": 70,
+      "Q88": 77,
+      "execGap_Q42": 24,
+      "execGap_Q81": 32,
+      "Q08_emp": 75,
+      "execGap_Q08": 16
+    },
+    "impact-assessment-agency-of-canada": {
+      "Q22": 86,
+      "Q45": 57,
+      "Q47": 77,
+      "Q52": 47,
+      "Q53": 89,
+      "Q63": 46,
+      "Q70": 54,
+      "Q76": 70,
+      "Q77": 29,
+      "Q78": 84,
+      "Q79": 76,
+      "Q81": 64,
+      "Q87": 70,
+      "Q88": 83,
+      "execGap_Q42": 6,
+      "execGap_Q81": -6,
+      "Q08_emp": 72,
+      "execGap_Q08": 11
+    },
+    "national-research-council-canada": {
+      "Q22": 88,
+      "Q45": 50,
+      "Q47": 78,
+      "Q52": 43,
+      "Q53": 86,
+      "Q63": 58,
+      "Q70": 60,
+      "Q72": 14,
+      "Q76": 67,
+      "Q77": 42,
+      "Q78": 81,
+      "Q79": 73,
+      "Q81": 69,
+      "Q87": 79,
+      "Q88": 82,
+      "execGap_Q42": 18,
+      "execGap_Q81": 6,
+      "Q08_emp": 79,
+      "execGap_Q08": 5
+    },
+    "public-safety-canada": {
+      "Q22": 83,
+      "Q45": 51,
+      "Q47": 71,
+      "Q52": 38,
+      "Q53": 80,
+      "Q63": 47,
+      "Q70": 49,
+      "Q72": 6,
+      "Q76": 60,
+      "Q77": 30,
+      "Q78": 82,
+      "Q79": 71,
+      "Q81": 54,
+      "Q87": 80,
+      "Q88": 82,
+      "execGap_Q42": -9,
+      "execGap_Q81": -13,
+      "Q08_emp": 68,
+      "execGap_Q08": 8
+    },
+    "canadian-transportation-agency": {
+      "Q22": 88,
+      "Q45": 37,
+      "Q47": 79,
+      "Q52": 36,
+      "Q53": 85,
+      "Q63": 47,
+      "Q70": 54,
+      "Q76": 72,
+      "Q77": 38,
+      "Q78": 86,
+      "Q79": 77,
+      "Q81": 68,
+      "Q87": 67,
+      "Q88": 83,
+      "execGap_Q42": 14,
+      "execGap_Q81": 5,
+      "Q08_emp": 75,
+      "execGap_Q08": 19
+    },
+    "veterans-review-and-appeal-board": {
+      "Q22": 94,
+      "Q45": 73,
+      "Q47": 85,
+      "Q52": 61,
+      "Q53": 93,
+      "Q63": 67,
+      "Q70": 75,
+      "Q76": 84,
+      "Q77": 36,
+      "Q78": 88,
+      "Q79": 76,
+      "Q81": 81,
+      "Q88": 86,
+      "Q08_emp": 79
+    },
+    "public-health-agency-of-canada": {
+      "Q22": 87,
+      "Q45": 37,
+      "Q47": 67,
+      "Q52": 36,
+      "Q53": 73,
+      "Q63": 42,
+      "Q70": 44,
+      "Q72": 6,
+      "Q76": 61,
+      "Q77": 29,
+      "Q78": 85,
+      "Q79": 72,
+      "Q81": 54,
+      "Q87": 78,
+      "Q88": 82,
+      "execGap_Q42": 3,
+      "execGap_Q81": -4,
+      "Q08_emp": 70,
+      "execGap_Q08": 11
+    },
+    "office-of-the-secretary-to-the-governor-general": {
+      "Q22": 87,
+      "Q45": 35,
+      "Q47": 61,
+      "Q52": 30,
+      "Q53": 71,
+      "Q63": 36,
+      "Q70": 44,
+      "Q76": 66,
+      "Q77": 27,
+      "Q78": 87,
+      "Q79": 79,
+      "Q81": 45,
+      "Q87": 85,
+      "Q88": 80,
+      "Q08_emp": 80
+    },
+    "library-and-archives-canada": {
+      "Q22": 90,
+      "Q45": 51,
+      "Q47": 77,
+      "Q52": 45,
+      "Q53": 86,
+      "Q63": 56,
+      "Q70": 55,
+      "Q76": 65,
+      "Q77": 34,
+      "Q78": 83,
+      "Q79": 72,
+      "Q81": 68,
+      "Q87": 81,
+      "Q88": 80,
+      "execGap_Q42": 0,
+      "execGap_Q81": -5,
+      "Q08_emp": 77,
+      "execGap_Q08": 9
+    },
+    "canada-school-of-public-service": {
+      "Q22": 90,
+      "Q45": 48,
+      "Q47": 75,
+      "Q52": 58,
+      "Q53": 81,
+      "Q63": 53,
+      "Q70": 55,
+      "Q72": 12,
+      "Q76": 68,
+      "Q77": 41,
+      "Q78": 86,
+      "Q79": 76,
+      "Q81": 65,
+      "Q87": 66,
+      "Q88": 81,
+      "execGap_Q42": 25,
+      "execGap_Q81": 29,
+      "Q08_emp": 71,
+      "execGap_Q08": 29
+    },
+    "housing-infrastructure-and-communities-canada": {
+      "Q22": 88,
+      "Q45": 55,
+      "Q47": 72,
+      "Q52": 50,
+      "Q53": 82,
+      "Q63": 51,
+      "Q70": 53,
+      "Q72": 9,
+      "Q76": 57,
+      "Q77": 31,
+      "Q78": 85,
+      "Q79": 73,
+      "Q81": 63,
+      "Q87": 68,
+      "Q88": 80,
+      "execGap_Q42": -8,
+      "execGap_Q81": 1,
+      "Q08_emp": 69,
+      "execGap_Q08": 7
+    },
+    "canada-border-services-agency": {
+      "Q22": 73,
+      "Q45": 43,
+      "Q47": 51,
+      "Q52": 27,
+      "Q53": 62,
+      "Q63": 33,
+      "Q70": 36,
+      "Q72": 9,
+      "Q76": 52,
+      "Q77": 36,
+      "Q78": 70,
+      "Q79": 60,
+      "Q81": 43,
+      "Q87": 70,
+      "Q88": 67,
+      "execGap_Q42": 15,
+      "execGap_Q81": 16,
+      "Q08_emp": 61,
+      "execGap_Q08": 25
+    },
+    "canadian-food-inspection-agency": {
+      "Q22": 84,
+      "Q45": 45,
+      "Q47": 68,
+      "Q52": 41,
+      "Q53": 77,
+      "Q63": 48,
+      "Q70": 51,
+      "Q72": 9,
+      "Q76": 69,
+      "Q77": 35,
+      "Q78": 81,
+      "Q79": 72,
+      "Q81": 60,
+      "Q87": 76,
+      "Q88": 77,
+      "execGap_Q42": 10,
+      "execGap_Q81": -5,
+      "Q08_emp": 68,
+      "execGap_Q08": 7
+    },
+    "parks-canada": {
+      "Q22": 82,
+      "Q45": 53,
+      "Q47": 75,
+      "Q52": 41,
+      "Q53": 83,
+      "Q63": 47,
+      "Q70": 54,
+      "Q72": 12,
+      "Q76": 71,
+      "Q77": 34,
+      "Q78": 84,
+      "Q79": 73,
+      "Q81": 63,
+      "Q87": 81,
+      "Q88": 81,
+      "execGap_Q42": 22,
+      "execGap_Q81": 14,
+      "Q08_emp": 79,
+      "execGap_Q08": 9
+    },
+    "women-and-gender-equality-canada": {
+      "Q22": 88,
+      "Q45": 42,
+      "Q47": 75,
+      "Q52": 40,
+      "Q53": 84,
+      "Q63": 42,
+      "Q70": 46,
+      "Q76": 63,
+      "Q77": 31,
+      "Q78": 85,
+      "Q79": 79,
+      "Q81": 62,
+      "Q87": 84,
+      "Q88": 84,
+      "execGap_Q42": -4,
+      "execGap_Q81": -2,
+      "Q08_emp": 72,
+      "execGap_Q08": 18
+    },
+    "administrative-tribunals-support-service-of-canada": {
+      "Q22": 89,
+      "Q45": 45,
+      "Q47": 79,
+      "Q52": 41,
+      "Q53": 88,
+      "Q63": 60,
+      "Q70": 57,
+      "Q76": 76,
+      "Q77": 38,
+      "Q78": 85,
+      "Q79": 77,
+      "Q81": 73,
+      "Q87": 92,
+      "Q88": 81,
+      "execGap_Q42": 15,
+      "execGap_Q81": 32,
+      "Q08_emp": 79,
+      "execGap_Q08": 13
+    },
+    "federal-economic-development-agency-for-southern-ontario": {
+      "Q22": 87,
+      "Q45": 29,
+      "Q47": 68,
+      "Q52": 49,
+      "Q53": 75,
+      "Q63": 57,
+      "Q70": 53,
+      "Q76": 66,
+      "Q77": 31,
+      "Q78": 81,
+      "Q79": 69,
+      "Q81": 57,
+      "Q87": 78,
+      "Q88": 78,
+      "execGap_Q42": 33,
+      "execGap_Q81": 31,
+      "Q08_emp": 66,
+      "execGap_Q08": 11
+    }
+  },
+  "byWorkArrangement": [
+    {
+      "code": "1",
+      "labelEn": "Working on-site at a Government of Canada location all of the time",
+      "labelFr": "Uniquement sur place à un site du gouvernement du Canada",
+      "discriminationPct": 13,
+      "respondents": 27750
+    },
+    {
+      "code": "2",
+      "labelEn": "Teleworking all of the time",
+      "labelFr": "Uniquement en télétravail",
+      "discriminationPct": 10,
+      "respondents": 28715
+    },
+    {
+      "code": "3",
+      "labelEn": "Hybrid (i.e. any combination of telework and on-site work)",
+      "labelFr": "Hybride (c.-à-d. toute combinaison de télétravail et de travail sur site)",
+      "discriminationPct": 8,
+      "respondents": 129470
+    },
+    {
+      "code": "1",
+      "labelEn": "Shift worker",
+      "labelFr": "Travaille par postes ou quarts",
+      "discriminationPct": 15,
+      "respondents": 15395
+    },
+    {
+      "code": "2",
+      "labelEn": "Non-shift worker",
+      "labelFr": "Ne travaille pas par postes ou quarts",
+      "discriminationPct": 9,
+      "respondents": 170440
+    }
+  ],
+  "byAgeGroup": [
+    {
+      "code": "1",
+      "labelEn": "24 years and under",
+      "labelFr": "24 ans et moins",
+      "harassmentPct": 7,
+      "discriminationPct": 5,
+      "respondents": 4220
+    },
+    {
+      "code": "2",
+      "labelEn": "25 - 29 years",
+      "labelFr": "25 à 29 ans",
+      "harassmentPct": 10,
+      "discriminationPct": 7,
+      "respondents": 15320
+    },
+    {
+      "code": "3",
+      "labelEn": "30 - 34 years",
+      "labelFr": "30 à 34 ans",
+      "harassmentPct": 12,
+      "discriminationPct": 9,
+      "respondents": 21135
+    },
+    {
+      "code": "4",
+      "labelEn": "35 - 39 years",
+      "labelFr": "35 à 39 ans",
+      "harassmentPct": 13,
+      "discriminationPct": 11,
+      "respondents": 23415
+    },
+    {
+      "code": "5",
+      "labelEn": "40 - 44 years",
+      "labelFr": "40 à 44 ans",
+      "harassmentPct": 13,
+      "discriminationPct": 10,
+      "respondents": 28805
+    },
+    {
+      "code": "6",
+      "labelEn": "45 - 49 years",
+      "labelFr": "45 à 49 ans",
+      "harassmentPct": 13,
+      "discriminationPct": 10,
+      "respondents": 30050
+    },
+    {
+      "code": "7",
+      "labelEn": "50 - 54 years",
+      "labelFr": "50 à 54 ans",
+      "harassmentPct": 13,
+      "discriminationPct": 10,
+      "respondents": 26565
+    },
+    {
+      "code": "8",
+      "labelEn": "55 - 59 years",
+      "labelFr": "55 à 59 ans",
+      "harassmentPct": 13,
+      "discriminationPct": 10,
+      "respondents": 19295
+    },
+    {
+      "code": "9",
+      "labelEn": "60 years and over",
+      "labelFr": "60 ans et plus",
+      "harassmentPct": 12,
+      "discriminationPct": 9,
+      "respondents": 15640
+    }
+  ],
+  "byOrgSize": [
+    {
+      "code": "4101",
+      "labelEn": "Very large >=10,000",
+      "labelFr": "Très grande >=10 000",
+      "discriminationPct": 10,
+      "harassmentPct": 13,
+      "racismSafePct": 71,
+      "respondents": 112635
+    },
+    {
+      "code": "4102",
+      "labelEn": "Large 5,000-9,999",
+      "labelFr": "Grande 5000-9999",
+      "discriminationPct": 9,
+      "harassmentPct": 11,
+      "racismSafePct": 74,
+      "respondents": 40890
+    },
+    {
+      "code": "4103",
+      "labelEn": "Medium 1,000-4,999",
+      "labelFr": "Moyenne 1000-4999",
+      "discriminationPct": 8,
+      "harassmentPct": 11,
+      "racismSafePct": 76,
+      "respondents": 21345
+    },
+    {
+      "code": "4104",
+      "labelEn": "Small 500 - 999",
+      "labelFr": "Petite 500 - 999",
+      "discriminationPct": 8,
+      "harassmentPct": 10,
+      "racismSafePct": 76,
+      "respondents": 7120
+    },
+    {
+      "code": "4105",
+      "labelEn": "Very small 150-499",
+      "labelFr": "Très petite 150-499",
+      "discriminationPct": 6,
+      "harassmentPct": 9,
+      "racismSafePct": 79,
+      "respondents": 3410
+    },
+    {
+      "code": "4106",
+      "labelEn": "Micro <150",
+      "labelFr": "Micro <150",
+      "discriminationPct": 6,
+      "harassmentPct": 12,
+      "racismSafePct": 78,
+      "respondents": 1020
+    }
+  ],
+  "topOccupationsByDiscrimination": [
+    {
+      "code": "CX",
+      "labelFr": "CX",
+      "harassmentPct": 44,
+      "discriminationPct": 36,
+      "respondents": 955
+    },
+    {
+      "code": "FB",
+      "labelFr": "FB",
+      "harassmentPct": 26,
+      "discriminationPct": 21,
+      "respondents": 3705
+    },
+    {
+      "code": "FS",
+      "labelFr": "FS",
+      "harassmentPct": 16,
+      "discriminationPct": 16,
+      "respondents": 1060
+    },
+    {
+      "code": "NB",
+      "labelFr": "NB",
+      "harassmentPct": 14,
+      "discriminationPct": 15,
+      "respondents": 345
+    },
+    {
+      "code": "WP",
+      "labelFr": "WP",
+      "harassmentPct": 22,
+      "discriminationPct": 15,
+      "respondents": 2145
+    },
+    {
+      "code": "DS",
+      "labelFr": "DS",
+      "harassmentPct": 15,
+      "discriminationPct": 14,
+      "respondents": 315
+    },
+    {
+      "code": "NU",
+      "labelFr": "NU",
+      "harassmentPct": 25,
+      "discriminationPct": 13,
+      "respondents": 1035
+    },
+    {
+      "code": "GS",
+      "labelFr": "GS",
+      "harassmentPct": 21,
+      "discriminationPct": 12,
+      "respondents": 845
+    },
+    {
+      "code": "LP",
+      "labelFr": "LP",
+      "harassmentPct": 13,
+      "discriminationPct": 12,
+      "respondents": 1565
+    },
+    {
+      "code": "VM",
+      "labelFr": "VM",
+      "harassmentPct": 15,
+      "discriminationPct": 12,
+      "respondents": 325
+    },
+    {
+      "code": "AR",
+      "labelFr": "AR",
+      "harassmentPct": 11,
+      "discriminationPct": 11,
+      "respondents": 200
+    },
+    {
+      "code": "EC",
+      "labelFr": "EC",
+      "harassmentPct": 12,
+      "discriminationPct": 11,
+      "respondents": 16340
+    },
+    {
+      "code": "TI",
+      "labelFr": "TI",
+      "harassmentPct": 11,
+      "discriminationPct": 11,
+      "respondents": 1090
+    },
+    {
+      "code": "GL",
+      "labelFr": "GL",
+      "harassmentPct": 21,
+      "discriminationPct": 10,
+      "respondents": 1360
+    },
+    {
+      "code": "GT",
+      "labelFr": "GT",
+      "harassmentPct": 16,
+      "discriminationPct": 10,
+      "respondents": 1565
+    },
+    {
+      "code": "PS",
+      "labelFr": "PS",
+      "harassmentPct": 16,
+      "discriminationPct": 10,
+      "respondents": 340
+    },
+    {
+      "code": "SE",
+      "labelFr": "SE",
+      "harassmentPct": 12,
+      "discriminationPct": 10,
+      "respondents": 855
+    },
+    {
+      "code": "CO",
+      "labelFr": "CO",
+      "harassmentPct": 12,
+      "discriminationPct": 9,
+      "respondents": 2275
+    }
+  ],
+  "topOccupationsByHarassment": [
+    {
+      "code": "CX",
+      "labelFr": "CX",
+      "harassmentPct": 44,
+      "discriminationPct": 36,
+      "respondents": 955
+    },
+    {
+      "code": "FB",
+      "labelFr": "FB",
+      "harassmentPct": 26,
+      "discriminationPct": 21,
+      "respondents": 3705
+    },
+    {
+      "code": "NU",
+      "labelFr": "NU",
+      "harassmentPct": 25,
+      "discriminationPct": 13,
+      "respondents": 1035
+    },
+    {
+      "code": "SR",
+      "labelFr": "SR",
+      "harassmentPct": 22,
+      "discriminationPct": 9,
+      "respondents": 215
+    },
+    {
+      "code": "WP",
+      "labelFr": "WP",
+      "harassmentPct": 22,
+      "discriminationPct": 15,
+      "respondents": 2145
+    },
+    {
+      "code": "GL",
+      "labelFr": "GL",
+      "harassmentPct": 21,
+      "discriminationPct": 10,
+      "respondents": 1360
+    },
+    {
+      "code": "GS",
+      "labelFr": "GS",
+      "harassmentPct": 21,
+      "discriminationPct": 12,
+      "respondents": 845
+    },
+    {
+      "code": "FS",
+      "labelFr": "FS",
+      "harassmentPct": 16,
+      "discriminationPct": 16,
+      "respondents": 1060
+    },
+    {
+      "code": "GT",
+      "labelFr": "GT",
+      "harassmentPct": 16,
+      "discriminationPct": 10,
+      "respondents": 1565
+    },
+    {
+      "code": "PS",
+      "labelFr": "PS",
+      "harassmentPct": 16,
+      "discriminationPct": 10,
+      "respondents": 340
+    },
+    {
+      "code": "DS",
+      "labelFr": "DS",
+      "harassmentPct": 15,
+      "discriminationPct": 14,
+      "respondents": 315
+    },
+    {
+      "code": "VM",
+      "labelFr": "VM",
+      "harassmentPct": 15,
+      "discriminationPct": 12,
+      "respondents": 325
+    },
+    {
+      "code": "NB",
+      "labelFr": "NB",
+      "harassmentPct": 14,
+      "discriminationPct": 15,
+      "respondents": 345
+    },
+    {
+      "code": "ED",
+      "labelFr": "ED",
+      "harassmentPct": 13,
+      "discriminationPct": 9,
+      "respondents": 510
+    },
+    {
+      "code": "EG",
+      "labelFr": "EG",
+      "harassmentPct": 13,
+      "discriminationPct": 9,
+      "respondents": 5085
+    },
+    {
+      "code": "LC",
+      "labelFr": "LC",
+      "harassmentPct": 13,
+      "discriminationPct": 8,
+      "respondents": 200
+    },
+    {
+      "code": "LP",
+      "labelFr": "LP",
+      "harassmentPct": 13,
+      "discriminationPct": 12,
+      "respondents": 1565
+    },
+    {
+      "code": "PG",
+      "labelFr": "PG",
+      "harassmentPct": 13,
+      "discriminationPct": 9,
+      "respondents": 2445
+    }
+  ],
+  "byExecutiveLevel": [
+    {
+      "question": "Q89",
+      "indicatorEn": "Compensation",
+      "indicatorFr": "Rémunération",
+      "questionEn": "Question 89. In the last 12 months, has your pay or other compensation been affected by issues with the Phoenix pay system?",
+      "questionFr": "Question 89. Au cours des 12 derniers mois, votre paye ou autre rémunération a-t-elle été touchée par les problèmes liés au système de paye Phénix?",
+      "ex01": 41,
+      "ex02": 37,
+      "ex03": 23,
+      "ex04": null,
+      "ex05": 47
+    },
+    {
+      "question": "Q93",
+      "indicatorEn": "Compensation",
+      "indicatorFr": "Rémunération",
+      "questionEn": "Question 93. To what extent have issues with the Phoenix pay system affected your decision to seek or accept another position (e.g., deployment, promotion, secondment, assignment, acting assignment) within your department or agency or the federal public service?",
+      "questionFr": "Question 93. Dans quelle mesure les problèmes liés au système de paye Phénix ont-ils affecté votre décision de chercher ou d'accepter un autre poste (p. ex. mutation, promotion, détachement, affectation, affectation intérimaire) au sein de votre organisation ou de la fonction publique fédérale?",
+      "ex01": 55,
+      "ex02": 44,
+      "ex03": 34,
+      "ex04": null,
+      "ex05": 29
+    },
+    {
+      "question": "Q45",
+      "indicatorEn": "Workforce",
+      "indicatorFr": "Effectif",
+      "questionEn": "Question 45. I believe I have opportunities for promotion within my department or agency, given my education, skills and experience.",
+      "questionFr": "Question 45. J'estime avoir des possibilités d'obtenir une promotion au sein de mon ministère ou organisme, compte tenu de ma scolarité, de mes compétences et de mon expérience.",
+      "ex01": 58,
+      "ex02": 61,
+      "ex03": 39,
+      "ex04": null,
+      "ex05": 60
+    },
+    {
+      "question": "Q65",
+      "indicatorEn": "Workplace",
+      "indicatorFr": "Milieu de travail",
+      "questionEn": "Question 65. Having carefully read the definition of discrimination above, have you been the victim of discrimination on the job in the past 12 months?",
+      "questionFr": "Question 65. Après avoir lu attentivement la définition de la discrimination ci-dessus, au cours des 12 derniers mois, avez-vous été victime de discrimination au travail?",
+      "ex01": 8,
+      "ex02": null,
+      "ex03": null,
+      "ex04": null,
+      "ex05": null
+    },
+    {
+      "question": "Q53",
+      "indicatorEn": "Workplace",
+      "indicatorFr": "Milieu de travail",
+      "questionEn": "Question 53. Overall, my department or agency treats me with respect.",
+      "questionFr": "Question 53. Dans l'ensemble, mon ministère ou organisme me traite avec respect.",
+      "ex01": 82,
+      "ex02": 92,
+      "ex03": 72,
+      "ex04": null,
+      "ex05": 80
+    },
+    {
+      "question": "Q42",
+      "indicatorEn": "Workplace",
+      "indicatorFr": "Milieu de travail",
+      "questionEn": "Question 42. I feel I can initiate a formal recourse process (e.g., grievance, complaint, appeal) without fear of reprisal.",
+      "questionFr": "Question 42. J'estime pouvoir amorcer un processus de recours officiel (p. ex. grief, plainte, droit d'appel) sans crainte de représailles.",
+      "ex01": 48,
+      "ex02": 50,
+      "ex03": 49,
+      "ex04": null,
+      "ex05": 57
+    },
+    {
+      "question": "Q58",
+      "indicatorEn": "Workplace",
+      "indicatorFr": "Milieu de travail",
+      "questionEn": "Question 58. Having carefully read the definition of harassment above, have you been the victim of harassment on the job in the past 12 months?",
+      "questionFr": "Question 58. Après avoir lu attentivement la définition du harcèlement ci-dessus, au cours des 12 derniers mois, avez-vous été victime de harcèlement au travail?",
+      "ex01": 11,
+      "ex02": null,
+      "ex03": 12,
+      "ex04": null,
+      "ex05": null
+    },
+    {
+      "question": "Q77",
+      "indicatorEn": "Workplace well-being",
+      "indicatorFr": "Bien-être en milieu de travail",
+      "questionEn": "Question 77. In general, how is your mental health?",
+      "questionFr": "Question 77. En général, comment est votre santé mentale?",
+      "ex01": null,
+      "ex02": null,
+      "ex03": null,
+      "ex04": null,
+      "ex05": null
+    },
+    {
+      "question": "Q81",
+      "indicatorEn": "Workplace well-being",
+      "indicatorFr": "Bien-être en milieu de travail",
+      "questionEn": "Question 81. I would describe my workplace as being psychologically healthy.",
+      "questionFr": "Question 81. Je dirais que mon milieu de travail est sain sur le plan psychologique.",
+      "ex01": 67,
+      "ex02": 75,
+      "ex03": 66,
+      "ex04": null,
+      "ex05": 90
+    }
+  ],
+  "snpsReportedGrounds": [
+    {
+      "code": "STA_14B_1",
+      "groundEn": "Race",
+      "groundFr": "Race",
+      "pct": 32.5,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_99",
+      "groundEn": "Don't know",
+      "groundFr": "Je ne sais pas",
+      "pct": 23.2,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_2",
+      "groundEn": "National or ethnic origin",
+      "groundFr": "Origine nationale ou ethnique",
+      "pct": 23,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_12",
+      "groundEn": "Disability",
+      "groundFr": "Déficience",
+      "pct": 22.7,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_6",
+      "groundEn": "Sex",
+      "groundFr": "Sexe",
+      "pct": 22.7,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_5",
+      "groundEn": "Age",
+      "groundFr": "Âge",
+      "pct": 20.1,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_3",
+      "groundEn": "Colour",
+      "groundFr": "Couleur",
+      "pct": 19.5,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_10",
+      "groundEn": "Family status",
+      "groundFr": "Situation de famille",
+      "pct": 11.5,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_7",
+      "groundEn": "Sexual orientation",
+      "groundFr": "Orientation sexuelle",
+      "pct": 5.9,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_4",
+      "groundEn": "Religion",
+      "groundFr": "Religion",
+      "pct": 5.6,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_8",
+      "groundEn": "Gender identity or expression",
+      "groundFr": "Identité ou expression de genre",
+      "pct": 4.5,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_9",
+      "groundEn": "Marital status",
+      "groundFr": "État matrimonial ",
+      "pct": 4.2,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_11",
+      "groundEn": "Genetic characteristics",
+      "groundFr": "Caractéristiques génétiques",
+      "pct": 3.3,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    },
+    {
+      "code": "STA_14B_13",
+      "groundEn": "Conviction for an offence for which a pardon has been granted or in respect of which a record suspension has been ordered",
+      "groundFr": "État de personne graciée",
+      "pct": 0.3,
+      "respondents": 11285,
+      "reportingOrgs": 37
+    }
+  ],
+  "snpsSubgroups": {
+    "vmsub": [
+      {
+        "en": "West Asian",
+        "fr": "Asiatique occidental",
+        "sta14a": 26,
+        "sta13": 34,
+        "sta01e": 69,
+        "sta01f": 65,
+        "sta01a": 62,
+        "sta04": 24,
+        "respondents": 1041
+      },
+      {
+        "en": "Other",
+        "fr": "Autre",
+        "sta14a": 24,
+        "sta13": 36,
+        "sta01e": 65,
+        "sta01f": 58,
+        "sta01a": 61,
+        "sta04": 21,
+        "respondents": 6488
+      },
+      {
+        "en": "South Asian",
+        "fr": "Sud-Asiatique",
+        "sta14a": 23,
+        "sta13": 38,
+        "sta01e": 72,
+        "sta01f": 65,
+        "sta01a": 67,
+        "sta04": 23,
+        "respondents": 4861
+      },
+      {
+        "en": "Arab",
+        "fr": "Arabe",
+        "sta14a": 19,
+        "sta13": 40,
+        "sta01e": 74,
+        "sta01f": 66,
+        "sta01a": 69,
+        "sta04": 22,
+        "respondents": 2508
+      },
+      {
+        "en": "Black",
+        "fr": "Noir",
+        "sta14a": 17,
+        "sta13": 33,
+        "sta01e": 73,
+        "sta01f": 65,
+        "sta01a": 69,
+        "sta04": 22,
+        "respondents": 6115
+      },
+      {
+        "en": "Latin American",
+        "fr": "Latino-Américain",
+        "sta14a": 15,
+        "sta13": 40,
+        "sta01e": 76,
+        "sta01f": 72,
+        "sta01a": 74,
+        "sta04": 25,
+        "respondents": 2248
+      },
+      {
+        "en": "Filipino",
+        "fr": "Philippin",
+        "sta14a": 14,
+        "sta13": 48,
+        "sta01e": 78,
+        "sta01f": 72,
+        "sta01a": 71,
+        "sta04": 26,
+        "respondents": 1294
+      },
+      {
+        "en": "Chinese",
+        "fr": "Chinois",
+        "sta14a": 13,
+        "sta13": 42,
+        "sta01e": 79,
+        "sta01f": 72,
+        "sta01a": 71,
+        "sta04": 22,
+        "respondents": 3488
+      },
+      {
+        "en": "Japanese",
+        "fr": "Japonais",
+        "sta14a": 13,
+        "sta13": 41,
+        "sta01e": 73,
+        "sta01f": 69,
+        "sta01a": 65,
+        "sta04": 23,
+        "respondents": 291
+      },
+      {
+        "en": "Southeast Asian",
+        "fr": "Asiatique du Sud-Est",
+        "sta14a": 13,
+        "sta13": 40,
+        "sta01e": 75,
+        "sta01f": 69,
+        "sta01a": 72,
+        "sta04": 23,
+        "respondents": 1123
+      },
+      {
+        "en": "Korean",
+        "fr": "Coréen",
+        "sta14a": 12,
+        "sta13": 40,
+        "sta01e": 76,
+        "sta01f": 68,
+        "sta01a": 65,
+        "sta04": 26,
+        "respondents": 464
+      }
+    ],
+    "indsub": [
+      {
+        "en": "Yes, but prefer not to specify",
+        "fr": "Oui, mais préfère ne pas préciser",
+        "sta14a": 28,
+        "sta13": 32,
+        "sta01e": 61,
+        "sta01f": 56,
+        "sta01a": 59,
+        "sta04": 23,
+        "respondents": 769
+      },
+      {
+        "en": "Prefer not to say",
+        "fr": "Préfère ne pas répondre",
+        "sta14a": 24,
+        "sta13": 32,
+        "sta01e": 59,
+        "sta01f": 53,
+        "sta01a": 55,
+        "sta04": 18,
+        "respondents": 4327
+      },
+      {
+        "en": "Métis",
+        "fr": "Métis",
+        "sta14a": 20,
+        "sta13": 43,
+        "sta01e": 68,
+        "sta01f": 63,
+        "sta01a": 64,
+        "sta04": 24,
+        "respondents": 2540
+      },
+      {
+        "en": "First Nations",
+        "fr": "Premières Nations",
+        "sta14a": 18,
+        "sta13": 40,
+        "sta01e": 72,
+        "sta01f": 65,
+        "sta01a": 67,
+        "sta04": 21,
+        "respondents": 2082
+      },
+      {
+        "en": "Inuk (Inuit)",
+        "fr": "Inuk (Inuit)",
+        "sta14a": 13,
+        "sta13": 39,
+        "sta01e": 69,
+        "sta01f": 65,
+        "sta01a": 68,
+        "sta04": 20,
+        "respondents": 183
+      }
+    ],
+    "disability": [
+      {
+        "en": "Memory disability",
+        "fr": "Trouble de la mémoire",
+        "sta14a": 39,
+        "sta13": 33,
+        "sta01e": 64,
+        "sta01f": 60,
+        "sta01a": 60,
+        "sta04": 21,
+        "respondents": 1423
+      },
+      {
+        "en": "Developmental disability",
+        "fr": "Déficience de développement",
+        "sta14a": 37,
+        "sta13": 33,
+        "sta01e": 71,
+        "sta01f": 63,
+        "sta01a": 60,
+        "sta04": 22,
+        "respondents": 652
+      },
+      {
+        "en": "Dexterity disability",
+        "fr": "Trouble de la dextérité",
+        "sta14a": 34,
+        "sta13": 36,
+        "sta01e": 67,
+        "sta01f": 59,
+        "sta01a": 62,
+        "sta04": 19,
+        "respondents": 973
+      },
+      {
+        "en": "Speech or communication disability",
+        "fr": "Trouble de la parole",
+        "sta14a": 33,
+        "sta13": 37,
+        "sta01e": 68,
+        "sta01f": 60,
+        "sta01a": 66,
+        "sta04": 18,
+        "respondents": 479
+      },
+      {
+        "en": "Cognitive disability",
+        "fr": "Trouble cognitif",
+        "sta14a": 32,
+        "sta13": 32,
+        "sta01e": 74,
+        "sta01f": 68,
+        "sta01a": 62,
+        "sta04": 22,
+        "respondents": 3350
+      },
+      {
+        "en": "Flexibility Disability",
+        "fr": "Trouble de la flexibilité",
+        "sta14a": 31,
+        "sta13": 34,
+        "sta01e": 65,
+        "sta01f": 59,
+        "sta01a": 62,
+        "sta04": 20,
+        "respondents": 1956
+      },
+      {
+        "en": "Learning disability",
+        "fr": "Trouble d'apprentissage",
+        "sta14a": 30,
+        "sta13": 37,
+        "sta01e": 70,
+        "sta01f": 65,
+        "sta01a": 64,
+        "sta04": 24,
+        "respondents": 3738
+      },
+      {
+        "en": "Another disability",
+        "fr": "Un autre handicap",
+        "sta14a": 29,
+        "sta13": 35,
+        "sta01e": 66,
+        "sta01f": 60,
+        "sta01a": 61,
+        "sta04": 23,
+        "respondents": 2343
+      },
+      {
+        "en": "Mobility Disability",
+        "fr": "Handicap moteur",
+        "sta14a": 29,
+        "sta13": 36,
+        "sta01e": 68,
+        "sta01f": 60,
+        "sta01a": 64,
+        "sta04": 16,
+        "respondents": 2115
+      },
+      {
+        "en": "Pain-related disability",
+        "fr": "Handicap lié à la douleur",
+        "sta14a": 27,
+        "sta13": 34,
+        "sta01e": 67,
+        "sta01f": 60,
+        "sta01a": 61,
+        "sta04": 21,
+        "respondents": 3796
+      },
+      {
+        "en": "Sensory or environmental disability",
+        "fr": "Handicap sensoriel ou environnemental",
+        "sta14a": 26,
+        "sta13": 32,
+        "sta01e": 70,
+        "sta01f": 63,
+        "sta01a": 62,
+        "sta04": 22,
+        "respondents": 4774
+      },
+      {
+        "en": "Seeing disability",
+        "fr": "Trouble de la vision",
+        "sta14a": 25,
+        "sta13": 37,
+        "sta01e": 68,
+        "sta01f": 63,
+        "sta01a": 64,
+        "sta04": 21,
+        "respondents": 1788
+      },
+      {
+        "en": "Yes, but prefer not to specify",
+        "fr": "Oui, mais je préfère ne pas préciser",
+        "sta14a": 25,
+        "sta13": 33,
+        "sta01e": 66,
+        "sta01f": 60,
+        "sta01a": 60,
+        "sta04": 21,
+        "respondents": 3196
+      },
+      {
+        "en": "Chronic health condition",
+        "fr": "Trouble de santé chronique",
+        "sta14a": 24,
+        "sta13": 36,
+        "sta01e": 70,
+        "sta01f": 65,
+        "sta01a": 65,
+        "sta04": 21,
+        "respondents": 5668
+      },
+      {
+        "en": "Mental health-related disability",
+        "fr": "Trouble de santé mentale",
+        "sta14a": 23,
+        "sta13": 37,
+        "sta01e": 71,
+        "sta01f": 65,
+        "sta01a": 64,
+        "sta04": 22,
+        "respondents": 12395
+      },
+      {
+        "en": "Hearing disability",
+        "fr": "Trouble de l'audition",
+        "sta14a": 22,
+        "sta13": 43,
+        "sta01e": 72,
+        "sta01f": 66,
+        "sta01a": 68,
+        "sta04": 19,
+        "respondents": 2528
+      },
+      {
+        "en": "Prefer not to say",
+        "fr": "Je préfère ne pas répondre",
+        "sta14a": 18,
+        "sta13": 33,
+        "sta01e": 65,
+        "sta01f": 58,
+        "sta01a": 59,
+        "sta04": 20,
+        "respondents": 5123
+      }
+    ],
+    "orient": [
+      {
+        "en": "Another sexual orientation",
+        "fr": "Une autre orientation sexuelle",
+        "sta14a": 32,
+        "sta13": 32,
+        "sta01e": 60,
+        "sta01f": 54,
+        "sta01a": 56,
+        "sta04": 19,
+        "respondents": 1271
+      },
+      {
+        "en": "Lesbian",
+        "fr": "Lesbienne",
+        "sta14a": 19,
+        "sta13": 42,
+        "sta01e": 75,
+        "sta01f": 71,
+        "sta01a": 66,
+        "sta04": 22,
+        "respondents": 999
+      },
+      {
+        "en": "Pansexual",
+        "fr": "Pansexuel",
+        "sta14a": 19,
+        "sta13": 37,
+        "sta01e": 74,
+        "sta01f": 69,
+        "sta01a": 65,
+        "sta04": 24,
+        "respondents": 1411
+      },
+      {
+        "en": "Asexual",
+        "fr": "Asexuel",
+        "sta14a": 18,
+        "sta13": 35,
+        "sta01e": 74,
+        "sta01f": 67,
+        "sta01a": 67,
+        "sta04": 23,
+        "respondents": 732
+      },
+      {
+        "en": "Prefer not to specify",
+        "fr": "Je préfère ne pas répondre",
+        "sta14a": 18,
+        "sta13": 36,
+        "sta01e": 70,
+        "sta01f": 63,
+        "sta01a": 64,
+        "sta04": 21,
+        "respondents": 16297
+      },
+      {
+        "en": "Gay",
+        "fr": "Gai",
+        "sta14a": 17,
+        "sta13": 47,
+        "sta01e": 78,
+        "sta01f": 72,
+        "sta01a": 71,
+        "sta04": 24,
+        "respondents": 2416
+      },
+      {
+        "en": "Bisexual",
+        "fr": "Bisexuel",
+        "sta14a": 16,
+        "sta13": 41,
+        "sta01e": 78,
+        "sta01f": 73,
+        "sta01a": 68,
+        "sta04": 26,
+        "respondents": 4245
+      },
+      {
+        "en": "Heterosexual",
+        "fr": "Hétérosexuel",
+        "sta14a": 13,
+        "sta13": 48,
+        "sta01e": 78,
+        "sta01f": 73,
+        "sta01a": 72,
+        "sta04": 22,
+        "respondents": 66691
+      }
+    ],
+    "ident": [
+      {
+        "en": "Intersex",
+        "fr": "Intersexe",
+        "sta14a": 40,
+        "sta13": 38,
+        "sta01e": 67,
+        "sta01f": 60,
+        "sta01a": 60,
+        "sta04": 25,
+        "respondents": 102
+      },
+      {
+        "en": "Two-Spirit",
+        "fr": "Bispirituel",
+        "sta14a": 32,
+        "sta13": 32,
+        "sta01e": 68,
+        "sta01f": 60,
+        "sta01a": 63,
+        "sta04": 26,
+        "respondents": 209
+      },
+      {
+        "en": "Another gender identity",
+        "fr": "Autre identité de genre",
+        "sta14a": 27,
+        "sta13": 36,
+        "sta01e": 64,
+        "sta01f": 57,
+        "sta01a": 61,
+        "sta04": 21,
+        "respondents": 2251
+      },
+      {
+        "en": "Gender non-binary",
+        "fr": "Genre non binaire",
+        "sta14a": 24,
+        "sta13": 33,
+        "sta01e": 74,
+        "sta01f": 63,
+        "sta01a": 64,
+        "sta04": 21,
+        "respondents": 631
+      },
+      {
+        "en": "Questioning",
+        "fr": "En questionnement",
+        "sta14a": 24,
+        "sta13": 38,
+        "sta01e": 73,
+        "sta01f": 67,
+        "sta01a": 63,
+        "sta04": 24,
+        "respondents": 542
+      },
+      {
+        "en": "Transgender",
+        "fr": "Transgenre",
+        "sta14a": 24,
+        "sta13": 40,
+        "sta01e": 79,
+        "sta01f": 68,
+        "sta01a": 67,
+        "sta04": 26,
+        "respondents": 351
+      },
+      {
+        "en": "Queer",
+        "fr": "Queer",
+        "sta14a": 17,
+        "sta13": 35,
+        "sta01e": 77,
+        "sta01f": 71,
+        "sta01a": 65,
+        "sta04": 24,
+        "respondents": 2419
+      },
+      {
+        "en": "Cisgender",
+        "fr": "Cisgenre",
+        "sta14a": 13,
+        "sta13": 47,
+        "sta01e": 79,
+        "sta01f": 74,
+        "sta01a": 72,
+        "sta04": 22,
+        "respondents": 54812
+      }
+    ]
+  },
+  "snpsWhyNotApply": [
+    {
+      "code": "STA_06_1",
+      "reasonEn": "No promotion opportunities were available",
+      "reasonFr": "Aucune possibilité de promotion ne s’est présentée",
+      "pwdPct": 52.3,
+      "nonPwdPct": 53.4,
+      "pwdN": 27715,
+      "nonPwdN": 68134
+    },
+    {
+      "code": "STA_06_4",
+      "reasonEn": "I was not interested because I am satisfied with my current group and level",
+      "reasonFr": "Je n’étais pas intéressé, parce que je suis satisfait de mon groupe et niveau actuels",
+      "pwdPct": 29.2,
+      "nonPwdPct": 33.4,
+      "pwdN": 15476,
+      "nonPwdN": 42661
+    },
+    {
+      "code": "STA_06_16",
+      "reasonEn": "The application process is burdensome",
+      "reasonFr": "Le processus de demande est pénible",
+      "pwdPct": 21.9,
+      "nonPwdPct": 14.6,
+      "pwdN": 11600,
+      "nonPwdN": 18630
+    },
+    {
+      "code": "STA_06_17",
+      "reasonEn": "Staffing processes take too long to complete",
+      "reasonFr": "Les processus de dotation prennent trop de temps",
+      "pwdPct": 18.5,
+      "nonPwdPct": 12.9,
+      "pwdN": 9815,
+      "nonPwdN": 16414
+    },
+    {
+      "code": "STA_06_8",
+      "reasonEn": "I was concerned that this move would affect my work-life balance",
+      "reasonFr": "J’étais préoccupé par le fait que ce changement compromettrait l'équilibre entre mon travail et ma vie personnelle",
+      "pwdPct": 16.3,
+      "nonPwdPct": 11.4,
+      "pwdN": 8654,
+      "nonPwdN": 14579
+    },
+    {
+      "code": "STA_06_20",
+      "reasonEn": "Other reasons",
+      "reasonFr": "Autres raisons",
+      "pwdPct": 15.2,
+      "nonPwdPct": 11.2,
+      "pwdN": 8072,
+      "nonPwdN": 14325
+    },
+    {
+      "code": "STA_06_13",
+      "reasonEn": "I did not qualify because I did not meet the language requirements for the position",
+      "reasonFr": "Je n'étais pas admissible, parce que je ne satisfaisais pas aux exigences linguistiques du poste",
+      "pwdPct": 14.5,
+      "nonPwdPct": 10.3,
+      "pwdN": 7679,
+      "nonPwdN": 13193
+    },
+    {
+      "code": "STA_06_3",
+      "reasonEn": "There was no point in participating because advertised positions were meant for specific persons",
+      "reasonFr": "Il n'y avait aucun intérêt à participer, parce que les postes annoncés étaient destinés à des personnes en particulier",
+      "pwdPct": 13.8,
+      "nonPwdPct": 8.8,
+      "pwdN": 7282,
+      "nonPwdN": 11207
+    },
+    {
+      "code": "STA_06_6",
+      "reasonEn": "I was not interested because I have no interest in moving to a management or executive position",
+      "reasonFr": "Je n’étais pas intéressé, parce que je n’ai aucun intérêt à occuper un poste de direction ou de cadre",
+      "pwdPct": 12.7,
+      "nonPwdPct": 10.1,
+      "pwdN": 6733,
+      "nonPwdN": 12825
+    },
+    {
+      "code": "STA_06_10",
+      "reasonEn": "I was concerned that my current accommodation measures may not be accepted in a new position",
+      "reasonFr": "J’étais préoccupé par le fait que mes mesures d’adaptation actuelles ne soient pas acceptées dans un autre poste",
+      "pwdPct": 12.4,
+      "nonPwdPct": 2,
+      "pwdN": 6576,
+      "nonPwdN": 2591
+    },
+    {
+      "code": "STA_06_12",
+      "reasonEn": "I was concerned that my pay would be affected by issues with the Phoenix pay system",
+      "reasonFr": "J’étais préoccupé par le fait que ma paye soit touchée par les problèmes liés au système de paye Phénix",
+      "pwdPct": 11.3,
+      "nonPwdPct": 6.4,
+      "pwdN": 5974,
+      "nonPwdN": 8140
+    },
+    {
+      "code": "STA_06_2",
+      "reasonEn": "There was no point in participating because I do not believe that staffing processes are fair",
+      "reasonFr": "Il n’y avait aucun intérêt à participer, parce que je ne crois pas que les processus de dotation soient équitables",
+      "pwdPct": 10.4,
+      "nonPwdPct": 6.2,
+      "pwdN": 5517,
+      "nonPwdN": 7852
+    },
+    {
+      "code": "STA_06_11",
+      "reasonEn": "I was concerned that I might not be successful",
+      "reasonFr": "J’étais préoccupé par le fait de ne pas réussir",
+      "pwdPct": 9,
+      "nonPwdPct": 4.9,
+      "pwdN": 4741,
+      "nonPwdN": 6312
+    },
+    {
+      "code": "STA_06_9",
+      "reasonEn": "I was concerned that I have not been at my current group and level for a long time",
+      "reasonFr": "J’étais préoccupé par le fait que je n'occupais pas mon groupe et mon niveau actuels depuis longtemps",
+      "pwdPct": 7.7,
+      "nonPwdPct": 6.2,
+      "pwdN": 4075,
+      "nonPwdN": 7936
+    },
+    {
+      "code": "STA_06_7",
+      "reasonEn": "I was not interested because I am not geographically mobile",
+      "reasonFr": "Je n’étais pas intéressé, parce que je ne suis pas géographiquement mobile",
+      "pwdPct": 7.4,
+      "nonPwdPct": 4.7,
+      "pwdN": 3932,
+      "nonPwdN": 6016
+    },
+    {
+      "code": "STA_06_14",
+      "reasonEn": "I did not qualify because I did not meet the essential qualifications for the position (for example: education, knowledge, experience)",
+      "reasonFr": "Je n'étais pas admissible, parce que je ne possédais pas les qualifications essentielles exigées pour le poste (par exemple : études, connaissances, expérience)",
+      "pwdPct": 6.6,
+      "nonPwdPct": 5.1,
+      "pwdN": 3517,
+      "nonPwdN": 6498
+    },
+    {
+      "code": "STA_06_18",
+      "reasonEn": "Concerns related to accessibility",
+      "reasonFr": "Préoccupations liées à l’accessibilité",
+      "pwdPct": 4.4,
+      "nonPwdPct": 0.1,
+      "pwdN": 2311,
+      "nonPwdN": 179
+    },
+    {
+      "code": "STA_06_5",
+      "reasonEn": "I was not interested because I am retiring shortly",
+      "reasonFr": "Je n’étais pas intéressé, parce que je prendrai bientôt ma retraite",
+      "pwdPct": 4.2,
+      "nonPwdPct": 3.5,
+      "pwdN": 2219,
+      "nonPwdN": 4503
+    },
+    {
+      "code": "STA_06_15",
+      "reasonEn": "Operational requirements of the position did not suit my personal circumstances (for example: willingness and ability to work overtime on a short notice, willingness to travel)",
+      "reasonFr": "Les exigences du poste ne correspondaient pas à ma situation personnelle (ex. volonté et capacité de faire des heures supplémentaires à court préavis, volonté de voyager)",
+      "pwdPct": 3.4,
+      "nonPwdPct": 1.7,
+      "pwdN": 1823,
+      "nonPwdN": 2177
+    },
+    {
+      "code": "STA_06_19",
+      "reasonEn": "I don't want to self-declare as part of a staffing process if it's required",
+      "reasonFr": "Je ne veux pas m’autodéclarer dans le cadre d’un processus de dotation si cela est exigé",
+      "pwdPct": 2.2,
+      "nonPwdPct": 0.6,
+      "pwdN": 1143,
+      "nonPwdN": 721
+    }
+  ],
+  "snpsWhyNotComplain": [
+    {
+      "code": "STA_16B_5",
+      "reasonEn": "Do not believe it would make a difference",
+      "reasonFr": "Je ne crois pas que cela ferait une différence",
+      "pwdPct": 73.7,
+      "nonPwdPct": 70.7
+    },
+    {
+      "code": "STA_16B_1",
+      "reasonEn": "Fear of reprisal",
+      "reasonFr": "Peur des représailles",
+      "pwdPct": 68.1,
+      "nonPwdPct": 53.6
+    },
+    {
+      "code": "STA_16B_3",
+      "reasonEn": "Concerned about confidentiality of information provided",
+      "reasonFr": "Préoccupations liées à la confidentialité des renseignements fournis",
+      "pwdPct": 54.1,
+      "nonPwdPct": 43.7
+    },
+    {
+      "code": "STA_16B_2",
+      "reasonEn": "Formal processes are too complicated or too long",
+      "reasonFr": "Les processus officiels sont trop compliqués ou prennent trop de temps",
+      "pwdPct": 43.6,
+      "nonPwdPct": 43.2
+    },
+    {
+      "code": "STA_16B_4",
+      "reasonEn": "Mechanisms are not independent or not transparent",
+      "reasonFr": "Mécanismes non indépendants ou non transparents",
+      "pwdPct": 31.8,
+      "nonPwdPct": 23.5
+    },
+    {
+      "code": "STA_16B_6",
+      "reasonEn": "Other reasons",
+      "reasonFr": "Autres raisons",
+      "pwdPct": 14.8,
+      "nonPwdPct": 11.7
+    }
+  ],
+  "snpsByReligion": [
+    {
+      "labelEn": "Traditional (North American Indigenous) spirituality",
+      "labelFr": "Spiritualité traditionnelle (Autochtone d’Amérique du Nord)",
+      "greatOrModPct": 28.1,
+      "respondents": 198
+    },
+    {
+      "labelEn": "Islam",
+      "labelFr": "Islam",
+      "greatOrModPct": 26.9,
+      "respondents": 816
+    },
+    {
+      "labelEn": "Hinduism",
+      "labelFr": "Hindouisme",
+      "greatOrModPct": 25.9,
+      "respondents": 250
+    },
+    {
+      "labelEn": "Sikhism",
+      "labelFr": "Sikhisme",
+      "greatOrModPct": 24.3,
+      "respondents": 138
+    },
+    {
+      "labelEn": "Judaism",
+      "labelFr": "Judaïsme",
+      "greatOrModPct": 21.9,
+      "respondents": 101
+    },
+    {
+      "labelEn": "Buddhism",
+      "labelFr": "Bouddhisme",
+      "greatOrModPct": 20.8,
+      "respondents": 151
+    },
+    {
+      "labelEn": "Other religion and spiritual traditions",
+      "labelFr": "Autre religion et traditions spirituelles",
+      "greatOrModPct": 20.1,
+      "respondents": 676
+    },
+    {
+      "labelEn": "Has a religion",
+      "labelFr": "A une religion",
+      "greatOrModPct": 18.8,
+      "respondents": 6446
+    },
+    {
+      "labelEn": "Christianity",
+      "labelFr": "Christianisme",
+      "greatOrModPct": 16.9,
+      "respondents": 4115
+    },
+    {
+      "labelEn": "Does not have a religion",
+      "labelFr": "N'a pas de religion",
+      "greatOrModPct": 14.9,
+      "respondents": 4410
+    }
+  ],
+  "snpsByDependants": [
+    {
+      "labelEn": "4 dependants or more",
+      "labelFr": "4 personnes à charge ou plus",
+      "greatOrModPct": 28.1,
+      "respondents": 489
+    },
+    {
+      "labelEn": "3 dependants",
+      "labelFr": "3 personnes à charge",
+      "greatOrModPct": 23,
+      "respondents": 1021
+    },
+    {
+      "labelEn": "Yes (please enter number of dependants)",
+      "labelFr": "Oui (veuillez préciser le nombre de personnes à charge)",
+      "greatOrModPct": 19.4,
+      "respondents": 5990
+    },
+    {
+      "labelEn": "1 dependants",
+      "labelFr": "1 personne à charge",
+      "greatOrModPct": 17.9,
+      "respondents": 1912
+    },
+    {
+      "labelEn": "2 dependants",
+      "labelFr": "2 personnes à charge",
+      "greatOrModPct": 17.5,
+      "respondents": 2304
+    },
+    {
+      "labelEn": "No",
+      "labelFr": "Non",
+      "greatOrModPct": 15.4,
+      "respondents": 5788
+    }
+  ],
+  "actingAppointments": [
+    {
+      "id": "women",
+      "labelEn": "Women",
+      "labelFr": "Femmes",
+      "series": [
+        {
+          "fiscalYear": "2013-2014",
+          "actingPct": 60.8,
+          "workforcePct": 54.1
+        },
+        {
+          "fiscalYear": "2014-2015",
+          "actingPct": 60.8,
+          "workforcePct": 54.3
+        },
+        {
+          "fiscalYear": "2015-2016",
+          "actingPct": 61.1,
+          "workforcePct": 54.4
+        },
+        {
+          "fiscalYear": "2016-2017",
+          "actingPct": 61.9,
+          "workforcePct": 54.6
+        },
+        {
+          "fiscalYear": "2017-2018",
+          "actingPct": 63.2,
+          "workforcePct": 54.9
+        },
+        {
+          "fiscalYear": "2018-2019",
+          "actingPct": 64.2,
+          "workforcePct": 54.8
+        },
+        {
+          "fiscalYear": "2019-2020",
+          "actingPct": 63.7,
+          "workforcePct": 55
+        },
+        {
+          "fiscalYear": "2020-2021",
+          "actingPct": 63.3,
+          "workforcePct": 55.6
+        },
+        {
+          "fiscalYear": "2021-2022",
+          "actingPct": 65.4,
+          "workforcePct": 56
+        },
+        {
+          "fiscalYear": "2022-2023",
+          "actingPct": 64.3,
+          "workforcePct": 56.6
+        }
+      ]
+    },
+    {
+      "id": "indigenous",
+      "labelEn": "Indigenous Peoples",
+      "labelFr": "Autochtones",
+      "series": [
+        {
+          "fiscalYear": "2013-2014",
+          "actingPct": 4.7,
+          "workforcePct": 5.1
+        },
+        {
+          "fiscalYear": "2014-2015",
+          "actingPct": 4.7,
+          "workforcePct": 5.1
+        },
+        {
+          "fiscalYear": "2015-2016",
+          "actingPct": 5.2,
+          "workforcePct": 5.2
+        },
+        {
+          "fiscalYear": "2016-2017",
+          "actingPct": 5.3,
+          "workforcePct": 5.3
+        },
+        {
+          "fiscalYear": "2017-2018",
+          "actingPct": 5.2,
+          "workforcePct": 5.2
+        },
+        {
+          "fiscalYear": "2018-2019",
+          "actingPct": 5.5,
+          "workforcePct": 5.1
+        },
+        {
+          "fiscalYear": "2019-2020",
+          "actingPct": 5.2,
+          "workforcePct": 5.1
+        },
+        {
+          "fiscalYear": "2020-2021",
+          "actingPct": 5.5,
+          "workforcePct": 5.3
+        },
+        {
+          "fiscalYear": "2021-2022",
+          "actingPct": 5.2,
+          "workforcePct": 5.2
+        },
+        {
+          "fiscalYear": "2022-2023",
+          "actingPct": 5.3,
+          "workforcePct": 5.3
+        }
+      ]
+    },
+    {
+      "id": "disability",
+      "labelEn": "Persons with disabilities",
+      "labelFr": "Personnes en situation de handicap",
+      "series": [
+        {
+          "fiscalYear": "2013-2014",
+          "actingPct": 4.5,
+          "workforcePct": 5.7
+        },
+        {
+          "fiscalYear": "2014-2015",
+          "actingPct": 4.2,
+          "workforcePct": 5.6
+        },
+        {
+          "fiscalYear": "2015-2016",
+          "actingPct": 4.6,
+          "workforcePct": 5.6
+        },
+        {
+          "fiscalYear": "2016-2017",
+          "actingPct": 4.5,
+          "workforcePct": 5.6
+        },
+        {
+          "fiscalYear": "2017-2018",
+          "actingPct": 4.4,
+          "workforcePct": 5.3
+        },
+        {
+          "fiscalYear": "2018-2019",
+          "actingPct": 4.4,
+          "workforcePct": 5.2
+        },
+        {
+          "fiscalYear": "2019-2020",
+          "actingPct": 4.4,
+          "workforcePct": 5.2
+        },
+        {
+          "fiscalYear": "2020-2021",
+          "actingPct": 4.9,
+          "workforcePct": 5.7
+        },
+        {
+          "fiscalYear": "2021-2022",
+          "actingPct": 5.7,
+          "workforcePct": 6.2
+        },
+        {
+          "fiscalYear": "2022-2023",
+          "actingPct": 6.6,
+          "workforcePct": 6.9
+        }
+      ]
+    },
+    {
+      "id": "racialized-publisher-visible-minorities",
+      "labelEn": "Members of visible minorities",
+      "labelFr": "Membres de minorités visibles",
+      "series": [
+        {
+          "fiscalYear": "2013-2014",
+          "actingPct": 13.3,
+          "workforcePct": 13.2
+        },
+        {
+          "fiscalYear": "2014-2015",
+          "actingPct": 14.3,
+          "workforcePct": 13.8
+        },
+        {
+          "fiscalYear": "2015-2016",
+          "actingPct": 15.5,
+          "workforcePct": 14.5
+        },
+        {
+          "fiscalYear": "2016-2017",
+          "actingPct": 16.5,
+          "workforcePct": 15.1
+        },
+        {
+          "fiscalYear": "2017-2018",
+          "actingPct": 18.1,
+          "workforcePct": 15.8
+        },
+        {
+          "fiscalYear": "2018-2019",
+          "actingPct": 18.3,
+          "workforcePct": 16.7
+        },
+        {
+          "fiscalYear": "2019-2020",
+          "actingPct": 19.8,
+          "workforcePct": 17.8
+        },
+        {
+          "fiscalYear": "2020-2021",
+          "actingPct": 21.1,
+          "workforcePct": 18.9
+        },
+        {
+          "fiscalYear": "2021-2022",
+          "actingPct": 22.9,
+          "workforcePct": 20.1
+        },
+        {
+          "fiscalYear": "2022-2023",
+          "actingPct": 24.1,
+          "workforcePct": 21.6
+        }
+      ]
+    },
+    {
+      "id": "black",
+      "labelEn": "Black employees",
+      "labelFr": "Employés noirs",
+      "series": [
+        {
+          "fiscalYear": "2013-2014",
+          "actingPct": 2.4,
+          "workforcePct": 2.6
+        },
+        {
+          "fiscalYear": "2014-2015",
+          "actingPct": 2.8,
+          "workforcePct": 2.7
+        },
+        {
+          "fiscalYear": "2015-2016",
+          "actingPct": 2.9,
+          "workforcePct": 2.8
+        },
+        {
+          "fiscalYear": "2016-2017",
+          "actingPct": 3.1,
+          "workforcePct": 2.8
+        },
+        {
+          "fiscalYear": "2017-2018",
+          "actingPct": 3.5,
+          "workforcePct": 2.9
+        },
+        {
+          "fiscalYear": "2018-2019",
+          "actingPct": 3.5,
+          "workforcePct": 3.2
+        },
+        {
+          "fiscalYear": "2019-2020",
+          "actingPct": 3.9,
+          "workforcePct": 3.5
+        },
+        {
+          "fiscalYear": "2020-2021",
+          "actingPct": 4.6,
+          "workforcePct": 3.8
+        },
+        {
+          "fiscalYear": "2021-2022",
+          "actingPct": 5.2,
+          "workforcePct": 4.1
+        },
+        {
+          "fiscalYear": "2022-2023",
+          "actingPct": 5.5,
+          "workforcePct": 4.6
+        }
+      ]
+    },
+    {
+      "id": "chinese",
+      "labelEn": "Chinese employees",
+      "labelFr": "Employés chinois",
+      "series": [
+        {
+          "fiscalYear": "2013-2014",
+          "actingPct": 2.2,
+          "workforcePct": 2.7
+        },
+        {
+          "fiscalYear": "2014-2015",
+          "actingPct": 2.4,
+          "workforcePct": 2.8
+        },
+        {
+          "fiscalYear": "2015-2016",
+          "actingPct": 2.6,
+          "workforcePct": 2.9
+        },
+        {
+          "fiscalYear": "2016-2017",
+          "actingPct": 2.6,
+          "workforcePct": 2.9
+        },
+        {
+          "fiscalYear": "2017-2018",
+          "actingPct": 2.9,
+          "workforcePct": 2.9
+        },
+        {
+          "fiscalYear": "2018-2019",
+          "actingPct": 2.4,
+          "workforcePct": 3
+        },
+        {
+          "fiscalYear": "2019-2020",
+          "actingPct": 2.8,
+          "workforcePct": 3
+        },
+        {
+          "fiscalYear": "2020-2021",
+          "actingPct": 2.9,
+          "workforcePct": 3.2
+        },
+        {
+          "fiscalYear": "2021-2022",
+          "actingPct": 3.1,
+          "workforcePct": 3.3
+        },
+        {
+          "fiscalYear": "2022-2023",
+          "actingPct": 3.2,
+          "workforcePct": 3.3
+        }
+      ]
+    },
+    {
+      "id": "south-asian-east-indian",
+      "labelEn": "South Asian/East Indian employees",
+      "labelFr": "Employés Asiatiques du Sud / Indiens de l’Est",
+      "series": [
+        {
+          "fiscalYear": "2013-2014",
+          "actingPct": 2.5,
+          "workforcePct": 2.4
+        },
+        {
+          "fiscalYear": "2014-2015",
+          "actingPct": 2.5,
+          "workforcePct": 2.5
+        },
+        {
+          "fiscalYear": "2015-2016",
+          "actingPct": 2.7,
+          "workforcePct": 2.6
+        },
+        {
+          "fiscalYear": "2016-2017",
+          "actingPct": 2.5,
+          "workforcePct": 2.7
+        },
+        {
+          "fiscalYear": "2017-2018",
+          "actingPct": 3.1,
+          "workforcePct": 2.7
+        },
+        {
+          "fiscalYear": "2018-2019",
+          "actingPct": 3.2,
+          "workforcePct": 2.9
+        },
+        {
+          "fiscalYear": "2019-2020",
+          "actingPct": 3.3,
+          "workforcePct": 3
+        },
+        {
+          "fiscalYear": "2020-2021",
+          "actingPct": 3.5,
+          "workforcePct": 3.3
+        },
+        {
+          "fiscalYear": "2021-2022",
+          "actingPct": 4.3,
+          "workforcePct": 3.7
+        },
+        {
+          "fiscalYear": "2022-2023",
+          "actingPct": 4.3,
+          "workforcePct": 4
+        }
+      ]
+    },
+    {
+      "id": "non-white-west-asian-north-african-arab",
+      "labelEn": "Non-White West Asian, North African, or Arab employees",
+      "labelFr": "Employés Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs",
+      "series": [
+        {
+          "fiscalYear": "2013-2014",
+          "actingPct": 1.9,
+          "workforcePct": 1.4
+        },
+        {
+          "fiscalYear": "2014-2015",
+          "actingPct": 1.9,
+          "workforcePct": 1.5
+        },
+        {
+          "fiscalYear": "2015-2016",
+          "actingPct": 1.9,
+          "workforcePct": 1.5
+        },
+        {
+          "fiscalYear": "2016-2017",
+          "actingPct": 2.1,
+          "workforcePct": 1.6
+        },
+        {
+          "fiscalYear": "2017-2018",
+          "actingPct": 2,
+          "workforcePct": 1.7
+        },
+        {
+          "fiscalYear": "2018-2019",
+          "actingPct": 2,
+          "workforcePct": 1.8
+        },
+        {
+          "fiscalYear": "2019-2020",
+          "actingPct": 2.1,
+          "workforcePct": 2
+        },
+        {
+          "fiscalYear": "2020-2021",
+          "actingPct": 2.6,
+          "workforcePct": 2.1
+        },
+        {
+          "fiscalYear": "2021-2022",
+          "actingPct": 2.6,
+          "workforcePct": 2.3
+        },
+        {
+          "fiscalYear": "2022-2023",
+          "actingPct": 2.9,
+          "workforcePct": 2.6
+        }
+      ]
+    }
+  ],
+  "appointmentsByType": [
+    {
+      "id": "women",
+      "labelEn": "Women",
+      "labelFr": "Femmes",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 64.6,
+      "latestAdvPct": 61.5,
+      "latestGapPP": 3.1,
+      "series": [
+        {
+          "fiscalYear": "2013-14",
+          "nonAdvPct": 56.9,
+          "advPct": 58
+        },
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 59.1,
+          "advPct": 58.9
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 57.7,
+          "advPct": 60.3
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 59.1,
+          "advPct": 58.7
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 61.4,
+          "advPct": 59.6
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 61.8,
+          "advPct": 58.9
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 63.3,
+          "advPct": 59.3
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 62.1,
+          "advPct": 60.3
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 64.2,
+          "advPct": 61.5
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 64.6,
+          "advPct": 61.5
+        }
+      ]
+    },
+    {
+      "id": "visible-minorities",
+      "labelEn": "Members of visible minorities",
+      "labelFr": "Membres des minorités visibles",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 23.8,
+      "latestAdvPct": 26.8,
+      "latestGapPP": -3,
+      "series": [
+        {
+          "fiscalYear": "2013-14",
+          "nonAdvPct": 12.5,
+          "advPct": 15.9
+        },
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 13.1,
+          "advPct": 15.8
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 14.6,
+          "advPct": 17.2
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 15.7,
+          "advPct": 17.8
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 17,
+          "advPct": 18.5
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 18,
+          "advPct": 20.1
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 19.6,
+          "advPct": 21.5
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 21,
+          "advPct": 22.4
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 22.9,
+          "advPct": 23.9
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 23.8,
+          "advPct": 26.8
+        }
+      ]
+    },
+    {
+      "id": "indigenous",
+      "labelEn": "Indigenous Peoples",
+      "labelFr": "Peuples autochtones",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 5.3,
+      "latestAdvPct": 4.8,
+      "latestGapPP": 0.5,
+      "series": [
+        {
+          "fiscalYear": "2013-14",
+          "nonAdvPct": 5,
+          "advPct": 4.7
+        },
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 4.7,
+          "advPct": 4.2
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 5.2,
+          "advPct": 4.4
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 5,
+          "advPct": 4.5
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 5.1,
+          "advPct": 4.5
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 5.4,
+          "advPct": 4.3
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 4.9,
+          "advPct": 4.5
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 4.5,
+          "advPct": 4.6
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 5.1,
+          "advPct": 4.6
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 5.3,
+          "advPct": 4.8
+        }
+      ]
+    },
+    {
+      "id": "disabilities",
+      "labelEn": "Persons with disabilities",
+      "labelFr": "Personnes en situation de handicap",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 6.8,
+      "latestAdvPct": 7,
+      "latestGapPP": -0.2,
+      "series": [
+        {
+          "fiscalYear": "2013-14",
+          "nonAdvPct": 4.4,
+          "advPct": 4.2
+        },
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 4.4,
+          "advPct": 3.8
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 4.3,
+          "advPct": 3.7
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 3.8,
+          "advPct": 4
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 4.1,
+          "advPct": 3.9
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 4.2,
+          "advPct": 4.3
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 4.3,
+          "advPct": 4.1
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 4.6,
+          "advPct": 4.8
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 5.7,
+          "advPct": 5.8
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 6.8,
+          "advPct": 7
+        }
+      ]
+    },
+    {
+      "id": "black",
+      "labelEn": "Black",
+      "labelFr": "Noirs",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 5.3,
+      "latestAdvPct": 6.2,
+      "latestGapPP": -0.9,
+      "series": [
+        {
+          "fiscalYear": "2013-14",
+          "nonAdvPct": 2.2,
+          "advPct": 2.5
+        },
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 2.4,
+          "advPct": 2.8
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 2.1,
+          "advPct": 2.7
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 2.4,
+          "advPct": 3.1
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 2.8,
+          "advPct": 3.3
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 3.5,
+          "advPct": 4
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 4,
+          "advPct": 4.4
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 4.3,
+          "advPct": 4.8
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 5.1,
+          "advPct": 5.2
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 5.3,
+          "advPct": 6.2
+        }
+      ]
+    },
+    {
+      "id": "chinese",
+      "labelEn": "Chinese",
+      "labelFr": "Chinois",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 3,
+      "latestAdvPct": 3.5,
+      "latestGapPP": -0.5,
+      "series": [
+        {
+          "fiscalYear": "2013-14",
+          "nonAdvPct": 2.2,
+          "advPct": 2.4
+        },
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 2.3,
+          "advPct": 2.8
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 2.2,
+          "advPct": 2.7
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 2.3,
+          "advPct": 2.6
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 2.4,
+          "advPct": 2.6
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 2.3,
+          "advPct": 2.9
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 2.6,
+          "advPct": 3
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 2.9,
+          "advPct": 3.3
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 3,
+          "advPct": 3.6
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 3,
+          "advPct": 3.5
+        }
+      ]
+    },
+    {
+      "id": "filipino",
+      "labelEn": "Filipino",
+      "labelFr": "Philippins",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 1,
+      "latestAdvPct": 1,
+      "latestGapPP": 0,
+      "series": [
+        {
+          "fiscalYear": "2013-14",
+          "nonAdvPct": 0.5,
+          "advPct": 0.6
+        },
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 0.6,
+          "advPct": 0.6
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 0.6,
+          "advPct": 0.6
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 0.7,
+          "advPct": 0.5
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 0.7,
+          "advPct": 0.5
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 0.6,
+          "advPct": 0.7
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 0.7,
+          "advPct": 0.9
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 0.8,
+          "advPct": 0.8
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 0.9,
+          "advPct": 1
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 1,
+          "advPct": 1
+        }
+      ]
+    },
+    {
+      "id": "japanese",
+      "labelEn": "Japanese",
+      "labelFr": "Japonais",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 0.1,
+      "latestAdvPct": 0.1,
+      "latestGapPP": 0,
+      "series": [
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 0.1,
+          "advPct": 0.1
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 0.1,
+          "advPct": 0.1
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 0.1,
+          "advPct": 0.1
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 0.1,
+          "advPct": 0.1
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 0.1,
+          "advPct": 0.1
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 0.1,
+          "advPct": 0.1
+        }
+      ]
+    },
+    {
+      "id": "korean",
+      "labelEn": "Korean",
+      "labelFr": "Coréens",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 0.4,
+      "latestAdvPct": 0.5,
+      "latestGapPP": -0.1,
+      "series": [
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 0.1,
+          "advPct": 0.2
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 0.3,
+          "advPct": 0.3
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 0.2,
+          "advPct": 0.2
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 0.2,
+          "advPct": 0.3
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 0.2,
+          "advPct": 0.3
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 0.3,
+          "advPct": 0.4
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 0.3,
+          "advPct": 0.4
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 0.4,
+          "advPct": 0.4
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 0.4,
+          "advPct": 0.5
+        }
+      ]
+    },
+    {
+      "id": "south-asian-east-indian",
+      "labelEn": "South Asian/East Indian",
+      "labelFr": "Asiatiques du Sud / Indiens de l’Est",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 4.1,
+      "latestAdvPct": 5.5,
+      "latestGapPP": -1.4,
+      "series": [
+        {
+          "fiscalYear": "2013-14",
+          "nonAdvPct": 1.8,
+          "advPct": 2.8
+        },
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 2,
+          "advPct": 2.9
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 2.2,
+          "advPct": 2.7
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 2.1,
+          "advPct": 2.8
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 2.7,
+          "advPct": 2.8
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 2.9,
+          "advPct": 3.3
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 3,
+          "advPct": 4
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 3.7,
+          "advPct": 4.2
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 4.2,
+          "advPct": 4.7
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 4.1,
+          "advPct": 5.5
+        }
+      ]
+    },
+    {
+      "id": "west-asian-north-african-arab",
+      "labelEn": "Non-white West Asian,North African or Arab",
+      "labelFr": "Asiatiques de l’Ouest non blancs, Nord-Africains ou Arabes",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 3.2,
+      "latestAdvPct": 3.4,
+      "latestGapPP": -0.2,
+      "series": [
+        {
+          "fiscalYear": "2013-14",
+          "nonAdvPct": 1.4,
+          "advPct": 1.9
+        },
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 1.9,
+          "advPct": 1.7
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 1.8,
+          "advPct": 1.8
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 1.8,
+          "advPct": 2
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 1.9,
+          "advPct": 2.1
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 2.2,
+          "advPct": 2.5
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 2.6,
+          "advPct": 2.7
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 2.7,
+          "advPct": 2.5
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 2.9,
+          "advPct": 2.7
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 3.2,
+          "advPct": 3.4
+        }
+      ]
+    },
+    {
+      "id": "latin-american",
+      "labelEn": "Non-white Latin American",
+      "labelFr": "Latino-Américains non blancs",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 1.3,
+      "latestAdvPct": 1.3,
+      "latestGapPP": 0,
+      "series": [
+        {
+          "fiscalYear": "2013-14",
+          "nonAdvPct": 0.4,
+          "advPct": 0.6
+        },
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 0.4,
+          "advPct": 0.5
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 0.5,
+          "advPct": 0.6
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 0.5,
+          "advPct": 0.7
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 0.7,
+          "advPct": 0.7
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 1,
+          "advPct": 0.8
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 0.8,
+          "advPct": 0.8
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 0.9,
+          "advPct": 0.9
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 1,
+          "advPct": 1.1
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 1.3,
+          "advPct": 1.3
+        }
+      ]
+    },
+    {
+      "id": "mixed-origin",
+      "labelEn": "Person of mixed origin",
+      "labelFr": "Personnes d’origine mixte",
+      "latestYear": "2022-23",
+      "latestNonAdvPct": 2.1,
+      "latestAdvPct": 2.2,
+      "latestGapPP": -0.1,
+      "series": [
+        {
+          "fiscalYear": "2013-14",
+          "nonAdvPct": 1.3,
+          "advPct": 1.2
+        },
+        {
+          "fiscalYear": "2014-15",
+          "nonAdvPct": 1.1,
+          "advPct": 1.1
+        },
+        {
+          "fiscalYear": "2015-16",
+          "nonAdvPct": 1.2,
+          "advPct": 1.2
+        },
+        {
+          "fiscalYear": "2016-17",
+          "nonAdvPct": 1.3,
+          "advPct": 1.2
+        },
+        {
+          "fiscalYear": "2017-18",
+          "nonAdvPct": 1.4,
+          "advPct": 1.2
+        },
+        {
+          "fiscalYear": "2018-19",
+          "nonAdvPct": 1.6,
+          "advPct": 1.7
+        },
+        {
+          "fiscalYear": "2019-20",
+          "nonAdvPct": 1.7,
+          "advPct": 1.8
+        },
+        {
+          "fiscalYear": "2020-21",
+          "nonAdvPct": 1.8,
+          "advPct": 2.1
+        },
+        {
+          "fiscalYear": "2021-22",
+          "nonAdvPct": 2.1,
+          "advPct": 2.1
+        },
+        {
+          "fiscalYear": "2022-23",
+          "nonAdvPct": 2.1,
+          "advPct": 2.2
+        }
+      ]
+    }
+  ],
+  "separationTrends": [
+    {
+      "groupEn": "Women",
+      "groupFr": "Femmes",
+      "separationSharePct": 56.1,
+      "workforceSharePct": 56.6
+    },
+    {
+      "groupEn": "Members of visible minorities",
+      "groupFr": "Membres de minorités visibles",
+      "separationSharePct": 14.1,
+      "workforceSharePct": 21.7
+    },
+    {
+      "groupEn": "Persons with disabilities",
+      "groupFr": "Personnes en situation de handicap",
+      "separationSharePct": 6.8,
+      "workforceSharePct": 6.9
+    },
+    {
+      "groupEn": "Indigenous peoples",
+      "groupFr": "Autochtones",
+      "separationSharePct": 5.1,
+      "workforceSharePct": 5.3
+    }
+  ],
+  "workforceTenureHistory": [
+    {
+      "year": 2010,
+      "indeterminate": 243826,
+      "term": 25734,
+      "casual": 7292,
+      "student": 6128,
+      "total": 282980
+    },
+    {
+      "year": 2011,
+      "indeterminate": 245157,
+      "term": 23598,
+      "casual": 7706,
+      "student": 5891,
+      "total": 282352
+    },
+    {
+      "year": 2012,
+      "indeterminate": 243144,
+      "term": 22787,
+      "casual": 6743,
+      "student": 5418,
+      "total": 278092
+    },
+    {
+      "year": 2013,
+      "indeterminate": 230283,
+      "term": 21237,
+      "casual": 6692,
+      "student": 4605,
+      "total": 262817
+    },
+    {
+      "year": 2014,
+      "indeterminate": 222721,
+      "term": 21226,
+      "casual": 8002,
+      "student": 5189,
+      "total": 257138
+    },
+    {
+      "year": 2015,
+      "indeterminate": 219668,
+      "term": 23203,
+      "casual": 8663,
+      "student": 5500,
+      "total": 257034
+    },
+    {
+      "year": 2016,
+      "indeterminate": 218544,
+      "term": 25472,
+      "casual": 9251,
+      "student": 5712,
+      "total": 258979
+    },
+    {
+      "year": 2017,
+      "indeterminate": 222474,
+      "term": 26389,
+      "casual": 7505,
+      "student": 6281,
+      "total": 262696
+    },
+    {
+      "year": 2018,
+      "indeterminate": 228720,
+      "term": 28969,
+      "casual": 8397,
+      "student": 7426,
+      "total": 273571
+    },
+    {
+      "year": 2019,
+      "indeterminate": 239645,
+      "term": 31145,
+      "casual": 8984,
+      "student": 8156,
+      "total": 287983
+    },
+    {
+      "year": 2020,
+      "indeterminate": 249973,
+      "term": 33010,
+      "casual": 8573,
+      "student": 8852,
+      "total": 300450
+    },
+    {
+      "year": 2021,
+      "indeterminate": 262667,
+      "term": 39505,
+      "casual": 9336,
+      "student": 8064,
+      "total": 319601
+    },
+    {
+      "year": 2022,
+      "indeterminate": 271476,
+      "term": 45877,
+      "casual": 9648,
+      "student": 8926,
+      "total": 335957
+    },
+    {
+      "year": 2023,
+      "indeterminate": 290981,
+      "term": 48361,
+      "casual": 8643,
+      "student": 9203,
+      "total": 357247
+    },
+    {
+      "year": 2024,
+      "indeterminate": 304131,
+      "term": 47460,
+      "casual": 6990,
+      "student": 9120,
+      "total": 367772
+    },
+    {
+      "year": 2025,
+      "indeterminate": 306872,
+      "term": 39468,
+      "casual": 4210,
+      "student": 7370,
+      "total": 357965
+    },
+    {
+      "year": 2026,
+      "indeterminate": 300470,
+      "term": 35648,
+      "casual": 3221,
+      "student": 5907,
+      "total": 345282
+    }
+  ],
+  "workforceRegions": [
+    {
+      "regionEn": "National Capital Region (NCR)",
+      "regionFr": "Région de la capitale nationale (RCN)",
+      "count": 146149
+    },
+    {
+      "regionEn": "Ontario (minus the NCR)",
+      "regionFr": "Ontario (moins la RCN)",
+      "count": 47374
+    },
+    {
+      "regionEn": "Quebec (minus the NCR)",
+      "regionFr": "Québec (moins la RCN)",
+      "count": 37894
+    },
+    {
+      "regionEn": "British Columbia",
+      "regionFr": "Colombie-Britannique",
+      "count": 27941
+    },
+    {
+      "regionEn": "Alberta",
+      "regionFr": "Alberta",
+      "count": 18603
+    },
+    {
+      "regionEn": "Nova Scotia",
+      "regionFr": "Nouvelle-Écosse",
+      "count": 12875
+    },
+    {
+      "regionEn": "Manitoba",
+      "regionFr": "Manitoba",
+      "count": 12680
+    },
+    {
+      "regionEn": "New Brunswick",
+      "regionFr": "Nouveau-Brunswick",
+      "count": 12507
+    },
+    {
+      "regionEn": "Newfoundland and Labrador",
+      "regionFr": "Terre-Neuve et Labrador",
+      "count": 6889
+    },
+    {
+      "regionEn": "Saskatchewan",
+      "regionFr": "Saskatchewan",
+      "count": 6381
+    },
+    {
+      "regionEn": "Prince Edward Island",
+      "regionFr": "Île-du-Prince-Édouard",
+      "count": 3953
+    },
+    {
+      "regionEn": "Outside of Canada",
+      "regionFr": "À l'extérieur du Canada",
+      "count": 1600
+    },
+    {
+      "regionEn": "Northwest Territories",
+      "regionFr": "Territoires du Nord-Ouest",
+      "count": 594
+    },
+    {
+      "regionEn": "Yukon",
+      "regionFr": "Yukon",
+      "count": 465
+    },
+    {
+      "regionEn": "Nunavut",
+      "regionFr": "Nunavut",
+      "count": 372
+    }
+  ],
+  "ncrLatest": [
+    {
+      "labelEn": "Ontario",
+      "labelFr": "Ontario",
+      "count": 111200
+    },
+    {
+      "labelEn": "Other",
+      "labelFr": "Autre",
+      "count": 199133
+    },
+    {
+      "labelEn": "Quebec",
+      "labelFr": "Québec",
+      "count": 34949
+    }
+  ],
+  "tenureByEquityGroup": [
+    {
+      "groupEn": "Women",
+      "groupFr": "Femmes",
+      "indeterminatePct": 87.6,
+      "termPct": 12.4,
+      "termShareOfWorkforce": 64.2,
+      "indetShareOfWorkforce": 56
+    },
+    {
+      "groupEn": "Indigenous Peoples",
+      "groupFr": "Autochtones",
+      "indeterminatePct": 91.2,
+      "termPct": 8.8,
+      "termShareOfWorkforce": 4.2,
+      "indetShareOfWorkforce": 5.4
+    },
+    {
+      "groupEn": "Persons with Disabilities",
+      "groupFr": "Personnes en situation de handicap",
+      "indeterminatePct": 87.9,
+      "termPct": 12.1,
+      "termShareOfWorkforce": 8.6,
+      "indetShareOfWorkforce": 7.8
+    },
+    {
+      "groupEn": "Racialized Employees",
+      "groupFr": "Employés racisés",
+      "indeterminatePct": 84.5,
+      "termPct": 15.5,
+      "termShareOfWorkforce": 32.1,
+      "indetShareOfWorkforce": 21.6
+    },
+    {
+      "groupEn": "All Core Public Service",
+      "groupFr": "Ensemble de l’administration centrale",
+      "indeterminatePct": 89,
+      "termPct": 11,
+      "termShareOfWorkforce": 100,
+      "indetShareOfWorkforce": 100
+    }
+  ],
+  "executivePopulationTrend": [
+    {
+      "year": 2010,
+      "ex01": 2959,
+      "ex02": 1271,
+      "ex03": 885,
+      "ex04": 228,
+      "ex05": 98,
+      "totalEx": 5441,
+      "nonEx": 211155
+    },
+    {
+      "year": 2011,
+      "ex01": 3050,
+      "ex02": 1287,
+      "ex03": 911,
+      "ex04": 221,
+      "ex05": 96,
+      "totalEx": 5565,
+      "nonEx": 211659
+    },
+    {
+      "year": 2012,
+      "ex01": 3039,
+      "ex02": 1271,
+      "ex03": 901,
+      "ex04": 227,
+      "ex05": 100,
+      "totalEx": 5538,
+      "nonEx": 206490
+    },
+    {
+      "year": 2013,
+      "ex01": 2794,
+      "ex02": 1208,
+      "ex03": 880,
+      "ex04": 207,
+      "ex05": 90,
+      "totalEx": 5179,
+      "nonEx": 195337
+    },
+    {
+      "year": 2014,
+      "ex01": 2669,
+      "ex02": 1190,
+      "ex03": 847,
+      "ex04": 200,
+      "ex05": 89,
+      "totalEx": 4995,
+      "nonEx": 190335
+    },
+    {
+      "year": 2015,
+      "ex01": 2620,
+      "ex02": 1209,
+      "ex03": 848,
+      "ex04": 206,
+      "ex05": 75,
+      "totalEx": 4958,
+      "nonEx": 190607
+    },
+    {
+      "year": 2016,
+      "ex01": 2632,
+      "ex02": 1244,
+      "ex03": 868,
+      "ex04": 202,
+      "ex05": 89,
+      "totalEx": 5035,
+      "nonEx": 192319
+    },
+    {
+      "year": 2017,
+      "ex01": 2644,
+      "ex02": 1289,
+      "ex03": 863,
+      "ex04": 208,
+      "ex05": 90,
+      "totalEx": 5094,
+      "nonEx": 194597
+    },
+    {
+      "year": 2018,
+      "ex01": 2750,
+      "ex02": 1307,
+      "ex03": 909,
+      "ex04": 232,
+      "ex05": 98,
+      "totalEx": 5296,
+      "nonEx": 203016
+    },
+    {
+      "year": 2019,
+      "ex01": 2900,
+      "ex02": 1392,
+      "ex03": 996,
+      "ex04": 234,
+      "ex05": 104,
+      "totalEx": 5626,
+      "nonEx": 214689
+    },
+    {
+      "year": 2020,
+      "ex01": 3074,
+      "ex02": 1467,
+      "ex03": 1028,
+      "ex04": 241,
+      "ex05": 112,
+      "totalEx": 5922,
+      "nonEx": 225254
+    },
+    {
+      "year": 2021,
+      "ex01": 3315,
+      "ex02": 1618,
+      "ex03": 1112,
+      "ex04": 256,
+      "ex05": 120,
+      "totalEx": 6421,
+      "nonEx": 239318
+    },
+    {
+      "year": 2022,
+      "ex01": 3573,
+      "ex02": 1734,
+      "ex03": 1181,
+      "ex04": 271,
+      "ex05": 111,
+      "totalEx": 6870,
+      "nonEx": 247439
+    },
+    {
+      "year": 2023,
+      "ex01": 3823,
+      "ex02": 1841,
+      "ex03": 1269,
+      "ex04": 270,
+      "ex05": 117,
+      "totalEx": 7320,
+      "nonEx": 263478
+    },
+    {
+      "year": 2024,
+      "ex01": 3823,
+      "ex02": 1884,
+      "ex03": 1290,
+      "ex04": 295,
+      "ex05": 124,
+      "totalEx": 7416,
+      "nonEx": 274736
+    },
+    {
+      "year": 2025,
+      "ex01": 3846,
+      "ex02": 1940,
+      "ex03": 1348,
+      "ex04": 287,
+      "ex05": 134,
+      "totalEx": 7555,
+      "nonEx": 271841
+    },
+    {
+      "year": 2026,
+      "ex01": 3724,
+      "ex02": 1872,
+      "ex03": 1298,
+      "ex04": 265,
+      "ex05": 142,
+      "totalEx": 7301,
+      "nonEx": 263176
+    }
+  ],
+  "languageRequirementsByRegion": [
+    {
+      "regionEn": "British Columbia",
+      "regionFr": "British Columbia",
+      "bilingual": 0,
+      "englishEssential": 824,
+      "frenchEssential": 3.8,
+      "either": 20452,
+      "total": 21279.8,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Alberta",
+      "regionFr": "Alberta",
+      "bilingual": 0,
+      "englishEssential": 732,
+      "frenchEssential": 5.5,
+      "either": 12523,
+      "total": 13260.5,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Saskatchewan",
+      "regionFr": "Saskatchewan",
+      "bilingual": 0,
+      "englishEssential": 140,
+      "frenchEssential": 2.6,
+      "either": 5287,
+      "total": 5429.6,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Manitoba",
+      "regionFr": "Manitoba",
+      "bilingual": 0,
+      "englishEssential": 678,
+      "frenchEssential": 7.9,
+      "either": 7852,
+      "total": 8537.9,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Ontario (excluding the NCR)",
+      "regionFr": "Ontario (excluding the NCR)",
+      "bilingual": 0,
+      "englishEssential": 3382,
+      "frenchEssential": 10.1,
+      "either": 29328,
+      "total": 32720.1,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "National Capital Region (NCR)",
+      "regionFr": "National Capital Region (NCR)",
+      "bilingual": 0,
+      "englishEssential": 78061,
+      "frenchEssential": 62.7,
+      "either": 35195,
+      "total": 113318.7,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Quebec (excluding NCR)",
+      "regionFr": "Quebec (excluding NCR)",
+      "bilingual": 0,
+      "englishEssential": 20254,
+      "frenchEssential": 70,
+      "either": 410,
+      "total": 20734,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "New Brunswick",
+      "regionFr": "New Brunswick",
+      "bilingual": 0,
+      "englishEssential": 6300,
+      "frenchEssential": 55.3,
+      "either": 4643,
+      "total": 10998.3,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Prince Edward Island",
+      "regionFr": "Prince Edward Island",
+      "bilingual": 0,
+      "englishEssential": 625,
+      "frenchEssential": 23.9,
+      "either": 1960,
+      "total": 2608.9,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Nova Scotia",
+      "regionFr": "Nova Scotia",
+      "bilingual": 0,
+      "englishEssential": 1218,
+      "frenchEssential": 11.2,
+      "either": 9525,
+      "total": 10754.2,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Newfoundland and Labrador",
+      "regionFr": "Newfoundland and Labrador",
+      "bilingual": 0,
+      "englishEssential": 161,
+      "frenchEssential": 3.7,
+      "either": 4067,
+      "total": 4231.7,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Yukon",
+      "regionFr": "Yukon",
+      "bilingual": 0,
+      "englishEssential": 22,
+      "frenchEssential": 5.7,
+      "either": 364,
+      "total": 391.7,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Northwest Territories",
+      "regionFr": "Northwest Territories",
+      "bilingual": 0,
+      "englishEssential": 19,
+      "frenchEssential": 3.9,
+      "either": 470,
+      "total": 492.9,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Nunavut",
+      "regionFr": "Nunavut",
+      "bilingual": 0,
+      "englishEssential": 15,
+      "frenchEssential": 5,
+      "either": 286,
+      "total": 306,
+      "bilingualPct": 0
+    },
+    {
+      "regionEn": "Outside Canada",
+      "regionFr": "Outside Canada",
+      "bilingual": 0,
+      "englishEssential": 1709,
+      "frenchEssential": 99.8,
+      "either": 3,
+      "total": 1811.8,
+      "bilingualPct": 0
+    }
+  ],
+  "positionLanguageExperiences": [
+    {
+      "code": "1",
+      "labelEn": "Bilingual",
+      "labelFr": "Bilingue",
+      "meetingFreedomPct": 82,
+      "recourseSafePct": 49,
+      "respondents": 81240
+    },
+    {
+      "code": "2",
+      "labelEn": "Unilingual English",
+      "labelFr": "Unilingue anglais",
+      "meetingFreedomPct": 93,
+      "recourseSafePct": 51,
+      "respondents": 76910
+    },
+    {
+      "code": "3",
+      "labelEn": "Unilingual French",
+      "labelFr": "Unilingue français",
+      "meetingFreedomPct": 90,
+      "recourseSafePct": 51,
+      "respondents": 4930
+    },
+    {
+      "code": "4",
+      "labelEn": "Either English or French",
+      "labelFr": "Anglais ou français",
+      "meetingFreedomPct": 93,
+      "recourseSafePct": 56,
+      "respondents": 16625
+    },
+    {
+      "code": "7",
+      "labelEn": "Don’t know",
+      "labelFr": "Ne sait pas",
+      "meetingFreedomPct": 88,
+      "recourseSafePct": 47,
+      "respondents": 6155
+    }
+  ],
+  "coverageRegister": {
+    "registerAsOf": "2026-11-29",
+    "totalRegisterEntries": 538,
+    "eligibleTotal": 382,
+    "integratedCount": 327,
+    "dedicatedCount": 95,
+    "citationOnlyCount": 37,
+    "heldCount": 18,
+    "byFamily": [
+      {
+        "family": "PSC-staffing",
+        "total": 139,
+        "integrated": 113,
+        "dedicated": 26,
+        "citationOnly": 0,
+        "held": 0
+      },
+      {
+        "family": "PSC-surveys",
+        "total": 91,
+        "integrated": 41,
+        "dedicated": 47,
+        "citationOnly": 2,
+        "held": 1
+      },
+      {
+        "family": "PSES",
+        "total": 74,
+        "integrated": 23,
+        "dedicated": 16,
+        "citationOnly": 35,
+        "held": 0
+      },
+      {
+        "family": "departmental-EE",
+        "total": 27,
+        "integrated": 23,
+        "dedicated": 1,
+        "citationOnly": 0,
+        "held": 3
+      },
+      {
+        "family": "TBS-EE-reports",
+        "total": 26,
+        "integrated": 10,
+        "dedicated": 5,
+        "citationOnly": 0,
+        "held": 11
+      },
+      {
+        "family": "InfoBase",
+        "total": 15,
+        "integrated": 13,
+        "dedicated": 0,
+        "citationOnly": 0,
+        "held": 2
+      },
+      {
+        "family": "accessibility",
+        "total": 3,
+        "integrated": 2,
+        "dedicated": 0,
+        "citationOnly": 0,
+        "held": 1
+      },
+      {
+        "family": "pay-equity",
+        "total": 2,
+        "integrated": 2,
+        "dedicated": 0,
+        "citationOnly": 0,
+        "held": 0
+      },
+      {
+        "family": "PBO",
+        "total": 2,
+        "integrated": 2,
+        "dedicated": 0,
+        "citationOnly": 0,
+        "held": 0
+      },
+      {
+        "family": "CHRC",
+        "total": 2,
+        "integrated": 2,
+        "dedicated": 0,
+        "citationOnly": 0,
+        "held": 0
+      },
+      {
+        "family": "harassment-violence",
+        "total": 1,
+        "integrated": 1,
+        "dedicated": 0,
+        "citationOnly": 0,
+        "held": 0
+      }
+    ],
+    "occupationSuppression": {
+      "publishedCells": 401,
+      "suppressedCells": 83,
+      "suppressedPct": 17.1
+    },
+    "workplaceClimateSuppressedCells": 54
+  }
+}
