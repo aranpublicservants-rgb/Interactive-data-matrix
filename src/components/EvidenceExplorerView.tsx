@@ -25,6 +25,7 @@ import {
 } from '../utils/partitionLoader';
 import { EvidenceTabId } from '../utils/userFriendlyTools';
 import { AdditionalEvidencePanel } from './AdditionalEvidencePanel';
+import { AverageAgeReader } from './AverageAgeReader';
 import { CanadaWorkforceInsightsPanel } from './CanadaWorkforceInsightsPanel';
 import { CareerByServiceReader } from './CareerByServiceReader';
 import { HistoricSurveyPanel } from './HistoricSurveyPanel';
@@ -601,6 +602,7 @@ export function EvidenceExplorerView({
               </section>
             </div>
           ) : null}
+          <AverageAgeReader lang={lang} />
         </div>
       )}
 
