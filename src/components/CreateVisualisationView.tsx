@@ -37,6 +37,7 @@ import {
   STARTER_TEMPLATES,
 } from '../utils/chartBuilder';
 import { IDENTITY_GROUPS, t } from '../utils/i18n';
+import { CpaAgeEmploymentReader } from './CpaAgeEmploymentReader';
 import { extractDepartmentMetric } from '../utils/analytics';
 import { summarizeOrganizationDistribution } from '../utils/measureRegistry';
 import {
@@ -190,6 +191,7 @@ export function CreateVisualisationView({
   onOpenDepartment,
   onOpenSalaryDi,
 }: CreateVisualisationViewProps) {
+  const [cpaChartOpen,setCpaChartOpen]=useState(false);
   const [config, setConfig] = useState<CustomChartConfig>({
     ...DEFAULT_CHART_CONFIG,
     identityGroup: filters.identityGroup,
@@ -567,6 +569,11 @@ export function CreateVisualisationView({
           })}
         </div>
       </section>
+
+      <details className="gc-card p-4 sm:p-5 space-y-3" onToggle={e=>setCpaChartOpen(e.currentTarget.open)}>
+        <summary className="cursor-pointer min-h-11 font-semibold">{t(lang,'Chart age and employment type in the core public administration','Visualiser l’âge et le type d’emploi dans l’administration publique centrale')}</summary>
+        {cpaChartOpen && <CpaAgeEmploymentReader lang={lang} showInlineBars />}
+      </details>
 
       {/* Live Investigation Summary Banner */}
       <div
