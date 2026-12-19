@@ -206,8 +206,8 @@ export function HomeLandingView({
               <p className="text-xs sm:text-sm text-[#2d4d65] leading-relaxed">
                 {t(
                   lang,
-                  'Pick a theme or any sub-dataset button below to explore visual charts linking employee surveys, hiring data, and pay fairness.',
-                  'Choisissez un thème ou un sous-ensemble ci-dessous pour explorer des graphiques reliant sondages, dotation et équité salariale.'
+                  'Explore published data on workplace experiences, hiring and pay in the federal public service.',
+                  'Explorez les données publiées sur les expériences au travail, la dotation et la rémunération dans la fonction publique fédérale.'
                 )}
               </p>
             </div>
@@ -289,6 +289,50 @@ export function HomeLandingView({
               )}
             </div>
           )}
+
+          <section aria-labelledby="matrix-start-heading" data-testid="matrix-start" className="space-y-2 border-t border-[#b9cad8] pt-3">
+            <h2 id="matrix-start-heading" className="text-sm font-bold text-[#173044]">
+              {t(lang, 'Start with a question', 'Commencez par une question')}
+            </h2>
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <li className="min-w-0">
+                <button type="button" onClick={() => onSelectView('builder')}
+                  className="min-h-11 w-full rounded-md border border-[#2D6099] bg-white p-2.5 text-left hover:bg-[#eef5fb]">
+                  <span className="block text-sm font-bold text-[#083c6b]">
+                    {t(lang, 'Build your own chart', 'Créez votre graphique')}
+                  </span>
+                  <span className="block text-xs text-[#39556c]">
+                    {t(lang, 'Try reported discrimination by organization in the 2024 employee survey.',
+                      'Essayez la discrimination signalée par organisme dans le sondage de 2024 auprès des fonctionnaires.')}
+                  </span>
+                </button>
+              </li>
+              <li className="min-w-0">
+                <button type="button" onClick={() => onSelectView('matrix')}
+                  className="min-h-11 w-full rounded-md border border-[#2D6099] bg-white p-2.5 text-left hover:bg-[#eef5fb]">
+                  <span className="block text-sm font-bold text-[#083c6b]">
+                    {t(lang, 'Explore the full Matrix', 'Explorez la Matrice complète')}
+                  </span>
+                  <span className="block text-xs text-[#39556c]">
+                    {t(lang, 'See whether reported harassment and discrimination tend to vary together.',
+                      'Voyez si le harcèlement et la discrimination signalés tendent à varier ensemble.')}
+                  </span>
+                </button>
+              </li>
+              <li className="min-w-0">
+                <button type="button" onClick={onOpenCompare}
+                  className="min-h-11 w-full rounded-md border border-[#2D6099] bg-white p-2.5 text-left hover:bg-[#eef5fb]">
+                  <span className="block text-sm font-bold text-[#083c6b]">
+                    {t(lang, 'Compare departments', 'Comparez des ministères')}
+                  </span>
+                  <span className="block text-xs text-[#39556c]">
+                    {t(lang, 'Pick two to four organizations and compare representation or survey responses.',
+                      'Choisissez de deux à quatre organismes et comparez leur représentation ou leurs réponses aux sondages.')}
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </section>
         </div>
 
         {/* 5 THEMED NAVIGATION BUTTONS WITH CLICKABLE SUB-DATASET BUTTONS INSIDE EACH */}
