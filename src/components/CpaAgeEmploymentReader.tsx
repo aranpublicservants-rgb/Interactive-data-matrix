@@ -4,6 +4,23 @@ import { t } from '../utils/i18n';
 import { buildCsvFromRows, triggerCsvDownload } from '../utils/csvDownload';
 import { ageTenureFiles, ageTenureSlice, parseAgeTenure } from '../utils/cpa-age-employment.mjs';
 
+type CpaBilingualOption = readonly [id: string, en: string, fr: string];
+type CpaYearOptions = {
+ readonly numeric_receipt_sha256: string;
+ readonly tenures: readonly CpaBilingualOption[];
+ readonly groups: readonly CpaBilingualOption[];
+};
+type CpaReaderData = Readonly<Record<string, CpaYearOptions>>;
+type CpaDisplaySlice = {
+ readonly snapshot: string;
+ readonly source: string;
+ readonly population: string;
+ readonly employment: string;
+ readonly group: string;
+ readonly measure: string;
+ readonly rows: readonly {readonly age: string; readonly value: string | null}[];
+};
+
 const years=['2024','2023','2022','2021','2020','2019','2018','2017'];
 const pins=[
  'e9999f46304391c3da6f5f765d116dfbca503f2d91feba7b994ecf2071dc646b','700575122b5b26e0ecab7998ffa98099127420baaea877f8f39ec6c71bbd16dc',
@@ -13,19 +30,19 @@ const pins=[
 ];
 export function CpaAgeEmploymentReader({lang,showInlineBars=false}:{lang:Language;showInlineBars?:boolean}){
  const fr=lang==='fr', L=(e:string,f:string)=>t(lang,e,f);
- const [data,setData]=useState<ReturnType<typeof parseAgeTenure>|null>(null),[failed,setFailed]=useState(false);
+ const [data,setData]=useState<CpaReaderData|null>(null),[failed,setFailed]=useState(false);
  const [year,setYear]=useState('2024'),[employment,setEmployment]=useState('indeterminate'),[group,setGroup]=useState('all'),[measure,setMeasure]=useState('count');
  useEffect(()=>{
   const c=new AbortController();
   const load=(url:string)=>fetch(url,{signal:c.signal,redirect:'error'}).then(res=>{if(!res.ok)throw Error('source');return res.json();});
   Promise.all([load(ageTenureFiles.current),load(ageTenureFiles.previous),load(ageTenureFiles.history)]).then(([a,b,h])=>{
-   const parsed=parseAgeTenure(a,b,h);
+   const parsed: CpaReaderData=parseAgeTenure(a,b,h);
    if(years.some((y,i)=>parsed[y].numeric_receipt_sha256!==pins[i])) throw Error('unreviewed edition');
    if(!c.signal.aborted)setData(parsed);
   }).catch(()=>{if(!c.signal.aborted)setFailed(true);});
   return ()=>c.abort();
  },[]);
- const slice=data?ageTenureSlice(data,year,employment,group,measure,lang):null;
+ const slice: CpaDisplaySlice|null=data?ageTenureSlice(data,year,employment,group,measure,lang):null;
  const modes: Record<string,string>={
   count:L('Employees (count)','Employés (effectif)'),
   share:L('Share of the entire covered workforce (%)','Part de l’ensemble de l’effectif visé (%)'),
