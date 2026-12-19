@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { findLinkedGcTables, linkedGcTableHref, linkedGcSourceCount, linkedGcTables } from './gc-equity-table-links';
 
-test('linked-table bridge has 54 distinct canonical mounts and 77 in-scope source IDs', () => {
-  assert.equal(linkedGcTables.length, 54);
+test('linked-table bridge has 55 distinct canonical mounts and 77 in-scope source IDs', () => {
+  assert.equal(linkedGcTables.length, 55);
   assert.equal(linkedGcSourceCount, 77);
   const targets = new Set<string>();
   const frTargets = new Set<string>();
@@ -17,6 +17,7 @@ test('linked-table bridge has 54 distinct canonical mounts and 77 in-scope sourc
         ['second-language-testing', ['Public Service Commission of Canada', 'Commission de la fonction publique du Canada']],
         ['caf', ['National Defence', 'Défense nationale']],
         ['dnd-sub-14', ['National Defence', 'Défense nationale']],
+        ['student-experience-survey', ['Treasury Board of Canada Secretariat', 'Secrétariat du Conseil du Trésor du Canada']],
       ]);
       assert.deepEqual([row.publisherEn, row.publisherFr], publishers.get(row.anchor));
     }
@@ -36,13 +37,13 @@ test('linked-table bridge has 54 distinct canonical mounts and 77 in-scope sourc
     targets.add(en.pathname + en.hash);
     frTargets.add(fr.pathname + fr.hash);
   }
-  assert.equal(targets.size, 54);
-  assert.equal(frTargets.size, 54);
-  assert.equal(linkedGcTables.filter(r => r.ids.length === 0).length, 3);
+  assert.equal(targets.size, 55);
+  assert.equal(frTargets.size, 55);
+  assert.equal(linkedGcTables.filter(r => r.ids.length === 0).length, 4);
 });
 
 test('search matches both languages, ignores accents, and supports exact GC register IDs', () => {
-  assert.equal(findLinkedGcTables('  ').length, 54);
+  assert.equal(findLinkedGcTables('  ').length, 55);
   const match = findLinkedGcTables('gc-0075');
   assert.equal(match.length, 1);
   assert.equal(linkedGcTableHref(match[0], 'fr'),
@@ -106,4 +107,17 @@ test('PSC Q2 moves and departures stay separate from annual staffing activities'
   assert.match(q2.en, /Q2 of 2025–26 and 2026–27/);
   assert.match(q2.fr, /T2 de 2025-2026 et de 2026-2027/);
   assert.equal(findLinkedGcTables('GC-0215').some(r => r.anchor === 'wave3-psc'), true);
+});
+
+test('Student Experience Survey links to the existing bilingual TBS source without an invented ID', () => {
+  const [en, ...extraEn] = findLinkedGcTables('Student employees’ experience survey');
+  const [fr, ...extraFr] = findLinkedGcTables('expérience des étudiantes et étudiants');
+  assert.equal(extraEn.length, 0);
+  assert.equal(extraFr.length, 0);
+  assert.equal(en, fr);
+  assert.deepEqual(en.ids, []);
+  assert.equal(en.path, 'youth-and-students/');
+  for (const lang of ['en', 'fr'] as const) {
+    assert.equal(linkedGcTableHref(en, lang), 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/youth-and-students/?lang='+lang+'#student-experience-survey');
+  }
 });

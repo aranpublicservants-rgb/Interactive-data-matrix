@@ -537,6 +537,15 @@
       ],
       "path": "staffing.html",
       "anchor": "psc-outflow-quarter"
+    },
+    {
+      "en": "Student employees’ experience survey",
+      "fr": "Sondage sur l’expérience des étudiantes et étudiants employés",
+      "ids": [],
+      "publisherEn": "Treasury Board of Canada Secretariat",
+      "publisherFr": "Secrétariat du Conseil du Trésor du Canada",
+      "path": "youth-and-students/",
+      "anchor": "student-experience-survey"
     }
   ]
 }
